@@ -2,7 +2,7 @@
 -- FIRST change the owner code on the next line. Whoever knows it controls the site, so do not share it.
 create temp table my_code as select 'CHANGE-ME' as code;
 
-do $$ begin if (select code = 'CHANGE-ME' or length(code) < 10 from my_code) then raise exception 'Change CHANGE-ME to your own owner code first, 10 letters or more.'; end if; end $$;
+do $$ begin if (select length(code) < 10 from my_code) then raise exception 'Your owner code on line 3 is too short. Use 10 letters or more.'; end if; end $$;
 
 create table public.people (
   id uuid primary key references auth.users on delete cascade,
