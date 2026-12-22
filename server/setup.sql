@@ -1,8 +1,8 @@
--- Chat, who is online, and the owner page for Full mark books. Paste all of it in the Supabase SQL Editor.
--- FIRST change the owner code on the next line. Whoever knows it controls the site, so do not share it.
-create temp table my_code as select 'CHANGE-ME' as code;
-
-do $$ begin if (select length(code) < 10 from my_code) then raise exception 'Your owner code on line 3 is too short. Use 10 letters or more.'; end if; end $$;
+-- Chat, who is online, and the owner page for Full mark books.
+-- Paste all of it in a new query in the Supabase SQL Editor and press Run. Change nothing.
+-- The result at the bottom is your secret owner code. Save it, it is shown only once.
+drop table if exists my_code;
+create temp table my_code as select substr(x, 1, 4) || '-' || substr(x, 5, 4) || '-' || substr(x, 9, 4) as code from (select replace(gen_random_uuid()::text, '-', '') as x) r;
 
 create table public.people (
   id uuid primary key references auth.users on delete cascade,
@@ -31,7 +31,6 @@ create index messages_sender on public.messages (sender, id desc);
 create table public.site (id int primary key check (id = 1), code bytea not null, approve boolean not null default false);
 insert into public.site select 1, sha256(convert_to(code, 'utf8')) from my_code;
 create table public.tries (at timestamptz not null default now());
-drop table my_code;
 
 alter table public.people enable row level security;
 alter table public.messages enable row level security;
@@ -106,3 +105,5 @@ create policy "send pictures" on storage.objects for insert to authenticated wit
 create policy "open pictures" on storage.objects for select to authenticated using (bucket_id = 'chat' and public.is_in() and ((storage.foldername(name))[1] = (select auth.uid())::text or exists (select 1 from public.messages m where m.image = name)));
 
 alter publication supabase_realtime add table public.messages;
+
+select code as "Your owner code. Save it" from my_code;
