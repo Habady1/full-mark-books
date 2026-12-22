@@ -207,6 +207,7 @@ I=4\Am
 -V_{ab}+5I+8=0
 V_{ab}=5(4)+8=28\Vo
 ! I=4\Am,\quad V_{ab}=28\Vo`),
+{ qz: 'fill', def: 1, id: 'def-kirchhoff', t: 'Definitions', src: 'Lecture 3 & 4', list: [["What is a branch?", "A branch represents a single element such as a voltage source or a resistor."], ["What is a node?", "A node is the point of connection between two or more branches."], ["What is a loop?", "A loop is any closed path in a circuit."], ["What is a mesh?", "A mesh is a single closed loop that does not contain any other paths. There are no loops inside a mesh."], ["State Kirchhoff’s current law (KCL).", "The algebraic sum of currents entering a node is zero."], ["State Kirchhoff’s voltage law (KVL).", "The algebraic sum of all voltages around a closed path (or loop) is zero."]] },
 ] });
 
 LESSONS.push({ id: 'resistors', t: 'Series, parallel and dividers', src: 'Lecture 3 & 4, Sheet 3 & 4', part: 'The basics', body: [
@@ -317,6 +318,7 @@ R_{cd}+R_{db}=2+2=4\Om
 R_{cb}=4\pl 4=2\Om
 R_{ab}=3+2
 ! R_{ab}=5\Om`),
+{ qz: 'fill', def: 1, id: 'def-resistors', t: 'Definitions', src: 'Lecture 3 & 4', list: [["When are two elements in series?", "When they are connected sequentially and consequently carry the same current."], ["When are two elements in parallel?", "When they are connected to the same two nodes and consequently have the same voltage across them."]] },
 ] });
 
 LESSONS.push({ id: 'star', t: 'Star and delta', src: 'Lecture 3 & 4, Sheet 3 & 4', part: 'The basics', body: [
@@ -420,6 +422,7 @@ i_x=\frac{V_1-V_2}{2}
 \Delta_2=\begin{vmatrix}3&12&-1\\-4&0&-1\\2&0&1\end{vmatrix}=24
 \Delta_3=\begin{vmatrix}3&-2&12\\-4&7&0\\2&-3&0\end{vmatrix}=-24
 ! V_1=\frac{48}{10}=4.8\Vo,\quad V_2=\frac{24}{10}=2.4\Vo,\quad V_3=\frac{-24}{10}=-2.4\Vo`),
+{ qz: 'fill', def: 1, id: 'def-nodal', t: 'Definitions', src: 'Lecture 5 & 6', list: [["What is nodal analysis?", "A systematic method for finding the unknown voltages at different nodes in an electrical circuit."], ["What is nodal analysis based on?", "Kirchhoff’s Current Law (KCL), Ohm’s Law, and a reference node whose voltage is defined as zero."], ["A circuit has $n$ essential nodes. How many unknown node voltages are there?", "$n-1$, because one node is the reference."]] },
 ] });
 
 LESSONS.push({ id: 'supernode', t: 'Supernode', src: 'Lecture 5 & 6, Sheet 5 & 6', part: 'Writing equations', body: [
@@ -587,6 +590,7 @@ I_1=\frac{-10}{15}=-0.667\Am
 22I_3-20(-4)=20
 I_3=\frac{-60}{22}=-2.727\Am
 ! I_1=-0.667\Am,\quad I_2=-4\Am,\quad I_3=-2.727\Am`),
+{ qz: 'fill', def: 1, id: 'def-mesh', t: 'Definitions', src: 'Lecture 7 & 8', list: [["What is mesh analysis?", "A systematic method for calculating unknown currents in a planar electrical circuit. It is based on Kirchhoff’s Voltage Law (KVL)."], ["What is the difference between a loop and a mesh?", "A loop is a closed path that starts and ends at the same node. A mesh is a loop that contains no other loop inside it."], ["What is a mesh current?", "An assumed current assigned to a mesh. We usually choose all mesh currents clockwise to simplify the equations."]] },
 ] });
 
 LESSONS.push({ id: 'supermesh', t: 'Supermesh', src: 'Lecture 7 & 8, Sheet 7 & 8', part: 'Writing equations', body: [
@@ -647,4 +651,5 @@ I_3=I_2+3\qquad(1)
 I_1=\frac{-60}{45}=-1.333\Am,\quad I_2=\frac{-138}{45}=-3.067\Am
 i_o=I_2-I_1=-3.067-(-1.333)
 ! i_o=-1.733\Am`),
+{ qz: 'fill', def: 1, id: 'def-supermesh', t: 'Definitions', src: 'Lecture 7 & 8', list: [["What is a supermesh?", "It combines two adjacent meshes into one larger loop by excluding the shared branch containing the current source."], ["Why can’t we write KVL through the current source?", "Because the voltage across an ideal current source is unknown."], ["Which laws does a supermesh need?", "Both KVL and KCL."]] },
 ] });

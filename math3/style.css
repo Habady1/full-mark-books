@@ -138,6 +138,12 @@ button.alt:hover, .btn.alt:hover { background: var(--blue2); }
 .score { font-size: 19px; } .score b { font-size: clamp(42px, 8vw, 64px); line-height: 1; color: var(--blue); }
 .mk { border: 0; padding: 0; margin: 20px 0 0; display: flex; flex-wrap: wrap; gap: 8px; } .mk legend { font-weight: 600; margin-bottom: 8px; padding: 0; }
 .mk button { width: 46px; padding: 0; justify-content: center; } .mk button[aria-pressed=true] { background: var(--btn); color: #fff; }
+.qz ol { list-style: none; margin: 0; padding: 0; } .qz li { border-top: 1px solid var(--line); padding: 14px 0; } .qz li:first-child { border-top: 0; padding-top: 4px; }
+.qz .op4 { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
+.qz .op4 button, .pick button { background: var(--paper); color: var(--ink); border-color: var(--line); }
+.op4 button:hover, .pick button:hover { border-color: var(--blue); }
+.op4 button.right { background: var(--paper); color: var(--ok); border-color: var(--ok); box-shadow: 0 0 0 1px var(--ok); } .op4 button.wrong { background: var(--paper); color: var(--red); border-color: var(--red); }
+.qz .ans { margin: 6px 0 0; } .qz button.sh { margin-top: 8px; }
 @media (max-width: 600px) {
   body { font-size: 16px; } .lead { font-size: 17px; } .brand span { display: none; }
   .shell { padding: 12px 8px 70px; } .in { padding: 20px 12px; }
@@ -147,3 +153,21 @@ button.alt:hover, .btn.alt:hover { background: var(--blue2); }
 }
 @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
 @media (max-width: 420px) { .top { gap: 6px; padding-inline: 8px; } .up { width: 40px; } .top button { padding-inline: 15px; } .brand { font-size: 17px; } }
+
+/* tiles, parts of a lesson, lesson map, quizzes */
+.gl { flex: none; display: grid; place-items: center; width: 34px; height: 34px; border-radius: 11px; background: var(--blue2); color: var(--blue); font-style: normal; font-size: 13.5px; overflow: hidden; }
+.gl .katex { font-size: 1em; } #side a { justify-content: flex-start; min-height: 50px; } #side a span { flex: 1; } #side .more a { min-height: 44px; }
+#side a[aria-current] .gl { background: var(--btn); color: #fff; }
+.gl.big { width: 64px; height: 64px; border-radius: 19px; font-size: 23px; } .lh { display: flex; gap: 18px; align-items: center; margin-bottom: 18px; } .lh h1 { margin: 0; font-size: clamp(24px, 4.6vw, 36px); } .lh p { margin: 2px 0 0; }
+.tabs { display: flex; flex-wrap: wrap; gap: 4px; padding: 5px; border-radius: 16px; background: var(--blue2); }
+.tabs a { flex: 1 1 auto; display: grid; place-items: center; min-height: 44px; padding: 6px 14px; border-radius: 12px; color: var(--ink); text-decoration: none; font-weight: 500; font-size: 15px; line-height: 1.25; text-align: center; }
+.tabs a:hover { background: var(--pale); } .tabs a[aria-current] { background: var(--paper); color: var(--blue); box-shadow: 0 1px 5px rgba(23, 37, 58, .14); }
+.gens { margin-top: 30px; } .gens .gen { margin: 14px 0; }
+.vs { background: var(--hi); border: 1px solid var(--hi2); border-radius: 14px; padding: 12px 18px; }
+.op4 button[aria-pressed=true] { background: var(--btn); color: #fff; border-color: var(--btn); } .op4 button:disabled { cursor: default; } .op4 button:disabled:hover { border-color: var(--line); } .op4 button.right:disabled { border-color: var(--ok); } .op4 button.wrong:disabled { border-color: var(--red); }
+.df .ans { color: var(--ink) !important; background: var(--pale); border: 1px solid var(--line); border-radius: 12px; padding: 9px 14px; }
+@media (max-width: 600px) { .gl.big { width: 52px; height: 52px; font-size: 19px; border-radius: 16px; } .lh { gap: 13px; } .tabs a { padding: 6px 10px; font-size: 14.5px; } }
+.map { margin-top: 28px; } .map a { grid-template-columns: auto 1fr auto; align-items: center; column-gap: 14px; }
+.climb { padding: 10px 14px; } .climb svg { display: block; width: 100%; overflow: visible; } .climb path { fill: none; stroke-width: 4; stroke-linecap: round; } .climb .way { stroke: var(--blue3); stroke-dasharray: 1 10; } .climb .did { stroke: var(--blue); stroke-width: 5; } .climb .flag { stroke: var(--red); fill: var(--red); stroke-width: 3; stroke-linejoin: round; }
+.climb circle { fill: var(--paper); stroke: var(--blue3); stroke-width: 3; } .climb .st { stroke: var(--blue); } .climb .dn { fill: var(--blue); stroke: var(--blue); } .climb .me { fill: var(--lamp); stroke: var(--paper); animation: hop 1.8s ease-in-out infinite; }
+@keyframes hop { 50% { transform: translateY(-7px); } } @media (prefers-reduced-motion: reduce) { .climb .me { animation: none; } }

@@ -1,0 +1,16 @@
+/* Used by the home page and every subject: the Soft colour, the small message and the confetti. */
+:root { --lamp: #ffc53d; }
+[hidden] { display: none !important; }
+:root[data-soft] {
+  color-scheme: light;
+  --bg: #b9cbe3; --grid: #abc0db; --paper: #d9e5f4; --ink: #14233a; --soft: #40526a; --line: #b4c7df;
+  --blue: #174fae; --blue2: #c5d8f2; --blue3: #a5c0e8; --pale: #cfdef0; --btn: #1c5bc9;
+  --hi: #f1e3c9; --hi2: #dcc193; --bad: #efd3d6; --bad2: #dcaeb3; --red: #a81f24; --ok: #0f6530;
+  --shade: 0 2px 4px rgba(20, 35, 58, .05), 0 12px 32px rgba(20, 35, 58, .12);
+}
+.toast { position: fixed; left: 50%; bottom: 22px; z-index: 30; transform: translate(-50%, 90px); max-width: calc(100vw - 32px); padding: 12px 22px; border-radius: 99px; background: var(--ink); color: var(--paper); font: 500 15px/1.4 var(--font); text-align: center; box-shadow: var(--shade); opacity: 0; transition: transform .3s, opacity .3s; pointer-events: none; }
+.toast.on { transform: translate(-50%, 0); opacity: 1; }
+.party { position: fixed; inset: 0; z-index: 29; overflow: hidden; pointer-events: none; }
+.party i { position: absolute; top: -24px; width: 10px; height: 15px; border-radius: 3px; animation: fall 2.4s cubic-bezier(.3, .2, .6, 1) forwards; }
+@keyframes fall { to { transform: translate(var(--x), 108vh) rotate(var(--r)); opacity: .5; } }
+@media (prefers-reduced-motion: reduce) { .toast { transition: none; } }

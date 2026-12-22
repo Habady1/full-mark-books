@@ -506,14 +506,6 @@ ex('c1', 'The bracket squared', 'Lecture 3 Problem 1', r`$U=\ln(x^3+y^3+z^3-3xyz
 \left(\pd{}{x}+\pd{}{y}+\pd{}{z}\right)^2U=\left(\pd{}{x}+\pd{}{y}+\pd{}{z}\right)\frac{3}{x+y+z}
 =-\frac{3}{(x+y+z)^2}-\frac{3}{(x+y+z)^2}-\frac{3}{(x+y+z)^2}
 ! =\frac{-9}{(x+y+z)^2}`),
-ex('c-tot', 'Total derivative', 'Extra example, the lecture gives only the formula', r`$z=x^2y$ where $x=t^2$ and $y=t^3$. Find $\dd{z}{t}$`, r`
-\pd{z}{x}=2xy,\qquad\pd{z}{y}=x^2
-\dd{x}{t}=2t,\qquad\dd{y}{t}=3t^2
-\dd{z}{t}=\pd{z}{x}\dd{x}{t}+\pd{z}{y}\dd{y}{t}
-=2xy(2t)+x^2(3t^2)
-=2(t^2)(t^3)(2t)+(t^4)(3t^2)
-=4t^6+3t^6
-! \dd{z}{t}=7t^6`),
 { gen: 'chain', t: 'Total derivative' },
 r`<h2>Solve this on paper</h2>`,
 pr('c2', r`$x^xy^yz^z=e$`, 'Lecture 3 Problem 2', r`Show that at $x=y=z$: $\pdm{z}{x}{y}=-(x\ln ex)^{-1}$`, r`

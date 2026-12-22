@@ -110,6 +110,7 @@ v_{o3}=0.5(2)=1\Vo
 # Total:
 v_o=v_{o1}+v_{o2}+v_{o3}=10-3+1
 ! v_o=8\Vo`),
+{ qz: 'fill', def: 1, id: 'def-superposition', t: 'Definitions', src: 'Lecture 9', list: [["State the superposition theorem.", "In any linear bilateral network containing two or more independent sources, the current through or voltage across any element is equal to the algebraic sum of the currents or voltages produced by each independent source acting alone."], ["How do you turn off an ideal voltage source, and why?", "Replace it with a short circuit, because its internal resistance is zero."], ["How do you turn off an ideal current source, and why?", "Replace it with an open circuit, because it has infinite internal resistance."], ["Why do dependent sources stay active?", "Because their values depend on another voltage or current in the circuit."], ["Why can’t power be calculated directly using superposition?", "Because power is a nonlinear function of voltage and current. First calculate the total voltage or current, then the power."]] },
 ] });
 
 LESSONS.push({ id: 'source', t: 'Source transformation', src: 'Lecture 10, Sheet 10', part: 'Theorems', body: [
@@ -176,6 +177,7 @@ E=IR=2\times 6.8=13.6\Vo
 I_1=0.45878\Am
 V_{ab}=39I_1=39(0.45878)
 ! I_1=458.78\mAm\text{ clockwise},\quad V_{ab}=17.89\Vo`),
+{ qz: 'fill', def: 1, id: 'def-source', t: 'Definitions', src: 'Lecture 10', list: [["What is source transformation?", "Replacing a voltage source in series with a resistor by an equivalent current source in parallel with the same resistor, or the opposite, without changing the behavior of the circuit at its terminals."]] },
 ] });
 
 LESSONS.push({ id: 'thevenin', t: 'Thevenin’s theorem', src: 'Lecture 11 & 12, Sheet 11 & 12', part: 'Theorems', body: [
@@ -205,6 +207,7 @@ I_L=\frac{30}{4+16}=1.5\Am
 ! V_{Th}=30\Vo,\quad R_{Th}=4\Om
 ! I_L=3\Am\;(6\Om),\quad I_L=1.5\Am\;(16\Om)`),
 { gen: 'thev', t: 'Thevenin equivalent' },
+{ qz: 'fill', def: 1, id: 'def-thevenin', t: 'Definitions', src: 'Lecture 11 & 12', list: [["State Thevenin’s theorem.", "Any linear, bilateral two-terminal network can be replaced, as viewed from its two terminals, by an equivalent ideal voltage source $V_{Th}$ connected in series with an equivalent resistance $R_{Th}$."], ["What is the Thevenin voltage?", "The open-circuit voltage measured between the two load terminals."], ["What is the Thevenin resistance?", "The equivalent resistance seen looking into the load terminals after deactivating all independent sources."]] },
 ] });
 
 LESSONS.push({ id: 'norton', t: 'Norton’s theorem', src: 'Lecture 11 & 12, Sheet 11 & 12', part: 'Theorems', body: [
@@ -250,6 +253,7 @@ i_{8\Omega}=\frac{24}{8}=3\Am
 # KCL at a:
 I_N=i_{8\Omega}+4=3+4
 ! I_N=7\Am,\quad R_N=16\Om`),
+{ qz: 'fill', def: 1, id: 'def-norton', t: 'Definitions', src: 'Lecture 11 & 12', list: [["State Norton’s theorem.", "Any linear bilateral two-terminal network can be replaced by an equivalent current source $I_N$ connected in parallel with an equivalent resistance $R_N$."], ["What is the Norton current?", "The current that flows through a short circuit connected across the output terminals of the network."]] },
 ] });
 
 LESSONS.push({ id: 'maxpower', t: 'Maximum power transfer', src: 'Lecture 11 & 12, Sheet 11 & 12', part: 'Theorems', body: [
@@ -284,6 +288,7 @@ R_L=R_{Th}=9\Om
 P_{max}=\frac{V_{Th}^2}{4R_L}=\frac{(22)^2}{4\times 9}
 ! R_L=9\Om,\quad P_{max}=13.44\Wa`),
 { gen: 'maxp', t: 'Maximum power' },
+{ qz: 'fill', def: 1, id: 'def-maxpower', t: 'Definitions', src: 'Lecture 11 & 12', list: [["State the maximum power transfer theorem.", "In a linear DC circuit, maximum power is transferred from the source network to the load when the load resistance equals the Thevenin equivalent resistance of the source network."]] },
 ] });
 
 LESSONS.push({ id: 'opamp', t: 'Op-amps: inverting, summing, non-inverting', src: 'Lecture 13 & 14, Sheet 13 & 14', part: 'Op-amps', body: [
@@ -329,6 +334,7 @@ pr('s13-6', 'Summing with three inputs', 'Sheet 13 & 14, 6', r`Calculate $v_o$ i
 v_o=-\left[\frac{10}{10}v_1+\frac{10}{20}v_2+\frac{10}{40}v_3\right]
 v_o=-\left[1(0)+0.5(1)+0.25(1)\right]
 ! v_o=-0.75\Vo`),
+{ qz: 'fill', def: 1, id: 'def-opamp', t: 'Definitions', src: 'Lecture 13 & 14', list: [["What is an operational amplifier?", "An electronic device used to amplify the difference between two input voltages."], ["What are the five characteristics of an ideal op-amp?", "Infinite open-loop voltage gain, infinite input resistance, zero output resistance, infinite bandwidth and zero input offset voltage."], ["What are the two golden rules?", "No current enters the input terminals, and the voltage at the inverting input is approximately equal to the voltage at the non-inverting input. They need negative feedback."], ["What is a virtual ground?", "A point whose voltage is zero, but it is not physically connected to ground."], ["What is a summing amplifier?", "An op-amp circuit that adds two or more input voltages."]] },
 ] });
 
 LESSONS.push({ id: 'opamp2', t: 'Op-amps: difference and cascaded', src: 'Lecture 13 & 14, Sheet 13 & 14', part: 'Op-amps', body: [
@@ -373,6 +379,7 @@ R_3=R_4
 # Choose $R_1=10$ kΩ and $R_3=20$ kΩ, any values with these ratios are right:
 ! R_1=10\kOm,\quad R_2=50\kOm,\quad R_3=R_4=20\kOm
 @ opd`),
+{ qz: 'fill', def: 1, id: 'def-opamp2', t: 'Definitions', src: 'Lecture 13 & 14', list: [["What is a difference amplifier?", "A circuit that amplifies the difference between two input voltages."], ["What is a cascaded amplifier, and what is it for?", "Two or more amplifier stages connected one after another, to obtain a higher overall voltage gain."]] },
 ] });
 
 /* Which method? [circuit, question, options, right option, reason] */
@@ -411,4 +418,16 @@ const FIXES = [
   ['thevenin', 'Lecture 11 & 12, list of symbols', r`$Z_{th}$: the load resistance`, r`$R_L$: the load resistance`],
   ['basics', 'Lecture 1 & 2, circuit elements', r`Under passive elements: “An active element can NOT generate energy”`, r`A <b>passive</b> element cannot generate energy. The heading “Examples of passive elements” over generators, batteries and op-amps should say active.`],
   ['source', 'Sheet 10, question 1', r`“Use source transformation to find in the circuit”`, r`Find $v_o$. The symbol is missing from the question.`],
+];
+
+/* The main lessons, one for each lecture of the doctor. g = the sign on its tile, in = its parts. */
+const MAIN = [
+  { id: 'c1', g: '\\Omega', t: 'Basic quantities and Ohm’s law', src: 'Lecture 1 & 2, Sheet 1', in: { basics: '' } },
+  { id: 'c2', g: '\\Sigma i', t: 'KCL, KVL and resistors', src: 'Lecture 3 & 4, Sheet 3 & 4', in: { kirchhoff: 'KCL and KVL', resistors: 'Series, parallel, dividers', star: 'Star and delta' } },
+  { id: 'c3', g: 'V_1', t: 'Nodal analysis', src: 'Lecture 5 & 6, Sheet 5 & 6', in: { nodal: 'Nodal', supernode: 'Supernode' } },
+  { id: 'c4', g: 'I_1', t: 'Mesh analysis', src: 'Lecture 7 & 8, Sheet 7 & 8', in: { mesh: 'Mesh', supermesh: 'Supermesh' } },
+  { id: 'c5', g: '+', t: 'Superposition', src: 'Lecture 9, Sheet 9', in: { superposition: '' } },
+  { id: 'c6', g: '\\rightleftarrows', t: 'Source transformation', src: 'Lecture 10, Sheet 10', in: { source: '' } },
+  { id: 'c7', g: 'R_{Th}', t: 'Thevenin, Norton, maximum power', src: 'Lecture 11 & 12, Sheet 11 & 12', in: { thevenin: 'Thevenin', norton: 'Norton', maxpower: 'Maximum power' } },
+  { id: 'c8', g: '\\triangleright', t: 'Op-amps', src: 'Lecture 13 & 14, Sheet 13 & 14', in: { opamp: 'Inverting, summing, non-inverting', opamp2: 'Difference and cascaded' } },
 ];

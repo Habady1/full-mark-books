@@ -14,18 +14,24 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;500;600;700&display=swap">
-<link rel="stylesheet" href="home.css">
-<script src="study.js"></script>
+<link rel="stylesheet" href="home.css?v=2">
+<link rel="stylesheet" href="shared.css?v=2">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon-192.png">
+<script src="study.js?v=2"></script>
 </head>
 <body>
-<header class="top"><a class="brand" href="./">Full mark books</a><button id="look" type="button">Dark</button></header>
+<header class="top"><a class="brand" href="./">Full mark books</a><button id="look" type="button">Light</button></header>
+<canvas id="wave" aria-hidden="true"></canvas>
 <main>
-<h1>Your subjects</h1>
-<p class="lead">Every lecture and sheet, solved line by line.</p>
+<h1><button type="button" id="hi" title="Change your name">Good evening</button></h1>
+<form id="who" hidden><label for="name">What should I call you?</label><div><input id="name" type="text" maxlength="24" autocomplete="given-name" enterkeyhint="done"><button type="submit">Save</button></div></form>
+<section id="week" class="week" aria-label="Your streak"></section>
 <div id="list"></div>
-<p class="note">Your progress is saved in this browser, on this device. Everyone who opens the site has their own.</p>
+<div class="btns end"><button type="button" id="rand" class="alt">Surprise me with a question</button><button type="button" id="app" class="alt" hidden>Install as an app</button></div>
+<p class="note">Your progress is saved in this browser, on this device. Everyone who opens the site has their own. After your first visit it also opens without internet.<span id="ios" hidden> On iPhone, press Share, then Add to Home Screen, to keep it as an app.</span></p>
 </main>
-<script src="subjects.js"></script>
-<script src="home.js"></script>
+<script src="subjects.js?v=2"></script>
+<script src="home.js?v=2"></script>
 </body>
 </html>

@@ -182,3 +182,22 @@ button.alt:hover, .btn.alt:hover { background: var(--blue2); }
 @media (min-width: 1160px) { .brand span { display: inline; } }
 @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
 @media (max-width: 420px) { .top { gap: 6px; padding-inline: 8px; } .up { width: 40px; } .top button { padding-inline: 15px; } .brand { font-size: 17px; } }
+
+/* tiles, parts of a lesson, lesson map, quizzes */
+.gl { flex: none; display: grid; place-items: center; width: 34px; height: 34px; border-radius: 11px; background: var(--blue2); color: var(--blue); font-style: normal; font-size: 13.5px; overflow: hidden; }
+.gl .katex { font-size: 1em; } #side a { justify-content: flex-start; min-height: 50px; } #side a span { flex: 1; } #side .more a { min-height: 44px; }
+#side a[aria-current] .gl { background: var(--btn); color: #fff; }
+.gl.big { width: 64px; height: 64px; border-radius: 19px; font-size: 23px; } .lh { display: flex; gap: 18px; align-items: center; margin-bottom: 18px; } .lh h1 { margin: 0; font-size: clamp(24px, 4.6vw, 36px); } .lh p { margin: 2px 0 0; }
+.tabs { display: flex; flex-wrap: wrap; gap: 4px; padding: 5px; border-radius: 16px; background: var(--blue2); }
+.tabs a { flex: 1 1 auto; display: grid; place-items: center; min-height: 44px; padding: 6px 14px; border-radius: 12px; color: var(--ink); text-decoration: none; font-weight: 500; font-size: 15px; line-height: 1.25; text-align: center; }
+.tabs a:hover { background: var(--pale); } .tabs a[aria-current] { background: var(--paper); color: var(--blue); box-shadow: 0 1px 5px rgba(23, 37, 58, .14); }
+.gens { margin-top: 30px; } .gens .gen { margin: 14px 0; }
+.vs { background: var(--hi); border: 1px solid var(--hi2); border-radius: 14px; padding: 12px 18px; }
+.op4 button[aria-pressed=true] { background: var(--btn); color: #fff; border-color: var(--btn); } .op4 button:disabled { cursor: default; } .op4 button:disabled:hover { border-color: var(--line); } .op4 button.right:disabled { border-color: var(--ok); } .op4 button.wrong:disabled { border-color: var(--red); }
+.df .ans { color: var(--ink) !important; background: var(--pale); border: 1px solid var(--line); border-radius: 12px; padding: 9px 14px; }
+@media (max-width: 600px) { .gl.big { width: 52px; height: 52px; font-size: 19px; border-radius: 16px; } .lh { gap: 13px; } .tabs a { padding: 6px 10px; font-size: 14.5px; } }
+.wire { position: relative; margin-top: 14px; } .cell { display: block; width: 48px; height: 40px; } .cell path { fill: none; stroke: var(--ink); stroke-width: 2.4; stroke-linecap: round; } .cell text { font: 600 15px var(--font); fill: var(--blue); }
+.map { gap: 0; } .map li { position: relative; padding: 6px 0 6px 64px; } .map li::before { content: ""; position: absolute; left: 23px; top: 0; bottom: 0; width: 2.4px; background: var(--soft); }
+.map li.live::before { background: repeating-linear-gradient(var(--blue) 0 9px, var(--blue3) 9px 18px); background-size: 100% 18px; animation: flow .9s linear infinite; } @keyframes flow { to { background-position: 0 18px; } }
+.lamp { position: absolute; left: 0; top: 50%; width: 48px; height: 48px; margin-top: -24px; } .lamp .gls { fill: color-mix(in srgb, var(--lamp) var(--p), var(--paper)); stroke: var(--ink); stroke-width: 2.2; } .lamp .glow { fill: var(--lamp); opacity: 0; } .lamp path { fill: none; stroke: var(--ink); stroke-width: 1.7; stroke-linejoin: round; }
+.live .glow { opacity: .22; } @media (prefers-reduced-motion: reduce) { .map li::before { animation: none !important; } }

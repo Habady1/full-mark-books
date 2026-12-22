@@ -343,17 +343,6 @@ t-\dd{\theta}{t}=\frac{5}{2t}
 2=\frac12-\frac52\ln1+c
 c=\frac32
 ! \theta=\frac{t^2}{2}-\frac52\ln t+\frac32\qquad\text{particular solution}`),
-ex('oe1', r`Type $\dd{y}{x}=f(y)$`, 'Extra example, the lecture names this type but does not solve one', r`Solve $\dd{y}{x}=3+2y$`, r`
-\frac{dy}{3+2y}=dx
-\int\frac{dy}{3+2y}=\int dx
-! \frac12\ln(3+2y)=x+c`),
-ex('oe2', r`Type $\dd{y}{x}=f(x)\cdot f(y)$`, 'Extra example, the lecture names this type but does not solve one', r`Solve $\dd{y}{x}=2xy$`, r`
-\frac{dy}{y}=2x\,dx
-\int\frac{dy}{y}=\int2x\,dx
-\ln y=x^2+c
-y=e^{x^2+c}=e^c\,e^{x^2}
-# Let A = e^c:
-! y=A\,e^{x^2}`),
 { gen: 'separable', t: 'Find the particular solution' },
 r`<h2>Solve these on paper</h2>`,
 pr('o3', r`$5\dd{y}{x}+2x=3$`, 'Lecture 7 Problem 3', r`Find the particular solution given $y=1\frac25$ when $x=2$.`, r`
@@ -489,139 +478,20 @@ ex('n2', 'Fourth order, two pairs', 'Lecture 9 Solved problem 2', r`Solve $(D^4-
 m=-1,\;-1,\;2,\;2
 ! y=(c_1+c_2x)\,e^{-x}+(c_3+c_4x)\,e^{2x}`),
 { gen: 'linear', t: 'Find the roots and the solution' },
-r`<h2>Solve these on paper</h2><p class="src">The lecture has only the two problems above, so these are extra ones of the same type.</p>`,
-pr('n3', r`$\frac{d^2y}{dx^2}-5\dd{y}{x}+6y=0$`, 'Extra', 'Solve.', r`
-(D^2-5D+6)\,y=0
-m^2-5m+6=0
-(m-2)(m-3)=0
-m=2,\;3
-! y=c_1e^{2x}+c_2e^{3x}`),
-pr('n4', r`$\frac{d^2y}{dx^2}+4\dd{y}{x}+4y=0$`, 'Extra', 'Solve.', r`
-(D^2+4D+4)\,y=0
-m^2+4m+4=0
-(m+2)^2=0
-m=-2,\;-2
-! y=(c_1+c_2x)\,e^{-2x}`),
-pr('n5', r`$(D^3-6D^2+11D-6)\,y=0$`, 'Extra', 'Solve.', r`
-m^3-6m^2+11m-6=0
-# m = 1 works, because 1 − 6 + 11 − 6 = 0:
-(m-1)(m^2-5m+6)=0
-(m-1)(m-2)(m-3)=0
-m=1,\;2,\;3
-! y=c_1e^{x}+c_2e^{2x}+c_3e^{3x}`),
-r`<details class="xtra"><summary>If the roots are complex (not in your lecture)</summary><p>If the roots are $m=\alpha\pm i\beta$ then $y=e^{\alpha x}(c_1\cos\beta x+c_2\sin\beta x)$. Example: $m^2+4=0$ gives $m=\pm2i$, so $y=c_1\cos2x+c_2\sin2x$. Your lecture’s table stops before this case, so ask if it is included.</p></details>`,
 ]});
 
-/* Every "prove", "show" and "verify" question of the course on one page, then extra ones of the same kind. {ref} points at a question already in a lesson. */
-const ref = id => ({ k: 'ref', id });
-LESSONS.push({ id: 'proofs', t: 'Prove that questions', src: 'All lectures, sections and sheets', part: 'For the quiz', body: [
-r`<p class="lead">Every “prove that”, “show that” and “verify that” from your files, then extra ones. Solve on paper first, then open the solution one line at a time.</p>
-<div class="how"><h3>How to write any proof</h3><ol><li>Simplify the function first: split $\ln$, change roots to powers, name the brackets.</li><li>Find each derivative the question uses. Number the results $(1),(2),(3)$.</li><li>Multiply each one by the letter beside it in the question.</li><li>Add them, or work out the L.H.S alone and the R.H.S alone.</li><li>The last line must be exactly what they asked you to prove.</li></ol></div>
-<h2>Partial derivatives</h2>`,
-ref('p3'), ref('e139-8'), ref('x1'), ref('x2'), ref('x5'), ref('s4-4-1'), ref('s4-4-2'), ref('x4'), ref('x3'), ref('x14-3'),
-r`<h2>Second order, the sum is zero</h2>`,
-ref('x6'), ref('x14-4'), ref('x14-5'), ref('x14-6'), ref('x14-7'),
-r`<h2>Chain rule</h2>`,
-ref('c3'), ref('c1'), ref('c2'),
-r`<h2>Jacobian and dependence</h2>`,
-ref('j4'), ref('f1'), ref('j2'), ref('f2ii'),
-r`<h2>Extra proofs of the same kind</h2><p class="src">These are not from your files. They are the usual questions on the same lessons.</p>`,
-pr('v1', r`$u=\ln(x^2+y^2)$`, 'Extra, second order', r`Prove that $\pds{u}{x}+\pds{u}{y}=0$`, r`
-\pd{u}{x}=\frac{2x}{x^2+y^2}
-\pds{u}{x}=\frac{2(x^2+y^2)-2x(2x)}{(x^2+y^2)^2}
-\pds{u}{x}=\frac{2y^2-2x^2}{(x^2+y^2)^2}\quad\to(1)
-\pd{u}{y}=\frac{2y}{x^2+y^2}
-\pds{u}{y}=\frac{2(x^2+y^2)-2y(2y)}{(x^2+y^2)^2}
-\pds{u}{y}=\frac{2x^2-2y^2}{(x^2+y^2)^2}\quad\to(2)
-# Add (1) and (2):
-! \pds{u}{x}+\pds{u}{y}=0`),
-pr('v2', r`$z=e^{ax}\sin ay$`, 'Extra, second order', r`Show that $\pds{z}{x}+\pds{z}{y}=0$`, r`
-\pd{z}{x}=a\,e^{ax}\sin ay
-\pds{z}{x}=a^2e^{ax}\sin ay\quad\to(1)
-\pd{z}{y}=a\,e^{ax}\cos ay
-\pds{z}{y}=-a^2e^{ax}\sin ay\quad\to(2)
-# Add (1) and (2):
-! \pds{z}{x}+\pds{z}{y}=0`),
-pr('v3', r`$u=\frac{x^2+y^2}{x+y}$`, 'Extra, first order', r`Prove that $x\pd{u}{x}+y\pd{u}{y}=u$`, r`
-\pd{u}{x}=\frac{2x(x+y)-(x^2+y^2)}{(x+y)^2}=\frac{x^2+2xy-y^2}{(x+y)^2}
-\pd{u}{y}=\frac{2y(x+y)-(x^2+y^2)}{(x+y)^2}=\frac{y^2+2xy-x^2}{(x+y)^2}
-x\pd{u}{x}=\frac{x^3+2x^2y-xy^2}{(x+y)^2}\quad\to(1)
-y\pd{u}{y}=\frac{y^3+2xy^2-x^2y}{(x+y)^2}\quad\to(2)
-# Add (1) and (2):
-x\pd{u}{x}+y\pd{u}{y}=\frac{x^3+x^2y+xy^2+y^3}{(x+y)^2}
-=\frac{x^2(x+y)+y^2(x+y)}{(x+y)^2}
-=\frac{(x+y)(x^2+y^2)}{(x+y)^2}
-=\frac{x^2+y^2}{x+y}
-! x\pd{u}{x}+y\pd{u}{y}=u`),
-pr('v4', r`$z=f(x^2-y^2)$`, 'Extra, chain rule', r`Prove that $y\pd{z}{x}+x\pd{z}{y}=0$`, r`
-# Let:
-u=x^2-y^2,\qquad z=f(u)
-\pd{z}{x}=\dd{z}{u}\pd{u}{x}=2x\dd{z}{u}
-y\pd{z}{x}=2xy\dd{z}{u}\quad\to(1)
-\pd{z}{y}=\dd{z}{u}\pd{u}{y}=-2y\dd{z}{u}
-x\pd{z}{y}=-2xy\dd{z}{u}\quad\to(2)
-# Add (1) and (2):
-! y\pd{z}{x}+x\pd{z}{y}=0`),
-pr('v5', r`$u=f\left(\frac xy,\;\frac yz,\;\frac zx\right)$`, 'Extra, chain rule', r`Prove that $x\pd{u}{x}+y\pd{u}{y}+z\pd{u}{z}=0$`, r`
-# Let:
-r=\frac xy,\qquad s=\frac yz,\qquad t=\frac zx
-\pd{u}{x}=\pd{u}{r}\pd{r}{x}+\pd{u}{s}\pd{s}{x}+\pd{u}{t}\pd{t}{x}
-\pd{u}{x}=\frac1y\pd{u}{r}-\frac{z}{x^2}\pd{u}{t}
-x\pd{u}{x}=\frac xy\pd{u}{r}-\frac zx\pd{u}{t}\quad\to(1)
-\pd{u}{y}=-\frac{x}{y^2}\pd{u}{r}+\frac1z\pd{u}{s}
-y\pd{u}{y}=-\frac xy\pd{u}{r}+\frac yz\pd{u}{s}\quad\to(2)
-\pd{u}{z}=-\frac{y}{z^2}\pd{u}{s}+\frac1x\pd{u}{t}
-z\pd{u}{z}=-\frac yz\pd{u}{s}+\frac zx\pd{u}{t}\quad\to(3)
-# Add (1), (2) and (3):
-! x\pd{u}{x}+y\pd{u}{y}+z\pd{u}{z}=0`, { tree: 'u:r,s,t:x,y,z' }),
-pr('v6', r`$z=f(x+ct)+g(x-ct)$`, 'Extra, chain rule', r`Prove that $\pds{z}{t}=c^2\pds{z}{x}$`, r`
-\pd{z}{x}=f'(x+ct)+g'(x-ct)
-\pds{z}{x}=f''(x+ct)+g''(x-ct)\quad\to(1)
-\pd{z}{t}=c\,f'(x+ct)-c\,g'(x-ct)
-\pds{z}{t}=c^2f''(x+ct)+c^2g''(x-ct)
-\pds{z}{t}=c^2\left[f''(x+ct)+g''(x-ct)\right]\quad\to(2)
-# From (1) and (2):
-! \pds{z}{t}=c^2\pds{z}{x}`),
-pr('v7', r`$z=f(x,y),\;x=r\cos\theta,\;y=r\sin\theta$`, 'Extra, chain rule', r`Prove that $\left(\pd{z}{x}\right)^2+\left(\pd{z}{y}\right)^2=\left(\pd{z}{r}\right)^2+\frac{1}{r^2}\left(\pd{z}{\theta}\right)^2$`, r`
-\pd{z}{r}=\pd{z}{x}\pd{x}{r}+\pd{z}{y}\pd{y}{r}
-\pd{z}{r}=\pd{z}{x}\cos\theta+\pd{z}{y}\sin\theta\quad\to(1)
-\pd{z}{\theta}=\pd{z}{x}(-r\sin\theta)+\pd{z}{y}(r\cos\theta)
-\frac1r\pd{z}{\theta}=-\pd{z}{x}\sin\theta+\pd{z}{y}\cos\theta\quad\to(2)
-# Square (1) and (2) and add. The middle terms cancel:
-\text{R.H.S}=\left(\pd{z}{x}\right)^2(\cos^2\theta+\sin^2\theta)
-\qquad+\left(\pd{z}{y}\right)^2(\sin^2\theta+\cos^2\theta)
-=\left(\pd{z}{x}\right)^2+\left(\pd{z}{y}\right)^2
-! \text{R.H.S}=\text{L.H.S}`, { tree: 'z:x,y:r,θ' }),
-pr('v8', r`$x=r\cos\theta,\;y=r\sin\theta$`, 'Extra, Jacobian', r`Verify that $J\,J'=1$`, r`
-J=\frac{\partial(x,y)}{\partial(r,\theta)}=\begin{vmatrix}\cos\theta&-r\sin\theta\\\sin\theta&r\cos\theta\end{vmatrix}
-=r\cos^2\theta+r\sin^2\theta
-J=r\quad\to(1)
-# Now write r and θ using x and y:
-r=\sqrt{x^2+y^2},\qquad\theta=\tan^{-1}\left(\frac yx\right)
-r_x=\frac xr,\qquad r_y=\frac yr
-\theta_x=\frac{-y}{r^2},\qquad\theta_y=\frac{x}{r^2}
-J'=\frac{\partial(r,\theta)}{\partial(x,y)}=\begin{vmatrix}\frac xr&\frac yr\\[6pt]\frac{-y}{r^2}&\frac{x}{r^2}\end{vmatrix}
-=\frac{x^2+y^2}{r^3}=\frac{r^2}{r^3}
-J'=\frac1r\quad\to(2)
-# Multiply (1) and (2):
-! J\,J'=r\cdot\frac1r=1`),
-pr('v9', r`$u=\frac{x-y}{x+y},\quad v=\frac{xy}{(x+y)^2}$`, 'Extra, dependence', 'Prove that they are functionally dependent and find the relation.', r`
-u_x=\frac{2y}{(x+y)^2},\qquad u_y=\frac{-2x}{(x+y)^2}
-v_x=\frac{y(y-x)}{(x+y)^3},\qquad v_y=\frac{x(x-y)}{(x+y)^3}
-J=u_xv_y-u_yv_x
-=\frac{2xy(x-y)}{(x+y)^5}+\frac{2xy(y-x)}{(x+y)^5}
-=0
-# So u and v are functionally dependent. The relation:
-u^2=\frac{(x-y)^2}{(x+y)^2}=\frac{(x+y)^2-4xy}{(x+y)^2}
-! u^2=1-4v`),
-pr('v10', r`$(3x^2+4xy)\,dx+(2x^2+2y)\,dy=0$`, 'Extra, exact', 'Prove that the equation is exact, then solve it.', r`
-M=3x^2+4xy
-N=2x^2+2y
-\pd{M}{y}=4x,\qquad\pd{N}{x}=4x
-\pd{M}{y}=\pd{N}{x}\qquad\text{The equation is exact.}
-\int(3x^2+4xy)\,dx+\int2y\,dy=c
-! x^3+2x^2y+y^2=c`),
-]});
+/* The main lessons, one for each lecture of the doctor. g = the sign on its tile, in = its parts. */
+const MAIN = [
+  { id: 'm1', g: 'f', t: 'Functions of two variables', src: 'Lecture 1, Section 1, Sheets 1, 2 and 3', in: { domain: 'Domain and level curves', limits: 'Limits and continuity' } },
+  { id: 'm2', g: '\\partial', t: 'Partial derivatives', src: 'Lecture 2, Section 2, Sheet 4', in: { partial: 'First order', second: 'Second order and proofs' } },
+  { id: 'm3', g: 'J', t: 'Chain rule and Jacobian', src: 'Lecture 3, Section 3', in: { chain: 'Chain rule', jacobian: 'Jacobian', depend: 'Functional dependence' } },
+  { id: 'm4', g: '\\cap', t: 'Maxima and minima', src: 'Lecture 4, Section 4', in: { maxmin: '' } },
+  { id: 'm5', g: '\\Sigma', t: 'Taylor’s series', src: 'Lecture 5, Section 5', in: { taylor: '' } },
+  { id: 'm6', g: '{\\textstyle\\iint}', t: 'Double and triple integrals', src: 'Lecture 6, Section 6', in: { double: 'Double integrals', triple: 'Triple integrals' } },
+  { id: 'm7', g: 'dy', t: 'Differential equations', src: 'Lectures 7 and 9, Section 7', in: { separable: 'Separation of variables', exact: 'Exact', linear: 'Constant coefficients' } },
+];
+/* Every “prove that”, “show that” and “verify that” in the lectures, sections and sheets. */
+const PROOFS = ['p3', 'e139-8', 'x1', 'x2', 'x5', 's4-4-1', 's4-4-2', 'x4', 'x3', 'x14-3', 'x6', 'x14-4', 'x14-5', 'x14-6', 'x14-7', 'c3', 'c1', 'c2', 'j4', 'f1', 'j2', 'f2ii'];
 
 const RULES = r`
 <h2>Derivatives</h2><table class="tb g2"><tbody>
