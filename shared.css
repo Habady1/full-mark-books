@@ -24,7 +24,7 @@ body:has(.shell) .top #look { border-color: var(--edge); background: var(--pale)
 /* boxes with a title strip, like the Solution box */
 .item, .gen { border-color: var(--edge); border-radius: 18px; box-shadow: var(--lift); } .gen { border-color: var(--blue3); }
 :is(.item, .gen) > .t { margin: -18px -18px 16px; padding: 12px 18px; background: var(--bar); border-bottom: 1px solid var(--edge); border-radius: 17px 17px 0 0; }
-@media (max-width: 560px) { body .item, body .gen { padding: 14px 12px; } :is(.item, .gen) > .t { margin: -14px -12px 14px; padding: 11px 12px; } }
+@media (max-width: 600px) { body .item, body .gen { padding: 14px 12px; } :is(.item, .gen) > .t { margin: -14px -12px 14px; padding: 11px 12px; } }
 .item[id] h3::before { background: var(--btn); color: #fff; }
 .rule, .rv, .how { background: var(--paper); border: 1px solid var(--edge); border-radius: 18px; padding: 16px 20px 18px; margin: 24px 0; box-shadow: var(--lift); }
 :is(.rule > h3:first-child, .rv > h2:first-child, .how > h3:first-child) { margin: -16px -20px 16px; padding: 12px 20px; font-size: 17px; background: var(--bar); color: var(--blue); border-bottom: 1px solid var(--edge); border-radius: 17px 17px 0 0; }
@@ -74,4 +74,4 @@ body:has(.shell) .top #look { border-color: var(--edge); background: var(--pale)
 .chat:not([hidden]) ~ .sharing { bottom: 88px; }
 .screen { width: min(1200px, calc(100vw - 20px)); max-width: none; padding: 14px; border: 0; border-radius: 28px; background: var(--paper); color: var(--ink); font: 400 16px/1.5 var(--font); } .screen::backdrop { background: rgba(6, 12, 34, .75); } .screen header { display: flex; align-items: center; gap: 8px; padding: 0 4px 12px 10px; } .screen h2 { flex: 1; margin: 0; font-size: 20px; line-height: 1.25; font-weight: 600; } .screen button { min-height: 44px; padding: 8px 18px; border: 0; border-radius: 99px; background: var(--blue2); color: var(--ink); font: 500 15px var(--font); cursor: pointer; } .screen video { display: block; width: 100%; max-height: 76vh; min-height: 160px; border-radius: 16px; background: #0a1128; object-fit: contain; } .screen p { margin: 12px 10px 4px; color: var(--soft); }
 .strip .go, .acts .go { margin: 0; } .timer .row { border: 0; padding: 0; }
-.paper .why { margin: 0 0 6px; padding: 2px 6px 8px; color: var(--soft); font-size: 15.5px; line-height: 1.75; } .paper .why b { margin-right: 6px; color: var(--blue); font-weight: 600; } .paper .fin + .why { padding-top: 4px; }
+.paper .why { margin: 0 0 6px; padding: 2px 6px 8px; color: var(--soft); font-size: 15.5px; line-height: 1.75; } .paper .why > b:first-child { margin-right: 6px; color: var(--blue); font-weight: 600; } .paper .fin + .why { padding-top: 4px; }

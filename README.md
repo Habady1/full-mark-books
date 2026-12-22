@@ -14,6 +14,24 @@ There is no server. Each visitor's progress is kept in their own browser.
 
 When a file changes, raise the `?v=` number in the `index.html` files so browsers load the new one.
 
+## Write an AI lesson
+
+Lessons are in `ai/l1.js` to `ai/l5.js`. `ai/core.js` has the list of lessons, `ai/draw.js` makes the drawings. In a solution every line is one step:
+
+| Line | Shows |
+| --- | --- |
+| `text` | a sentence, `$math$` allowed |
+| `= tex` | a formula |
+| `? text` | the reason of the line above |
+| `! text` | the answer |
+| `\|\| Open:3 \| X:1` | the head of a table, with the widths |
+| `\| B5, C15 \| B ~ cur=B open=C` | a row, and what the drawing shows at this row |
+| `@@ name state` | a drawing that follows the rows |
+| `@ name state` | a still drawing |
+| `% 283/164/7_5;Start;h = 3 > 123/8_4/765;Goal` | puzzle boards |
+
+Drawings are made with `tree('name', 'A(4=B,C(D,E))', { goal: 'E' })` and `graph('name', { n: { A: [0, 0] }, e: ['A-B 4'] })`.
+
 ## Chat
 
 `server/setup.sql`, then `server/part2.sql`, are run once in the Supabase SQL Editor. The project's address and publishable key are in `server.js`.
