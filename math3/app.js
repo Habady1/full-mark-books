@@ -188,7 +188,7 @@ const PAGES = { home, rules: () => `<h1>Rules to memorise</h1>${M(RULES)}`, revi
 function show(keep) {
   let id = location.hash.slice(1) || 'home', jump = null;
   if (id.startsWith('go-') && ITEMS[id.slice(3)]) { jump = id.slice(3); id = ITEMS[jump].les; }
-  if (id === 'mock-exam') id = 'quiz';
+  if (id === 'mock-exam') id = 'quiz'; if (id === 'proofs') id = 'quiz-proof';   // old links
   if (id.startsWith('quiz-') || id.startsWith('vs~')) { const q = id.slice(5); if (id[0] === 'v') challenge(decodeURIComponent(id)); else if (QUIZ.some(x => x.id === q) && (exam?.q !== q || exam.done)) exam = newExam(q); id = 'quiz'; history.replaceState(null, '', '#quiz'); save(); }
   if (!PAGES[id] && !LES[id]) id = 'home';
   if (LES[id]) { S.last = id; save(); }
