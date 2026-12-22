@@ -1,9 +1,11 @@
 /* Sharing a screen, straight from one browser to another. The browser always asks the person first. Used by chat.js */
+const ICE = { iceServers: [{ urls: ['stun:stun.l.google.com:19302', 'stun:stun.cloudflare.com:3478'] }] };       // how two browsers find each other, also used by calls.js
+const GATHERED = pc => new Promise(r => { if (pc.iceGatheringState === 'complete') return r(); const t = setTimeout(r, 2500); pc.addEventListener('icegatheringstatechange', () => { if (pc.iceGatheringState === 'complete') { clearTimeout(t); r(); } }); });
 const SCREENS = K => {
-  const ICE = { iceServers: [{ urls: ['stun:stun.l.google.com:19302', 'stun:stun.cloudflare.com:3478'] }] }, can = !!navigator.mediaDevices?.getDisplayMedia, { el, but } = K, MAXV = 8;
+  const can = !!navigator.mediaDevices?.getDisplayMedia, { el, but } = K, MAXV = 8;
   let ok = false, live = [], mine = null, to = null, beat = 0, watch = null, busy = 0; const peers = new Map(), done = new Set();
   const send = (id, kind, data = '') => K.db().from('signals').insert({ to_id: id, kind, data }).then(r => { if (r.error) throw r.error; });
-  const quiet = p => p.catch(() => {}), gathered = pc => new Promise(r => { if (pc.iceGatheringState === 'complete') return r(); const t = setTimeout(r, 2500); pc.addEventListener('icegatheringstatechange', () => { if (pc.iceGatheringState === 'complete') { clearTimeout(t); r(); } }); });
+  const quiet = p => p.catch(() => {});
   const bar = el('div', 'sharing'); bar.hidden = true; bar.setAttribute('role', 'status'); document.body.append(bar);
   const showBar = () => { bar.hidden = !mine; if (mine) bar.replaceChildren(el('span', '', `${to ? K.who(to) : 'Everyone'} can see your screen${to ? '' : `. ${peers.size} watching`}`), but('Stop', stop)); };
 
@@ -18,7 +20,7 @@ const SCREENS = K => {
   }
   async function offer(id) {
     if (!mine || (to && to !== id) || (!peers.has(id) && peers.size >= MAXV)) { quiet(send(id, 'end')); return; } peers.get(id)?.close(); const pc = new RTCPeerConnection(ICE); peers.set(id, pc); mine.getTracks().forEach(t => pc.addTrack(t, mine));
-    pc.onconnectionstatechange = () => { if (['failed', 'closed'].includes(pc.connectionState) && peers.get(id) === pc) { pc.close(); peers.delete(id); showBar(); } }; await pc.setLocalDescription(await pc.createOffer()); await gathered(pc); await send(id, 'offer', JSON.stringify(pc.localDescription)); showBar();
+    pc.onconnectionstatechange = () => { if (['failed', 'closed'].includes(pc.connectionState) && peers.get(id) === pc) { pc.close(); peers.delete(id); showBar(); } }; await pc.setLocalDescription(await pc.createOffer()); await GATHERED(pc); await send(id, 'offer', JSON.stringify(pc.localDescription)); showBar();
   }
 
   /* ---------- watching ---------- */
@@ -29,7 +31,7 @@ const SCREENS = K => {
   function leave() { const w = watch; if (!w) return; watch = null; clearTimeout(w.t); if (w.pc) { w.pc.close(); quiet(send(w.id, 'bye')); } if (w.d.open) w.d.close(); w.d.remove(); }
   async function answer(id, data) {
     const w = watch; if (!w || w.id !== id) return; w.pc?.close(); const pc = w.pc = new RTCPeerConnection(ICE); pc.ontrack = e => { w.v.srcObject = e.streams[0]; w.v.play().catch(() => {}); }; w.v.onresize = () => { if (w.v.videoWidth) w.n.hidden = true; };
-    pc.onconnectionstatechange = () => { if (pc.connectionState === 'failed' && watch === w) { w.n.hidden = false; w.n.textContent = 'The connection was lost.'; } }; await pc.setRemoteDescription(JSON.parse(data)); await pc.setLocalDescription(await pc.createAnswer()); await gathered(pc); await send(id, 'answer', JSON.stringify(pc.localDescription));
+    pc.onconnectionstatechange = () => { if (pc.connectionState === 'failed' && watch === w) { w.n.hidden = false; w.n.textContent = 'The connection was lost.'; } }; await pc.setRemoteDescription(JSON.parse(data)); await pc.setLocalDescription(await pc.createAnswer()); await GATHERED(pc); await send(id, 'answer', JSON.stringify(pc.localDescription));
   }
 
   /* ---------- being asked ---------- */
@@ -38,6 +40,7 @@ const SCREENS = K => {
     r.append(...(can ? [but('Share', () => { d.close(); share(id); }, 'go'), but('No', () => end(true))] : [but('OK', () => end(true), 'go')])); d.append(el('h2', '', `${K.who(id)} asks to see your screen`), el('p', '', can ? 'You choose what to show, and you can stop any time.' : 'A phone cannot share its screen from a website. It works from a computer.'), r); d.oncancel = () => quiet(send(id, 'no')); d.onclose = () => d.remove(); document.body.append(d); d.showModal();
   }
   async function on(s) {
+    if (s.kind[0] === 'c') { K.calls().on(s); return; }                         // call, c-hi, c-offer, c-answer
     if (done.has(s.id)) return; done.add(s.id); quiet(Promise.resolve(K.db().from('signals').delete().eq('id', s.id))); if (Date.now() - new Date(s.created_at) > 9e4) return; const id = s.sender;
     try {
       if (s.kind === 'want') await offer(id); else if (s.kind === 'offer') await answer(id, s.data); else if (s.kind === 'answer') await peers.get(id)?.setRemoteDescription(JSON.parse(s.data)); else if (s.kind === 'ask') asked(id); else if (s.kind === 'no') K.toast(`${K.who(id)} said no`);
