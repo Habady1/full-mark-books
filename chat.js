@@ -26,10 +26,12 @@ const CHAT = (() => {
     const { data } = await db.auth.getSession(); if (!data.session) { const { error } = await db.auth.signInAnonymously(); if (error) throw error; }
     let r = await call('enter', { p_name: n, p_device: device() }); if (r.taken) return false; if (r.locked) r = { ...me, locked: true }; me = r; STUDY.set('me', n); return true;
   }
-  function stop() {                                                             // locked, or waiting for the owner
-    const s = me?.locked ? 'locked' : me && !me.allowed ? 'wait' : ''; STUDY.set('out', s); if (!s) return false; box.hidden = true; delete gate.dataset.ok; gate.replaceChildren(el('h2', '', s === 'locked' ? 'You’re locked out' : `Hi ${me.name || ''}`.trim()), el('p', '', s === 'locked' ? 'The owner of this site closed it for you.' : 'The owner has to let you in. This page opens by itself when they do.')); if (!gate.open) gate.showModal(); clearTimeout(wait); wait = setTimeout(retry, 8000); return true;
+  function stop() {                                                             // locked: every page is a 404. New and not let in yet: wait
+    const s = me?.locked ? 'locked' : me && !me.allowed ? 'wait' : ''; STUDY.set('out', s); if (!s) return false; box.hidden = true; clearTimeout(wait); wait = setTimeout(retry, 8000);
+    if (s === 'locked') { if (gate.open) gate.close(); TIMER.stop(); document.documentElement.toggleAttribute('data-gone', true); document.title = '404 Not Found'; if (!document.querySelector('.gone')) { const g = el('div', 'gone'); g.append(el('h1', '', '404'), el('p', '', 'Page not found')); document.body.append(g); } return true; }
+    delete gate.dataset.ok; gate.replaceChildren(el('h2', '', `Hi ${me.name || ''}`.trim()), el('p', '', 'You can come in once you are accepted. This page opens by itself.')); if (!gate.open) gate.showModal(); return true;
   }
-  async function retry() { try { me = await call('beat') || me; if (!stop()) { gate.close(); start(); } } catch { wait = setTimeout(retry, 15000); } }
+  async function retry() { const was = me?.locked; try { me = await call('beat') || me; if (!stop()) { if (was) { location.reload(); return; } gate.close(); start(); } } catch { wait = setTimeout(retry, 15000); } }
 
   /* ---------- keeping up to date ---------- */
   let on = false, ch = null;
