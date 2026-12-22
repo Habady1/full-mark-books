@@ -32,9 +32,7 @@ function mark(id, v) {                                                          
   const g = GRP(ITEMS[id].les), was = S.pr[id], b4 = score(g);
   if (v === null) delete S.pr[id]; else S.pr[id] = v; save();
   if (v !== 1 || was === 1) return;
-  const n = STUDY.tick(id), d = STUDY.streak();
-  if (b4 < 100 && score(g) === 100) { STUDY.party(); STUDY.toast(`${g.t}: finished`); }
-  else STUDY.toast(n === 1 ? (d > 1 ? `First one today. ${d} days in a row` : 'First one today') : `${n} done today`);
+  band.wave(0, 0, 1.3); if (b4 < 100 && score(g) === 100) STUDY.toast(`${g.t}: 100%`);
 }
 const TOP = [['quiz', 'Quizzes'], ['revision', 'Revision sheet'], ['lab', 'Circuit lab']];
 const MORE = [['which', 'Which method?'], ['slide-mistakes', 'Mistakes in the slides'], ['sheets', 'Find by sheet or lecture'], ['my-mistakes', 'My mistakes']];
@@ -44,7 +42,7 @@ const plain = s => s.replace(/\$[^$]*\$/g, '').trim();
 const at = (id, cur) => cur === id ? ' aria-current="page"' : '';
 function side(cur) {
   const G = LES[cur] && GRP(cur), more = TOP.map(([id, t]) => `<a href="#${id}"${at(id, cur)}>${t}</a>`).join('');
-  $('#side').innerHTML = MAIN.map(g => `<a href="#${Object.keys(g.in)[0]}"${G === g ? ' aria-current="page"' : ''}><i class="gl">${tex(g.g)}</i><span>${g.t}</span><b>${score(g)}%</b></a>`).join('') + `<div class="more">${more}</div>`;
+  $('#side').innerHTML = MAIN.map(g => `<a href="#${Object.keys(g.in)[0]}"${G === g ? ' aria-current="page"' : ''}><span>${g.t}</span><b>${score(g)}%</b></a>`).join('') + `<div class="more">${more}</div>`;
   $('.links').innerHTML = more;
 }
 
@@ -75,21 +73,16 @@ const qzHTML = b => `<section class="item qz${b.def ? ' df' : ''}" data-qz="${b.
 const QZ = {}; LESSONS.forEach(l => l.body.forEach(b => { if (b.qz) QZ[b.id] = b; }));
 
 /* ---------- pages ---------- */
-/* the way through the course: one series circuit, every lesson is a lamp that gets brighter */
-const lamp = n => `<svg class="lamp" viewBox="0 0 48 48" aria-hidden="true" style="--p:${n}%"><circle class="glow" cx="24" cy="24" r="22"/><circle class="gls" cx="24" cy="24" r="15"/><path d="M9 24h6l3-6 4 12 4-12 4 12 3-6h6"/></svg>`;
 const home = () => {
   const cur = LES[S.last] && GRP(S.last), g = cur || MAIN.find(x => score(x) < 100) || MAIN[0], to = cur ? S.last : Object.keys(g.in)[0], c = count(LESSONS.flatMap(prs));
-  return `<div class="in"><h1>Circuits 1</h1><p class="lead">Every lecture and sheet question, solved line by line with the circuit redrawn at each step.</p>
-  <div class="btns"><a class="btn" href="#${to}">${cur ? 'Continue: ' : 'Start: '}${g.t}</a><a class="btn alt" href="#quiz">Quizzes</a><a class="btn alt" href="#random">Random question</a></div>
-  <p class="src" style="margin-top:22px">${c.done === c.total ? 'Every lamp is on.' : `Each lesson is a lamp. Finish its questions to light it. ${c.done} of ${c.total} done.`}</p>
-  <div class="wire"><svg class="cell" viewBox="0 0 48 40" aria-hidden="true"><path d="M24 40V25M8 25h32M15 16h18M24 16V6"/><text x="38" y="14">+</text></svg>
-  <ul class="chap map">${MAIN.map(x => { const n = score(x); return `<li class="${n ? 'live' : ''}">${lamp(n)}<a href="#${Object.keys(x.in)[0]}"><span>${x.t}</span><small>${n}%</small><span class="bar"><i style="width:${n}%"></i></span></a></li>`; }).join('')}</ul>
-  <svg class="cell" viewBox="0 0 48 40" aria-hidden="true"><path d="M24 0v16M8 16h32M14 24h20M20 32h8"/></svg></div></div>`;
+  return `<div class="in"><h1>Circuits 1</h1><p class="lead"><b>${STUDY.pct(c)}%</b> ${c.done} of ${c.total} questions</p>
+  <div class="btns"><a class="btn" href="#${to}">${cur ? 'Continue' : 'Start'}</a><a class="btn alt" href="#quiz">Quizzes</a><a class="btn alt" href="#random">Random question</a></div>
+  <ol class="rows">${MAIN.map(x => `<li><a href="#${Object.keys(x.in)[0]}" data-pin="${x.id}"><span>${x.t}</span><b>${score(x)}%</b></a></li>`).join('')}</ol></div>`;
 };
 const lesson = l => {
   const g = GRP(l.id), T = Object.entries(g.in), n = T.findIndex(([id]) => id === l.id), next = T[n + 1], after = MAIN[MAIN.indexOf(g) + 1];
   const gens = l.body.filter(x => x.gen), body = l.body.filter(x => !x.gen);
-  return `<div class="lh"><i class="gl big">${tex(g.g)}</i><div><h1>${g.t}</h1><p class="src">From ${g.src}</p></div></div>`
+  return `<h1>${g.t}</h1><p class="src">${g.src}</p>`
     + (T.length > 1 ? `<nav class="tabs" aria-label="Parts of this lesson">${T.map(([id, t]) => `<a href="#${id}"${id === l.id ? ' aria-current="page"' : ''}>${t}</a>`).join('')}</nav>` : '') + `<div class="pills"></div>`
     + body.map(x => typeof x === 'string' ? M(x) : x.qz ? qzHTML(x) : x.k === 'ex' ? exHTML(x) : prHTML(x)).join('')
     + (gens.length ? `<details class="xtra gens"><summary>Extra practice with new numbers</summary><p class="src">The same kinds of questions, but the numbers are not from your files. It does not count in your percentage.</p>${gens.map(x => genHTML(x.gen, x.t)).join('')}</details>` : '')
@@ -139,7 +132,7 @@ const newExam = q => ({ q, qk: [], ...QUIZ.find(x => x.id === q).ids(), qa: {}, 
 const full = () => exam && exam.done && Object.keys(exam.m).length === exam.wr.length;
 function settle() {                                                              // when every question has its mark: keep the best score
   if (!full()) return; const n = got(exam), t = total(exam), b = exam.best;
-  (S.best ??= {})[exam.q] = b && b[0] / b[1] >= n / t ? b : [n, t]; if (n === t) STUDY.party();
+  (S.best ??= {})[exam.q] = b && b[0] / b[1] >= n / t ? b : [n, t]; 
 }
 function challenge(s) {                                                          // #vs~quiz~got~total~questions
   const [, q, a, b, ids = ''] = s.split('~'), wr = [], qk = [];
@@ -149,11 +142,11 @@ function challenge(s) {                                                         
 }
 const quizzes = () => {
   if (exam) return quizPage();
-  const row = x => { const b = S.best?.[x.id], n = b ? Math.round(100 * b[0] / b[1]) : 0; return `<li><a href="#quiz-${x.id}"><span>${x.t}</span><small>${b ? `Best ${b[0]} of ${b[1]}` : 'Not tried'}</small><small>${x.d.replace(/ & /g, '\u00a0&\u00a0')}</small><span class="bar"><i style="width:${n}%"></i></span></a></li>`; };
+  const row = x => { const b = S.best?.[x.id]; return `<li><a href="#quiz-${x.id}"><span>${x.t}<small>${x.d.replace(/ & /g, '\u00a0&\u00a0')}</small></span><b>${b ? `${b[0]} of ${b[1]}` : ''}</b></a></li>`; };
   const bad = Object.keys(S.pr).filter(id => S.pr[id] === 0 && ITEMS[id]).length;
   return `<h1>Quizzes</h1><p class="lead">Every question is from your files, with new ones each time. Solve on paper, then mark yourself.</p>
   <div class="btns"><a class="btn" href="#quiz-full">Start the full quiz</a><a class="btn alt" href="#random">One random question</a>${bad ? `<a class="btn alt" href="#my-mistakes">My mistakes: ${bad}</a>` : ''}</div>
-  <ul class="chap" style="margin-top:26px">${QUIZ.map(row).join('')}</ul>`;
+  <ol class="rows">${QUIZ.map(row).join('')}</ol>`;
 };
 const quizPage = () => {
   const x = exam, Q = QUIZ.find(a => a.id === x.q), left = x.wr.length - Object.keys(x.m).length, n = got(x), t = total(x);
@@ -231,6 +224,15 @@ function fit(root = document) {
   $$('.im', root).forEach(e => { e.style.fontSize = ''; e.classList.remove('long'); const w = e.parentElement.closest('p,li,td,h2,h3,button,label,legend,summary,span:not(.im),div')?.clientWidth || 0; const n = e.firstElementChild?.getBoundingClientRect().width || 0; if (w && n > w) { e.style.fontSize = Math.max(.68, w / n * .97) + 'em'; if (e.firstElementChild.getBoundingClientRect().width > w + 1) e.classList.add('long'); } });
 }
 const PAGES = { home, revision, sheets, which, lab: labPage, 'slide-mistakes': slide, 'my-mistakes': mine, quiz: quizzes, random };
+/* the pins at the top of a page. They take the shape of the lesson, or your percentage */
+const deck = document.createElement('div'); deck.className = 'deck'; deck.innerHTML = '<canvas aria-hidden="true"></canvas>';
+$('#main').append(deck); const band = Pins(deck.firstChild, { band: 1, high: 1, pitch: 52, center: () => [0, .02, .96, .84] }); band.onpress = (x, g) => TONE.play(x, g);
+function bandTo(id, m) {
+  const pc = exam && id === 'quiz' && full() ? Math.round(100 * got(exam) / total(exam)) + '%' : '', n = LES[id] ? GRP(id).id : id === 'home' ? 'circuits1' : id === 'quiz' && exam ? pc || (MAIN.some(g => g.id === exam.q) ? exam.q : 'circuits1') : '';
+  if (!n || !band.ok) return; deck.classList.toggle('tall', id === 'home'); $('.in', m).prepend(deck); band.show(n);
+}
+document.addEventListener('pointerover', e => { const a = e.target.closest?.('[data-pin]'); if (a && e.pointerType === 'mouse') band.show(a.dataset.pin); });
+document.addEventListener('focusin', e => { const a = e.target.closest?.('[data-pin]'); if (a) band.show(a.dataset.pin); });
 function show(keep) {
   let id = location.hash.slice(1) || 'home', jump = null;
   if (id.startsWith('go-') && ITEMS[id.slice(3)]) { jump = id.slice(3); id = ITEMS[jump].les; }
@@ -245,7 +247,7 @@ function show(keep) {
   $$('[data-gen]', m).forEach(b => fillGen(b, b.dataset.gen));
   const P = $('.pills', m);                                        // jump buttons to the parts of this lesson
   if (P) { const T = [['.rule', 'Rules'], ['.how', 'How to solve'], ['.item[id]:not([data-pr])', 'Solved examples'], ['[data-pr]', 'Questions'], ['.qz:not(.df)', 'Quick questions'], ['.df', 'Definitions']].filter(([q]) => $(q, m)); P.innerHTML = T.map(([q, t], i) => `<button type="button" data-to="${i}">${t}</button>`).join(''); P._t = T.map(([q]) => $(q, m)); }
-  side(id); closeMenu(); fit(m);
+  bandTo(id, m); side(id); closeMenu(); fit(m);
   if (jump) { const e = $('#i-' + jump); e.classList.add('hit'); e.scrollIntoView(); if (ITEMS[jump].k === 'pr') reveal(e, true); }
   else if (!keep) { scrollTo(0, 0); }
 }
@@ -264,7 +266,7 @@ function reveal(card, all) {
 document.addEventListener('click', e => {
   const b = e.target.closest('button'); if (!b) return;
   if (b.id === 'menu') { const o = document.body.classList.toggle('open'); b.setAttribute('aria-expanded', o); return; }
-  if (b.id === 'look') { STUDY.next(); look(); return; }
+  if (b.id === 'look') { STUDY.next(); look(); band.look(); return; }
   const card = b.closest('[data-pr]'), box = b.closest('[data-gen]'), D = b.dataset;
   if (D.a && card) {
     if (D.a === 'next') reveal(card); else if (D.a === 'all') reveal(card, true);

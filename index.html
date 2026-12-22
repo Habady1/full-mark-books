@@ -14,24 +14,19 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;500;600;700&display=swap">
-<link rel="stylesheet" href="home.css?v=3">
-<link rel="stylesheet" href="shared.css?v=3">
+<link rel="stylesheet" href="home.css?v=4">
+<link rel="stylesheet" href="shared.css?v=4">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icon-192.png">
-<script src="study.js?v=3"></script>
+<script src="study.js?v=4"></script>
 </head>
 <body>
-<header class="top"><a class="brand" href="./">Full mark books</a><button id="look" type="button">Light</button></header>
-<canvas id="wave" aria-hidden="true"></canvas>
-<main>
-<h1><button type="button" id="hi" title="Change your name">Good evening</button></h1>
-<form id="who" hidden><label for="name">What should I call you?</label><div><input id="name" type="text" maxlength="24" autocomplete="given-name" enterkeyhint="done"><button type="submit">Save</button></div></form>
-<section id="week" class="week" aria-label="Your streak"></section>
-<div id="list"></div>
-<div class="btns end"><button type="button" id="rand" class="alt">Surprise me with a question</button><button type="button" id="app" class="alt" hidden>Install as an app</button></div>
-<p class="note">Your progress is saved in this browser, on this device. Everyone who opens the site has their own. After your first visit it also opens without internet.<span id="ios" hidden> On iPhone, press Share, then Add to Home Screen, to keep it as an app.</span></p>
-</main>
-<script src="subjects.js?v=3"></script>
-<script src="home.js?v=3"></script>
+<canvas id="pins" aria-hidden="true"></canvas>
+<header class="top"><span class="brand">Full mark<span> books</span></span><button id="app" type="button" hidden>Install</button><button id="sound" type="button" class="ic" aria-pressed="false"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9.500v5h3.500L12 18.500v-13L7.500 9.500z"/><path class="w" d="M15.500 9a4.200 4.200 0 0 1 0 6M18 6.500a8 8 0 0 1 0 11"/><path class="x" d="m16 9.500 5 5m0-5-5 5"/></svg></button><button id="timer" type="button">Timer</button><button id="look" type="button">Soft</button></header>
+<main><div id="what"></div><nav id="subs" aria-label="Subjects"></nav></main>
+<script src="pins.js?v=4"></script>
+<script src="timer.js?v=4"></script>
+<script src="subjects.js?v=4"></script>
+<script src="home.js?v=4"></script>
 </body>
 </html>

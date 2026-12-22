@@ -1,6 +1,6 @@
 /* Keeps a copy of the site on the device so it opens without internet. With internet you always get the newest version. */
 const NAME = 'full-mark-books';
-const FILES = ['./', 'home.css', 'shared.css', 'home.js', 'study.js', 'subjects.js', 'icon.svg', 'icon-192.png', 'manifest.webmanifest',
+const FILES = ['./', 'home.css', 'shared.css', 'home.js', 'study.js', 'pins.js', 'timer.js', 'subjects.js', 'icon.svg', 'icon-192.png', 'manifest.webmanifest',
   ...['', 'style.css', 'gens.js', 'content1.js', 'content2.js', 'figs.js', 'app.js'].map(f => 'math3/' + f),
   ...['', 'style.css', 'engine.js', 'circuits.js', 'content1.js', 'content2.js', 'gens.js', 'app.js'].map(f => 'circuits1/' + f)];
 const K = 'https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/';
@@ -17,3 +17,4 @@ self.addEventListener('fetch', e => {
     try { const r = await (own && e.request.mode !== 'navigate' ? fetch(e.request.url, { cache: 'no-cache' }) : fetch(e.request)); if (r.ok) c.put(key, r.clone()); return r; } catch (x) { if (had) return had; throw x; }
   })());
 });
+self.addEventListener('notificationclick', e => { e.notification.close(); e.waitUntil(self.clients.matchAll({ type: 'window' }).then(L => { const c = L.find(x => x.url === e.notification.data) || L[0]; return c ? c.focus() : self.clients.openWindow(e.notification.data || './'); })); });

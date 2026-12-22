@@ -499,8 +499,9 @@ const RULES = r`
 <tr><td>$\dd{}{x}e^{u}=u'\,e^{u}$</td><td>$\dd{}{x}\ln u=\frac{u'}{u}$</td></tr>
 <tr><td>$\dd{}{x}\sin u=u'\cos u$</td><td>$\dd{}{x}\cos u=-u'\sin u$</td></tr>
 <tr><td>$\dd{}{x}\tan u=u'\sec^2u$</td><td>$\dd{}{x}\sqrt u=\frac{u'}{2\sqrt u}$</td></tr>
-<tr><td>$\dd{}{x}\sin^{-1}u=\frac{u'}{\sqrt{1-u^2}}$</td><td>$\dd{}{x}\tan^{-1}u=\frac{u'}{1+u^2}$</td></tr>
-<tr><td>Product: $(uv)'=u'v+uv'$</td><td>Quotient: $\left(\frac uv\right)'=\frac{v\,u'-u\,v'}{v^2}$</td></tr></tbody></table>
+<tr><td>$\dd{}{x}\sin^{-1}u=\frac{u'}{\sqrt{1-u^2}}$</td><td>$\dd{}{x}\cos^{-1}u=\frac{-u'}{\sqrt{1-u^2}}$</td></tr>
+<tr><td>$\dd{}{x}\tan^{-1}u=\frac{u'}{1+u^2}$</td><td>Product: $(uv)'=u'v+uv'$</td></tr>
+<tr><td colspan="2">Quotient: $\left(\frac uv\right)'=\frac{v\,u'-u\,v'}{v^2}$</td></tr></tbody></table>
 <h2>Integrals</h2><table class="tb g2"><tbody>
 <tr><td>$\int x^n\,dx=\frac{x^{n+1}}{n+1}+c$</td><td>$\int\frac{dx}{x}=\ln x+c$</td></tr>
 <tr><td>$\int e^{ax}\,dx=\frac1a\,e^{ax}+c$</td><td>$\int\frac{f'(x)}{f(x)}\,dx=\ln f(x)+c$</td></tr>
@@ -514,7 +515,16 @@ $$\int\sqrt{x^2+a^2}\,dx=\frac x2\sqrt{x^2+a^2}+\frac{a^2}{2}\ln\left(x+\sqrt{x^
 <h2>Trigonometry</h2><table class="tb g2"><tbody>
 <tr><td>$\sin^2\theta+\cos^2\theta=1$</td><td>$\sin2\theta=2\sin\theta\cos\theta$</td></tr>
 <tr><td>$\cos2\theta=\cos^2\theta-\sin^2\theta$</td><td>$\cos\frac\pi4=\sin\frac\pi4=\frac{1}{\sqrt2}$</td></tr>
-<tr><td>$\cos\frac\pi3=\frac12,\quad\sin\frac\pi3=\frac{\sqrt3}{2}$</td><td>$\cos\frac{3\pi}{2}=0,\quad\sin\frac{3\pi}{2}=-1$</td></tr></tbody></table>`;
+<tr><td>$\cos\frac\pi3=\frac12,\quad\sin\frac\pi3=\frac{\sqrt3}{2}$</td><td>$\cos\frac{3\pi}{2}=0,\quad\sin\frac{3\pi}{2}=-1$</td></tr></tbody></table>
+<h2>Inverse tan</h2><p>$\tan^{-1}x+\tan^{-1}y=\tan^{-1}\left(\frac{x+y}{1-xy}\right)$</p>
+<h2>Same family</h2><p class="src">Your files do not write these ones. They are the missing members of the rules above, in case the doctor changes the function.</p>
+<table class="tb g2"><tbody>
+<tr><td>$\dd{}{x}\cot u=-u'\csc^2u$</td><td>$\dd{}{x}\sec u=u'\sec u\tan u$</td></tr>
+<tr><td>$\dd{}{x}\csc u=-u'\csc u\cot u$</td><td>$\dd{}{x}a^{u}=u'\,a^{u}\ln a$</td></tr>
+<tr><td>$\dd{}{x}\cot^{-1}u=\frac{-u'}{1+u^2}$</td><td>$\int\sec^2ax\,dx=\frac1a\tan ax+c$</td></tr>
+<tr><td>$\int\frac{dx}{\sqrt{1-x^2}}=\sin^{-1}x+c$</td><td>$\int\frac{dx}{1+x^2}=\tan^{-1}x+c$</td></tr></tbody></table>
+<p>Differential equations, when the roots of the A.E are complex, $m=a\pm ib$:</p>
+$$y_c=e^{ax}\left(c_1\cos bx+c_2\sin bx\right)$$`;
 
 const FORMULAS = [
 ['domain', 'Domain', r`$$\sqrt{\;\ge0\;}\qquad\ln(\;>0\;)\qquad\text{denominator}\ne0$$`],
@@ -522,7 +532,7 @@ const FORMULAS = [
 ['partial', 'Partial derivatives', r`$$f_x:\;y\text{ constant}\qquad f_y:\;x\text{ constant}\qquad f_{xy}=f_{yx}$$`],
 ['chain', 'Chain rule', r`$$\pd{z}{x}=\pd{z}{u}\pd{u}{x}+\pd{z}{v}\pd{v}{x}$$$$\dd{z}{t}=\pd{z}{x}\dd{x}{t}+\pd{z}{y}\dd{y}{t}$$`],
 ['jacobian', 'Jacobian', r`$$\J{u,v}{x,y}=\begin{vmatrix}u_x&u_y\\v_x&v_y\end{vmatrix}=u_xv_y-u_yv_x\qquad JJ'=1$$`],
-['depend', 'Dependence', r`$$J=0\;\Rightarrow\;\text{dependent}\qquad J\ne0\;\Rightarrow\;\text{independent}$$`],
+['depend', 'Dependence', r`$$J=0\;\Rightarrow\;\text{dependent}\qquad J\ne0\;\Rightarrow\;\text{independent}$$$$\tan^{-1}x+\tan^{-1}y=\tan^{-1}\left(\frac{x+y}{1-xy}\right)$$`],
 ['maxmin', 'Max and min', r`$$f_x=0,\;f_y=0\qquad\D=f_{xx}f_{yy}-(f_{xy})^2$$<p>$\D>0,f_{xx}<0$: max. $\;\D>0,f_{xx}>0$: min. $\;\D<0$: saddle. $\;\D=0$: fails.</p>`],
 ['taylor', 'Taylor', r`$$\begin{aligned}f(x,y)={}&f+f_x(x-a)+f_y(y-b)+\tfrac12f_{xx}(x-a)^2\\&+f_{xy}(x-a)(y-b)+\tfrac12f_{yy}(y-b)^2+\cdots\end{aligned}$$`],
 ['double', 'Double and triple integrals', r`<p>Inside first, other letters constant. If stuck, draw the region and reverse the order.</p>`],
