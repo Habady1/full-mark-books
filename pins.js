@@ -51,7 +51,7 @@ c=mix(c,bg,smoothstep(.55,1.15,length(W.xz)/far)*.55);F=vec4(c,1.);}`;
 
   return function (cv, o = {}) {
     const calm = matchMedia('(prefers-reduced-motion: reduce)').matches, gl = cv.getContext('webgl2', { antialias: true, alpha: false, powerPreference: 'high-performance' });
-    const api = { ok: !!gl, show() {}, wave() {}, launch(cb) { cb(); }, look() {}, onpress: null }; if (!gl) { cv.hidden = true; return api; }
+    const api = { ok: !!gl, show() {}, wave() {}, launch(cb) { cb(); }, look() {} }; if (!gl) { cv.hidden = true; return api; }
     const sh = (t, s) => { const x = gl.createShader(t); gl.shaderSource(x, s); gl.compileShader(x); return x; };
     let pr, u, A, vaP, vaB, nP, nB, inst;
     function init() {
@@ -119,8 +119,8 @@ c=mix(c,bg,smoothstep(.55,1.15,length(W.xz)/far)*.55);F=vec4(c,1.);}`;
 
     const where = e => { const r = cv.getBoundingClientRect(), x = e.clientX - r.left, y = e.clientY - r.top; return [...ray(x, y), x / r.width * 2 - 1, 1 - y / r.height * 2]; };
     if (!calm) {
-      cv.addEventListener('pointermove', e => { const [x, z, a, b] = where(e), was = ptr; ptr = [x, z, was?.[2] || false, a, b]; if (!was || round(was[0]) !== round(x) || round(was[1]) !== round(z)) api.onpress?.(a, was?.[2] ? .5 : .22); });
-      cv.addEventListener('pointerdown', e => { const [x, z, a, b] = where(e); ptr = [x, z, true, a, b]; api.onpress?.(a, 1); }); const up = e => { if (ptr?.[2]) api.wave(ptr[0], ptr[1]); ptr = e.pointerType === 'mouse' && e.type === 'pointerup' && ptr ? [ptr[0], ptr[1], false, ptr[3], ptr[4]] : null; };
+      cv.addEventListener('pointermove', e => { const [x, z, a, b] = where(e), was = ptr; ptr = [x, z, was?.[2] || false, a, b]; });
+      cv.addEventListener('pointerdown', e => { const [x, z, a, b] = where(e); ptr = [x, z, true, a, b]; }); const up = e => { if (ptr?.[2]) api.wave(ptr[0], ptr[1]); ptr = e.pointerType === 'mouse' && e.type === 'pointerup' && ptr ? [ptr[0], ptr[1], false, ptr[3], ptr[4]] : null; };
       cv.addEventListener('pointerup', up); cv.addEventListener('pointercancel', () => { ptr = null; }); cv.addEventListener('pointerleave', () => { ptr = null; });
     }
     new IntersectionObserver(E => { seen = E.at(-1).isIntersecting; if (seen) kick(); }).observe(cv); document.addEventListener('visibilitychange', () => { if (!document.hidden) kick(); });
@@ -134,7 +134,3 @@ c=mix(c,bg,smoothstep(.55,1.15,length(W.xz)/far)*.55);F=vec4(c,1.);}`;
     return api;
   };
 })();
-
-/* soft notes when you press the pins. Off until you turn it on */
-const TONE = { ac: null, t: 0, get on() { return STUDY.get('sound') === '1'; }, set on(v) { STUDY.set('sound', v ? '1' : ''); if (v) this.play(0, 1); },
-  play(x, g) { if (!this.on) return; const n = performance.now(); if (n - this.t < 55) return; this.t = n; try { const A = this.ac ??= new AudioContext(); if (A.state === 'suspended') A.resume(); const S = [0, 2, 4, 7, 9], i = Math.round((x + 1) * 7), f = 196 * 2 ** ((S[((i % 5) + 5) % 5] + 12 * Math.floor(i / 5)) / 12), t = A.currentTime, v = A.createGain(); v.gain.setValueAtTime(0, t); v.gain.linearRampToValueAtTime(.13 * g, t + .006); v.gain.exponentialRampToValueAtTime(.0004, t + .5); v.connect(A.destination); [[1, 1], [4, .22]].forEach(([m, a]) => { const o = A.createOscillator(), q = A.createGain(); o.frequency.value = f * m; q.gain.value = a; o.connect(q); q.connect(v); o.start(t); o.stop(t + .55); }); } catch { /* no sound here */ } } };

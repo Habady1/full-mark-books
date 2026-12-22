@@ -226,7 +226,7 @@ function fit(root = document) {
 const PAGES = { home, revision, sheets, which, lab: labPage, 'slide-mistakes': slide, 'my-mistakes': mine, quiz: quizzes, random };
 /* the pins at the top of a page. They take the shape of the lesson, or your percentage */
 const deck = document.createElement('div'); deck.className = 'deck'; deck.innerHTML = '<canvas aria-hidden="true"></canvas>';
-$('#main').append(deck); const band = Pins(deck.firstChild, { band: 1, high: 1, pitch: 52, center: () => [0, .02, .96, .84] }); band.onpress = (x, g) => TONE.play(x, g);
+$('#main').append(deck); const band = Pins(deck.firstChild, { band: 1, high: 1, pitch: 52, center: () => [0, .02, .96, .84] });
 function bandTo(id, m) {
   const pc = exam && id === 'quiz' && full() ? Math.round(100 * got(exam) / total(exam)) + '%' : '', n = LES[id] ? GRP(id).id : id === 'home' ? 'circuits1' : id === 'quiz' && exam ? pc || (MAIN.some(g => g.id === exam.q) ? exam.q : 'circuits1') : '';
   if (!n || !band.ok) return; deck.classList.toggle('tall', id === 'home'); $('.in', m).prepend(deck); band.show(n);

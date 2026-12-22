@@ -15,8 +15,7 @@ h1 { margin: 0; font-size: clamp(60px, 8.6vw, 148px); line-height: .95; font-wei
 button, .btn { font: 500 16px/1.3 var(--font); min-height: 46px; padding: 8px 22px; border: 0; border-radius: 99px; cursor: pointer; text-decoration: none; display: inline-flex; align-items: center; color: var(--on); background: none; }
 .btn { min-height: 54px; padding-inline: 30px; background: var(--go); color: var(--gt); font-weight: 600; font-size: 17px; } .btn:hover { filter: brightness(1.07); }
 .btn.alt { background: color-mix(in srgb, var(--on) 14%, var(--pb)); color: var(--on); font-weight: 500; padding-inline: 22px; }
-.top button { padding-inline: 14px; } .ic { width: 46px; padding: 0 !important; justify-content: center; } .ic[aria-pressed=true] .x, .ic[aria-pressed=false] .w { display: none; }
-.top button:hover, #subs button:hover { background: color-mix(in srgb, var(--on) 12%, transparent); }
+.top button { padding-inline: 14px; } .top button:hover, #subs button:hover { background: color-mix(in srgb, var(--on) 12%, transparent); }
 #subs { display: flex; flex-direction: column; align-items: flex-end; gap: 0; } #subs button { font-size: clamp(19px, 1.7vw, 26px); color: var(--on2); } #subs [aria-pressed=true] { color: var(--on); font-weight: 700; }
 .date { position: relative; } .date input { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; cursor: pointer; font-size: 16px; }
 :focus-visible, .date:focus-within { outline: 3px solid var(--on); outline-offset: 3px; }

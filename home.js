@@ -2,7 +2,6 @@
 {
 const $ = s => document.querySelector(s), esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
 const board = Pins($('#pins'), { center: (w, h) => w > 760 ? [.3, .16, .64, .74] : [0, .33, .94, .6] });
-board.onpress = (x, g) => TONE.play(x, g);
 const left = s => { const d = STUDY.get('exam.' + s.id); if (!d) return null; const [y, m, a] = d.split('-').map(Number), n = new Date(); return Math.round((new Date(y, m - 1, a, 12) - new Date(n.getFullYear(), n.getMonth(), n.getDate(), 12)) / 864e5); };
 const exam = n => n === null ? 'Exam date' : n > 1 ? `Exam in ${n} days` : n === 1 ? 'Exam tomorrow' : n === 0 ? 'Exam today' : 'Exam finished';
 let i = Math.max(0, SUBJECTS.findIndex(s => s.id === STUDY.get('at'))), step = 0, timer;
@@ -12,7 +11,7 @@ const scenes = s => { const n = left(s); return [s.id, STUDY.pct(STUDY.read(s.id
 const ticking = () => { const s = TIMER.s; return s.phase ? TIMER.clock() : ''; };
 const play = k => { clearTimeout(timer); if (k && ticking()) { board.show(ticking()); step = 9; return; } const S = scenes(SUBJECTS[i]); step = k % S.length; board.show(S[step]); if (!matchMedia('(prefers-reduced-motion: reduce)').matches) timer = setTimeout(() => play(step + 1), step ? 3800 : ticking() ? 3500 : 9000); };
 function show() {
-  STUDY.look($('#look')); $('#sound').setAttribute('aria-pressed', TONE.on); $('#sound').setAttribute('aria-label', TONE.on ? 'Turn the pin sounds off' : 'Turn the pin sounds on');
+  STUDY.look($('#look'));
   const s = SUBJECTS[i], o = STUDY.read(s.id), go = o?.last, n = left(s);
   $('#what').innerHTML = `<h1>${esc(s.t)}</h1><p><b>${STUDY.pct(o)}%</b> ${o?.total ? `${o.done} of ${o.total} questions` : 'Not started'}</p>
   <div class="go"><a class="btn" href="${s.folder}/${go ? '#' + encodeURIComponent(go) : ''}">${go ? 'Continue' : 'Start'}</a>${go ? `<a class="btn alt" href="${s.folder}/">All lessons</a>` : ''}<label class="btn alt date"><span>${exam(n)}</span><input type="date" value="${esc(STUDY.get('exam.' + s.id))}" aria-label="Exam date of ${esc(s.t)}"></label></div>${go ? `<p class="next">Next: ${esc(o.lastT)}</p>` : ''}`;
@@ -21,7 +20,6 @@ function show() {
 const pick = k => { i = (k + SUBJECTS.length) % SUBJECTS.length; STUDY.set('at', SUBJECTS[i].id); show(); play(0); };
 $('#subs').onclick = e => { const b = e.target.closest('button'); if (b) { pick(+b.dataset.i); $(`#subs [data-i="${i}"]`).focus({ preventScroll: true }); } };
 $('#look').onclick = () => { STUDY.next(); show(); board.look(); board.wave(); };
-$('#sound').onclick = () => { TONE.on = !TONE.on; show(); };
 $('#what').addEventListener('click', e => {
   const d = e.target.closest('.date'); if (d) { const x = d.querySelector('input'); try { x.showPicker(); } catch { x.focus(); } return; }
   const a = e.target.closest('a'); if (!a || e.ctrlKey || e.metaKey || e.shiftKey) return; e.preventDefault(); clearTimeout(timer); document.body.classList.add('gone'); board.launch(() => { location.href = a.href; });
