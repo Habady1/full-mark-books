@@ -4,7 +4,7 @@ const CHAT = (() => {
   const LIB = 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.121.0/dist/umd/supabase.js';
   const btn = document.querySelector('#chat'), el = (t, c, x) => { const e = document.createElement(t); if (c) e.className = c; if (x !== undefined) e.textContent = x; return e; };
   const but = (x, f, c) => { const b = el('button', c, x); b.type = 'button'; b.onclick = f; return b; };
-  let db = null, me = null, people = [], msgs = new Map(), room = null, view = 'list', urls = new Map(), sending = false, more = {}, wait = 0;
+  let db = null, me = null, people = [], msgs = new Map(), room = null, view = 'list', urls = new Map(), sending = false, more = {}, wait = 0, on = false, ch = null;
   const read = STUDY.json('read', {}), box = el('section', 'chat'), gate = el('dialog', 'timer gate'); box.setAttribute('role', 'dialog'); box.setAttribute('aria-label', 'Chat'); box.hidden = true; document.body.append(box, gate);
   gate.addEventListener('cancel', e => { if (!gate.dataset.ok) e.preventDefault(); });
   const device = () => { const u = navigator.userAgent; return /iPhone/.test(u) ? 'iPhone' : /iPad/.test(u) || (/Macintosh/.test(u) && navigator.maxTouchPoints > 1) ? 'iPad' : /Android/.test(u) ? (/Mobile/.test(u) ? 'Android phone' : 'Android tablet') : /Windows/.test(u) ? 'Windows PC' : /Macintosh/.test(u) ? 'Mac' : /CrOS/.test(u) ? 'Chromebook' : 'Linux PC'; };
@@ -15,6 +15,9 @@ const CHAT = (() => {
   const who = id => people.find(p => p.id === id)?.name || 'Someone', call = async (f, a) => { const { data, error } = await db.rpc(f, a); if (error) throw error; return data; };
   const seen = r => { const L = inRoom(r), n = L.at(-1)?.id; if (n && n > (read[r] || 0)) { read[r] = n; STUDY.set('read', JSON.stringify(read)); } badge(); };
   const badge = () => { if (!me) return; const n = ['all', ...people.map(p => p.id)].reduce((a, r) => a + unread(r), 0); btn.textContent = n ? `Chat ${n > 99 ? '99+' : n}` : 'Chat'; btn.classList.toggle('on', n > 0); };
+
+  const scr = SCREENS({ db: () => db, me: () => me, who, el, but, toast: t => STUDY.toast(t), draw: () => { if (box.hidden) return; if (view === 'room') strip(); else if (view === 'list') draw(); } });
+  const strip = () => { const o = box.querySelector('.strip'); if (o) o.replaceWith(scr.strip(room)); };
 
   /* ---------- coming in ---------- */
   function ask(note = '', change) {
@@ -27,22 +30,21 @@ const CHAT = (() => {
     let r = await call('enter', { p_name: n, p_device: device() }); if (r.taken) return false; if (r.locked) r = { ...me, locked: true }; me = r; STUDY.set('me', n); return true;
   }
   function stop() {                                                             // locked: every page is a 404. New and not let in yet: wait
-    const s = me?.locked ? 'locked' : me && !me.allowed ? 'wait' : ''; STUDY.set('out', s); if (!s) return false; box.hidden = true; clearTimeout(wait); wait = setTimeout(retry, 8000);
+    const s = me?.locked ? 'locked' : me && !me.allowed ? 'wait' : ''; STUDY.set('out', s); if (!s) return false; if (on) scr.off(); box.hidden = true; clearTimeout(wait); wait = setTimeout(retry, 8000);
     if (s === 'locked') { if (gate.open) gate.close(); TIMER.stop(); document.documentElement.toggleAttribute('data-gone', true); document.title = '404 Not Found'; if (!document.querySelector('.gone')) { const g = el('div', 'gone'); g.append(el('h1', '', '404'), el('p', '', 'Page not found')); document.body.append(g); } return true; }
     delete gate.dataset.ok; gate.replaceChildren(el('h2', '', `Hi ${me.name || ''}`.trim()), el('p', '', 'You can come in once you are accepted. This page opens by itself.')); if (!gate.open) gate.showModal(); return true;
   }
   async function retry() { const was = me?.locked; try { me = await call('beat') || me; if (!stop()) { if (was) { location.reload(); return; } gate.close(); start(); } } catch { wait = setTimeout(retry, 15000); } }
 
   /* ---------- keeping up to date ---------- */
-  let on = false, ch = null;
   async function start() {
     btn.hidden = false; if (on) return; on = true; await load(); if (location.hash === '#owner') { open('owner'); }
-    ch = db.channel('messages').on('postgres_changes', { event: 'INSERT', schema: 'public', table: 'messages' }, e => add([e.new], true)).subscribe();
-    let k = 0; setInterval(() => { if (document.hidden) return; k++; if (k % 6 === 0) pulse(); if (!box.hidden || k % 4 === 0) fresh(); }, 4000); document.addEventListener('visibilitychange', () => { if (!document.hidden) { pulse(); fresh(); } });
+    ch = db.channel('messages').on('postgres_changes', { event: 'INSERT', schema: 'public', table: 'messages' }, e => add([e.new], true)).subscribe(); scr.check().then(() => { if (scr.ok) db.channel('signals').on('postgres_changes', { event: 'INSERT', schema: 'public', table: 'signals', filter: `to_id=eq.${me.id}` }, e => scr.on(e.new)).subscribe(); });
+    let k = 0; setInterval(() => { if (document.hidden) return; k++; if (k % 6 === 0) pulse(); if (!box.hidden || k % 4 === 0) fresh(); if (scr.ok && (!box.hidden || k % 2 === 0)) scr.check(); }, 4000); document.addEventListener('visibilitychange', () => { if (!document.hidden) { pulse(); fresh(); } });
   }
   const PEOPLE = 'id,name,device,seen_at';
   async function load() { const [a, b] = await Promise.all([db.from('people').select(PEOPLE).order('seen_at', { ascending: false }).limit(500), db.from('messages').select('*').order('id', { ascending: false }).limit(200)]); people = a.data || people; if (b.data) msgs = new Map(b.data.map(m => [m.id, m])); if (!STUDY.get('read')) { read.all = Math.max(0, ...inRoom('all').map(m => m.id)); STUDY.set('read', JSON.stringify(read)); } draw(); }
-  async function pulse() { try { const r = await call('beat'); if (r) { me = r; if (stop()) return; } const { data } = await db.from('people').select(PEOPLE).order('seen_at', { ascending: false }).limit(500); if (data) { people = data; if (view === 'list' && !box.hidden) draw(); else badge(); if (view === 'owner' && !box.hidden && !box.contains(document.activeElement?.closest('input'))) draw(); } } catch { /* offline, try again later */ } }
+  async function pulse() { try { const r = await call('beat'); if (r) { me = r; if (stop()) return; } else { location.reload(); return; } const { data } = await db.from('people').select(PEOPLE).order('seen_at', { ascending: false }).limit(500); if (data) { people = data; if (view === 'list' && !box.hidden) draw(); else badge(); if (view === 'owner' && !box.hidden && !box.contains(document.activeElement?.closest('input'))) draw(); } } catch { /* offline, try again later */ } }
   async function fresh() { const top = Math.max(0, ...msgs.keys()), { data } = await db.from('messages').select('*').gt('id', top).order('id').limit(200); if (data?.length) add(data, true); }
   async function add(L, say) {
     const N = L.filter(m => !msgs.has(m.id)); if (!N.length) return; N.forEach(m => msgs.set(m.id, m)); const m = N.findLast(x => x.sender !== me.id); if (N.some(x => !people.some(p => p.id === x.sender))) await pulse();
@@ -57,14 +59,14 @@ const CHAT = (() => {
   const row = (name, small, dot, n, f) => { const b = but('', f, 'who'), s = el('span', '', name); if (small) s.append(el('small', '', small)); b.append(el('i', dot ? 'dot live' : 'dot'), s); if (n) b.append(el('b', '', n)); return b; };
   function list(y) {
     const sc = el('div', 'sc'), P = people.filter(p => p.id !== me.id), last = p => inRoom(p.id).at(-1)?.id || 0; P.sort((a, b) => online(b) - online(a) || last(b) - last(a) || a.name.localeCompare(b.name)); const go = r => () => { room = r; view = 'room'; draw(); }, L = P.filter(online), O = P.filter(p => !online(p));
-    sc.append(row('Everyone', `${L.length + 1} online now`, true, unread('all'), go('all'))); if (L.length) sc.append(el('h3', '', 'Online')); L.forEach(p => sc.append(row(p.name, p.device, true, unread(p.id), go(p.id)))); if (O.length) sc.append(el('h3', '', 'Offline')); O.forEach(p => sc.append(row(p.name, `Last here ${ago(p.seen_at)}`, false, unread(p.id), go(p.id))));
+    sc.append(row('Everyone', `${L.length + 1} online now`, true, unread('all'), go('all'))); if (L.length) sc.append(el('h3', '', 'Online')); L.forEach(p => sc.append(row(p.name, scr.sharing(p.id) ? `${p.device}, sharing their screen` : p.device, true, unread(p.id), go(p.id)))); if (O.length) sc.append(el('h3', '', 'Offline')); O.forEach(p => sc.append(row(p.name, `Last here ${ago(p.seen_at)}`, false, unread(p.id), go(p.id))));
     if (!P.length) sc.append(el('p', 'none', 'Nobody else is here yet. Send them the link.')); const f = el('footer'); f.append(but(`You are ${me.name}. Change name`, () => ask('', true), 'pl')); if (me.owner) f.append(but('Owner page', () => { view = 'owner'; draw(); }, 'pl')); box.replaceChildren(head('Chat'), sc, f); sc.scrollTop = y;
   }
   function chatRoom() {
-    if (box.dataset.room === room && box.querySelector('.say')) { lines(); return; } box.dataset.room = room; const p = people.find(x => x.id === room), sc = el('div', 'sc talk'), f = el('form', 'say'), t = el('textarea'), pic = el('input'), pb = but('Picture', () => pic.click(), 'pl'), go = el('button', 'go', 'Send'); go.type = 'submit'; pic.type = 'file'; pic.accept = 'image/*'; pic.hidden = true; t.rows = 1; t.maxLength = 2000; t.placeholder = 'Message'; t.setAttribute('aria-label', 'Message');
+    if (box.dataset.room === room && box.querySelector('.say')) { lines(); strip(); return; } box.dataset.room = room; const p = people.find(x => x.id === room), sc = el('div', 'sc talk'), f = el('form', 'say'), t = el('textarea'), pic = el('input'), pb = but('Picture', () => pic.click(), 'pl'), go = el('button', 'go', 'Send'); go.type = 'submit'; pic.type = 'file'; pic.accept = 'image/*'; pic.hidden = true; t.rows = 1; t.maxLength = 2000; t.placeholder = 'Message'; t.setAttribute('aria-label', 'Message');
     const grow = () => { t.style.height = 'auto'; t.style.height = Math.min(140, t.scrollHeight + 3) + 'px'; }; t.oninput = grow; t.onkeydown = e => { if (e.key === 'Enter' && !e.shiftKey && !e.isComposing && !matchMedia('(pointer: coarse)').matches) { e.preventDefault(); f.requestSubmit(); } };
     f.onsubmit = async e => { e.preventDefault(); const x = t.value.trim(); if (!x || sending) return; if (await send({ body: x })) { t.value = ''; grow(); } t.focus(); }; pic.onchange = () => { if (pic.files[0]) picture(pic.files[0]); pic.value = ''; }; t.onpaste = e => { const i = [...e.clipboardData.files].find(x => x.type.startsWith('image/')); if (i) { e.preventDefault(); picture(i); } };
-    f.append(pic, pb, t, go); box.replaceChildren(head(room === 'all' ? 'Everyone' : p?.name || 'Chat', true), sc, f); lines(true); seen(room);
+    f.append(pic, pb, t, go); box.replaceChildren(head(room === 'all' ? 'Everyone' : p?.name || 'Chat', true), scr.strip(room), sc, f); lines(true); seen(room);
   }
   function lines(jump) {
     const sc = box.querySelector('.talk'); if (!sc) return; const L = inRoom(room), low = jump || sc.scrollHeight - sc.scrollTop - sc.clientHeight < 90, old = sc.scrollHeight - sc.scrollTop, F = [];
@@ -87,8 +89,13 @@ const CHAT = (() => {
     if (!me.owner) { const sc = el('div', 'sc'), f = el('form', 'code'), i = el('input'), p = el('p', 'bad'), go = el('button', 'go wide', 'Open'); go.type = 'submit'; i.type = 'password'; i.autocomplete = 'current-password'; i.setAttribute('aria-label', 'Owner code'); p.setAttribute('role', 'alert'); f.append(el('h3', '', 'Owner code'), i, p, go); f.onsubmit = async e => { e.preventDefault(); go.disabled = true; try { if (await call('claim_owner', { p_code: i.value })) { me = await call('beat'); draw(); return; } p.textContent = 'That is not the code.'; } catch { p.textContent = 'Could not connect. Try again.'; } go.disabled = false; }; sc.append(f); box.replaceChildren(head('Owner page', true), sc); return; }
     let A, w; try { [A, w] = await Promise.all([call('everyone'), call('approve_new', { p_on: null })]); } catch { STUDY.toast('Could not connect. Try again'); return; } if (view !== 'owner') return;
     const sc = el('div', 'sc'), set = (p, l, a) => async () => { try { await call('set_person', { p_id: p.id, p_locked: l, p_allowed: a }); } catch { STUDY.toast('Could not change it. Try again'); } ownerPage(sc.scrollTop); }, W = A.filter(p => !p.allowed && !p.locked), R = A.filter(p => p.allowed || p.locked), sw = but(w ? 'New people wait for you: on' : 'New people wait for you: off', async () => { try { await call('approve_new', { p_on: !w }); } catch { /* shown again below */ } ownerPage(sc.scrollTop); }, 'sw'); sw.setAttribute('aria-pressed', !!w);
-    const line = p => { const d = el('div', 'adm'), s = el('span', '', p.name + (p.id === me.id ? ' (you)' : '')); s.append(el('small', '', p.device), el('small', '', online(p) ? 'Online now' : `Last here ${ago(p.seen_at)}`), el('small', '', `First came ${clock(p.created_at)}`)); d.append(el('i', online(p) && !p.locked ? 'dot live' : 'dot'), s); if (!p.owner) d.append(!p.allowed && !p.locked ? but('Let in', set(p, false, true), 'go') : p.locked ? but('Unlock', set(p, false, true)) : but('Lock', set(p, true, true))); return d; };
+    const line = p => { const d = el('div', 'adm'), s = el('span', '', p.name + (p.id === me.id ? ' (you)' : '')); s.append(el('small', '', p.device), el('small', '', online(p) ? 'Online now' : `Last here ${ago(p.seen_at)}`), el('small', '', `First came ${clock(p.created_at)}`)); d.append(el('i', online(p) && !p.locked ? 'dot live' : 'dot'), s); if (p.owner) return d; const w = el('div', 'acts'); w.append(!p.allowed && !p.locked ? but('Let in', set(p, false, true), 'go') : p.locked ? but('Unlock', set(p, false, true)) : but('Lock', set(p, true, true))); if (scr.ok) w.append(but('Remove', () => remove(p, sc))); if (scr.ok && p.allowed && !p.locked && online(p)) w.append(scr.sharing(p.id) ? but('Open chat to watch', () => { room = p.id; view = 'room'; draw(); }) : scr.ask(p.id)); s.append(w); return d; };
     sc.append(sw); if (W.length) sc.append(el('h3', '', 'Waiting for you'), ...W.map(line)); sc.append(el('h3', '', `${A.filter(online).length} online, ${A.length} in total`), ...R.map(line)); box.replaceChildren(head('Owner page', true), sc); sc.scrollTop = y;
+  }
+
+  function remove(p, sc) {
+    const d = el('dialog', 'timer'), r = el('div', 'row'); d.setAttribute('aria-label', 'Remove'); r.append(but('Remove', async () => { d.close(); try { await call('remove_person', { p_id: p.id }); for (const [k, m] of msgs) if (m.sender === p.id || m.to_id === p.id) msgs.delete(k); people = people.filter(x => x.id !== p.id); } catch { STUDY.toast('Could not remove them. Try again'); } ownerPage(sc.scrollTop); }, 'go'), but('Cancel', () => d.close()));
+    d.append(el('h2', '', `Remove ${p.name}?`), el('p', '', 'Their name and all their messages are deleted. They can come back with a new name. To keep them out, use Lock and leave them in the list.'), r); d.onclose = () => d.remove(); document.body.append(d); d.showModal();
   }
 
   btn.onclick = () => { if (box.hidden) open(); else close(); }; addEventListener('keydown', e => { if (e.key === 'Escape' && !box.hidden && !document.querySelector('dialog[open]')) close(); }); addEventListener('hashchange', () => { if (location.hash === '#owner' && on) open('owner'); });

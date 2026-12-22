@@ -13,3 +13,7 @@ There is no server. Each visitor's progress is kept in their own browser.
 5. In `pins.js`, add a shape with the same `id` to `SHAPES`. Without one, the pins spell the `id`.
 
 When a file changes, raise the `?v=` number in the `index.html` files so browsers load the new one.
+
+## Chat
+
+`server/setup.sql`, then `server/part2.sql`, are run once in the Supabase SQL Editor. The project's address and publishable key are in `server.js`.
