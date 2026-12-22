@@ -12,6 +12,7 @@ const tex = (t, block) => { try { return katex.renderToString((block ? '' : '\\d
 const M = s => String(s).replace(/\$\$([\s\S]+?)\$\$|\$([^$]+)\$/g, (m, a, b) => a ? `<div class="eq"><div>${tex(a, 1)}</div></div>` : `<span class="im">${tex(b)}</span>`);
 const cir = (c, st = '', alt) => { const S = typeof st === 'string' ? state(st) : st; return `<div class="cw">${draw(ck(c, S.x), S, { alt })}</div>`; };
 const lines = s => (Array.isArray(s) ? s : s.trim().split('\n')).map(l => l.trim()).filter(Boolean).map(l => {
+  if (l.startsWith('? ')) return `<li class="why"><b>Why</b> ${M(l.slice(2))}</li>`;
   if (l.startsWith('# ')) return `<li class="say">${M(l.slice(2))}</li>`;
   if (l.startsWith('@ ')) { const [c, ...q] = l.slice(2).split(' '); return `<li class="cir">${cir(c, q.join(' '), 'The circuit at this step')}</li>`; }
   const f = l.startsWith('! '); const t = f ? l.slice(2) : l, p = /\\begin/.test(t) ? [t] : t.split(/(?<=,)\\q?quad/), h = p.map(x => `<div class="eq"><div>${tex(x, 1)}</div></div>`).join('');
@@ -255,8 +256,8 @@ const closeMenu = () => { document.body.classList.remove('open'); $('#menu').set
 function reveal(card, all) {
   const b = ITEMS[card.dataset.pr], sol = $('.sol', card);
   if (!sol.firstChild) { sol.innerHTML = paper(b.sol); $$('li', sol).forEach(l => { l.hidden = true; }); }
-  for (const l of $$('li[hidden]', sol)) { l.hidden = false; if (!all && !l.matches('.say,.cir')) break; }
-  const L = $$('li', sol), N = L.filter(l => !l.hidden).length; $('.st span', sol).textContent = N < L.length ? `line ${N} of ${L.length}` : '';
+  for (const l of $$('li[hidden]', sol)) { l.hidden = false; if (!all && !l.matches('.say,.cir,.why')) { const w = l.nextElementSibling; if (w?.matches('.why')) w.hidden = false; break; } }
+  const L = $$('li:not(.why)', sol), N = L.filter(l => !l.hidden).length; $('.st span', sol).textContent = N < L.length ? `line ${N} of ${L.length}` : '';
   const end = !$('li[hidden]', sol);
   if (end) $('.btns', card).innerHTML = `<button type="button" data-a="got">I got it</button><button type="button" data-a="not" class="alt">Not yet</button><button type="button" data-a="hide" class="alt">Hide</button>`;
   fit(card);

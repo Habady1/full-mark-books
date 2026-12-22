@@ -11,13 +11,16 @@ u_x=4x^3-4x+4y=0\quad\to(1)
 u_y=4y^3+4x-4y=0\quad\to(2)
 # Add (1) and (2):
 4x^3+4y^3=0
+? $4y$ cancels $-4y$, and $-4x$ cancels $4x$.
 x^3=-y^3
 y=-x\quad\to(3)
 # Put (3) in (1):
 4x^3-8x=0
+? $4y=-4x$, so $-4x-4x=-8x$.
 x(x^2-2)=0
 x=0,\;\sqrt2,\;-\sqrt2
 \text{Points: }(0,0),\quad(\sqrt2,-\sqrt2),\quad(-\sqrt2,\sqrt2)
+? From (3), each $y$ is the opposite of its $x$.
 u_{xx}=12x^2-4,\qquad u_{yy}=12y^2-4,\qquad u_{xy}=4
 # At (0, 0):
 \D=(-4)(-4)-(4)^2=0
@@ -25,6 +28,7 @@ u_{xx}=12x^2-4,\qquad u_{yy}=12y^2-4,\qquad u_{xy}=4
 # At (√2, −√2) and (−√2, √2):
 \D=(20)(20)-(4)^2=384>0
 u_{xx}=20>0
+? $\D>0$ says maximum or minimum. $u_{xx}>0$ curves up like a bowl, so it is a minimum.
 u=4+4-4-8-4=-8
 ! (\sqrt2,-\sqrt2),\;(-\sqrt2,\sqrt2):\;\text{Minimum}=-8`, { surf: 1 }),
 r`<div class="warn"><b>Mistake in Section 4.</b> The section divides $u_x$ by $4$ but leaves $u_{xy}=4$, so it gets $\D=-15$ and calls $(0,0)$ a saddle point by the test. With the correct numbers $\D=0$, which is what the doctor writes by hand. The two minimum points are the same either way.<br>If you are asked what $(0,0)$ really is: $u(x,x)=2x^4>0$ but $u(x,0)=x^4-2x^2<0$ near it, so it is neither a maximum nor a minimum.</div>`,
@@ -32,10 +36,12 @@ ex('m2', 'Product with a bracket', 'Lecture 4 Problem 2, Dr’s written explanat
 f=x^3y^2-x^4y^2-x^3y^3
 f_x=3x^2y^2-4x^3y^2-3x^2y^3=0
 x^2y^2(3-4x-3y)=0\quad\to(1)
+? Taking $x^2y^2$ out leaves a simple straight equation.
 f_y=2x^3y-2x^4y-3x^3y^2=0
 x^3y(2-2x-3y)=0\quad\to(2)
 3-4x-3y=0
 2-2x-3y=0
+? If $x=0$ or $y=0$, then $\D=0$ and the test fails. So use the two brackets.
 # Subtract them:
 1-2x=0
 x=\frac12
@@ -48,11 +54,13 @@ f_{xy}=6x^2y-8x^3y-9x^2y^2=\frac12-\frac13-\frac14=-\frac{1}{12}
 \D=\left(-\frac19\right)\left(-\frac18\right)-\left(-\frac{1}{12}\right)^2
 \D=\frac{1}{72}-\frac{1}{144}=\frac{1}{144}>0
 f_{xx}<0
+? $\D>0$ says maximum or minimum. $f_{xx}<0$ curves down like a hill, so it is a maximum.
 f\left(\frac12,\frac13\right)=\frac18\cdot\frac19\left(1-\frac12-\frac13\right)=\frac{1}{72}\cdot\frac16
 ! \text{Maximum at }\left(\frac12,\frac13\right),\text{ value }\frac{1}{432}`),
 ex('m3', 'Word problem', 'Lecture 4 Problem 3, Section 4', r`Find three positive numbers whose sum is $100$ and whose product is maximum.`, r`
 x+y+z=100
 z=100-x-y
+? The test works with two letters, so use the sum to remove $z$.
 f(x,y)=xyz=xy(100-x-y)
 f=100xy-x^2y-xy^2
 f_x=100y-2xy-y^2=0
@@ -62,6 +70,7 @@ x(100-x-2y)=0\quad\to(2)
 # The numbers are positive, so solve the brackets:
 100-2x-y=0
 200-2x-4y=0
+? This is the second bracket times $2$, so $2x$ cancels when you subtract.
 # Subtract them:
 -100+3y=0
 y=\frac{100}{3}
@@ -82,8 +91,10 @@ x=0,\;\pm1
 f_y=-4y+4y^3=0
 -4y(1-y^2)=0
 y=0,\;\pm1
+? $x$ and $y$ are found separately, so every $x$ goes with every $y$. That is nine points.
 f_{xx}=4-12x^2,\qquad f_{yy}=-4+12y^2,\qquad f_{xy}=0
 \D=(4-12x^2)(-4+12y^2)
+? $f_{xy}=0$, because no term has $x$ and $y$ together.
 # At (0, ±1):
 \D=(4)(8)=32>0,\qquad f_{xx}=4>0
 f(0,\pm1)=0-2-0+1=-1
@@ -96,7 +107,8 @@ f(\pm1,0)=2-0-1+0=1
 \D=(4)(-4)=-16<0
 # At (±1, ±1):
 \D=(-8)(8)=-64<0
-! (0,0)\text{ and }(\pm1,\pm1):\;\text{Saddle points}`),
+! (0,0)\text{ and }(\pm1,\pm1):\;\text{Saddle points}
+? $\D<0$ is always a saddle point. You do not need $f_{xx}$.`),
 pr('m5', r`$f=x^3y^2(12-3x-4y)$`, 'Section 4 Q2', 'Find the extreme values.', r`
 f=12x^3y^2-3x^4y^2-4x^3y^3
 f_x=36x^2y^2-12x^3y^2-12x^2y^3=0
@@ -109,17 +121,20 @@ f_y=24x^3y-6x^4y-12x^3y^2=0
 -1+y=0
 y=1,\qquad x=2
 \text{Point: }(2,1)
+? If $x=0$ or $y=0$, then $\D=0$ and the test fails, so only this point is used.
 f_{xx}=72xy^2-36x^2y^2-24xy^3=144-144-48=-48
 f_{yy}=24x^3-6x^4-24x^3y=192-96-192=-96
 f_{xy}=72x^2y-24x^3y-36x^2y^2=288-192-144=-48
 \D=(-48)(-96)-(-48)^2=4608-2304=2304>0
 f_{xx}<0
+? $\D>0$ and $f_{xx}<0$, so it is a maximum.
 f(2,1)=(8)(1)(12-6-4)=16
 ! \text{Maximum at }(2,1),\text{ value }16`),
 r`<div class="warn"><b>Mistake in Section 4.</b> The section divides $f_x$ by $12$ and $f_y$ by $6$ before the second derivatives and gets $\D=48$. You may divide to solve the equations, but take $f_{xx},f_{yy},f_{xy}$ from the original $f_x,f_y$. The answer, maximum at $(2,1)$, is still right.</div>`,
 pr('m6', r`$f=x^2y-3x^2-2y^2-4y+3$`, 'Section 4 Q3', 'Find the extreme values.', r`
 f_x=2xy-6x=0
 2x(y-3)=0\quad\to(1)
+? A product is $0$ when one part is $0$. So there are two cases: $y=3$ or $x=0$.
 f_y=x^2-4y-4=0\quad\to(2)
 # From (1), y = 3:
 x^2-12-4=0
@@ -131,6 +146,7 @@ y=-1
 f_{xx}=2y-6,\qquad f_{yy}=-4,\qquad f_{xy}=2x
 # At (4, 3) and (−4, 3):
 \D=(0)(-4)-(\pm8)^2=-64<0
+? At $y=3$, $f_{xx}=2(3)-6=0$.
 ! (4,3)\text{ and }(-4,3):\;\text{Saddle points}
 # At (0, −1):
 \D=(-8)(-4)-(0)^2=32>0,\qquad f_{xx}=-8<0
@@ -145,7 +161,9 @@ y^3=a^2x\quad\to(2)
 \frac{x^9}{a^6}=a^2x
 x(x^8-a^8)=0
 x=0,\;\pm a
+? $x^8=a^8$ gives $x=\pm a$.
 \text{Points: }(0,0),\quad(a,a),\quad(-a,-a)
+? Put each $x$ in (1) to get its $y$.
 f_{xx}=12x^2,\qquad f_{yy}=12y^2,\qquad f_{xy}=-4a^2
 # At (0, 0):
 \D=0-16a^4=-16a^4<0
@@ -161,6 +179,7 @@ y(a-2x-y)=0\quad\to(1)
 f_y=ax-x^2-2xy=0
 x(a-x-2y)=0\quad\to(2)
 \text{Points: }(0,0),\quad(a,0),\quad(0,a),\quad\left(\frac a3,\frac a3\right)
+? Each equation can be $0$ in two ways, so there are four combinations.
 f_{xx}=-2y,\qquad f_{yy}=-2x,\qquad f_{xy}=a-2x-2y
 # At (0, 0), (a, 0) and (0, a):
 \D=0-a^2=-a^2<0
@@ -168,6 +187,7 @@ f_{xx}=-2y,\qquad f_{yy}=-2x,\qquad f_{xy}=a-2x-2y
 # At (a/3, a/3):
 \D=\left(-\frac{2a}{3}\right)\left(-\frac{2a}{3}\right)-\left(-\frac a3\right)^2=\frac{a^2}{3}>0
 f_{xx}=-\frac{2a}{3}<0
+? $a>0$, so this is negative and the point is a maximum.
 f=\frac{a^2}{9}\left(a-\frac{2a}{3}\right)=\frac{a^3}{27}
 ! \left(\frac a3,\frac a3\right):\;\text{Maximum, value }\frac{a^3}{27}`),
 ]});
@@ -181,15 +201,18 @@ $$\begin{aligned}\frac{1}{3!}\big[&f_{xxx}(x-a)^3+3f_{xxy}(x-a)^2(y-b)\\&+3f_{xy
 <div class="how"><h3>How to solve</h3><ol><li>Read $a$ and $b$ from the question. “In powers of $(x-1)$ and $(y+2)$” means $a=1,\;b=-2$.</li><li>Make a list of six lines: $f,\,f_x,\,f_y,\,f_{xy},\,f_{xx},\,f_{yy}$. Beside each one, its value at $(a,b)$.</li><li>Put the six numbers in the standard form.</li><li>Take the common factor out.</li></ol></div>`,
 ex('t1', 'The lecture example', 'Lecture 5 Problem 1, Section 5 Q1', r`Expand $e^x\cos y$ about the point $\left(1,\frac\pi4\right)$`, r`
 f=e^x\cos y\qquad\to\quad f\left(1,\tfrac\pi4\right)=\frac{e}{\sqrt2}
+? $\cos\frac\pi4=\sin\frac\pi4=\frac{1}{\sqrt2}$ and $e^1=e$.
 f_x=e^x\cos y\qquad\to\quad f_x\left(1,\tfrac\pi4\right)=\frac{e}{\sqrt2}
 f_y=-e^x\sin y\qquad\to\quad f_y\left(1,\tfrac\pi4\right)=-\frac{e}{\sqrt2}
 f_{xy}=-e^x\sin y\qquad\to\quad f_{xy}\left(1,\tfrac\pi4\right)=-\frac{e}{\sqrt2}
 f_{xx}=e^x\cos y\qquad\to\quad f_{xx}\left(1,\tfrac\pi4\right)=\frac{e}{\sqrt2}
 f_{yy}=-e^x\cos y\qquad\to\quad f_{yy}\left(1,\tfrac\pi4\right)=-\frac{e}{\sqrt2}
-! \begin{aligned}e^x\cos y=\frac{e}{\sqrt2}\Big[&1+(x-1)-\left(y-\tfrac\pi4\right)\\&-(x-1)\left(y-\tfrac\pi4\right)+\tfrac12(x-1)^2\\&-\tfrac12\left(y-\tfrac\pi4\right)^2+\cdots\Big]\end{aligned}`),
+! \begin{aligned}e^x\cos y=\frac{e}{\sqrt2}\Big[&1+(x-1)-\left(y-\tfrac\pi4\right)\\&-(x-1)\left(y-\tfrac\pi4\right)+\tfrac12(x-1)^2\\&-\tfrac12\left(y-\tfrac\pi4\right)^2+\cdots\Big]\end{aligned}
+? All six numbers have $\frac{e}{\sqrt2}$, so it comes out in front.`),
 r`<div class="warn"><b>Slide mistake.</b> Lecture 5 writes $f_{xx}=-e^x\cos y$. It has no minus: differentiating $e^x\cos y$ by $x$ changes nothing. The section and the final answer are right.</div>`,
 ex('t2', 'Polynomial, third order', 'Lecture 5 Problem 2, Section 5', r`Expand $x^2y+3y-2$ in powers of $(x-1)$ and $(y+2)$`, r`
 a=1,\qquad b=-2
+? $(y+2)=(y-(-2))$, so $b=-2$.
 f=x^2y+3y-2\qquad\to\quad f(1,-2)=-2-6-2=-10
 f_x=2xy\qquad\to\quad f_x(1,-2)=-4
 f_y=x^2+3\qquad\to\quad f_y(1,-2)=4
@@ -198,7 +221,9 @@ f_{xy}=2x\qquad\to\quad f_{xy}(1,-2)=2
 f_{yy}=0
 f_{xxy}=2
 f_{xxx}=f_{xyy}=f_{yyy}=0
+? $f$ is a polynomial, so its derivatives end. That is why this answer has no dots at the end.
 \begin{aligned}f={}&-10-4(x-1)+4(y+2)+\tfrac12(-4)(x-1)^2\\&+2(x-1)(y+2)+\tfrac16\left[3(2)(x-1)^2(y+2)\right]\end{aligned}
+? $\frac16=\frac{1}{3!}$, and the $3$ is in front of $f_{xxy}$ in the third order formula.
 ! \begin{aligned}x^2y+3y-2={}&-10-4(x-1)+4(y+2)\\&-2(x-1)^2+2(x-1)(y+2)\\&+(x-1)^2(y+2)\end{aligned}`),
 r`<div class="warn"><b>Slide mistakes.</b> In this problem Lecture 5 writes $f_x(1,-2)=-10$, $f_{xy}(1,-2)=4$ and starts the answer with $+10$. The correct values are $-4$, $2$ and $-10$. Check with $x=1,y=-2$: the left side is $-10$, so the answer must start with $-10$.</div>`,
 { gen: 'taylor', t: 'The six numbers' },
@@ -210,12 +235,14 @@ f_y=xe^y\qquad\to\quad f_y(1,0)=1
 f_{xy}=e^y\qquad\to\quad f_{xy}(1,0)=1
 f_{xx}=0
 f_{yy}=xe^y\qquad\to\quad f_{yy}(1,0)=1
-! xe^y=1+(x-1)+y+(x-1)y+\tfrac12y^2+\cdots`),
+! xe^y=1+(x-1)+y+(x-1)y+\tfrac12y^2+\cdots
+? $b=0$, so $(y-b)$ is just $y$. $f_{xx}=0$, so its term disappears.`),
 pr('t4', r`$f(x,y)=e^{xy}$ near $(1,1)$`, 'Section 5 Q3', 'Expand.', r`
 f=e^{xy}\qquad\to\quad f(1,1)=e
 f_x=ye^{xy}\qquad\to\quad f_x(1,1)=e
 f_y=xe^{xy}\qquad\to\quad f_y(1,1)=e
 f_{xy}=(1+xy)e^{xy}\qquad\to\quad f_{xy}(1,1)=2e
+? $f_x=y\,e^{xy}$ has $y$ in both parts, so use the product rule.
 f_{xx}=y^2e^{xy}\qquad\to\quad f_{xx}(1,1)=e
 f_{yy}=x^2e^{xy}\qquad\to\quad f_{yy}(1,1)=e
 ! \begin{aligned}e^{xy}=e\Big[&1+(x-1)+(y-1)+2(x-1)(y-1)\\&+\tfrac12(x-1)^2+\tfrac12(y-1)^2+\cdots\Big]\end{aligned}`),
@@ -230,35 +257,43 @@ $$\int_a^b\int_c^d f(x,y)\,dy\,dx$$$$=\int_a^b\left[\int_c^d f(x,y)\,dy\right]dx
 <div class="how"><h3>How to solve</h3><ol><li>Integrate the inside. Put its limits: top minus bottom.</li><li>Simplify until only one letter is left.</li><li>Integrate the outside and put its limits.</li><li>If the inside cannot be integrated, like $\int e^{x^2}dx$, <b>draw the region and reverse the order</b>.</li></ol></div>`,
 ex('i50', 'Limits with a letter', 'Lecture 6 Example 50, Section 6 Ex 2', r`Evaluate $\int_0^1\!\int_x^1(x^2+y^2)\,dy\,dx$`, r`
 =\int_0^1\left[x^2y+\frac{y^3}{3}\right]_x^1dx
+? The inside is $dy$, so $x^2$ is a number here.
 =\int_0^1\left[\left(x^2+\frac13\right)-\left(x^3+\frac{x^3}{3}\right)\right]dx
+? Put $y=1$, then subtract what you get with $y=x$.
 =\int_0^1\left(x^2+\frac13-\frac{4x^3}{3}\right)dx
 =\left[\frac{x^3}{3}+\frac x3-\frac{x^4}{3}\right]_0^1
 =\frac13+\frac13-\frac13
 ! =\frac13`),
 ex('i52', 'Reverse the order', 'Lecture 6 Example 52, Section 6 Ex 4', r`Evaluate $\iint_R e^{x^2}\,dx\,dy$ where $R:\;2y\le x\le2$ and $0\le y\le1$`, r`
 # This cannot be integrated by x, so integrate by y first.
+? $\int e^{x^2}\,dx$ needs an $x$ beside it, and there is none. After changing the order, the $x$ appears.
 # From the drawing: y goes from 0 up to the line, x goes from 0 to 2.
 x=2y\;\Rightarrow\;y=\frac x2
 I=\int_0^2\int_0^{\frac x2}e^{x^2}\,dy\,dx
+? It is the same region, only read the other way.
 =\int_0^2\left[y\,e^{x^2}\right]_0^{\frac x2}dx
 =\frac12\int_0^2x\,e^{x^2}\,dx
 # Let:
 u=x^2,\qquad du=2x\,dx,\qquad x\,dx=\frac12du
 =\frac12\cdot\frac12\int_0^4e^u\,du
+? The limits change with the letter: $x=0$ gives $u=0$ and $x=2$ gives $u=4$.
 =\frac14\left[e^u\right]_0^4
 ! =\frac14\left(e^4-1\right)`, { reg: 'r52' }),
 ex('i53', 'Reverse the order, with a root', 'Lecture 6 Example 53, Section 6 Ex 5', r`Evaluate $\int_0^2\!\int_0^{\frac{y^2}{2}}\frac{y}{\sqrt{x^2+y^2+1}}\,dx\,dy$`, r`
 # From the drawing: y goes from the curve up to 2, x goes from 0 to 2.
 x=\frac{y^2}{2}\;\Rightarrow\;y=\sqrt{2x}
 I=\int_0^2\int_{\sqrt{2x}}^2\frac{y}{\sqrt{x^2+y^2+1}}\,dy\,dx
+? By $x$ it is hard. By $y$ it is easy, because the $y$ on top is half the derivative of $x^2+y^2+1$.
 =\int_0^2\left[\sqrt{x^2+y^2+1}\right]_{\sqrt{2x}}^2dx
 =\int_0^2\left[\sqrt{x^2+5}-\sqrt{x^2+2x+1}\right]dx
+? At the lower limit $y^2=2x$. And $x^2+2x+1=(x+1)^2$, so that root disappears.
 =\int_0^2\sqrt{x^2+5}\,dx-\int_0^2(x+1)\,dx
 # Use this rule:
 \int\sqrt{x^2+a^2}\,dx=\frac x2\sqrt{x^2+a^2}+\frac{a^2}{2}\ln\left(x+\sqrt{x^2+a^2}\right)
 \int_0^2\sqrt{x^2+5}\,dx=\left[\frac x2\sqrt{x^2+5}+\frac52\ln\left(x+\sqrt{x^2+5}\right)\right]_0^2
 =3+\frac52\ln5-\frac52\ln\sqrt5
 =3+\frac54\ln5
+? $\ln\sqrt5=\frac12\ln5$, so $\frac52-\frac54=\frac54$.
 \int_0^2(x+1)\,dx=\left[\frac{x^2}{2}+x\right]_0^2=4
 I=3+\frac54\ln5-4
 ! I=\frac54\ln5-1`, { reg: 'r53' }),
@@ -274,16 +309,19 @@ pr('i49', r`$\int_0^1\!\int_0^2(x+2)\,dy\,dx$`, 'Lecture 6 Example 49, Section 6
 pr('i51', r`$\int_2^3\!\int_1^2\frac{dx\,dy}{xy}$`, 'Lecture 6 Example 51, Section 6 Ex 3', 'Evaluate.', r`
 =\int_2^3\frac{1}{y}\left[\ln x\right]_1^2dy
 =(\ln2-\ln1)\int_2^3\frac{dy}{y}
+? The $x$ part has no $y$ in it, so it comes out as a number. $\ln1=0$.
 =\ln2\left[\ln y\right]_2^3
 =\ln2\,(\ln3-\ln2)
 ! =\ln2\,\ln\frac32`),
 pr('i54', 'Volume in the first octant', 'Lecture 6 Example 54', r`The cylinder $x^2+z^2=1$ is cut by the planes $y=0,\;z=0$ and $x=y$. Find the volume of the region in the first octant.`, r`
 z=\sqrt{1-x^2}
+? $z$ is the height of the solid. In the first octant $z$ is positive, so take the positive root.
 # In the xy plane the region is bounded by x = 0, x = 1, y = 0 and y = x:
 V=\iint z\,dy\,dx=\int_0^1\int_0^x\sqrt{1-x^2}\,dy\,dx
 =\int_0^1\sqrt{1-x^2}\left[y\right]_0^xdx
 =\int_0^1x\sqrt{1-x^2}\,dx
 =-\frac13\left[(1-x^2)^{\frac32}\right]_0^1
+? The derivative of $1-x^2$ is $-2x$, so you get $-\frac12\cdot\frac23=-\frac13$.
 ! V=\frac13\text{ cubic units}`),
 ]});
 
@@ -293,8 +331,10 @@ r`<p class="lead">Same idea, three times: $z$ first, then $y$, then $x$.</p>
 <div class="how"><h3>How to solve</h3><ol><li>Integrate by $z$, with $x$ and $y$ as numbers. Put the limits. Now there is no $z$.</li><li>Integrate by $y$, with $x$ as a number. Put the limits.</li><li>Integrate by $x$.</li></ol></div>`,
 ex('i63', 'Number limits', 'Lecture 6 Example 63, Section 6 Ex 6', r`Evaluate $\int_0^2\!\int_1^3\!\int_1^2xy^2z\,dz\,dy\,dx$`, r`
 =\int_0^2\int_1^3\left[\frac{xy^2z^2}{2}\right]_1^2dy\,dx
+? $x$ and $y$ are numbers while you integrate by $z$.
 =\int_0^2\int_1^3\left(2xy^2-\frac{xy^2}{2}\right)dy\,dx
 =\frac32\int_0^2\int_1^3xy^2\,dy\,dx
+? $2-\frac12=\frac32$, and a number can come out in front.
 =\frac32\int_0^2\left[\frac{xy^3}{3}\right]_1^3dx
 =\frac12\int_0^2(27x-x)\,dx
 =13\int_0^2x\,dx
@@ -303,8 +343,10 @@ ex('i63', 'Number limits', 'Lecture 6 Example 63, Section 6 Ex 6', r`Evaluate $\
 ex('i64', 'Letter limits', 'Lecture 6 Example 64', r`Evaluate $\int_0^a\!\int_0^x\!\int_0^yxyz\,dz\,dy\,dx$`, r`
 =\int_0^a\int_0^x\left[\frac{xyz^2}{2}\right]_0^ydy\,dx
 =\frac12\int_0^a\int_0^xxy^3\,dy\,dx
+? The limit $z=y$ gives $y^2$, and $y\cdot y^2=y^3$.
 =\frac12\int_0^a\left[\frac{xy^4}{4}\right]_0^xdx
 =\frac18\int_0^ax^5\,dx
+? The limit $y=x$ gives $x^4$, and $x\cdot x^4=x^5$.
 =\frac18\left[\frac{x^6}{6}\right]_0^a
 ! =\frac{a^6}{48}`),
 { gen: 'triple', t: 'Evaluate the triple integral' },
@@ -314,6 +356,7 @@ pr('i65', r`$\int_0^\pi\!\int_0^{\frac\pi2}\!\int_0^1r^2\sin\theta\,dr\,d\theta\
 =\frac13\int_0^\pi\int_0^{\frac\pi2}\sin\theta\,d\theta\,d\phi
 =\frac13\int_0^\pi\left[-\cos\theta\right]_0^{\frac\pi2}d\phi
 =\frac13\int_0^\pi(0+1)\,d\phi
+? $-\cos\frac\pi2=0$, and minus $(-\cos0)$ is $+1$.
 =\frac13\left[\phi\right]_0^\pi
 ! =\frac\pi3`),
 ]});
@@ -333,15 +376,18 @@ ex('o2', 'General solution', 'Lecture 7 Problem 2, Section 7', r`Determine the g
 \dd{y}{x}=\frac2x-\frac{4x^3}{x}
 dy=\left(\frac2x-4x^2\right)dx
 \int dy=\int\left(\frac2x-4x^2\right)dx
-! y=2\ln x-\frac43x^3+c`),
+! y=2\ln x-\frac43x^3+c
+? $\int\frac1x\,dx=\ln x$. One $c$ is enough for both sides.`),
 ex('o4', 'Particular solution', 'Lecture 7 Problem 4, Section 7', r`Solve $2t\left(t-\dd{\theta}{t}\right)=5$, given $\theta=2$ when $t=1$`, r`
 t-\dd{\theta}{t}=\frac{5}{2t}
+? Divide both sides by $2t$ to free the bracket.
 \dd{\theta}{t}=t-\frac{5}{2t}
 \int d\theta=\int\left(t-\frac{5}{2t}\right)dt
 \theta=\frac{t^2}{2}-\frac52\ln t+c\qquad\text{general solution}
 # Since θ = 2 when t = 1:
 2=\frac12-\frac52\ln1+c
 c=\frac32
+? $\ln1=0$, so $c=2-\frac12$.
 ! \theta=\frac{t^2}{2}-\frac52\ln t+\frac32\qquad\text{particular solution}`),
 { gen: 'separable', t: 'Find the particular solution' },
 r`<h2>Solve these on paper</h2>`,
@@ -351,6 +397,7 @@ y=\int\left(\frac35-\frac{2x}{5}\right)dx
 y=\frac{3x}{5}-\frac{x^2}{5}+c
 # Since y = 1⅖ when x = 2:
 \frac75=\frac65-\frac45+c
+? $1\frac25=\frac75$.
 c=1
 ! y=\frac{3x}{5}-\frac{x^2}{5}+1`),
 pr('o5', r`Bending moment: $\dd{M}{x}=-w(l-x)$`, 'Lecture 7 Problem 5, Section 7', r`$w$ and $l$ are constants. Find $M$ in terms of $x$ given $M=\frac12wl^2$ when $x=0$.`, r`
@@ -359,13 +406,16 @@ dM=(-wl+wx)\,dx
 M=-wlx+\frac12wx^2+c\qquad\text{general solution}
 # Since M = ½wl² when x = 0:
 c=\frac12wl^2
+? With $x=0$ the other two terms are $0$.
 M=\frac12wl^2-wlx+\frac12wx^2
 M=\frac12w(l^2-2lx+x^2)
-! M=\frac12w(l-x)^2\qquad\text{particular solution}`),
+! M=\frac12w(l-x)^2\qquad\text{particular solution}
+? $l^2-2lx+x^2$ is the perfect square $(l-x)^2$.`),
 pr('o178-1', r`$\dd{y}{x}=\cos4x-2x$`, 'Section 7, Lecture 7 Exercise 178, 1', 'Solve.', r`
 dy=(\cos4x-2x)\,dx
 \int dy=\int(\cos4x-2x)\,dx
-! y=\frac14\sin4x-x^2+c`),
+! y=\frac14\sin4x-x^2+c
+? The inside is $4x$, so divide by $4$.`),
 pr('o178-2', r`$2x\dd{y}{x}=3-x^3$`, 'Section 7, Lecture 7 Exercise 178, 2', 'Solve.', r`
 \dd{y}{x}=\frac{3}{2x}-\frac{x^3}{2x}
 dy=\left(\frac{3}{2x}-\frac12x^2\right)dx
@@ -383,6 +433,7 @@ pr('o178-4', r`$3\dd{y}{\theta}+\sin\theta=0$`, 'Section 7 Assignment, Exercise 
 \dd{y}{\theta}=-\frac13\sin\theta
 \int dy=-\frac13\int\sin\theta\,d\theta
 y=\frac13\cos\theta+c
+? $\int\sin\theta\,d\theta=-\cos\theta$, and minus times minus is plus.
 # Since y = ⅔ when θ = π/3:
 \frac23=\frac13\left(\frac12\right)+c
 c=\frac12
@@ -391,10 +442,12 @@ pr('o178-5', r`$\frac{1}{e^x}+2=x-3\dd{y}{x}$`, 'Section 7 Assignment, Exercise 
 3\dd{y}{x}=x-2-e^{-x}
 \dd{y}{x}=\frac13\left(x-2-e^{-x}\right)
 y=\frac13\left(\frac{x^2}{2}-2x+e^{-x}\right)+c
+? The integral of $-e^{-x}$ is $+e^{-x}$.
 # Since y = 1 when x = 0:
 1=\frac13(1)+c
 c=\frac23
-! y=\frac16\left(x^2-4x+\frac{2}{e^x}+4\right)`),
+! y=\frac16\left(x^2-4x+\frac{2}{e^x}+4\right)
+? $\frac23=\frac46$, so everything fits in one bracket with $\frac16$.`),
 pr('o178-6', r`$\dd{y}{x}+\frac{x^2}{2}=3x$`, 'Section 7 Assignment, Exercise 178, 6', r`The gradient of a curve is given by this equation. Find the equation of the curve.`, r`
 \dd{y}{x}=3x-\frac{x^2}{2}
 \int dy=\int\left(3x-\frac{x^2}{2}\right)dx
@@ -409,24 +462,29 @@ r`<p class="lead">Write the equation as $M\,dx+N\,dy=0$, test it, then use one f
 <div class="how"><h3>How to solve</h3><ol><li>Arrange as $M\,dx+N\,dy=0$. $M$ is everything with $dx$, $N$ everything with $dy$, signs included.</li><li>Find $\pd{M}{y}$ and $\pd{N}{x}$. If equal, write “the equation is exact”.</li><li>Integrate all of $M$ by $x$, with $y$ constant.</li><li>From $N$, take <b>only the terms that have no $x$</b> and integrate them by $y$. If there are none, use $0$.</li><li>Add them and write $=c$.</li></ol></div>`,
 ex('q1', r`Starting from $\dd{y}{x}$`, 'Lecture 9 Problem 1', r`Solve $\dd{y}{x}+\frac{y\cos x+\sin y+y}{\sin x+x\cos y+x}=0$`, r`
 (y\cos x+\sin y+y)\,dx+(\sin x+x\cos y+x)\,dy=0
+? Multiply by the denominator and by $dx$ to get the form $M\,dx+N\,dy=0$.
 M=y\cos x+\sin y+y
 N=\sin x+x\cos y+x
 \pd{M}{y}=\cos x+\cos y+1
 \pd{N}{x}=\cos x+\cos y+1
 \pd{M}{y}=\pd{N}{x}\qquad\text{The equation is exact.}
+? They are equal, so $M$ and $N$ come from one function. Then the formula works.
 \int M\,dx+\int N\,dy=c
 # Every term of N has x, so the second integral is 0:
+? $\int M\,dx$ already covers the terms that have $x$. Adding them again would count them twice.
 \int(y\cos x+\sin y+y)\,dx+\int0\,dy=c
 ! y\sin x+(\sin y+y)\,x=c`),
 ex('q3', 'Watch the signs', 'Lecture 9 Problem 3', r`Solve $(x+y-1)\,dy-(x-y+2)\,dx=0$`, r`
 M=-(x-y+2)
+? The minus is in front of the $dx$ part, so it belongs to $M$.
 N=x+y-1
 \pd{M}{y}=1,\qquad\pd{N}{x}=1
 \pd{M}{y}=\pd{N}{x}\qquad\text{The equation is exact.}
 # Terms of N free from x: y − 1
 \int-(x-y+2)\,dx+\int(y-1)\,dy=c
 -\frac{x^2}{2}+xy-2x+\frac{y^2}{2}-y=c
-! x^2-y^2-2xy+4x+2y=c_1`),
+! x^2-y^2-2xy+4x+2y=c_1
+? Multiply by $-2$ to remove the fractions. $-2c$ is still a constant, so call it $c_1$.`),
 { gen: 'exact', t: 'Solve the exact equation' },
 r`<h2>Solve these on paper</h2>`,
 pr('q2', r`$\left(1+e^{\frac xy}\right)dx+e^{\frac xy}\left(1-\frac xy\right)dy=0$`, 'Lecture 9 Problem 2', 'Solve.', r`
@@ -435,9 +493,12 @@ N=e^{\frac xy}\left(1-\frac xy\right)
 \pd{M}{y}=e^{\frac xy}\left(\frac{-x}{y^2}\right)
 \pd{N}{x}=e^{\frac xy}\left(\frac{-1}{y}\right)+\left(1-\frac xy\right)e^{\frac xy}\left(\frac1y\right)
 \pd{N}{x}=e^{\frac xy}\left(\frac{-x}{y^2}\right)
+? $\frac{-1}{y}$ and $\frac1y$ cancel.
 \pd{M}{y}=\pd{N}{x}\qquad\text{The equation is exact.}
 \int\left(1+e^{\frac xy}\right)dx+\int0\,dy=c
+? Both terms of $N$ have $x$, so the second integral is $0$.
 x+\frac{e^{\frac xy}}{\frac1y}=c
+? $y$ is a number here, so divide by $\frac1y$, the derivative of the power.
 ! x+y\,e^{\frac xy}=c`),
 pr('q4', r`$(e^y+1)\cos x\,dx+e^y\sin x\,dy=0$`, 'Lecture 9 Problem 4', 'Solve.', r`
 M=(e^y+1)\cos x
@@ -446,6 +507,7 @@ N=e^y\sin x
 \pd{N}{x}=e^y\cos x
 \pd{M}{y}=\pd{N}{x}\qquad\text{The equation is exact.}
 \int(e^y+1)\cos x\,dx+\int0\,dy=c
+? $N$ has $\sin x$, so nothing in it is free from $x$.
 ! (e^y+1)\sin x=c`),
 r`<div class="warn"><b>Slide mistake.</b> The lecture ends problem 4 with $e^y\sin x=c$ and loses the $+1$. $(e^y+1)$ is constant when you integrate by $x$, so it stays: $(e^y+1)\sin x=c$.</div>`,
 ]});
@@ -463,11 +525,13 @@ r`<p class="lead">Change the equation into an ordinary equation in $m$. Its root
 ex('n1', 'Third order, two equal roots', 'Lecture 9 Solved problem 1', r`Solve $\frac{d^3y}{dx^3}-3\dd{y}{x}+2y=0$`, r`
 (D^3-3D+2)\,y=0
 \text{A.E:}\quad m^3-3m+2=0
+? $y=e^{mx}$ solves this type, and every derivative brings down one $m$. So $D$ becomes $m$.
 # m = 1 works, because 1 − 3 + 2 = 0. Divide by (m − 1):
 (m-1)(m^2+m-2)=0
 (m-1)(m-1)(m+2)=0
 m=1,\;1,\;-2
-! y=(c_1+c_2x)\,e^{x}+c_3\,e^{-2x}`),
+! y=(c_1+c_2x)\,e^{x}+c_3\,e^{-2x}
+? $m=1$ comes twice. $c_1e^x+c_2e^x$ would be only one constant, so the second one gets an $x$.`),
 ex('n2', 'Fourth order, two pairs', 'Lecture 9 Solved problem 2', r`Solve $(D^4-2D^3-3D^2+4D+4)\,y=0$`, r`
 \text{A.E:}\quad m^4-2m^3-3m^2+4m+4=0
 # m = −1 works, because 1 + 2 − 3 − 4 + 4 = 0:
@@ -475,8 +539,10 @@ ex('n2', 'Fourth order, two pairs', 'Lecture 9 Solved problem 2', r`Solve $(D^4-
 # m = −1 works again, because −1 − 3 + 4 = 0:
 (m+1)(m+1)(m^2-4m+4)=0
 (m+1)^2(m-2)^2=0
+? $m^2-4m+4=(m-2)^2$.
 m=-1,\;-1,\;2,\;2
-! y=(c_1+c_2x)\,e^{-x}+(c_3+c_4x)\,e^{2x}`),
+! y=(c_1+c_2x)\,e^{-x}+(c_3+c_4x)\,e^{2x}
+? Both roots come twice, so each one gets its own bracket with $x$.`),
 { gen: 'linear', t: 'Find the roots and the solution' },
 ]});
 

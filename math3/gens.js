@@ -144,7 +144,7 @@ const GENS = {
   domain() {
     const a = ri(2, 7), b = ri(1, 6), k = ri(2, 5), q = 'Find the domain of';
     return pick([
-      () => ({ q: `${q} $f(x,y)=\\sqrt{${a * a}-x^2-y^2}$`, f: [picks('$D$ is all points with', `$x^2+y^2\\le ${a * a}$`, [`$x^2+y^2\\ge ${a * a}$`, `$x^2+y^2<${a * a}$`, `$x^2+y^2\\le ${a}$`])], s: [`${a * a}-x^2-y^2\\ge0`, `-x^2-y^2\\ge-${a * a}`, `! x^2+y^2\\le ${a * a}`] }),
+      () => ({ q: `${q} $f(x,y)=\\sqrt{${a * a}-x^2-y^2}$`, f: [picks('$D$ is all points with', `$x^2+y^2\\le ${a * a}$`, [`$x^2+y^2\\ge ${a * a}$`, `$x^2+y^2<${a * a}$`, `$x^2+y^2\\le ${a}$`])], s: [`${a * a}-x^2-y^2\\ge0`, `-x^2-y^2\\ge-${a * a}`, `! x^2+y^2\\le ${a * a}`, '? Both sides were multiplied by $-1$, and that flips $\\ge$ to $\\le$.'] }),
       () => ({ q: `${q} $f(x,y)=\\ln(x^2+y^2-${a * a})$`, f: [picks('$D$ is all points with', `$x^2+y^2>${a * a}$`, [`$x^2+y^2\\ge ${a * a}$`, `$x^2+y^2<${a * a}$`, `$x^2+y^2\\ne ${a * a}$`])], s: [`x^2+y^2-${a * a}>0`, `! x^2+y^2>${a * a}`] }),
       () => ({ q: `${q} $f(x,y)=\\sqrt{y-${k}x-${b}}$`, f: [picks('$D$ is all points with', `$y-${k}x\\ge ${b}$`, [`$y-${k}x>${b}$`, `$y-${k}x\\le ${b}$`, `$y-${k}x\\ge -${b}$`])], s: [`y-${k}x-${b}\\ge0`, `! y-${k}x\\ge ${b}`] }),
       () => ({ q: `${q} $f(x,y)=\\ln(${b}-x-y)$`, f: [picks('$D$ is all points with', `$x+y<${b}$`, [`$x+y>${b}$`, `$x+y\\le ${b}$`, `$x+y<-${b}$`])], s: [`${b}-x-y>0`, `${b}>x+y`, `! x+y<${b}`] }),
@@ -156,11 +156,11 @@ const GENS = {
   limit() {
     const a = ri(2, 6), b = ri(1, 7), k = ri(2, 6), c = ri(2, 5), L = (x, y) => `\\lim_{(x,y)\\to(${x},${y})}`;
     return pick([
-      () => ({ q: `Find $${L(a, a)}\\frac{x^2-y^2}{x-y}$`, f: [{ l: 'Limit', t: 'num', a: 2 * a }], s: [`=${L(a, a)}\\frac{(x-y)(x+y)}{x-y}`, `=${L(a, a)}(x+y)`, `=${a}+${a}`, `! =${2 * a}`] }),
-      () => { let d = b === k ? b + 1 : b; return { q: `Find $${L(c, d)}\\frac{xy-${c}y-${k}x+${c * k}}{x-${c}}$`, f: [{ l: 'Limit', t: 'num', a: d - k }], s: [`=${L(c, d)}\\frac{y(x-${c})-${k}(x-${c})}{x-${c}}`, `=${L(c, d)}(y-${k})`, `=${d}-${k}`, `! =${d - k}`] }; },
+      () => ({ q: `Find $${L(a, a)}\\frac{x^2-y^2}{x-y}$`, f: [{ l: 'Limit', t: 'num', a: 2 * a }], s: [`=${L(a, a)}\\frac{(x-y)(x+y)}{x-y}`, '? Putting the point in gives $\\frac00$, so factor to cancel the part that makes it $0$.', `=${L(a, a)}(x+y)`, `=${a}+${a}`, `! =${2 * a}`] }),
+      () => { let d = b === k ? b + 1 : b; return { q: `Find $${L(c, d)}\\frac{xy-${c}y-${k}x+${c * k}}{x-${c}}$`, f: [{ l: 'Limit', t: 'num', a: d - k }], s: [`=${L(c, d)}\\frac{y(x-${c})-${k}(x-${c})}{x-${c}}`, '? Putting the point in gives $\\frac00$, so factor to cancel the part that makes it $0$.', `=${L(c, d)}(y-${k})`, `=${d}-${k}`, `! =${d - k}`] }; },
       () => { const x = ri(Math.ceil(c * c / 2), Math.ceil(c * c / 2) + 3), y = 2 * x - c * c; return { q: `Find $${L(x, y)}\\frac{\\sqrt{2x-y}-${c}}{2x-y-${c * c}}$`, f: [{ l: 'Limit', t: 'num', a: 1 / (2 * c) }], s: [`=${L(x, y)}\\frac{\\sqrt{2x-y}-${c}}{(\\sqrt{2x-y}-${c})(\\sqrt{2x-y}+${c})}`, `=${L(x, y)}\\frac{1}{\\sqrt{2x-y}+${c}}`, `=\\frac{1}{${c}+${c}}`, `! =\\frac{1}{${2 * c}}`] }; },
       () => { const x = ri(1, c * c - 1), y = c * c - x; return { q: `Find $${L(x, y)}\\frac{x+y-${c * c}}{\\sqrt{x+y}-${c}}$`, f: [{ l: 'Limit', t: 'num', a: 2 * c }], s: [`=${L(x, y)}\\frac{(\\sqrt{x+y}-${c})(\\sqrt{x+y}+${c})}{\\sqrt{x+y}-${c}}`, `=${L(x, y)}(\\sqrt{x+y}+${c})`, `=${c}+${c}`, `! =${2 * c}`] }; },
-      () => ({ q: `Find $${L(0, 0)}\\frac{${k}xy}{x^2+${c}y^2}$`, f: [picks('The limit is', 'does not exist', ['$0$', `$${k}$`, `$${fr(k, 1 + c)}$`])], s: ['# Let y = mx:', `\\frac{${k}x(mx)}{x^2+${c}(mx)^2}=\\frac{${k}m\\,x^2}{x^2(1+${c}m^2)}`, `=\\frac{${k}m}{1+${c}m^2}`, '# The value changes with m.', '! \\text{The limit does not exist}'] }),
+      () => ({ q: `Find $${L(0, 0)}\\frac{${k}xy}{x^2+${c}y^2}$`, f: [picks('The limit is', 'does not exist', ['$0$', `$${k}$`, `$${fr(k, 1 + c)}$`])], s: ['# Let y = mx:', '? You can reach $(0,0)$ from many directions. $y=mx$ is a straight line through it, a different line for each $m$.', `\\frac{${k}x(mx)}{x^2+${c}(mx)^2}=\\frac{${k}m\\,x^2}{x^2(1+${c}m^2)}`, `=\\frac{${k}m}{1+${c}m^2}`, '# The value changes with m.', '? A limit must be the same number from every direction.', '! \\text{The limit does not exist}'] }),
     ])();
   },
   partial() {
@@ -210,7 +210,7 @@ const GENS = {
       () => { const J = a * d - b * c; return { q: `$u=${add([mono(a, 'x'), mono(b, 'y')])},\\quad v=${add([mono(c, 'x'), mono(d, 'y')])}$. Find $\\frac{\\partial(u,v)}{\\partial(x,y)}$`, f: [{ l: '$J=$', t: 'num', a: J }], s: [`J=\\begin{vmatrix}${a}&${b}\\\\${c}&${d}\\end{vmatrix}`, `=${par(a)}${par(d).replace(/^(\d+)$/, '($1)')}-${par(b)}${par(c).replace(/^(\d+)$/, '($1)')}`, `! J=${J}`] }; },
       () => { const J = add([String(a * d), mono(-4 * b * c, 'xy')]); return { q: `$u=${add([mono(a, 'x'), mono(b, 'y^2')])},\\quad v=${add([mono(c, 'x^2'), mono(d, 'y')])}$. Find $\\frac{\\partial(u,v)}{\\partial(x,y)}$`, f: [{ l: '$J=$', t: 'expr', a: J, v: ['x', 'y'] }], s: [`J=\\begin{vmatrix}${a}&${mono(2 * b, 'y')}\\\\${mono(2 * c, 'x')}&${d}\\end{vmatrix}`, `=(${a})(${d})-(${mono(2 * b, 'y')})(${mono(2 * c, 'x')})`, `! J=${J}`] }; },
       () => { const k = ri(2, 5), h = ri(2, 5); return { q: `$u=x^2+${k}y^2,\\quad v=${h}xy$. Find $\\frac{\\partial(u,v)}{\\partial(x,y)}$`, f: [{ l: '$J=$', t: 'expr', a: add([mono(2 * h, 'x^2'), mono(-2 * k * h, 'y^2')]), v: ['x', 'y'] }], s: [`J=\\begin{vmatrix}2x&${2 * k}y\\\\${h}y&${h}x\\end{vmatrix}`, `=(2x)(${h}x)-(${2 * k}y)(${h}y)`, `! J=${add([mono(2 * h, 'x^2'), mono(-2 * k * h, 'y^2')])}`] }; },
-      () => { const k = ri(2, 6); return { q: `$x+${k}y^2=u,\\quad y+z^2=v,\\quad z+x^2=w$. Find $\\frac{\\partial(x,y,z)}{\\partial(u,v,w)}$`, f: [{ l: 'Answer', t: 'expr', a: `1/(1+${8 * k}xyz)`, v: ['x', 'y', 'z'] }], s: [`\\J{u,v,w}{x,y,z}=\\begin{vmatrix}1&${2 * k}y&0\\\\0&1&2z\\\\2x&0&1\\end{vmatrix}`, `=1(1-0)-${2 * k}y(0-4xz)+0`, `=1+${8 * k}xyz`, `! \\frac{\\partial(x,y,z)}{\\partial(u,v,w)}=\\frac{1}{1+${8 * k}xyz}`] }; },
+      () => { const k = ri(2, 6); return { q: `$x+${k}y^2=u,\\quad y+z^2=v,\\quad z+x^2=w$. Find $\\frac{\\partial(x,y,z)}{\\partial(u,v,w)}$`, f: [{ l: 'Answer', t: 'expr', a: `1/(1+${8 * k}xyz)`, v: ['x', 'y', 'z'] }], s: [`\\J{u,v,w}{x,y,z}=\\begin{vmatrix}1&${2 * k}y&0\\\\0&1&2z\\\\2x&0&1\\end{vmatrix}`, `=1(1-0)-${2 * k}y(0-4xz)+0`, `=1+${8 * k}xyz`, `! \\frac{\\partial(x,y,z)}{\\partial(u,v,w)}=\\frac{1}{1+${8 * k}xyz}`, '? The product of the two opposite Jacobians is $1$, so this one is $1$ over the other.'] }; },
     ])();
   },
   depend() {
@@ -274,14 +274,14 @@ const GENS = {
       () => { const n2 = 2 * y0 - a * x0 * x0 - 2 * b * x0, gen = add([Math.abs(a) === 2 ? mono(a / 2, 'x^2') : a % 2 ? `${a < 0 ? '-' : ''}\\frac{${mono(Math.abs(a), 'x^2')}}{2}` : mono(a / 2, 'x^2'), mono(b, 'x')]);
         return F(`Solve $\\dd{y}{x}=${add([mono(a, 'x'), String(b)])}$, given $y=${y0}$ when $x=${x0}$`, `${a}x^2/2+${b}x+(${n2}/2)`, [`dy=(${add([mono(a, 'x'), String(b)])})\\,dx`, `y=${gen}+c`, `# Since y = ${y0} when x = ${x0}:`, `c=${fr(n2, 2)}`, `! y=${add([gen, fr(n2, 2)])}`]); },
       () => { const p = ri(2, 6), q = ri(1, 4), c = y0 + q; return F(`Solve $x\\dd{y}{x}=${p}-${2 * q}x^2$, given $y=${y0}$ when $x=1$`, `${p}ln(x)-${q}x^2+(${c})`, [`\\dd{y}{x}=\\frac{${p}}{x}-${2 * q}x`, `y=${p}\\ln x-${mono(q, 'x^2')}+c`, `# Since y = ${y0} when x = 1, and ln 1 = 0:`, `${y0}=0-${q}+c`, `c=${c}`, `! y=${add([`${p}\\ln x-${mono(q, 'x^2')}`, String(c)])}`]); },
-      () => { const k = ri(1, 4), A = ri(2, 6), K = k === 1 ? '' : k; return F(`Solve $\\dd{y}{x}=${2 * k}xy$, given $y=${A}$ when $x=0$`, `${A}e^(${k}x^2)`, [`\\frac{dy}{y}=${2 * k}x\\,dx`, `\\ln y=${K}x^2+c`, `y=A\\,e^{${K}x^2}`, `# Since y = ${A} when x = 0:`, `A=${A}`, `! y=${A}\\,e^{${K}x^2}`]); },
+      () => { const k = ri(1, 4), A = ri(2, 6), K = k === 1 ? '' : k; return F(`Solve $\\dd{y}{x}=${2 * k}xy$, given $y=${A}$ when $x=0$`, `${A}e^(${k}x^2)`, [`\\frac{dy}{y}=${2 * k}x\\,dx`, `\\ln y=${K}x^2+c`, `y=A\\,e^{${K}x^2}`, '? $e^c$ is only a number, so call it $A$.', `# Since y = ${A} when x = 0:`, `A=${A}`, `! y=${A}\\,e^{${K}x^2}`]); },
       () => { const k = ri(2, 5), p = ri(1, 4); return F(`Solve $\\dd{y}{x}=\\cos ${k}x-${2 * p}x$, given $y=${y0}$ when $x=0$`, `sin(${k}x)/${k}-${p}x^2+(${y0})`, [`dy=(\\cos ${k}x-${2 * p}x)\\,dx`, `y=\\frac{1}{${k}}\\sin ${k}x-${mono(p, 'x^2')}+c`, `# Since y = ${y0} when x = 0:`, `c=${y0}`, `! y=${add([`\\frac{1}{${k}}\\sin ${k}x-${mono(p, 'x^2')}`, String(y0)])}`]); },
     ])();
   },
   exact() {
     const a = ri(1, 4), b = nz(-6, 6), c = nz(-4, 4), k = ri(1, 5);
     const F = (q, ans, s) => ({ q, f: [{ l: 'Solution $=c$', t: 'expr', a: ans, v: ['x', 'y'], upTo: 1, h: 'Type the left side only' }], s });
-    const head = (M, N, d) => [`M=${M}`, `N=${N}`, `\\pd{M}{y}=${d},\\qquad\\pd{N}{x}=${d}`, '\\pd{M}{y}=\\pd{N}{x}\\qquad\\text{The equation is exact.}'];
+    const head = (M, N, d) => [`M=${M}`, `N=${N}`, `\\pd{M}{y}=${d},\\qquad\\pd{N}{x}=${d}`, '\\pd{M}{y}=\\pd{N}{x}\\qquad\\text{The equation is exact.}', '? From $N$ take only the terms with no $x$. $\\int M\\,dx$ already covers the others.'];
     return pick([
       () => { const M = add([mono(2 * a, 'xy'), String(b)]), N = add([mono(a, 'x^2'), mono(2 * c, 'y')]); return F(`Solve $(${M})\\,dx+(${N})\\,dy=0$`, `${a}x^2y+${b}x+${c}y^2`, [...head(M, N, mono(2 * a, 'x')), `\\int(${M})\\,dx+\\int ${mono(2 * c, 'y')}\\,dy=c`, `! ${add([mono(a, 'x^2y'), mono(b, 'x'), mono(c, 'y^2')])}=c`]); },
       () => { const M = `y+${2 * a}x`, N = add(['x', mono(2 * c, 'y')]); return F(`Solve $(${M})\\,dx+(${N})\\,dy=0$`, `xy+${a}x^2+${c}y^2`, [...head(M, N, '1'), `\\int(${M})\\,dx+\\int ${mono(2 * c, 'y')}\\,dy=c`, `! ${add(['xy', mono(a, 'x^2'), mono(c, 'y^2')])}=c`]); },
@@ -304,7 +304,7 @@ const GENS = {
     if (kind === 'three1') { rs = [p, q, r]; right = `c_1${E(p)}+c_2${E(q)}+c_3${E(r)}`; wrong = [`(c_1+c_2x)${E(p)}+c_3${E(r)}`, `(c_1+c_2x+c_3x^2)${E(p)}`, `c_1${E(p)}\\cdot c_2${E(q)}\\cdot c_3${E(r)}`]; }
     const c = mul(rs);
     return { q: `Solve $${y2(c)}=0$`, f: [{ l: 'Roots', t: 'roots', a: rs, h: 'Separate with commas, write a repeated root twice' }, picks('The solution is', S(right), wrong.map(S))],
-      s: [`(${poly(c, 'D')})\\,y=0`, `\\text{A.E:}\\quad ${poly(c, 'm')}=0`, `${rs.map(B).join('')}=0`, `m=${rs.join(',\\;')}`, `! y=${right}`] };
+      s: [`(${poly(c, 'D')})\\,y=0`, `\\text{A.E:}\\quad ${poly(c, 'm')}=0`, `${rs.map(B).join('')}=0`, `m=${rs.join(',\\;')}`, `! y=${right}`, ...(kind === 'rep' || kind === 'three' ? ['? The root comes twice. Without the $x$, the two constants would join into one.'] : [])] };
   },
 };
 if (typeof module !== 'undefined') module.exports = { parseMath, evalMath, texMath, checkField, GENS };

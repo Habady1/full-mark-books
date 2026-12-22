@@ -16,7 +16,7 @@ const CHAT = (() => {
   const seen = r => { const L = inRoom(r), n = L.at(-1)?.id; if (n && n > (read[r] || 0)) { read[r] = n; STUDY.set('read', JSON.stringify(read)); } badge(); };
   const badge = () => { if (!me) return; const n = ['all', ...people.map(p => p.id)].reduce((a, r) => a + unread(r), 0); btn.textContent = n ? `Chat ${n > 99 ? '99+' : n}` : 'Chat'; btn.classList.toggle('on', n > 0); };
 
-  const scr = SCREENS({ db: () => db, me: () => me, who, el, but, toast: t => STUDY.toast(t), draw: () => { if (box.hidden) return; if (view === 'room') strip(); else if (view === 'list') draw(); } });
+  const scr = SCREENS({ db: () => db, me: () => me, who, el, but, toast: t => STUDY.toast(t), draw: () => { if (box.hidden) return; if (view === 'room') strip(); else if (view === 'list' || (view === 'owner' && me.owner)) draw(); } });
   const strip = () => { const o = box.querySelector('.strip'); if (o) o.replaceWith(scr.strip(room)); };
 
   /* ---------- coming in ---------- */
@@ -44,7 +44,7 @@ const CHAT = (() => {
   }
   const PEOPLE = 'id,name,device,seen_at';
   async function load() { const [a, b] = await Promise.all([db.from('people').select(PEOPLE).order('seen_at', { ascending: false }).limit(500), db.from('messages').select('*').order('id', { ascending: false }).limit(200)]); people = a.data || people; if (b.data) msgs = new Map(b.data.map(m => [m.id, m])); if (!STUDY.get('read')) { read.all = Math.max(0, ...inRoom('all').map(m => m.id)); STUDY.set('read', JSON.stringify(read)); } draw(); }
-  async function pulse() { try { const r = await call('beat'); if (r) { me = r; if (stop()) return; } else { location.reload(); return; } const { data } = await db.from('people').select(PEOPLE).order('seen_at', { ascending: false }).limit(500); if (data) { people = data; if (view === 'list' && !box.hidden) draw(); else badge(); if (view === 'owner' && !box.hidden && !box.contains(document.activeElement?.closest('input'))) draw(); } } catch { /* offline, try again later */ } }
+  async function pulse() { try { const r = await call('beat'); if (r) { const o = me.owner; me = r; if (stop()) return; if (o !== me.owner && !box.hidden && view !== 'room') draw(); } else { location.reload(); return; } const { data } = await db.from('people').select(PEOPLE).order('seen_at', { ascending: false }).limit(500); if (data) { people = data; if (view === 'list' && !box.hidden) draw(); else badge(); if (view === 'owner' && !box.hidden && !box.contains(document.activeElement?.closest('input'))) draw(); } } catch { /* offline, try again later */ } }
   async function fresh() { const top = Math.max(0, ...msgs.keys()), { data } = await db.from('messages').select('*').gt('id', top).order('id').limit(200); if (data?.length) add(data, true); }
   async function add(L, say) {
     const N = L.filter(m => !msgs.has(m.id)); if (!N.length) return; N.forEach(m => msgs.set(m.id, m)); const m = N.findLast(x => x.sender !== me.id); if (N.some(x => !people.some(p => p.id === x.sender))) await pulse();

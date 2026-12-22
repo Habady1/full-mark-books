@@ -1,4 +1,4 @@
--- Second part: remove people, share screens, hide who the owner is. Paste all of it in a new query and press Run. Change nothing.
+-- Second part: only one owner, remove people, share screens, hide who the owner is. Paste all of it in a new query and press Run. Change nothing.
 -- Safe to run again. The result at the bottom is your NEW secret owner code. Save it, the old one stops working.
 revoke select (owner) on public.people from authenticated;
 
@@ -52,7 +52,22 @@ create trigger slow_signals before insert on public.signals for each row execute
 revoke execute on function public.remove_person(uuid), public.slow_signals() from public, anon, authenticated;
 grant execute on function public.remove_person(uuid) to authenticated;
 do $$ begin alter publication supabase_realtime add table public.signals; exception when duplicate_object then null; end $$;
+-- only one owner. This clears every owner, then the account that enters the new code becomes the owner
+update public.people set owner = false where owner;
+create unique index if not exists one_owner on public.people (owner) where owner;
+create or replace function public.claim_owner(p_code text) returns boolean language plpgsql security definer set search_path = '' as $$
+begin
+  if (select count(*) from public.tries where at > now() - interval '1 hour') >= 15 then return false; end if;
+  if not exists (select 1 from public.site where id = 1 and code = sha256(convert_to(coalesce(p_code, ''), 'utf8'))) then insert into public.tries default values; return false; end if;
+  if not exists (select 1 from public.people where id = auth.uid()) then return false; end if;
+  update public.people set owner = false where owner and id <> auth.uid();       -- entering the code moves the owner here
+  update public.people set owner = true, locked = false, allowed = true where id = auth.uid(); return true;
+end $$;
+
+create or replace function public.new_owner_code() returns text language plpgsql security definer set search_path = '' as $$
+declare c text := left(replace(gen_random_uuid()::text, '-', ''), 12);
+begin update public.site set code = sha256(convert_to(c, 'utf8')) where id = 1; return c; end $$;
+revoke execute on function public.new_owner_code() from public, anon, authenticated;
 notify pgrst, 'reload schema';
 
-with n as (select replace(gen_random_uuid()::text, '-', '') as x), u as (update public.site set code = sha256(convert_to(left(n.x, 12), 'utf8')) from n where id = 1)
-select left(x, 12) as "Your NEW owner code. Save it" from n;
+select public.new_owner_code() as "Everything is installed. Your NEW owner code, save it";

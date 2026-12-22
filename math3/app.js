@@ -12,7 +12,7 @@ const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;',
 const tex = (t, block) => { try { return katex.renderToString((block ? '' : '\\displaystyle ') + t, { displayMode: !!block, macros: { ...MACROS }, throwOnError: false, strict: 'ignore' }); } catch { return `<code>${esc(t)}</code>`; } };
 const M = s => String(s).replace(/\$\$([\s\S]+?)\$\$|\$([^$]+)\$/g, (m, a, b) => a ? `<div class="eq"><div>${tex(a, 1)}</div></div>` : `<span class="im">${tex(b)}</span>`);
 const lines = s => (Array.isArray(s) ? s : s.trim().split('\n')).map(l => l.trim()).filter(Boolean).map(l =>
-  l.startsWith('# ') ? `<li class="say">${esc(l.slice(2))}</li>` : l.startsWith('! ') ? `<li class="fin"><div class="eq"><div>${tex(l.slice(2), 1)}</div></div></li>` : `<li><div class="eq"><div>${tex(l, 1)}</div></div></li>`).join('');
+  l.startsWith('? ') ? `<li class="why"><b>Why</b> ${M(l.slice(2))}</li>` : l.startsWith('# ') ? `<li class="say">${esc(l.slice(2))}</li>` : l.startsWith('! ') ? `<li class="fin"><div class="eq"><div>${tex(l.slice(2), 1)}</div></div></li>` : `<li><div class="eq"><div>${tex(l, 1)}</div></div></li>`).join('');
 
 const LES = Object.fromEntries(LESSONS.map(l => [l.id, l])), ITEMS = {};
 LESSONS.forEach(l => l.body.forEach(b => { if (b.id && b.k !== 'ref') ITEMS[b.id] = { ...b, les: l.id }; }));
@@ -204,8 +204,8 @@ function reveal(card, all) {
   const b = ITEMS[card.dataset.pr], sol = $('.sol', card);
   if (!sol.firstChild) { sol.innerHTML = paper(b.sol, b.fig); $$('li', sol).forEach(l => { l.hidden = true; }); const f = $('figure', sol); if (f && !all) f.hidden = true; }
   let n = 0;
-  for (const l of $$('li[hidden]', sol)) { l.hidden = false; if (!all && !l.classList.contains('say')) break; n++; }
-  const L = $$('li', sol), N = L.filter(l => !l.hidden).length; $('.st span', sol).textContent = N < L.length ? `line ${N} of ${L.length}` : '';
+  for (const l of $$('li[hidden]', sol)) { l.hidden = false; if (!all && !l.matches('.say,.why')) { const w = l.nextElementSibling; if (w?.matches('.why')) w.hidden = false; break; } n++; }
+  const L = $$('li:not(.why)', sol), N = L.filter(l => !l.hidden).length; $('.st span', sol).textContent = N < L.length ? `line ${N} of ${L.length}` : '';
   const f = $('figure[hidden]', sol), end = !$('li[hidden]', sol); if (f && end) f.hidden = false;
   if (end) $('.btns', card).innerHTML = `<button type="button" data-a="got">I got it</button><button type="button" data-a="not" class="alt">Not yet</button><button type="button" data-a="hide" class="alt">Hide</button>`;
   fit(card); paint(card);

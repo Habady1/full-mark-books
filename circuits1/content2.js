@@ -8,9 +8,11 @@ ex('s9-2', 'One voltage and one current source', 'Lecture 9, Sheet 9, 2', r`Use 
 # The 6 V source alone, the 3 A is open:
 @ s9q2 off:I1
 v_1=\frac{4}{4+8}(6)=2\Vo
+? The open source carries no current, so the 8 Ω and the 4 Ω are one path in series.
 # The 3 A source alone, the 6 V is a short:
 @ s9q2 off:V1
 i_3=\frac{8}{4+8}(3)=2\Am
+? The 6 V is now a wire, so the 8 Ω and the 4 Ω are in parallel.
 v_2=4i_3=4(2)=8\Vo
 # Total:
 v=v_1+v_2=2+8
@@ -29,7 +31,9 @@ ex('p-3', 'The dependent source stays', 'Lecture 9', r`Use superposition to find
 # The 10 V source alone, the 2 A is open. KCL at the top node:
 @ l9vx off:I1
 \frac{v_1-10}{20}+\frac{v_1}{4}-0.1v_1=0
+? The dependent source stays on, because $v_1$ still controls it.
 v_1-10+5v_1-2v_1=0
+? Multiply by 20 to remove the fractions.
 4v_1=10
 v_1=2.5\Vo
 # The 2 A source alone, the 10 V is a short:
@@ -59,9 +63,11 @@ pr('s9-1', 'Find a current', 'Sheet 9, 1', r`Use the superposition theorem to fi
 10\pl(5+5)=\frac{10\times 10}{10+10}=5\Om
 V_A=\frac{5}{5+10}(30)=10\Vo
 I_x'=\frac{10}{5+5}=1\Am
+? The path of $I_x$ is 5 Ω + 5 Ω, and $V_A$ is across all of it.
 # The −6 A source alone, the 30 V is a short. −6 A up is the same as 6 A down, so 6 A leaves node B:
 @ s9q1 off:V1
 10\pl 10=5\Om
+? The 30 V is a wire now, so both 10 Ω go from A to the bottom.
 I_x''=\frac{5}{5+(5+5)}(6)=2\Am
 # Total:
 I_x=I_x'+I_x''=1+2
@@ -71,8 +77,10 @@ pr('s9-3', 'With a dependent source', 'Sheet 9, 3', r`Use the superposition theo
 @ s9q3 off:V1
 # KCL at B:
 -i_o-4i_o+\frac{v_B}{20}=0
+? The dependent source stays on, and its $4i_o$ enters B.
 v_B=100i_o
 v_A=v_B+10i_o=110i_o
+? $i_o$ goes from A to B, so A is higher by the voltage of the 10 Ω.
 # KCL at A:
 -6+\frac{110i_o}{40}+i_o=0
 3.75i_o=6
@@ -101,11 +109,13 @@ v_{o1}=\frac{3}{3+3}(20)=10\Vo
 \frac{1}{R}=\frac{1}{3}+\frac{1}{6}+\frac{1}{4+2}=\frac{2}{3}
 R=1.5\Om
 v_{o2}=-2(1.5)=-3\Vo
+? This source pulls current out of B, so its part is negative.
 # The 1 A source alone:
 @ s9q4 off:V1,I1
 6\pl 3=2\Om
 # The path to the right is 2 + 2 = 4 Ω and the path to the left is 4 Ω:
 i=\frac{4}{4+4}(1)=0.5\Am
+? The two paths are equal, so the current splits in half.
 v_{o3}=0.5(2)=1\Vo
 # Total:
 v_o=v_{o1}+v_{o2}+v_{o3}=10-3+1
@@ -121,12 +131,15 @@ r`<p class="lead">Swap a voltage source in series with $R$ for a current source 
 ex('s10-1', 'Down to one pair of nodes', 'Lecture 10, Sheet 10, 1', r`Use source transformation to find $v_o$.`, 's10q1', r`
 # 3 A with 4 Ω becomes a voltage source, and 12 V with 3 Ω becomes a current source:
 V=4\times 3=12\Vo,\qquad I=\frac{12}{3}=4\Am
+? The swap is only $V=IR$ or $I=\frac{V}{R}$. The resistor keeps its value.
 @ s10q1a
 # 4 Ω and 2 Ω in series, then swap back:
 4+2=6\Om,\qquad I=\frac{12}{6}=2\Am
+? After the swap the 4 Ω and the 2 Ω carry the same current, so they are in series.
 @ s10q1b
 # Combine the parallel resistors and the sources:
 6\pl 3=\frac{6\times 3}{6+3}=2\Om,\qquad I=4-2=2\Am
+? The two current sources point opposite ways, so subtract them.
 @ s10q1c
 # Current divider:
 i=\frac{2}{2+8}(2)=0.4\Am
@@ -138,9 +151,11 @@ V=3\times 4=12\Vo,\qquad V=5\times 2=10\Vo
 @ s10q3a
 # In series: the resistors add and the sources add:
 3+2+5=10\Om,\qquad 12+10=22\Vo
+? Both sources push the same way, so they add.
 @ s10q3b
 # Swap 22 V with 10 Ω:
 I=\frac{22}{10}=2.2\Am
+? As a current source, its 10 Ω is in parallel with the other 10 Ω. Now they can join.
 @ s10q3c
 # 10 Ω parallel with 10 Ω, then swap back:
 10\pl 10=5\Om,\qquad V=5\times 2.2=11\Vo
@@ -157,9 +172,11 @@ pr('s10-2', 'Two swaps', 'Sheet 10, 2', r`Find $i_o$ using source transformation
 V=2\times 5=10\Vo
 # In series with the 5 V, and the 1 Ω and 4 Ω are in series:
 10+5=15\Vo,\qquad 1+4=5\Om
+? Both voltages push the same way, so they add.
 @ s10q2a
 # Swap 15 V with 2 Ω and add the 3 A:
 I=\frac{15}{2}+3=10.5\Am
+? Both currents enter the top node, so they add.
 @ s10q2b
 # KCL at the top node:
 \frac{v}{2}+\frac{v}{7}+\frac{v}{5}=10.5
@@ -190,13 +207,16 @@ ex('s11-1', 'Thevenin equivalent and two loads', 'Lecture 11 & 12, Sheet 11 & 12
 # Find $R_{Th}$. 32 V short, 2 A open:
 @ s1112q1 off:V1,I1
 R_{Th}=4\pl 12+1=\frac{4\times 12}{4+12}+1=4\Om
+? Looking in from a, you pass the 1 Ω, then the 4 Ω and the 12 Ω in parallel.
 # Find $V_{Th}$ with mesh analysis:
 @ s1112q1 x:m
 -32+4i_1+12(i_1-i_2)=0
 i_2=-2\Am
+? The 2 A source is on the edge of mesh 2 and points against $i_2$.
 16i_1=32+12(-2)=8
 i_1=0.5\Am
 V_{Th}=12(i_1-i_2)=12(0.5+2)=30\Vo
+? a-b is open, so the 1 Ω has no current and no voltage. $V_{Th}$ is the voltage of the 12 Ω.
 # The equivalent circuit with the load:
 @ the
 I_L=\frac{V_{Th}}{R_{Th}+R_L}=\frac{30}{4+R_L}
@@ -219,10 +239,12 @@ ex('s11-2', 'Norton equivalent', 'Lecture 11 & 12, Sheet 11 & 12, 2', r`Find the
 # Find $R_N$. 2 A open, 12 V short:
 @ s1112q2 off:I1,V1
 R_N=5\pl(8+4+8)=5\pl 20=\frac{20\times 5}{25}=4\Om
+? The 8, 4 and 8 Ω are one path in series, and the 5 Ω is across it.
 # Find $I_N$. Short a-b, the 5 Ω is ignored:
 @ s1112q2 x:sc,m
 i_1=2\Am
 20i_2-4i_1-12=0
+? The wire takes all the current, so the 5 Ω has none.
 20i_2=12+4(2)=20
 i_2=1\Am=I_{SC}=I_N
 # The equivalent circuit:
@@ -243,15 +265,18 @@ pr('s11-3', 'A source across the top', 'Sheet 11 & 12, 3', r`Find the Norton equ
 # Find $R_N$. 60 V short, 4 A open:
 @ s1112q3 off:V1,I1
 R_N=8+10\pl 40=8+\frac{10\times 40}{10+40}=16\Om
+? Looking in from a, you pass the 8 Ω, then the 10 Ω and the 40 Ω in parallel.
 # Find $I_N$. Short a-b and use KCL at the middle node V:
 @ s1112q3 x:sc,v
 \frac{V-60}{10}+\frac{V}{40}+\frac{V}{8}=0
+? The wire makes a the same as b, 0 V, so the 8 Ω has $\frac{V}{8}$.
 4V-240+V+5V=0
 10V=240
 V=24\Vo
 i_{8\Omega}=\frac{24}{8}=3\Am
 # KCL at a:
 I_N=i_{8\Omega}+4=3+4
+? Both currents enter a, and the wire takes them both.
 ! I_N=7\Am,\quad R_N=16\Om`),
 { qz: 'fill', def: 1, id: 'def-norton', t: 'Definitions', src: 'Lecture 11 & 12', list: [["State Norton’s theorem.", "Any linear bilateral two-terminal network can be replaced by an equivalent current source $I_N$ connected in parallel with an equivalent resistance $R_N$."], ["What is the Norton current?", "The current that flows through a short circuit connected across the output terminals of the network."]] },
 ] });
@@ -264,8 +289,10 @@ ex('mp-d', r`Why $R_L=R_{Th}$`, 'Lecture 11 & 12', r`Prove that the power is max
 P_L=I_L^2R_L=\left(\frac{V_{Th}}{R_{Th}+R_L}\right)^2R_L
 # For the maximum:
 \frac{dP_L}{dR_L}=0
+? At the top of a curve the slope is 0.
 V_{Th}^2\left[\frac{(R_{Th}+R_L)^2-2R_L(R_{Th}+R_L)}{(R_{Th}+R_L)^4}\right]=0
 R_{Th}+R_L-2R_L=0
+? A fraction is 0 when its top is 0. Then divide by $R_{Th}+R_L$.
 R_L=R_{Th}
 P_{max}=\left(\frac{V_{Th}}{2R_{Th}}\right)^2R_{Th}
 ! P_{max}=\frac{V_{Th}^2}{4R_{Th}}`),
@@ -277,11 +304,13 @@ R_{Th}=2+3+6\pl 12=5+\frac{6\times 12}{18}=9\Om
 @ s1112q4 x:m
 -12+18i_1-12i_2=0
 i_2=-2\Am
+? The 2 A source is on the edge of mesh 2 and points against $i_2$.
 18i_1=12+12(-2)=-12
 i_1=-\frac{2}{3}\Am
 # KVL around the outer loop to a-b:
 @ s1112q4 e:V1,R1,R3,R4
 -12+6i_1+3i_2+2(0)+V_{Th}=0
+? a-b is open, so the 2 Ω has no current.
 V_{Th}=12+4+6=22\Vo
 # Maximum power:
 R_L=R_{Th}=9\Om
@@ -304,14 +333,17 @@ v_o=-\frac{R_f}{R_{in}}v_i=-\frac{25}{10}(0.5)
 v_o=-1.25\Vo
 # The − input is a virtual ground, 0 V:
 i=\frac{v_i-0}{10\times 10^3}=\frac{0.5}{10\times 10^3}
+? The $+$ input is on the ground and $V_-=V_+$, so all of the 0.5 V is across the 10 kΩ.
 ! v_o=-1.25\Vo,\quad i=50\,\mu\text{A}`),
 ex('o-3', 'Two sources, one at each input', 'Lecture 13 & 14, Example 3', r`Calculate the output voltage $v_o$.`, 'op3', r`
 # Superposition. The 6 V alone, the circuit is inverting:
 @ op3 off:V2
 v_{o1}=-\frac{10}{4}(6)=-15\Vo
+? The 4 V is now a wire, so the $+$ input is on the ground.
 # The 4 V alone, the circuit is non-inverting:
 @ op3 off:V1
 v_{o2}=\left(1+\frac{10}{4}\right)(4)=14\Vo
+? The 6 V is now a wire, so the only signal is at the $+$ input.
 v_o=v_{o1}+v_{o2}=-15+14
 ! v_o=-1\Vo`),
 { gen: 'op', t: 'Recognise and solve' },
@@ -319,6 +351,7 @@ r`<h2>Solve these on paper</h2>`,
 pr('s13-1', 'Inverting', 'Sheet 13 & 14, 1', r`If $v_i=2$ V, calculate: (a) the output voltage $v_o$ and (b) the current in the 10 kΩ resistor.`, 'op1', r`
 v_o=-\frac{R_f}{R_{in}}v_i=-\frac{25}{10}(2)=-5\Vo
 i=\frac{v_i-0}{10\times 10^3}=\frac{2}{10\times 10^3}=0.2\mAm
+? $V_-=V_+=0$, so all of the 2 V is across the 10 kΩ.
 ! v_o=-5\Vo,\quad i=0.2\mAm`),
 pr('s13-2', 'Summing with a load', 'Lecture 13 & 14, Example 2, Sheet 13 & 14, 2', r`Calculate $v_o$ and $i_o$.`, 'op2', r`
 # Summing amplifier with two inputs:
@@ -327,6 +360,7 @@ v_o=-8\Vo
 # $i_o$ goes into the 10 kΩ and the 2 kΩ. Point a is at 0 V:
 @ op2 e:R3,R4
 i_o=\frac{v_o-0}{10}+\frac{v_o-0}{2}\quad\text{(mA)}
+? The op-amp feeds both resistors, so add the two currents.
 i_o=-0.8-4=-4.8\mAm
 ! v_o=-8\Vo,\quad i_o=-4.8\mAm
 # The slide prints −3.8 V and −1.425 mA. Those do not fit the values drawn in the circuit.`),
@@ -348,6 +382,7 @@ pr('s13-4', 'Two non-inverting stages', 'Lecture 13 & 14, Example 5, Sheet 13 & 
 # First stage, non-inverting:
 @ op4 e:V1,O1,R1,R2
 v_a=\left(1+\frac{12}{3}\right)(20)=100\mVo
+? The signal goes to the $+$ input, so use $1+\frac{R_f}{R_1}$ and the sign stays.
 # Second stage, non-inverting:
 @ op4 e:O2,R3,R4
 v_o=\left(1+\frac{10}{4}\right)v_a=(1+2.5)(100)=350\mVo
@@ -358,6 +393,7 @@ pr('s13-5', 'Two inverters and a summer', 'Sheet 13 & 14, 5', r`If $v_1=1$ V and
 # Stage A, inverting:
 @ op5 e:S1,R1,R2,O1
 v_a=-\frac{6}{2}v_1=-3(1)=-3\Vo
+? The signal goes to the $-$ input, so the sign flips.
 # Stage B, inverting:
 @ op5 e:S2,R4,R5,O2
 v_b=-\frac{8}{4}v_2=-2(2)=-4\Vo
@@ -365,6 +401,7 @@ v_b=-\frac{8}{4}v_2=-2(2)=-4\Vo
 @ op5 e:R3,R6,R7,O3
 v_o=-\left[\frac{10}{5}v_a+\frac{10}{15}v_b\right]
 v_o=-\left[2(-3)+\frac{2}{3}(-4)\right]=6+2.667
+? Minus times minus is plus, so the answer is positive.
 ! v_o=8.667\Vo`),
 pr('s13-3', 'Design an amplifier', 'Lecture 13 & 14, Example 4, Sheet 13 & 14, 3', r`Design an op amp circuit with inputs $v_1$ and $v_2$ such that $v_o=-5v_1+3v_2$.`, '', r`
 # Difference amplifier:
@@ -372,10 +409,12 @@ v_o=\left(1+\frac{R_2}{R_1}\right)\left(\frac{R_4}{R_3+R_4}\right)v_2-\frac{R_2}
 # Compare the $v_1$ terms:
 \frac{R_2}{R_1}=5
 R_2=5R_1
+? $v_1$ must be multiplied by $-5$, so this ratio must be 5.
 # Compare the $v_2$ terms:
 (1+5)\left(\frac{R_4}{R_3+R_4}\right)=3
 \frac{R_4}{R_3+R_4}=\frac{1}{2}
 R_3=R_4
+? The fraction is $\frac{1}{2}$ only when the two are equal.
 # Choose $R_1=10$ kΩ and $R_3=20$ kΩ, any values with these ratios are right:
 ! R_1=10\kOm,\quad R_2=50\kOm,\quad R_3=R_4=20\kOm
 @ opd`),

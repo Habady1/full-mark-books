@@ -1,4 +1,4 @@
-/* Lessons 1–8. In a solution every line is one math line; "# " starts a line of words, "@ circuit state" draws the circuit as it is at that step, "! " is the boxed answer. */
+/* Lessons 1–8. In a solution every line is one math line; "# " starts a line of words, "? " says why the line above is true (only the important ones), "@ circuit state" draws the circuit as it is at that step, "! " is the boxed answer. */
 const r = String.raw;
 const ex = (id, t, src, q, c, sol) => ({ k: 'ex', id, t, src, q, c, sol });      // worked example, open
 const pr = (id, t, src, q, c, sol) => ({ k: 'pr', id, t, src, q, c, sol });      // solve on paper, solution hidden
@@ -26,11 +26,13 @@ I=\frac{Q}{t}=\frac{20}{5}
 ! I=4\Am`),
 ex('b-v', 'Voltage from energy', 'Lecture 1 & 2', r`An energy source forces a constant current of 2 A for 10 s through a light bulb. 2.3 kJ is given off. Find the voltage drop across the bulb.`, '', r`
 \Delta q=i\,\Delta t=2\times 10=20\,\text{C}
+? Voltage is the energy of each coulomb, so find the charge first.
 v=\frac{\Delta w}{\Delta q}=\frac{2.3\times 10^3}{20}
 ! v=115\Vo`),
 ex('b-e', 'Energy of a bulb', 'Lecture 1 & 2', r`How much energy does a 100 W bulb consume in two hours?`, '', r`
 w=pt=100\times 2=200\,\text{Wh}
 w=100\times 2\times 60\times 60=720000\,\text{J}
+? A joule is a watt times a second, so change 2 hours to seconds.
 ! w=200\,\text{Wh}=720\,\text{kJ}`),
 ex('b-c', 'Current, conductance and power', 'Lecture 1 & 2', r`Calculate the current $i$, the conductance $G$ and the power $p$.`, 'l12ex', r`
 i=\frac{v}{R}=\frac{30}{5\times 10^3}=6\mAm
@@ -80,6 +82,7 @@ I=\frac{V}{R}=\frac{24}{8}
 ! I=3\Am`),
 pr('s1-6', 'Power', 'Sheet 1, G6', r`A current of 3 A flows through a 10 Ω resistor. Calculate the power.`, '', r`
 P=I^2R=(3)^2(10)
+? You have $I$ and $R$ but not $V$, so use $I^2R$.
 ! P=90\Wa`),
 pr('s1-7', 'Resistance', 'Sheet 1, G7', r`A resistor has a voltage of 50 V across it and carries a current of 5 A. Calculate the resistance.`, '', r`
 R=\frac{V}{I}=\frac{50}{5}
@@ -101,6 +104,7 @@ E=Pt=36\times 60=2160\,\text{J}
 ! I=3\Am,\quad P=36\Wa,\quad E=2160\,\text{J}`),
 pr('s1-12', 'Heater current', 'Sheet 1, G12', r`An electric heater is rated 220 V, 1500 W. Calculate the current drawn by the heater.`, '', r`
 I=\frac{P}{V}=\frac{1500}{220}
+? You have $P$ and $V$, so turn $P=VI$ around.
 ! I=6.82\Am`),
 pr('s34-1', 'Solve for v, i and R', 'Sheet 3 & 4, 1', r`Find the missing one: (a) $R=10$ Ω, $i=2$ A. (b) $R=5$ Ω, $v=20$ V. (c) $v=10$ V, $i=5$ A. (d) $i=3$ A, $v=20$ V.`, '', r`
 v=iR=2\times 10=20\Vo
@@ -129,19 +133,23 @@ b=5
 # Nodes, each colour is one node:
 @ l34ex1 x:n nodes
 n=3
+? A wire has no element on it, so all its points are the same node.
 # Independent loops:
 l=b-n+1=5-3+1=3
 ! b=5,\quad n=3,\quad l=3`),
 ex('k-2', 'KCL around a closed area', 'Lecture 3 & 4, Example 2', r`Determine the current $I$. The whole box is taken as one node.`, 'l34ex2', r`
 # Leaving +, entering −:
 I+4-(-3)-2=0
+? The $-3$ A and the 2 A arrows go in, so both get a minus. $-(-3)$ becomes $+3$.
 I+5=0
 ! I=-5\Am
 # The minus sign means the real current goes opposite to the arrow.`),
 ex('k-3', 'KVL in one loop', 'Lecture 3 & 4, Example 3', r`Apply KVL and find $I$.`, 'l34ex3', r`
 -v_a+v_1+v_b+v_2+v_3=0
+? Going clockwise, you meet $v_a$ at its $-$ side and $v_b$ at its $+$ side.
 v_1=IR_1,\quad v_2=IR_2,\quad v_3=IR_3
 IR_1+IR_2+IR_3=v_a-v_b
+? There is only one loop, so the same $I$ goes through all of them.
 ! I=\frac{v_a-v_b}{R_1+R_2+R_3}`),
 { gen: 'count', t: 'Count them' }, { gen: 'kvl', t: 'Write the KVL equation' },
 r`<h2>Solve these on paper</h2>`,
@@ -166,10 +174,12 @@ pr('s34-4', 'KCL at four nodes', 'Sheet 3 & 4, 4', r`Use KCL to find the branch 
 @ s34q4 e:B2,B3,B6
 I_2+3+7=0
 I_2=-10\Am
+? All three currents leave b, so all of them are $+$.
 # KCL at a:
 @ s34q4 e:B1,B2,B5
 2-I_1-I_2=0
 I_1=2-(-10)=12\Am
+? $I_1$ and $I_2$ enter a, so both have a minus. $I_2$ is negative, so minus minus becomes plus.
 # KCL at d:
 @ s34q4 e:B1,B4,B8
 I_4+4-2=0
@@ -191,6 +201,7 @@ V_3=-4-7=-11\Vo
 # Top left loop:
 @ s34q5 e:B1,B3,B4
 -3+V_1-V_3=0
+? $V_3$ is $-$ here and was $+$ in the loop below, because you go through it the other way.
 V_1=3+(-11)=-8\Vo
 # Top right loop:
 @ s34q5 e:B4,B6,B7
@@ -200,6 +211,7 @@ V_2=8-2=6\Vo
 pr('s34-6', 'One loop with three sources', 'Sheet 3 & 4, 6', r`Find $I$ and $V_{ab}$.`, 's34q6', r`
 # KVL clockwise:
 -30+3I-10+5I+8=0
+? You meet the 30 V and the 10 V at their $-$ side, and the 8 V at its $+$ side.
 8I=32
 I=4\Am
 # KVL in the right part, from a to b:
@@ -218,18 +230,22 @@ r`<p class="lead">For $R_{eq}$, start at the side far from the terminals and fol
 ex('r-4', 'Dividers together', 'Lecture 3 & 4, Example 4', r`Find $i_o$ and $v_o$. Calculate the power dissipated in the 3 Ω resistor.`, 'l34ex4', r`
 6\pl 3=\frac{6\times 3}{6+3}=2\Om
 i=\frac{12}{4+2}=2\Am
+? The parallel pair is now one 2 Ω in series with the 4 Ω.
 # Voltage divider:
 v_o=\frac{2}{2+4}(12)=4\Vo
 # Current divider:
 i_o=\frac{6}{6+3}i=\frac{2}{3}(2)=\frac{4}{3}\Am
+? In a current divider the other resistor goes on top. $i_o$ is in the 3 Ω, so write the 6.
 p_o=v_oi_o=4\left(\frac{4}{3}\right)=5.333\Wa
 ! v_o=4\Vo,\quad i_o=\frac{4}{3}\Am,\quad p_o=5.333\Wa`),
 ex('r-5', 'Equivalent resistance of a ladder', 'Lecture 3 & 4, Example 5', r`By combining the resistors, find $R_{eq}$.`, 'l34ex5', r`
 # Start from the far side. 4 Ω, 5 Ω and 3 Ω are in series:
 @ l34ex5 e:R5,R6,R8
 4+5+3=12\Om
+? The current has only one way through them, so they are in series.
 # In parallel with the 4 Ω:
 12\pl 4=\frac{12\times 4}{12+4}=3\Om
+? Both of them are between the same two nodes, so they are in parallel.
 # In series with the 3 Ω:
 3+3=6\Om
 # In parallel with the 6 Ω:
@@ -244,6 +260,7 @@ pr('s34-7', 'Ladder network', 'Sheet 3 & 4, 7', r`Determine $i_1$, $i_2$, $v_1$ 
 # Fold from the far side:
 @ s34q7 e:R7,R8
 2+13=15\Om
+? Start at the end, because only there two resistors carry the same current.
 15\pl 10=\frac{15\times 10}{15+10}=6\Om
 6+4=10\Om
 10\pl 15=\frac{10\times 15}{10+15}=6\Om
@@ -252,12 +269,15 @@ pr('s34-7', 'Ladder network', 'Sheet 3 & 4, 7', r`Determine $i_1$, $i_2$, $v_1$ 
 R_{eq}=8+6=14\Om
 i_1=\frac{28}{14}=2\Am
 v_1=2\times 6=12\Vo
+? $v_1$ is across the whole parallel part, and that part is 6 Ω.
 # Go forward with the current divider. Current in the 6 Ω:
 @ s34q7 e:R3
 i_{6\Omega}=\frac{12}{12+12}(2)=1\Am
+? Both paths are 12 Ω, so the current splits in half.
 # Current in the 4 Ω:
 @ s34q7 e:R5
 i_{4\Omega}=\frac{15}{15+10}(1)=0.6\Am
+? The other path is the 15 Ω, so 15 goes on top.
 i_2=\frac{10}{10+15}(0.6)=0.24\Am
 v_2=13\times 0.24=3.12\Vo
 P_{2\Omega}=i_2^2R=(0.24)^2(2)=0.1152\Wa
@@ -265,6 +285,7 @@ P_{2\Omega}=i_2^2R=(0.24)^2(2)=0.1152\Wa
 ! v_1=12\Vo,\quad v_2=3.12\Vo,\quad P_{2\Omega}=0.1152\Wa`),
 pr('s34-8a', 'Equivalent resistance (a)', 'Sheet 3 & 4, 8a', r`Find the equivalent resistance at terminals a-b.`, 's34q8a', r`
 # There is a wire across R, so R is shorted.
+? All the current takes the wire, because it has no resistance.
 ! R_{eq}=0`),
 pr('s34-8b', 'Equivalent resistance (b)', 'Sheet 3 & 4, 8b', r`Find the equivalent resistance at terminals a-b.`, 's34q8b', r`
 # The top two are in parallel, the bottom two are in parallel:
@@ -284,6 +305,7 @@ pr('s34-8d', 'Equivalent resistance (d)', 'Sheet 3 & 4, 8d', r`Find the equivale
 R\pl R=\frac{R}{2}
 R+\frac{R}{2}=\frac{3R}{2}
 R_{eq}=3R\pl\frac{3R}{2}=\frac{3R\left(\frac{3R}{2}\right)}{3R+\frac{3R}{2}}
+? The $3R$ goes straight from a to b, so it is in parallel with all the rest.
 ! R_{eq}=R`),
 pr('s34-8e', 'Equivalent resistance (e)', 'Sheet 3 & 4, 8e', r`Find the equivalent resistance at terminals a-b.`, 's34q8e', r`
 \frac{1}{R_{eq}}=\frac{1}{R}+\frac{1}{2R}+\frac{1}{3R}
@@ -294,6 +316,7 @@ pr('s34-9a', 'Crossed resistors', 'Sheet 3 & 4, 9a', r`Get the value of $R_{ab}$
 @ s34q9a e:R3,R8,R7,R6
 1+5=6\Om
 \frac{1}{R_{db}}=\frac{1}{6}+\frac{1}{4}+\frac{1}{12}=\frac{1}{2}
+? All three go from d to b, so they are in parallel.
 R_{db}=2\Om
 # In series with the 1 Ω between c and d:
 1+2=3\Om
@@ -302,11 +325,13 @@ R_{db}=2\Om
 \frac{1}{R_{cb}}=\frac{1}{3}+\frac{1}{6}+\frac{1}{3}=\frac{5}{6}
 R_{cb}=1.2\Om
 R_{ab}=10+1.2
+? The 10 Ω is alone between a and c, so it is in series.
 ! R_{ab}=11.2\Om`),
 pr('s34-9b', 'Find the nodes first', 'Sheet 3 & 4, 9b', r`Get the value of $R_{ab}$.`, 's34q9b', r`
 # The top right corner is the same wire as c. Between c and d there are three resistors in parallel:
 @ s34q9b e:R2,R3,R4
 \frac{1}{R_{cd}}=\frac{1}{6}+\frac{1}{12}+\frac{1}{4}=\frac{1}{2}
+? The drawing looks different, but all three have the same two ends, c and d.
 R_{cd}=2\Om
 # Between d and b there are two in parallel:
 @ s34q9b e:R5,R6
@@ -317,6 +342,7 @@ R_{cd}+R_{db}=2+2=4\Om
 2+2=4\Om
 R_{cb}=4\pl 4=2\Om
 R_{ab}=3+2
+? The 3 Ω is alone between a and c, so it is in series.
 ! R_{ab}=5\Om`),
 { qz: 'fill', def: 1, id: 'def-resistors', t: 'Definitions', src: 'Lecture 3 & 4', list: [["When are two elements in series?", "When they are connected sequentially and consequently carry the same current."], ["When are two elements in parallel?", "When they are connected to the same two nodes and consequently have the same voltage across them."]] },
 ] });
@@ -334,6 +360,7 @@ pr('s34-10', 'The bridge', 'Sheet 3 & 4, 10', r`Get the value of $R_{AB}$.`, 's3
 # A, C and D make a delta. Change it to a star:
 @ s34q10 e:R1,R2,R4
 R_1=R_2=R_3=\frac{10\times 10}{10+10+10}=3.33\Om
+? In a bridge nothing is in series or in parallel. Changing one triangle fixes that.
 @ q10y
 # Top path and bottom path:
 3.33+10=13.33\Om
@@ -344,6 +371,7 @@ pr('s34-11', 'Two deltas', 'Sheet 3 & 4, 11', r`Find $R_{eq}$ and $I$.`, 's34q11
 # The top delta has 2 + 1 = 3 Ω, 6 Ω and 12 Ω:
 @ s34q11 e:R2,R3,R4,R5
 \frac{6\times 3}{6+3+12}=0.857\Om\quad\text{(top corner)}
+? Multiply the two sides that touch the corner, then divide by the sum: $6+3+12=21$.
 \frac{6\times 12}{21}=3.429\Om\quad\text{(left corner)}
 \frac{3\times 12}{21}=1.714\Om\quad\text{(right corner)}
 # The bottom delta has 3 + 5 = 8 Ω, 10 Ω and 4 Ω:
@@ -354,6 +382,7 @@ pr('s34-11', 'Two deltas', 'Sheet 3 & 4, 11', r`Find $R_{eq}$ and $I$.`, 's34q11
 # The new circuit:
 @ q11y
 3.429+8+1.818=13.247\Om
+? After the change, each side is one simple path in series.
 1.714+2+1.455=5.169\Om
 13.247\pl 5.169=\frac{13.247\times 5.169}{13.247+5.169}=3.718\Om
 R_{eq}=4+0.857+3.718+3.636=12.21\Om
@@ -374,17 +403,21 @@ ex('n-1', 'Two nodes', 'Lecture 5 & 6', r`Calculate the node voltages.`, 'l56ex1
 # KCL at node 1:
 @ l56ex1 n:V_1
 -1+\frac{V_1}{2}+\frac{V_1-V_2}{6}=0
+? The 1 A enters the node, so it is $-1$. The other two are taken as leaving.
 4V_1-V_2=6\qquad(1)
+? Multiply by 6 to remove the fractions.
 # KCL at node 2:
 @ l56ex1 n:V_2
 \frac{V_2-V_1}{6}+\frac{V_2}{7}+4=0
+? The current leaves node 2, so $V_2$ goes first.
 -7V_1+13V_2=-168\qquad(2)
 # Solve (1) and (2):
 \Delta=\begin{vmatrix}4&-1\\-7&13\end{vmatrix}=52-7=45
 \Delta_1=\begin{vmatrix}6&-1\\-168&13\end{vmatrix}=78-168=-90
 \Delta_2=\begin{vmatrix}4&6\\-7&-168\end{vmatrix}=-672+42=-630
 V_1=\frac{-90}{45}=-2\Vo,\qquad V_2=\frac{-630}{45}=-14\Vo
-! V_1=-2\Vo,\quad V_2=-14\Vo`),
+! V_1=-2\Vo,\quad V_2=-14\Vo
+? Negative only means that the node is below the ground.`),
 { gen: 'nodal', t: 'Write the node equations' },
 r`<h2>Solve these on paper</h2>`,
 pr('s56-1', 'Two nodes', 'Sheet 5 & 6, 1', r`Calculate the node voltages.`, 's56q1', r`
@@ -395,6 +428,7 @@ pr('s56-1', 'Two nodes', 'Sheet 5 & 6, 1', r`Calculate the node voltages.`, 's56
 # KCL at node 2:
 @ s56q1 n:V_2
 5-10+\frac{V_2-V_1}{4}+\frac{V_2}{6}=0
+? The 5 A leaves node 2 and the 10 A enters it.
 -3V_1+5V_2=60\qquad(2)
 # Add (1) and (2):
 4V_2=80
@@ -403,6 +437,7 @@ V_1=\frac{20+20}{3}=13.33\Vo
 ! V_1=13.33\Vo,\quad V_2=20\Vo`),
 pr('s56-2', 'Three nodes and a dependent source', 'Sheet 5 & 6, 2', r`Determine the voltages at the nodes.`, 's56q2', r`
 i_x=\frac{V_1-V_2}{2}
+? The dependent source needs $i_x$, so write it with the node voltages first.
 # KCL at node 1:
 @ s56q2 n:V_1
 -3+\frac{V_1-V_2}{2}+\frac{V_1-V_3}{4}=0
@@ -415,6 +450,7 @@ i_x=\frac{V_1-V_2}{2}
 @ s56q2 n:V_3
 \frac{V_3-V_1}{4}+\frac{V_3-V_2}{8}+2i_x=0
 \frac{V_3-V_1}{4}+\frac{V_3-V_2}{8}+(V_1-V_2)=0
+? $2i_x=2\cdot\frac{V_1-V_2}{2}=V_1-V_2$.
 2V_1-3V_2+V_3=0\qquad(3)
 # Solve (1), (2) and (3):
 \Delta=\begin{vmatrix}3&-2&-1\\-4&7&-1\\2&-3&1\end{vmatrix}=10
@@ -433,12 +469,14 @@ ex('s56-3', 'Supernode', 'Lecture 5 & 6, Sheet 5 & 6, 3', r`For the circuit show
 # KCL at the supernode:
 @ s56q3 e:I1,R2,R3,I2,V1
 -2+\frac{v_1-0}{2}+\frac{v_2-0}{4}+7=0
+? You do not know the current of the 2 V source. Taking both nodes as one keeps it inside, so it is not in the equation.
 2v_1+v_2=-20
 v_2=-20-2v_1\qquad(1)
 # KVL for the 2 V source:
 @ s56q3 e:R2,V1,R3
 -v_1-2+v_2=0
 v_2=v_1+2\qquad(2)
+? One KCL is not enough for two unknowns. The source gives the second equation.
 # From (1) and (2):
 v_1+2=-20-2v_1
 3v_1=-22
@@ -452,10 +490,12 @@ pr('s56-4', 'Find v and i', 'Sheet 5 & 6, 4', r`Find $v$ and $i$.`, 's56q4', r`
 # KVL for the 6 V source:
 -v-6+v_2=0
 v_2=v+6\qquad(1)
+? The 6 V source fixes the difference between the two nodes.
 # KCL at the supernode:
 @ s56q4 e:R1,R2,V2,R3,R4
 \frac{v-14}{4}+\frac{v}{3}+\frac{v_2}{2}+\frac{v_2}{6}=0
 7v+8v_2=42\qquad(2)
+? Multiply by 12 to remove the fractions.
 # Put (1) in (2):
 7v+8(v+6)=42
 15v=-6
@@ -475,6 +515,7 @@ v_3-v_4=3v_x=3(v_1-v_4)
 -10+\frac{v_1}{2}+\frac{v_1-v_4}{3}+\frac{v_2-v_3}{6}=0
 5v_1+v_2-v_3-2v_4=60
 6v_1-v_3-2v_4=80\qquad(2)
+? Put $v_2=v_1-20$, so one unknown goes away.
 # KCL at the supernode of 3 and 4:
 @ s56q5 e:R2,E1,R4,R5,R1
 \frac{v_3-v_2}{6}+\frac{v_3}{4}+\frac{v_4}{1}+\frac{v_4-v_1}{3}=0
@@ -482,6 +523,7 @@ v_3-v_4=3v_x=3(v_1-v_4)
 -6v_1+5v_3+16v_4=-40\qquad(3)
 # Subtract (1) from (2):
 3v_1=80
+? $v_3$ and $v_4$ have the same numbers in both equations, so both cancel.
 v_1=26.67\Vo
 v_2=26.67-20=6.67\Vo
 # Put $v_1$ in (1) and (3):
@@ -509,7 +551,9 @@ ex('m-1', 'Three meshes and a dependent source', 'Lecture 7 & 8', r`Use mesh ana
 # Mesh 1:
 @ l78ex1 m:i_1
 -24+10(i_1-i_2)+12(i_1-i_3)=0
+? The 10 Ω and the 12 Ω carry two mesh currents, so use the difference. Your own current goes first.
 11i_1-5i_2-6i_3=12\qquad(1)
+? Divide by 2 to get smaller numbers.
 # Mesh 2:
 @ l78ex1 m:i_2
 24i_2+4(i_2-i_3)+10(i_2-i_1)=0
@@ -519,6 +563,7 @@ ex('m-1', 'Three meshes and a dependent source', 'Lecture 7 & 8', r`Use mesh ana
 4I_o+12(i_3-i_1)+4(i_3-i_2)=0
 # At node A, $I_o=i_1-i_2$:
 4(i_1-i_2)+12(i_3-i_1)+4(i_3-i_2)=0
+? $I_o$ is not a mesh current, so change it to mesh currents.
 -i_1-i_2+2i_3=0\qquad(3)
 # Solve with determinants:
 \Delta=\begin{vmatrix}11&-5&-6\\-5&19&-2\\-1&-1&2\end{vmatrix}=192
@@ -534,10 +579,12 @@ pr('s78-1', 'Two meshes', 'Sheet 7 & 8, 1', r`Write the mesh equations and solve
 # Mesh 1:
 @ s78q1 m:I_1
 -10+4I_1+6(I_1-I_2)+2=0
+? You meet the 10 V at its $-$ side and the 2 V at its $+$ side.
 10I_1-6I_2=8\qquad(1)
 # Mesh 2:
 @ s78q1 m:I_2
 -2+6(I_2-I_1)+2I_2+7I_2-20=0
+? Mesh 2 goes through the same 2 V the other way, so its sign changes.
 -6I_1+15I_2=22\qquad(2)
 # Solve:
 \Delta=\begin{vmatrix}10&-6\\-6&15\end{vmatrix}=150-36=114
@@ -552,6 +599,7 @@ pr('s78-2', 'Three meshes', 'Sheet 7 & 8, 2', r`Find the mesh currents.`, 's78q2
 # Mesh 2:
 @ s78q2 m:I_2
 10+4(I_2-I_1)+11(I_2-I_3)+8+3I_2=0
+? Mesh 2 goes through the 10 V the other way, so here it is $+10$.
 -4I_1+18I_2-11I_3=-18\qquad(2)
 # Mesh 3:
 @ s78q2 m:I_3
@@ -568,7 +616,9 @@ R_{11}=20+10=30
 R_{22}=10+30+10=50
 R_{33}=10+12+8=30
 R_{12}=R_{21}=-10,\quad R_{23}=R_{32}=-10,\quad R_{13}=R_{31}=0
+? In a shared resistor the two clockwise currents go opposite ways, so it gets a minus. Meshes 1 and 3 share nothing, so 0.
 V_1=20-10=10
+? A source that pushes clockwise is $+$, and one that pushes against it is $-$.
 V_2=10+15=25
 V_3=-15+30=15
 ! \begin{bmatrix}30&-10&0\\-10&50&-10\\0&-10&30\end{bmatrix}\begin{bmatrix}I_1\\I_2\\I_3\end{bmatrix}=\begin{bmatrix}10\\25\\15\end{bmatrix}
@@ -579,6 +629,7 @@ pr('s78-4', 'A current source on the edge', 'Sheet 7 & 8, 4', r`Find the three m
 # The 4 A source is only in mesh 2 and points against $I_2$:
 @ s78q4 m:I_2
 I_2=-4\Am
+? Only $I_2$ goes through this source, so the source gives it. Mesh 2 needs no KVL.
 # Mesh 1:
 @ s78q4 m:I_1
 -10+10I_1+5(I_1-I_2)=0
@@ -601,10 +652,12 @@ ex('sm-1', 'Supermesh', 'Lecture 7 & 8', r`Find $i_1$ and $i_2$ using mesh analy
 # KVL around the supermesh, the 2 Ω and the 6 A are left out:
 @ l78ex2 e:V1,R1,R3,R4
 -20+6i_1+10i_2+4i_2=0
+? You do not know the voltage of a current source, so go around it and never through it.
 6i_1+14i_2=20\qquad(1)
 # KCL for the 6 A source:
 @ l78ex2 e:I1,R2
 i_2=i_1+6\qquad(2)
+? $i_2$ goes with the arrow of the source, so it comes first: $i_2-i_1=6$.
 # Put (2) in (1):
 6i_1+14(i_1+6)=20
 20i_1=-64
@@ -617,10 +670,12 @@ pr('s78-5', 'Supermesh and one mesh', 'Sheet 7 & 8, 5', r`Find the current $I_x$
 # KCL for the 1 A source:
 @ s78q5 e:I1
 I_2=I_1+1\qquad(1)
+? $I_2$ goes with the arrow of the source, so $I_2-I_1=1$.
 # KVL around the supermesh of 1 and 2:
 @ s78q5 e:V1,R1,R2
 -25+10I_1+20(I_2-I_3)=0
 30I_1-20I_3=5\qquad(2)
+? Put $I_2=I_1+1$, so only $I_1$ and $I_3$ are left.
 # Mesh 3:
 @ s78q5 m:I_3
 20(I_3-I_2)+20I_3+50=0
@@ -639,6 +694,7 @@ I_3=I_2+3\qquad(1)
 2I_1+6+4(I_1-I_3)+1(I_1-I_2)=0
 7I_1-I_2-4I_3=-6
 7I_1-5I_2=6\qquad(2)
+? Put $I_3=I_2+3$ from (1).
 # KVL around the supermesh of 2 and 3:
 @ s78q6 e:R4,R2,R3,V2
 5I_2+1(I_2-I_1)+4(I_3-I_1)+12=0
@@ -650,6 +706,7 @@ I_3=I_2+3\qquad(1)
 \Delta_2=\begin{vmatrix}7&6\\-5&-24\end{vmatrix}=-168+30=-138
 I_1=\frac{-60}{45}=-1.333\Am,\quad I_2=\frac{-138}{45}=-3.067\Am
 i_o=I_2-I_1=-3.067-(-1.333)
+? $i_o$ goes the same way as $I_2$ in the 1 Ω, so $I_2$ comes first.
 ! i_o=-1.733\Am`),
 { qz: 'fill', def: 1, id: 'def-supermesh', t: 'Definitions', src: 'Lecture 7 & 8', list: [["What is a supermesh?", "It combines two adjacent meshes into one larger loop by excluding the shared branch containing the current source."], ["Why can’t we write KVL through the current source?", "Because the voltage across an ideal current source is unknown."], ["Which laws does a supermesh need?", "Both KVL and KCL."]] },
 ] });
