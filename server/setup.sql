@@ -37,7 +37,7 @@ alter table public.messages enable row level security;
 alter table public.site enable row level security;               -- no rules: nobody can read it from the site
 alter table public.tries enable row level security;
 revoke all on public.people, public.messages, public.site, public.tries from anon, authenticated;
-grant select (id, name, device, owner, seen_at) on public.people to authenticated;
+grant select (id, name, device, seen_at) on public.people to authenticated;      -- who the owner is stays secret
 grant select, delete on public.messages to authenticated;
 grant insert (to_id, body, image) on public.messages to authenticated;
 
