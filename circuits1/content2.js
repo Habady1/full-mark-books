@@ -8,11 +8,11 @@ ex('s9-2', 'One voltage and one current source', 'Lecture 9, Sheet 9, 2', r`Use 
 # The 6 V source alone, the 3 A is open:
 @ s9q2 off:I1
 v_1=\frac{4}{4+8}(6)=2\Vo
-? The open source carries no current, so the 8 Ω and the 4 Ω are one path in series.
+? The open source carries no current, so the 8 Ω and the 4 Ω are one path in series. That is a voltage divider, and $v$ is on the 4 Ω, so 4 goes on top.
 # The 3 A source alone, the 6 V is a short:
 @ s9q2 off:V1
 i_3=\frac{8}{4+8}(3)=2\Am
-? The 6 V is now a wire, so the 8 Ω and the 4 Ω are in parallel.
+? The 6 V is now a wire, so the 8 Ω and the 4 Ω are in parallel. That is a current divider, so the other resistor, 8, goes on top.
 v_2=4i_3=4(2)=8\Vo
 # Total:
 v=v_1+v_2=2+8
@@ -21,6 +21,7 @@ ex('p-2', 'Two voltage sources that oppose', 'Lecture 9, Example 2', r`$V_1=12$ 
 # The 12 V source alone:
 @ l9two off:V2
 I_1=\frac{12}{2+4+6}=1\Am
+? The 6 V is now a wire, so it is one loop. The current is the voltage over all the resistors.
 # The 6 V source alone, its current goes the other way:
 @ l9two off:V1
 I_2=\frac{6}{2+4+6}=0.5\Am
@@ -51,6 +52,7 @@ pr('p-abc', 'Two sources with kΩ', 'Lecture 9, circuits A, B and C', r`Find $v_
 # The 20 V source alone:
 @ l9abc off:V2
 v_{o1}=\frac{10}{6+10+4}(20)=10\Vo
+? The 10 V is now a wire, so all the resistors are in series. $v_o$ is on the 10 kΩ, so 10 goes on top.
 # The 10 V source alone, its current goes the other way:
 @ l9abc off:V1
 v_{o2}=-\frac{10}{6+10+4}(10)=-5\Vo
@@ -62,6 +64,7 @@ pr('s9-1', 'Find a current', 'Sheet 9, 1', r`Use the superposition theorem to fi
 @ s9q1 off:I1
 10\pl(5+5)=\frac{10\times 10}{10+10}=5\Om
 V_A=\frac{5}{5+10}(30)=10\Vo
+? Voltage divider: the 5 Ω you just made is in series with the 10 Ω of the source.
 I_x'=\frac{10}{5+5}=1\Am
 ? The path of $I_x$ is 5 Ω + 5 Ω, and $V_A$ is across all of it.
 # The −6 A source alone, the 30 V is a short. −6 A up is the same as 6 A down, so 6 A leaves node B:
@@ -79,6 +82,7 @@ pr('s9-3', 'With a dependent source', 'Sheet 9, 3', r`Use the superposition theo
 -i_o-4i_o+\frac{v_B}{20}=0
 ? The dependent source stays on, and its $4i_o$ enters B.
 v_B=100i_o
+? From the line above: $\frac{v_B}{20}=5i_o$.
 v_A=v_B+10i_o=110i_o
 ? $i_o$ goes from A to B, so A is higher by the voltage of the 10 Ω.
 # KCL at A:
@@ -103,7 +107,9 @@ pr('s9-4', 'Three sources', 'Sheet 9, 4', r`Use the superposition theorem to fin
 # The 20 V source alone:
 @ s9q4 off:I1,I2
 6\pl(4+2)=3\Om
+? The 4 Ω and the 2 Ω are in series, and together they are in parallel with the 6 Ω.
 v_{o1}=\frac{3}{3+3}(20)=10\Vo
+? Voltage divider between this 3 Ω and the 3 Ω of the source.
 # The 2 A source alone. It takes 2 A out of node B:
 @ s9q4 off:V1,I2
 \frac{1}{R}=\frac{1}{3}+\frac{1}{6}+\frac{1}{4+2}=\frac{2}{3}
@@ -143,6 +149,7 @@ V=4\times 3=12\Vo,\qquad I=\frac{12}{3}=4\Am
 @ s10q1c
 # Current divider:
 i=\frac{2}{2+8}(2)=0.4\Am
+? The other resistor, 2, goes on top.
 v_o=8i=8(0.4)
 ! v_o=3.2\Vo`),
 ex('s10-3', 'Down to one loop', 'Lecture 10, Sheet 10, 3', r`Find $i_o$ using source transformation.`, 's10q3', r`
@@ -254,10 +261,12 @@ ex('no-t', r`$R_N$ with a dependent source`, 'Lecture 11 & 12', r`Find $R_N$ at 
 # The 4 Ω is short-circuited by the wire next to it:
 i_x=0
 2i_x=0
+? The dependent source is $2i_x$, so it gives nothing.
 # The 5 Ω has the whole 1 V:
 @ lnor e:R2,V1
 i_o=\frac{1}{5}=0.2\Am
 R_N=\frac{v_o}{i_o}=\frac{1}{0.2}
+? Ohm’s law with the test source: the 1 V over the current that it gives.
 ! R_N=5\Om`),
 { gen: 'norton', t: 'Norton equivalent' },
 r`<h2>Solve these on paper</h2>`,
@@ -287,6 +296,7 @@ r`<p class="lead">Which load takes the most power? The one equal to $R_{Th}$.</p
 <section class="gen" data-curve><div class="t"><h2>Move the load</h2><p class="src">Sheet 11 & 12, question 4</p></div></section>`,
 ex('mp-d', r`Why $R_L=R_{Th}$`, 'Lecture 11 & 12', r`Prove that the power is maximum when $R_L=R_{Th}$.`, '', r`
 P_L=I_L^2R_L=\left(\frac{V_{Th}}{R_{Th}+R_L}\right)^2R_L
+? $P=I^2R$. The current is $V_{Th}$ over the two resistors in series, $R_{Th}+R_L$.
 # For the maximum:
 \frac{dP_L}{dR_L}=0
 ? At the top of a curve the slope is 0.
@@ -295,11 +305,13 @@ R_{Th}+R_L-2R_L=0
 ? A fraction is 0 when its top is 0. Then divide by $R_{Th}+R_L$.
 R_L=R_{Th}
 P_{max}=\left(\frac{V_{Th}}{2R_{Th}}\right)^2R_{Th}
+? Put $R_{Th}$ in place of $R_L$ in the first line. $R_{Th}+R_{Th}=2R_{Th}$.
 ! P_{max}=\frac{V_{Th}^2}{4R_{Th}}`),
 ex('s11-4', r`Find $R_L$ and the maximum power`, 'Lecture 11 & 12, Sheet 11 & 12, 4', r`Find the value of $R_L$ for maximum power transfer. Find the maximum power.`, 's1112q4', r`
 # Find $R_{Th}$. 12 V short, 2 A open:
 @ s1112q4 off:V1,I1
 R_{Th}=2+3+6\pl 12=5+\frac{6\times 12}{18}=9\Om
+? Looking in from a, you pass the 2 Ω and the 3 Ω, then the 6 Ω and the 12 Ω in parallel.
 # Find $V_{Th}$ with a-b open:
 @ s1112q4 x:m
 -12+18i_1-12i_2=0
@@ -330,6 +342,7 @@ r`<p class="lead">Find which input the signal goes to and you know the formula.<
 <div class="warn"><b>Output current.</b> $i_o$ from the op-amp feeds the load <b>and</b> the feedback resistor. Add both.</div>`,
 ex('o-1', 'Inverting', 'Lecture 13 & 14, Example 1', r`The circuit has $v_i=0.5$ V. Calculate the output voltage $v_o$ and the current in the 10 kΩ resistor.`, 'op1:V1=0.5V', r`
 v_o=-\frac{R_f}{R_{in}}v_i=-\frac{25}{10}(0.5)
+? $v_i$ goes to the $-$ input, so this is the inverting circuit. $R_f=25$ kΩ joins the output to the input, and $R_{in}=10$ kΩ is at $v_i$.
 v_o=-1.25\Vo
 # The − input is a virtual ground, 0 V:
 i=\frac{v_i-0}{10\times 10^3}=\frac{0.5}{10\times 10^3}
@@ -350,12 +363,14 @@ v_o=v_{o1}+v_{o2}=-15+14
 r`<h2>Solve these on paper</h2>`,
 pr('s13-1', 'Inverting', 'Sheet 13 & 14, 1', r`If $v_i=2$ V, calculate: (a) the output voltage $v_o$ and (b) the current in the 10 kΩ resistor.`, 'op1', r`
 v_o=-\frac{R_f}{R_{in}}v_i=-\frac{25}{10}(2)=-5\Vo
+? $v_i$ goes to the $-$ input, so use the inverting formula.
 i=\frac{v_i-0}{10\times 10^3}=\frac{2}{10\times 10^3}=0.2\mAm
 ? $V_-=V_+=0$, so all of the 2 V is across the 10 kΩ.
 ! v_o=-5\Vo,\quad i=0.2\mAm`),
 pr('s13-2', 'Summing with a load', 'Lecture 13 & 14, Example 2, Sheet 13 & 14, 2', r`Calculate $v_o$ and $i_o$.`, 'op2', r`
 # Summing amplifier with two inputs:
 v_o=-\left[\frac{10}{5}(2)+\frac{10}{2.5}(1)\right]=-(4+4)
+? Each input has its own ratio, $R_f$ over its own resistor. Both go to the $-$ input, so the minus is outside.
 v_o=-8\Vo
 # $i_o$ goes into the 10 kΩ and the 2 kΩ. Point a is at 0 V:
 @ op2 e:R3,R4
@@ -366,6 +381,7 @@ i_o=-0.8-4=-4.8\mAm
 # The slide prints −3.8 V and −1.425 mA. Those do not fit the values drawn in the circuit.`),
 pr('s13-6', 'Summing with three inputs', 'Sheet 13 & 14, 6', r`Calculate $v_o$ if $v_1=0$ V, $v_2=1$ V and $v_3=1$ V.`, 'op6', r`
 v_o=-\left[\frac{10}{10}v_1+\frac{10}{20}v_2+\frac{10}{40}v_3\right]
+? Each input has its own ratio, $R_f$ over its own resistor. All go to the $-$ input, so the minus is outside.
 v_o=-\left[1(0)+0.5(1)+0.25(1)\right]
 ! v_o=-0.75\Vo`),
 { qz: 'fill', def: 1, id: 'def-opamp', t: 'Definitions', src: 'Lecture 13 & 14', list: [["What is an operational amplifier?", "An electronic device used to amplify the difference between two input voltages."], ["What are the five characteristics of an ideal op-amp?", "Infinite open-loop voltage gain, infinite input resistance, zero output resistance, infinite bandwidth and zero input offset voltage."], ["What are the two golden rules?", "No current enters the input terminals, and the voltage at the inverting input is approximately equal to the voltage at the non-inverting input. They need negative feedback."], ["What is a virtual ground?", "A point whose voltage is zero, but it is not physically connected to ground."], ["What is a summing amplifier?", "An op-amp circuit that adds two or more input voltages."]] },
@@ -400,6 +416,7 @@ v_b=-\frac{8}{4}v_2=-2(2)=-4\Vo
 # Stage C, summing:
 @ op5 e:R3,R6,R7,O3
 v_o=-\left[\frac{10}{5}v_a+\frac{10}{15}v_b\right]
+? The outputs of A and B are the two inputs of stage C. Each one gets $R_f$ over its own resistor.
 v_o=-\left[2(-3)+\frac{2}{3}(-4)\right]=6+2.667
 ? Minus times minus is plus, so the answer is positive.
 ! v_o=8.667\Vo`),

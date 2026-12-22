@@ -4,12 +4,12 @@ const STUDY = {
   set(k, v) { try { localStorage.setItem('study.' + k, v); } catch { /* storage may be off */ } },
   json(k, d) { try { return JSON.parse(this.get(k)) || d; } catch { return d; } },
 
-  /* colour of the site: light, soft (blue, for new visitors) or dark */
+  /* colour of the site: light, soft (slate, for new visitors) or dark */
   get mode() { return this.get('mode') || 'soft'; },
   set mode(m) { this.set('mode', m); },
   look(b) {
     const m = this.mode, r = document.documentElement; r.toggleAttribute('data-dark', m === 'dark'); r.toggleAttribute('data-soft', m === 'soft');
-    if (b) { b.textContent = { light: 'Light', soft: 'Blue', dark: 'Dark' }[m] || 'Blue'; b.title = 'Change the colour'; b.setAttribute('aria-label', `Colour: ${b.textContent}. Press to change`); }
+    if (b) { b.textContent = { light: 'Light', soft: 'Soft', dark: 'Dark' }[m] || 'Soft'; b.title = 'Change the colour'; b.setAttribute('aria-label', `Colour: ${b.textContent}. Press to change`); }
   },
   next() { this.mode = { light: 'soft', soft: 'dark', dark: 'light' }[this.mode] || 'soft'; },
 

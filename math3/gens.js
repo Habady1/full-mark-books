@@ -307,4 +307,22 @@ const GENS = {
       s: [`(${poly(c, 'D')})\\,y=0`, `\\text{A.E:}\\quad ${poly(c, 'm')}=0`, `${rs.map(B).join('')}=0`, `m=${rs.join(',\\;')}`, `! y=${right}`, ...(kind === 'rep' || kind === 'three' ? ['? The root comes twice. Without the $x$, the two constants would join into one.'] : [])] };
   },
 };
+/* Reasons for the changing-number questions: [which question, which line, the reason]. The first line that fits gets it, once, and never above another reason. */
+const R = String.raw, WHYS = {
+  domain: [[/sqrt/, /^[^!#?].*\\ge ?0$/, R`This is what is under the root in the question. A square root accepts only $0$ or a positive number.`], [/\\ln/, /^[^!#?].*>0$/, R`This is what is inside the $\ln$ in the question, and $\ln$ accepts only positive numbers.`], [/frac/, /\\ne ?0$/, R`This is the denominator, and you can never divide by $0$.`]],
+  limit: [[/sqrt/, /^=.*\\frac\{.*sqrt.*sqrt/, R`It is a difference of squares: $a^2-b^2=(a-b)(a+b)$, where $a$ is the root. One bracket cancels.`]],
+  partial: [[/\\sin|\\cos/, /^! \\pd\{z\}\{x\}/, R`The derivative of $\sin$ is $\cos$, and the derivative of $\cos$ is $-\sin$. The number in front comes from the inside.`], [/\\ln/, /^! \\pd\{z\}\{x\}/, R`The derivative of $\ln$ is the derivative of the inside over the inside.`], [/e\^/, /^! \\pd\{z\}\{x\}/, R`$e$ to a power stays the same, times the derivative of the power.`], [/frac\{\d*x\}/, /^z=/, R`The same question, with the fraction written as a negative power. Now the power rule works.`]],
+  second: [[/\\sin|\\cos/, /^f_y=/, R`The derivative of $\sin$ is $\cos$, times the number from the inside. $x$ is only a number here.`], [/e\^/, /^f_y=/, R`$e$ to a power stays the same, times the derivative of the power. $x$ is only a number here.`]],
+  chain: [[/./, /^\\dd\{z\}\{t\}=\\pd/, R`$z$ depends on $x$ and $y$, and both depend on $t$. So go through each one and add. Then write $x$ and $y$ with $t$.`]],
+  jacobian: [[/./, /vmatrix/, R`First row: the derivatives of $u$ by each letter. The next row is $v$, and so on.`]],
+  depend: [[/./, /vmatrix/, R`First row: the derivatives of $u$ by $x$ and by $y$. Second row: the same for $v$.`]],
+  maxmin: [[/./, /^f_x=.*=0/, R`At a stationary point the surface is flat, so both first derivatives are $0$.`], [/./, /^\\D=/, R`$\D=f_{xx}f_{yy}-(f_{xy})^2$, with the point put in.`]],
+  taylor: [[/./, /^f=/, R`The number is $f$ with the point put in place of $x$ and $y$. Do the same in every line below.`]],
+  double: [[/dx\\,dy|dxdy/, /^=.*\\left\[\\ln x/, R`$\int\frac1x\,dx=\ln x$. The $\frac1y$ is a number here, so it waits outside.`], [/dy\\,dx|dydx/, /^=.*\\left\[/, R`The inside is $dy$, so $x$ is only a number here.`]],
+  triple: [[/./, /^=.*\\left\[/, R`Start with the inside, $dz$. $x$ and $y$ are only numbers here.`]],
+  separable: [[/./, /^\\frac\{dy\}\{y\}/, R`Put every $y$ on one side with $dy$ and every $x$ on the other side with $dx$.`], [/\\cos/, /^y=/, R`The integral of $\cos$ is $\sin$, divided by the number inside.`], [/x\\dd/, /^\\dd\{y\}\{x\}=/, R`Divide both sides by $x$ to get $\dd{y}{x}$ alone.`]],
+  exact: [[/\\cos x/, /^! /, R`The integral of $\cos x$ is $\sin x$.`]],
+  linear: [[/./, /^\\text\{A\.E/, R`$D$ means $\frac{d}{dx}$. Put $y=e^{mx}$: every derivative brings down one $m$, so $D$ becomes $m$.`]],
+};
+for (const k in WHYS) { const make = GENS[k]; GENS[k] = () => { const g = make(); for (const [q, line, why] of WHYS[k]) { if (!q.test(g.q)) continue; const i = g.s.findIndex(x => line.test(x)); if (i >= 0 && !(g.s[i + 1] || '').startsWith('? ')) g.s.splice(i + 1, 0, '? ' + why); } return g; }; }
 if (typeof module !== 'undefined') module.exports = { parseMath, evalMath, texMath, checkField, GENS };

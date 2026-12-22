@@ -1,28 +1,39 @@
 /* The colours of the whole site. p0 to p2 = low, middle and high pins, pb = behind them, on = words on the board, go = the main button. */
-:root { --font: Lexend, system-ui, sans-serif; --pb: #dfe8fb; --p0: #f4f7ff; --p1: #5b8dff; --p2: #1746d1; --ball: #ff5c35; --on: #0d1d42; --on2: #3d4f7a; --go: #1746d1; --gt: #fff; }
-:root[data-soft] { --pb: #1c49c9; --p0: #3c74f5; --p1: #8fb4ff; --p2: #ffd23f; --ball: #ff5c35; --on: #fff; --on2: #d3e0ff; --go: #ffd23f; --gt: #10214f; }
+:root { --font: Lexend, system-ui, sans-serif; --pb: #dbe5f8; --p0: #f3f7ff; --p1: #5b8dff; --p2: #1746d1; --ball: #ff5c35; --on: #0d1d42; --on2: #3d4f7a; --go: #1746d1; --gt: #fff; }
+:root[data-soft] { --pb: #36425d; --p0: #4c5b7c; --p1: #86a9f2; --p2: #ffd98a; --ball: #ff8a66; --on: #f6f9ff; --on2: #ccd7ec; --go: #ffd98a; --gt: #243049; }
 :root[data-dark] { --pb: #0a1128; --p0: #1d2a55; --p1: #3f6df2; --p2: #ffd23f; --ball: #ff5c35; --on: #f1f5ff; --on2: #a9b8e0; --go: #ffd23f; --gt: #10214f; }
 [hidden] { display: none !important; }
-:root { --bg: #dfe8fb; --paper: #fff; --shade: none; }
-:root[data-soft] {
-  color-scheme: light; --bg: #1c49c9; --paper: #e9f0ff; --ink: #0d1d42; --soft: #42547f; --line: #bfd1f7; --blue: #1746d1; --blue2: #d3e1ff; --blue3: #a9c3fb; --pale: #dde8ff; --btn: #1746d1;
-  --hi: #ffecb0; --hi2: #efcc62; --bad: #fbd9d6; --bad2: #edaea8; --red: #a81f24; --ok: #0b5c2b;
+/* The pages. bg and grid = the graph paper, paper = the sheet, bar = the title strip of a box, edge = the line around a box */
+:root { --bg: #e6edf7; --grid: #d8e2f0; --paper: #fff; --bar: #eef4ff; --edge: #bccce6; --line: #d3deee; --pale: #f4f8ff; --shade: 0 1px 2px rgba(23, 37, 58, .06), 0 14px 34px rgba(34, 58, 105, .13); --lift: 0 1px 2px rgba(23, 37, 58, .05), 0 5px 14px rgba(34, 58, 105, .08); }
+:root[data-soft] {                                                          /* between dark and light: calm slate, light words */
+  color-scheme: dark; --bg: #3a4661; --grid: #414e6b; --paper: #495673; --bar: #4f5d80; --edge: #7283a8; --line: #627194; --pale: #4f5c7b; --ink: #f8faff; --soft: #dde5f3;
+  --blue: #d2e2ff; --blue2: #54648b; --blue3: #8296c2; --btn: #2f62cf; --hi: #665b4d; --hi2: #a18b68; --bad: #6b4c5b; --bad2: #a37486; --red: #ffc9c9; --ok: #aef0c4;
+  --shade: 0 1px 2px rgba(18, 25, 42, .18), 0 14px 34px rgba(18, 25, 42, .26); --lift: 0 5px 14px rgba(18, 25, 42, .16);
 }
-:root[data-dark] { --bg: #0a1128; --paper: #141d3d; --line: #2b3a6b; --pale: #1a254d; --blue2: #1f2d5c; --blue3: #35498a; --blue: #9ab7ff; --btn: #3465ea; --ink: #eef2ff; --soft: #a9b8e0; }
+:root[data-dark] { --bg: #0a1128; --grid: #101938; --paper: #141d3d; --bar: #1f2d5c; --edge: #3a4d8c; --line: #2b3a6b; --pale: #1a254d; --blue2: #1f2d5c; --blue3: #35498a; --blue: #9ab7ff; --btn: #3465ea; --ink: #eef2ff; --soft: #a9b8e0; --shade: 0 14px 34px rgba(0, 0, 0, .35); --lift: 0 5px 14px rgba(0, 0, 0, .22); }
 
-/* ---------- every subject: words on the board colour, one sheet of paper with the pins on top ---------- */
-body:has(.shell) { background: var(--bg); }
-body:has(.shell) .top { background: var(--pb); border: 0; color: var(--on); }
-body:has(.shell) .top :is(.brand, .up, button, .links a) { color: var(--on); background: none; border-color: transparent; }
-body:has(.shell) .top :is(.up, button, .links a):hover { background: color-mix(in srgb, var(--on) 14%, transparent); } body:has(.shell) .top .links a[aria-current] { background: color-mix(in srgb, var(--on) 18%, transparent); }
+/* ---------- every subject: graph paper behind, a framed list on the left, one framed sheet with the pins on top ---------- */
+body:has(.shell) .top { border-bottom: 1px solid var(--edge); box-shadow: 0 2px 12px rgba(20, 32, 60, .08); }
+body:has(.shell) .top :is(.brand, .up, button, .links a) { color: var(--ink); } body:has(.shell) .top :is(button, .links a) { background: none; border-color: transparent; }
+body:has(.shell) .top :is(.up, button, .links a):hover { background: var(--blue2); } body:has(.shell) .top .links a[aria-current] { background: var(--blue2); color: var(--blue); }
+body:has(.shell) .top #look { border-color: var(--edge); background: var(--pale); }
 .top #timer.on { background: var(--go) !important; color: var(--gt) !important; font-variant-numeric: tabular-nums; font-weight: 600; }
-.in { border: 0; border-radius: 28px; overflow: clip; }
-#side { border-radius: 24px; } #side a { min-height: 48px; font-size: 15.5px; border-radius: 14px; gap: 10px; } #side b { font-size: 14px; }
-@media (min-width: 1000px) { #side { background: none; border: 0; padding-top: 6px; } #side a, #side b { color: var(--on2); } #side a:hover { background: color-mix(in srgb, var(--on) 10%, transparent); } #side a[aria-current], #side a[aria-current] b { color: var(--on); background: none; font-weight: 700; } }
+.in { border: 1px solid var(--edge); border-radius: 24px; overflow: clip; }
+#side { border-color: var(--edge); border-radius: 20px; padding: 10px; } #side a { min-height: 50px; padding: 8px 12px; font-size: 15px; border-radius: 12px; gap: 10px; } #side b { font-size: 13.5px; }
+#side > a + a { margin-top: 2px; } #side a[aria-current] { box-shadow: inset 0 0 0 1px var(--blue3); }
+/* boxes with a title strip, like the Solution box */
+.item, .gen { border-color: var(--edge); border-radius: 18px; box-shadow: var(--lift); } .gen { border-color: var(--blue3); }
+:is(.item, .gen) > .t { margin: -18px -18px 16px; padding: 12px 18px; background: var(--bar); border-bottom: 1px solid var(--edge); border-radius: 17px 17px 0 0; }
+.item[id] h3::before { background: var(--btn); color: #fff; }
+.rule, .rv, .how { background: var(--paper); border: 1px solid var(--edge); border-radius: 18px; padding: 16px 20px 18px; margin: 24px 0; box-shadow: var(--lift); }
+:is(.rule > h3:first-child, .rv > h2:first-child, .how > h3:first-child) { margin: -16px -20px 16px; padding: 12px 20px; font-size: 17px; background: var(--bar); color: var(--blue); border-bottom: 1px solid var(--edge); border-radius: 17px 17px 0 0; }
+.how ol { list-style: none; padding: 0; counter-reset: h; } .how li { counter-increment: h; position: relative; margin: 0; padding: 9px 0 9px 42px; } .how li + li { border-top: 1px solid var(--line); } .how li::before { content: counter(h); position: absolute; left: 0; top: 10px; width: 27px; height: 27px; display: grid; place-items: center; border-radius: 99px; background: var(--blue2); color: var(--blue); font-weight: 600; font-size: 14px; line-height: 1; }
+.tb { border-color: var(--edge); } .tb thead th { background: var(--bar); border-bottom-color: var(--edge); }
+.sbox { border: 1px solid var(--blue3); } .sbox > .st { border-bottom: 1px solid var(--blue3); } .q, .warn { border-width: 1px; }
 .deck { --m: clamp(18px, 5vw, 48px); height: clamp(170px, 24vw, 250px); margin: calc(var(--m) * -1) calc(var(--m) * -1) clamp(20px, 4vw, 34px); background: var(--pb); } .deck.tall { height: clamp(230px, 34vw, 360px); } .deck canvas { display: block; width: 100%; height: 100%; touch-action: pan-y; }
 .in > .deck + h1 { font-size: clamp(34px, 6vw, 58px); line-height: 1.04; letter-spacing: -.025em; } .in > .deck + h1 + .lead { margin-top: 10px; } .lead b { color: var(--ink); }
-.rows { list-style: none; margin: 34px 0 0; padding: 0; } .rows a { display: flex; align-items: baseline; justify-content: space-between; gap: 18px; padding: 17px 0; border-top: 1.5px solid var(--line); color: var(--ink); text-decoration: none; font-size: clamp(20px, 3vw, 27px); font-weight: 600; line-height: 1.25; letter-spacing: -.01em; transition: padding .18s, color .18s; }
-.rows a:hover { color: var(--blue); padding-left: 12px; } .rows b { flex: none; font-weight: 500; font-size: 17px; color: var(--soft); letter-spacing: 0; } .rows small { display: block; margin-top: 3px; font-weight: 400; font-size: 15px; color: var(--soft); letter-spacing: 0; line-height: 1.45; }
+.rows { list-style: none; margin: 30px 0 0; padding: 0; border: 1px solid var(--edge); border-radius: 18px; overflow: clip; box-shadow: var(--lift); counter-reset: n; } .rows li + li { border-top: 1px solid var(--line); } .rows li { counter-increment: n; } .rows a { display: flex; align-items: center; justify-content: space-between; gap: 14px; min-height: 64px; padding: 12px 20px 12px 16px; color: var(--ink); text-decoration: none; font-size: clamp(17px, 2.2vw, 20px); font-weight: 600; line-height: 1.3; transition: background .18s; } .rows a::before { content: counter(n); flex: none; width: 34px; height: 34px; display: grid; place-items: center; border-radius: 99px; background: var(--blue2); color: var(--blue); font-size: 15px; } .rows span { flex: 1; }
+.rows a:hover { background: var(--pale); } .rows b { flex: none; font-weight: 500; font-size: 17px; color: var(--soft); letter-spacing: 0; } .rows small { display: block; margin-top: 3px; font-weight: 400; font-size: 15px; color: var(--soft); letter-spacing: 0; line-height: 1.45; }
 
 /* ---------- timer window ---------- */
 .timer { width: min(420px, calc(100vw - 28px)); padding: 28px; border: 0; border-radius: 28px; background: var(--paper); color: var(--ink); font: 400 16px/1.5 var(--font); } .timer::backdrop { background: rgba(6, 12, 34, .55); }

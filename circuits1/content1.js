@@ -26,7 +26,7 @@ I=\frac{Q}{t}=\frac{20}{5}
 ! I=4\Am`),
 ex('b-v', 'Voltage from energy', 'Lecture 1 & 2', r`An energy source forces a constant current of 2 A for 10 s through a light bulb. 2.3 kJ is given off. Find the voltage drop across the bulb.`, '', r`
 \Delta q=i\,\Delta t=2\times 10=20\,\text{C}
-? Voltage is the energy of each coulomb, so find the charge first.
+? Voltage is the energy of each coulomb, so find the charge first: current times time.
 v=\frac{\Delta w}{\Delta q}=\frac{2.3\times 10^3}{20}
 ! v=115\Vo`),
 ex('b-e', 'Energy of a bulb', 'Lecture 1 & 2', r`How much energy does a 100 W bulb consume in two hours?`, '', r`
@@ -116,6 +116,7 @@ pr('s34-2', 'Hot and cold resistance', 'Sheet 3 & 4, 2', r`An incandescent light
 # Hot resistance, when the bulb is on at its rated values:
 P=\frac{V^2}{R}
 R_{hot}=\frac{V^2}{P}=\frac{(120)^2}{75}
+? $P=\frac{V^2}{R}$ with $R$ and $P$ swapped, because you know $P$ and $V$.
 ! R_{hot}=192\Om
 # Cold resistance: the rating is only for the hot bulb, so it cannot be calculated from 75 W and 120 V. Measure it with an ohmmeter while the bulb is off. It is much smaller than 192 Ω because the resistance of the filament rises with temperature.
 ! R_{cold}\ll 192\Om`),
@@ -136,6 +137,7 @@ n=3
 ? A wire has no element on it, so all its points are the same node.
 # Independent loops:
 l=b-n+1=5-3+1=3
+? This is the rule that connects them: $b=l+n-1$.
 ! b=5,\quad n=3,\quad l=3`),
 ex('k-2', 'KCL around a closed area', 'Lecture 3 & 4, Example 2', r`Determine the current $I$. The whole box is taken as one node.`, 'l34ex2', r`
 # Leaving +, entering −:
@@ -148,6 +150,7 @@ ex('k-3', 'KVL in one loop', 'Lecture 3 & 4, Example 3', r`Apply KVL and find $I
 -v_a+v_1+v_b+v_2+v_3=0
 ? Going clockwise, you meet $v_a$ at its $-$ side and $v_b$ at its $+$ side.
 v_1=IR_1,\quad v_2=IR_2,\quad v_3=IR_3
+? Ohm’s law on each resistor. The law is $v=iR$.
 IR_1+IR_2+IR_3=v_a-v_b
 ? There is only one loop, so the same $I$ goes through all of them.
 ! I=\frac{v_a-v_b}{R_1+R_2+R_3}`),
@@ -229,14 +232,17 @@ r`<p class="lead">For $R_{eq}$, start at the side far from the terminals and fol
 <div class="warn"><b>Two traps.</b> In the current divider the <b>other</b> resistor goes on top. And a resistor with a plain wire across it is shorted: all the current takes the wire, so take that resistor out.</div>`,
 ex('r-4', 'Dividers together', 'Lecture 3 & 4, Example 4', r`Find $i_o$ and $v_o$. Calculate the power dissipated in the 3 Ω resistor.`, 'l34ex4', r`
 6\pl 3=\frac{6\times 3}{6+3}=2\Om
+? The 6 Ω and the 3 Ω are between the same two nodes, so they are in parallel.
 i=\frac{12}{4+2}=2\Am
 ? The parallel pair is now one 2 Ω in series with the 4 Ω.
 # Voltage divider:
 v_o=\frac{2}{2+4}(12)=4\Vo
+? $v_o$ is the voltage of the 2 Ω that you just made, so 2 goes on top.
 # Current divider:
 i_o=\frac{6}{6+3}i=\frac{2}{3}(2)=\frac{4}{3}\Am
 ? In a current divider the other resistor goes on top. $i_o$ is in the 3 Ω, so write the 6.
 p_o=v_oi_o=4\left(\frac{4}{3}\right)=5.333\Wa
+? $p=vi$, with the voltage and the current of the 3 Ω itself.
 ! v_o=4\Vo,\quad i_o=\frac{4}{3}\Am,\quad p_o=5.333\Wa`),
 ex('r-5', 'Equivalent resistance of a ladder', 'Lecture 3 & 4, Example 5', r`By combining the resistors, find $R_{eq}$.`, 'l34ex5', r`
 # Start from the far side. 4 Ω, 5 Ω and 3 Ω are in series:
@@ -413,6 +419,7 @@ ex('n-1', 'Two nodes', 'Lecture 5 & 6', r`Calculate the node voltages.`, 'l56ex1
 -7V_1+13V_2=-168\qquad(2)
 # Solve (1) and (2):
 \Delta=\begin{vmatrix}4&-1\\-7&13\end{vmatrix}=52-7=45
+? $\Delta$ is the numbers of $V_1$ and $V_2$ in (1) and (2). For $\Delta_1$, the right side replaces the first column. For $\Delta_2$, it replaces the second.
 \Delta_1=\begin{vmatrix}6&-1\\-168&13\end{vmatrix}=78-168=-90
 \Delta_2=\begin{vmatrix}4&6\\-7&-168\end{vmatrix}=-672+42=-630
 V_1=\frac{-90}{45}=-2\Vo,\qquad V_2=\frac{-630}{45}=-14\Vo
@@ -424,6 +431,7 @@ pr('s56-1', 'Two nodes', 'Sheet 5 & 6, 1', r`Calculate the node voltages.`, 's56
 # KCL at node 1:
 @ s56q1 n:V_1
 -5+\frac{V_1}{2}+\frac{V_1-V_2}{4}=0
+? The 5 A enters node 1, so it is $-5$.
 3V_1-V_2=20\qquad(1)
 # KCL at node 2:
 @ s56q1 n:V_2
@@ -441,6 +449,7 @@ i_x=\frac{V_1-V_2}{2}
 # KCL at node 1:
 @ s56q2 n:V_1
 -3+\frac{V_1-V_2}{2}+\frac{V_1-V_3}{4}=0
+? The 3 A enters node 1, so it is $-3$.
 3V_1-2V_2-V_3=12\qquad(1)
 # KCL at node 2:
 @ s56q2 n:V_2
@@ -494,6 +503,7 @@ v_2=v+6\qquad(1)
 # KCL at the supernode:
 @ s56q4 e:R1,R2,V2,R3,R4
 \frac{v-14}{4}+\frac{v}{3}+\frac{v_2}{2}+\frac{v_2}{6}=0
+? The 4 Ω is between $v$ and the 14 V source, so its current is the difference over 4.
 7v+8v_2=42\qquad(2)
 ? Multiply by 12 to remove the fractions.
 # Put (1) in (2):
@@ -567,6 +577,7 @@ ex('m-1', 'Three meshes and a dependent source', 'Lecture 7 & 8', r`Use mesh ana
 -i_1-i_2+2i_3=0\qquad(3)
 # Solve with determinants:
 \Delta=\begin{vmatrix}11&-5&-6\\-5&19&-2\\-1&-1&2\end{vmatrix}=192
+? $\Delta$ is the numbers of $i_1$, $i_2$ and $i_3$. For $\Delta_1$, the right side replaces the first column, and so on.
 \Delta_1=\begin{vmatrix}12&-5&-6\\0&19&-2\\0&-1&2\end{vmatrix}=432
 \Delta_2=\begin{vmatrix}11&12&-6\\-5&0&-2\\-1&0&2\end{vmatrix}=144
 \Delta_3=\begin{vmatrix}11&-5&12\\-5&19&0\\-1&-1&0\end{vmatrix}=288
@@ -595,6 +606,7 @@ pr('s78-2', 'Three meshes', 'Sheet 7 & 8, 2', r`Find the mesh currents.`, 's78q2
 # Mesh 1:
 @ s78q2 m:I_1
 -20+6I_1+10(I_1-I_3)+4(I_1-I_2)-10=0
+? You meet both the 20 V and the 10 V at their $-$ side, so both have a minus.
 20I_1-4I_2-10I_3=30\qquad(1)
 # Mesh 2:
 @ s78q2 m:I_2
