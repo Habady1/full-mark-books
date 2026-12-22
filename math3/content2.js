@@ -1,0 +1,672 @@
+/* Lessons 8–14, the rules page and the list of slide mistakes. Same line format as content1.js. */
+LESSONS.push({ id: 'maxmin', t: 'Maxima and minima', src: 'Lecture 4, Section 4, Dr’s written explanation', part: 'Using partial derivatives', body: [
+r`<p class="lead">A maximum is a hilltop, a minimum is the bottom of a bowl, a saddle point is neither. At all three, $f_x=0$ and $f_y=0$.</p>
+<div class="rule"><h3>The test</h3>$$\D=f_{xx}\,f_{yy}-(f_{xy})^2$$
+<table class="tb"><thead><tr><th>$\D$</th><th>$f_{xx}$</th><th>The point is</th></tr></thead><tbody>
+<tr><td>$>0$</td><td>$<0$</td><td>Maximum</td></tr><tr><td>$>0$</td><td>$>0$</td><td>Minimum</td></tr><tr><td>$<0$</td><td>any</td><td>Saddle point</td></tr><tr><td>$=0$</td><td>any</td><td>The test fails, no conclusion</td></tr></tbody></table>
+<p>The printed slides use other letters for the same thing: $l=f_{xx},\;m=f_{xy},\;n=f_{yy}$ and $\D=ln-m^2$.</p></div>
+<div class="how"><h3>How to solve</h3><ol><li>Find $f_x$ and $f_y$, and put each one $=0$.</li><li>Solve the two equations to get the <b>stationary points</b>.</li><li>Find $f_{xx},f_{yy},f_{xy}$.</li><li>For every point, calculate $\D$ and look at $f_{xx}$.</li><li>For a max or a min, put the point in $f$ to get the value.</li></ol></div>`,
+ex('m1', 'The doctor’s example', 'Lecture 4 Problem 1, Section 4 Q1, Dr’s written explanation', r`Locate the stationary points and examine their nature: $u=x^4+y^4-2x^2+4xy-2y^2$`, r`
+u_x=4x^3-4x+4y=0\quad\to(1)
+u_y=4y^3+4x-4y=0\quad\to(2)
+# Add (1) and (2):
+4x^3+4y^3=0
+x^3=-y^3
+y=-x\quad\to(3)
+# Put (3) in (1):
+4x^3-8x=0
+x(x^2-2)=0
+x=0,\;\sqrt2,\;-\sqrt2
+\text{Points: }(0,0),\quad(\sqrt2,-\sqrt2),\quad(-\sqrt2,\sqrt2)
+u_{xx}=12x^2-4,\qquad u_{yy}=12y^2-4,\qquad u_{xy}=4
+# At (0, 0):
+\D=(-4)(-4)-(4)^2=0
+! (0,0):\;\text{the test fails, not an extreme point}
+# At (√2, −√2) and (−√2, √2):
+\D=(20)(20)-(4)^2=384>0
+u_{xx}=20>0
+u=4+4-4-8-4=-8
+! (\sqrt2,-\sqrt2),\;(-\sqrt2,\sqrt2):\;\text{Minimum}=-8`, { surf: 1 }),
+r`<div class="warn"><b>Mistake in Section 4.</b> The section divides $u_x$ by $4$ but leaves $u_{xy}=4$, so it gets $\D=-15$ and calls $(0,0)$ a saddle point by the test. With the correct numbers $\D=0$, which is what the doctor writes by hand. The two minimum points are the same either way.<br>If you are asked what $(0,0)$ really is: $u(x,x)=2x^4>0$ but $u(x,0)=x^4-2x^2<0$ near it, so it is neither a maximum nor a minimum.</div>`,
+ex('m2', 'Product with a bracket', 'Lecture 4 Problem 2, Dr’s written explanation', r`Investigate the maxima and minima of $f(x,y)=x^3y^2(1-x-y)$`, r`
+f=x^3y^2-x^4y^2-x^3y^3
+f_x=3x^2y^2-4x^3y^2-3x^2y^3=0
+x^2y^2(3-4x-3y)=0\quad\to(1)
+f_y=2x^3y-2x^4y-3x^3y^2=0
+x^3y(2-2x-3y)=0\quad\to(2)
+3-4x-3y=0
+2-2x-3y=0
+# Subtract them:
+1-2x=0
+x=\frac12
+2-1-3y=0
+y=\frac13
+\text{Point: }\left(\frac12,\frac13\right)
+f_{xx}=6xy^2-12x^2y^2-6xy^3=\frac13-\frac13-\frac19=-\frac19
+f_{yy}=2x^3-2x^4-6x^3y=\frac14-\frac18-\frac14=-\frac18
+f_{xy}=6x^2y-8x^3y-9x^2y^2=\frac12-\frac13-\frac14=-\frac{1}{12}
+\D=\left(-\frac19\right)\left(-\frac18\right)-\left(-\frac{1}{12}\right)^2
+\D=\frac{1}{72}-\frac{1}{144}=\frac{1}{144}>0
+f_{xx}<0
+f\left(\frac12,\frac13\right)=\frac18\cdot\frac19\left(1-\frac12-\frac13\right)=\frac{1}{72}\cdot\frac16
+! \text{Maximum at }\left(\frac12,\frac13\right),\text{ value }\frac{1}{432}`),
+ex('m3', 'Word problem', 'Lecture 4 Problem 3, Section 4', r`Find three positive numbers whose sum is $100$ and whose product is maximum.`, r`
+x+y+z=100
+z=100-x-y
+f(x,y)=xyz=xy(100-x-y)
+f=100xy-x^2y-xy^2
+f_x=100y-2xy-y^2=0
+y(100-2x-y)=0\quad\to(1)
+f_y=100x-x^2-2xy=0
+x(100-x-2y)=0\quad\to(2)
+# The numbers are positive, so solve the brackets:
+100-2x-y=0
+200-2x-4y=0
+# Subtract them:
+-100+3y=0
+y=\frac{100}{3}
+x=\frac{100}{3}
+f_{xx}=-2y=-\frac{200}{3}
+f_{yy}=-2x=-\frac{200}{3}
+f_{xy}=100-2x-2y=-\frac{100}{3}
+\D=\left(-\frac{200}{3}\right)\left(-\frac{200}{3}\right)-\left(-\frac{100}{3}\right)^2=\frac{10000}{3}>0
+f_{xx}<0\quad\text{Maximum}
+z=100-\frac{100}{3}-\frac{100}{3}
+! x=y=z=\frac{100}{3}`),
+{ gen: 'maxmin', t: 'Classify the points' },
+r`<h2>Solve these on paper</h2>`,
+pr('m4', r`$f=2(x^2-y^2)-x^4+y^4$`, 'Lecture 4 Problem 4', 'Find the maxima and minima.', r`
+f_x=4x-4x^3=0
+4x(1-x^2)=0
+x=0,\;\pm1
+f_y=-4y+4y^3=0
+-4y(1-y^2)=0
+y=0,\;\pm1
+f_{xx}=4-12x^2,\qquad f_{yy}=-4+12y^2,\qquad f_{xy}=0
+\D=(4-12x^2)(-4+12y^2)
+# At (0, ±1):
+\D=(4)(8)=32>0,\qquad f_{xx}=4>0
+f(0,\pm1)=0-2-0+1=-1
+! (0,\pm1):\;\text{Minimum, value }-1
+# At (±1, 0):
+\D=(-8)(-4)=32>0,\qquad f_{xx}=-8<0
+f(\pm1,0)=2-0-1+0=1
+! (\pm1,0):\;\text{Maximum, value }1
+# At (0, 0):
+\D=(4)(-4)=-16<0
+# At (±1, ±1):
+\D=(-8)(8)=-64<0
+! (0,0)\text{ and }(\pm1,\pm1):\;\text{Saddle points}`),
+pr('m5', r`$f=x^3y^2(12-3x-4y)$`, 'Section 4 Q2', 'Find the extreme values.', r`
+f=12x^3y^2-3x^4y^2-4x^3y^3
+f_x=36x^2y^2-12x^3y^2-12x^2y^3=0
+12x^2y^2(3-x-y)=0\quad\to(1)
+f_y=24x^3y-6x^4y-12x^3y^2=0
+6x^3y(4-x-2y)=0\quad\to(2)
+3-x-y=0
+4-x-2y=0
+# Subtract them:
+-1+y=0
+y=1,\qquad x=2
+\text{Point: }(2,1)
+f_{xx}=72xy^2-36x^2y^2-24xy^3=144-144-48=-48
+f_{yy}=24x^3-6x^4-24x^3y=192-96-192=-96
+f_{xy}=72x^2y-24x^3y-36x^2y^2=288-192-144=-48
+\D=(-48)(-96)-(-48)^2=4608-2304=2304>0
+f_{xx}<0
+f(2,1)=(8)(1)(12-6-4)=16
+! \text{Maximum at }(2,1),\text{ value }16`),
+r`<div class="warn"><b>Mistake in Section 4.</b> The section divides $f_x$ by $12$ and $f_y$ by $6$ before the second derivatives and gets $\D=48$. You may divide to solve the equations, but take $f_{xx},f_{yy},f_{xy}$ from the original $f_x,f_y$. The answer, maximum at $(2,1)$, is still right.</div>`,
+pr('m6', r`$f=x^2y-3x^2-2y^2-4y+3$`, 'Section 4 Q3', 'Find the extreme values.', r`
+f_x=2xy-6x=0
+2x(y-3)=0\quad\to(1)
+f_y=x^2-4y-4=0\quad\to(2)
+# From (1), y = 3:
+x^2-12-4=0
+x=\pm4
+# From (1), x = 0:
+-4y-4=0
+y=-1
+\text{Points: }(4,3),\quad(-4,3),\quad(0,-1)
+f_{xx}=2y-6,\qquad f_{yy}=-4,\qquad f_{xy}=2x
+# At (4, 3) and (−4, 3):
+\D=(0)(-4)-(\pm8)^2=-64<0
+! (4,3)\text{ and }(-4,3):\;\text{Saddle points}
+# At (0, −1):
+\D=(-8)(-4)-(0)^2=32>0,\qquad f_{xx}=-8<0
+f(0,-1)=0-0-2+4+3=5
+! (0,-1):\;\text{Maximum, value }5`),
+pr('m7', r`$f=x^4+y^4-4a^2xy$`, 'Section 4 Q4, Assignment', 'Find the extreme values.', r`
+f_x=4x^3-4a^2y=0
+y=\frac{x^3}{a^2}\quad\to(1)
+f_y=4y^3-4a^2x=0
+y^3=a^2x\quad\to(2)
+# Put (1) in (2):
+\frac{x^9}{a^6}=a^2x
+x(x^8-a^8)=0
+x=0,\;\pm a
+\text{Points: }(0,0),\quad(a,a),\quad(-a,-a)
+f_{xx}=12x^2,\qquad f_{yy}=12y^2,\qquad f_{xy}=-4a^2
+# At (0, 0):
+\D=0-16a^4=-16a^4<0
+! (0,0):\;\text{Saddle point}
+# At (a, a) and (−a, −a):
+\D=(12a^2)(12a^2)-16a^4=128a^4>0,\qquad f_{xx}=12a^2>0
+f=a^4+a^4-4a^4=-2a^4
+! (a,a)\text{ and }(-a,-a):\;\text{Minimum, value }-2a^4`),
+pr('m8', r`$f=xy(a-x-y)$`, 'Section 4 Q5, Assignment', r`Find the extreme values. Take $a>0$.`, r`
+f=axy-x^2y-xy^2
+f_x=ay-2xy-y^2=0
+y(a-2x-y)=0\quad\to(1)
+f_y=ax-x^2-2xy=0
+x(a-x-2y)=0\quad\to(2)
+\text{Points: }(0,0),\quad(a,0),\quad(0,a),\quad\left(\frac a3,\frac a3\right)
+f_{xx}=-2y,\qquad f_{yy}=-2x,\qquad f_{xy}=a-2x-2y
+# At (0, 0), (a, 0) and (0, a):
+\D=0-a^2=-a^2<0
+! (0,0),(a,0),(0,a):\;\text{Saddle points}
+# At (a/3, a/3):
+\D=\left(-\frac{2a}{3}\right)\left(-\frac{2a}{3}\right)-\left(-\frac a3\right)^2=\frac{a^2}{3}>0
+f_{xx}=-\frac{2a}{3}<0
+f=\frac{a^2}{9}\left(a-\frac{2a}{3}\right)=\frac{a^3}{27}
+! \left(\frac a3,\frac a3\right):\;\text{Maximum, value }\frac{a^3}{27}`),
+]});
+
+LESSONS.push({ id: 'taylor', t: 'Taylor’s series', src: 'Lecture 5, Section 5', part: 'Using partial derivatives', body: [
+r`<p class="lead">Rewrite $f(x,y)$ as powers of $(x-a)$ and $(y-b)$. You need the function and its derivatives at the point $(a,b)$.</p>
+<div class="rule"><h3>Standard form, up to second order</h3>
+$$\begin{aligned}f(x,y)={}&f(a,b)\\&+f_x(a,b)(x-a)+f_y(a,b)(y-b)\\&+\tfrac12f_{xx}(a,b)(x-a)^2\\&+f_{xy}(a,b)(x-a)(y-b)\\&+\tfrac12f_{yy}(a,b)(y-b)^2+\cdots\end{aligned}$$
+<h3>Third order part, only if needed</h3>
+$$\begin{aligned}\frac{1}{3!}\big[&f_{xxx}(x-a)^3+3f_{xxy}(x-a)^2(y-b)\\&+3f_{xyy}(x-a)(y-b)^2+f_{yyy}(y-b)^3\big]\end{aligned}$$</div>
+<div class="how"><h3>How to solve</h3><ol><li>Read $a$ and $b$ from the question. “In powers of $(x-1)$ and $(y+2)$” means $a=1,\;b=-2$.</li><li>Make a list of six lines: $f,\,f_x,\,f_y,\,f_{xy},\,f_{xx},\,f_{yy}$. Beside each one, its value at $(a,b)$.</li><li>Put the six numbers in the standard form.</li><li>Take the common factor out.</li></ol></div>`,
+ex('t1', 'The lecture example', 'Lecture 5 Problem 1, Section 5 Q1', r`Expand $e^x\cos y$ about the point $\left(1,\frac\pi4\right)$`, r`
+f=e^x\cos y\qquad\to\quad f\left(1,\tfrac\pi4\right)=\frac{e}{\sqrt2}
+f_x=e^x\cos y\qquad\to\quad f_x\left(1,\tfrac\pi4\right)=\frac{e}{\sqrt2}
+f_y=-e^x\sin y\qquad\to\quad f_y\left(1,\tfrac\pi4\right)=-\frac{e}{\sqrt2}
+f_{xy}=-e^x\sin y\qquad\to\quad f_{xy}\left(1,\tfrac\pi4\right)=-\frac{e}{\sqrt2}
+f_{xx}=e^x\cos y\qquad\to\quad f_{xx}\left(1,\tfrac\pi4\right)=\frac{e}{\sqrt2}
+f_{yy}=-e^x\cos y\qquad\to\quad f_{yy}\left(1,\tfrac\pi4\right)=-\frac{e}{\sqrt2}
+! \begin{aligned}e^x\cos y=\frac{e}{\sqrt2}\Big[&1+(x-1)-\left(y-\tfrac\pi4\right)\\&-(x-1)\left(y-\tfrac\pi4\right)+\tfrac12(x-1)^2\\&-\tfrac12\left(y-\tfrac\pi4\right)^2+\cdots\Big]\end{aligned}`),
+r`<div class="warn"><b>Slide mistake.</b> Lecture 5 writes $f_{xx}=-e^x\cos y$. It has no minus: differentiating $e^x\cos y$ by $x$ changes nothing. The section and the final answer are right.</div>`,
+ex('t2', 'Polynomial, third order', 'Lecture 5 Problem 2, Section 5', r`Expand $x^2y+3y-2$ in powers of $(x-1)$ and $(y+2)$`, r`
+a=1,\qquad b=-2
+f=x^2y+3y-2\qquad\to\quad f(1,-2)=-2-6-2=-10
+f_x=2xy\qquad\to\quad f_x(1,-2)=-4
+f_y=x^2+3\qquad\to\quad f_y(1,-2)=4
+f_{xx}=2y\qquad\to\quad f_{xx}(1,-2)=-4
+f_{xy}=2x\qquad\to\quad f_{xy}(1,-2)=2
+f_{yy}=0
+f_{xxy}=2
+f_{xxx}=f_{xyy}=f_{yyy}=0
+\begin{aligned}f={}&-10-4(x-1)+4(y+2)+\tfrac12(-4)(x-1)^2\\&+2(x-1)(y+2)+\tfrac16\left[3(2)(x-1)^2(y+2)\right]\end{aligned}
+! \begin{aligned}x^2y+3y-2={}&-10-4(x-1)+4(y+2)\\&-2(x-1)^2+2(x-1)(y+2)\\&+(x-1)^2(y+2)\end{aligned}`),
+r`<div class="warn"><b>Slide mistakes.</b> In this problem Lecture 5 writes $f_x(1,-2)=-10$, $f_{xy}(1,-2)=4$ and starts the answer with $+10$. The correct values are $-4$, $2$ and $-10$. Check with $x=1,y=-2$: the left side is $-10$, so the answer must start with $-10$.</div>`,
+{ gen: 'taylor', t: 'The six numbers' },
+r`<h2>Solve these on paper</h2>`,
+pr('t3', r`$f(x,y)=x\,e^y$ near $(1,0)$`, 'Section 5 Q2', 'Expand.', r`
+f=xe^y\qquad\to\quad f(1,0)=1
+f_x=e^y\qquad\to\quad f_x(1,0)=1
+f_y=xe^y\qquad\to\quad f_y(1,0)=1
+f_{xy}=e^y\qquad\to\quad f_{xy}(1,0)=1
+f_{xx}=0
+f_{yy}=xe^y\qquad\to\quad f_{yy}(1,0)=1
+! xe^y=1+(x-1)+y+(x-1)y+\tfrac12y^2+\cdots`),
+pr('t4', r`$f(x,y)=e^{xy}$ near $(1,1)$`, 'Section 5 Q3', 'Expand.', r`
+f=e^{xy}\qquad\to\quad f(1,1)=e
+f_x=ye^{xy}\qquad\to\quad f_x(1,1)=e
+f_y=xe^{xy}\qquad\to\quad f_y(1,1)=e
+f_{xy}=(1+xy)e^{xy}\qquad\to\quad f_{xy}(1,1)=2e
+f_{xx}=y^2e^{xy}\qquad\to\quad f_{xx}(1,1)=e
+f_{yy}=x^2e^{xy}\qquad\to\quad f_{yy}(1,1)=e
+! \begin{aligned}e^{xy}=e\Big[&1+(x-1)+(y-1)+2(x-1)(y-1)\\&+\tfrac12(x-1)^2+\tfrac12(y-1)^2+\cdots\Big]\end{aligned}`),
+]});
+
+LESSONS.push({ id: 'double', t: 'Double integrals', src: 'Lecture 6, Section 6', part: 'Multiple integrals', body: [
+r`<p class="lead">Do the inside integral first and treat the other letter as a number. Then do the outside.</p>
+<div class="rule"><h3>Order</h3>
+$$\int_a^b\int_c^d f(x,y)\,dy\,dx$$$$=\int_a^b\left[\int_c^d f(x,y)\,dy\right]dx$$
+<p>The first $d$ goes with the inside limits. In $dy\,dx$ the inside limits are for $y$.</p>
+<p>If all limits are numbers, you may swap the order: $\int_a^b\int_c^d f\,dy\,dx=\int_c^d\int_a^b f\,dx\,dy$.</p></div>
+<div class="how"><h3>How to solve</h3><ol><li>Integrate the inside. Put its limits: top minus bottom.</li><li>Simplify until only one letter is left.</li><li>Integrate the outside and put its limits.</li><li>If the inside cannot be integrated, like $\int e^{x^2}dx$, <b>draw the region and reverse the order</b>.</li></ol></div>`,
+ex('i50', 'Limits with a letter', 'Lecture 6 Example 50, Section 6 Ex 2', r`Evaluate $\int_0^1\!\int_x^1(x^2+y^2)\,dy\,dx$`, r`
+=\int_0^1\left[x^2y+\frac{y^3}{3}\right]_x^1dx
+=\int_0^1\left[\left(x^2+\frac13\right)-\left(x^3+\frac{x^3}{3}\right)\right]dx
+=\int_0^1\left(x^2+\frac13-\frac{4x^3}{3}\right)dx
+=\left[\frac{x^3}{3}+\frac x3-\frac{x^4}{3}\right]_0^1
+=\frac13+\frac13-\frac13
+! =\frac13`),
+ex('i52', 'Reverse the order', 'Lecture 6 Example 52, Section 6 Ex 4', r`Evaluate $\iint_R e^{x^2}\,dx\,dy$ where $R:\;2y\le x\le2$ and $0\le y\le1$`, r`
+# This cannot be integrated by x, so integrate by y first.
+# From the drawing: y goes from 0 up to the line, x goes from 0 to 2.
+x=2y\;\Rightarrow\;y=\frac x2
+I=\int_0^2\int_0^{\frac x2}e^{x^2}\,dy\,dx
+=\int_0^2\left[y\,e^{x^2}\right]_0^{\frac x2}dx
+=\frac12\int_0^2x\,e^{x^2}\,dx
+# Let:
+u=x^2,\qquad du=2x\,dx,\qquad x\,dx=\frac12du
+=\frac12\cdot\frac12\int_0^4e^u\,du
+=\frac14\left[e^u\right]_0^4
+! =\frac14\left(e^4-1\right)`, { reg: 'r52' }),
+ex('i53', 'Reverse the order, with a root', 'Lecture 6 Example 53, Section 6 Ex 5', r`Evaluate $\int_0^2\!\int_0^{\frac{y^2}{2}}\frac{y}{\sqrt{x^2+y^2+1}}\,dx\,dy$`, r`
+# From the drawing: y goes from the curve up to 2, x goes from 0 to 2.
+x=\frac{y^2}{2}\;\Rightarrow\;y=\sqrt{2x}
+I=\int_0^2\int_{\sqrt{2x}}^2\frac{y}{\sqrt{x^2+y^2+1}}\,dy\,dx
+=\int_0^2\left[\sqrt{x^2+y^2+1}\right]_{\sqrt{2x}}^2dx
+=\int_0^2\left[\sqrt{x^2+5}-\sqrt{x^2+2x+1}\right]dx
+=\int_0^2\sqrt{x^2+5}\,dx-\int_0^2(x+1)\,dx
+# Use this rule:
+\int\sqrt{x^2+a^2}\,dx=\frac x2\sqrt{x^2+a^2}+\frac{a^2}{2}\ln\left(x+\sqrt{x^2+a^2}\right)
+\int_0^2\sqrt{x^2+5}\,dx=\left[\frac x2\sqrt{x^2+5}+\frac52\ln\left(x+\sqrt{x^2+5}\right)\right]_0^2
+=3+\frac52\ln5-\frac52\ln\sqrt5
+=3+\frac54\ln5
+\int_0^2(x+1)\,dx=\left[\frac{x^2}{2}+x\right]_0^2=4
+I=3+\frac54\ln5-4
+! I=\frac54\ln5-1`, { reg: 'r53' }),
+r`<p class="src">Section 6 prints the inside limit of this one as $\frac{x^2}{2}$. It is $\frac{y^2}{2}$, as in the lecture. The slides write $\log$ for $\ln$.</p>`,
+{ gen: 'double', t: 'Evaluate the double integral' },
+r`<h2>Solve these on paper</h2>`,
+pr('i49', r`$\int_0^1\!\int_0^2(x+2)\,dy\,dx$`, 'Lecture 6 Example 49, Section 6 Ex 1', 'Evaluate.', r`
+=\int_0^1\left[xy+2y\right]_0^2dx
+=\int_0^1(2x+4)\,dx
+=\left[x^2+4x\right]_0^1
+=1+4
+! =5`),
+pr('i51', r`$\int_2^3\!\int_1^2\frac{dx\,dy}{xy}$`, 'Lecture 6 Example 51, Section 6 Ex 3', 'Evaluate.', r`
+=\int_2^3\frac{1}{y}\left[\ln x\right]_1^2dy
+=(\ln2-\ln1)\int_2^3\frac{dy}{y}
+=\ln2\left[\ln y\right]_2^3
+=\ln2\,(\ln3-\ln2)
+! =\ln2\,\ln\frac32`),
+pr('i54', 'Volume in the first octant', 'Lecture 6 Example 54', r`The cylinder $x^2+z^2=1$ is cut by the planes $y=0,\;z=0$ and $x=y$. Find the volume of the region in the first octant.`, r`
+z=\sqrt{1-x^2}
+# In the xy plane the region is bounded by x = 0, x = 1, y = 0 and y = x:
+V=\iint z\,dy\,dx=\int_0^1\int_0^x\sqrt{1-x^2}\,dy\,dx
+=\int_0^1\sqrt{1-x^2}\left[y\right]_0^xdx
+=\int_0^1x\sqrt{1-x^2}\,dx
+=-\frac13\left[(1-x^2)^{\frac32}\right]_0^1
+! V=\frac13\text{ cubic units}`),
+]});
+
+LESSONS.push({ id: 'triple', t: 'Triple integrals', src: 'Lecture 6, Section 6', part: 'Multiple integrals', body: [
+r`<p class="lead">Same idea, three times: $z$ first, then $y$, then $x$.</p>
+<div class="rule"><h3>Order</h3>$$\int_{x_1}^{x_2}\!\int_{y_1(x)}^{y_2(x)}\!\int_{z_1(x,y)}^{z_2(x,y)}f\,dz\,dy\,dx$$$$=\int_{x_1}^{x_2}\left[\int_{y_1}^{y_2}\left[\int_{z_1}^{z_2}f\,dz\right]dy\right]dx$$</div>
+<div class="how"><h3>How to solve</h3><ol><li>Integrate by $z$, with $x$ and $y$ as numbers. Put the limits. Now there is no $z$.</li><li>Integrate by $y$, with $x$ as a number. Put the limits.</li><li>Integrate by $x$.</li></ol></div>`,
+ex('i63', 'Number limits', 'Lecture 6 Example 63, Section 6 Ex 6', r`Evaluate $\int_0^2\!\int_1^3\!\int_1^2xy^2z\,dz\,dy\,dx$`, r`
+=\int_0^2\int_1^3\left[\frac{xy^2z^2}{2}\right]_1^2dy\,dx
+=\int_0^2\int_1^3\left(2xy^2-\frac{xy^2}{2}\right)dy\,dx
+=\frac32\int_0^2\int_1^3xy^2\,dy\,dx
+=\frac32\int_0^2\left[\frac{xy^3}{3}\right]_1^3dx
+=\frac12\int_0^2(27x-x)\,dx
+=13\int_0^2x\,dx
+=13\left[\frac{x^2}{2}\right]_0^2
+! =26`),
+ex('i64', 'Letter limits', 'Lecture 6 Example 64', r`Evaluate $\int_0^a\!\int_0^x\!\int_0^yxyz\,dz\,dy\,dx$`, r`
+=\int_0^a\int_0^x\left[\frac{xyz^2}{2}\right]_0^ydy\,dx
+=\frac12\int_0^a\int_0^xxy^3\,dy\,dx
+=\frac12\int_0^a\left[\frac{xy^4}{4}\right]_0^xdx
+=\frac18\int_0^ax^5\,dx
+=\frac18\left[\frac{x^6}{6}\right]_0^a
+! =\frac{a^6}{48}`),
+{ gen: 'triple', t: 'Evaluate the triple integral' },
+r`<h2>Solve this on paper</h2>`,
+pr('i65', r`$\int_0^\pi\!\int_0^{\frac\pi2}\!\int_0^1r^2\sin\theta\,dr\,d\theta\,d\phi$`, 'Lecture 6 Example 65', 'Evaluate.', r`
+=\int_0^\pi\int_0^{\frac\pi2}\sin\theta\left[\frac{r^3}{3}\right]_0^1d\theta\,d\phi
+=\frac13\int_0^\pi\int_0^{\frac\pi2}\sin\theta\,d\theta\,d\phi
+=\frac13\int_0^\pi\left[-\cos\theta\right]_0^{\frac\pi2}d\phi
+=\frac13\int_0^\pi(0+1)\,d\phi
+=\frac13\left[\phi\right]_0^\pi
+! =\frac\pi3`),
+]});
+
+LESSONS.push({ id: 'separable', t: 'Separation of variables', src: 'Lecture 7, Section 7', part: 'Differential equations', body: [
+r`<p class="lead">Put every $y$ with $dy$ on one side, every $x$ with $dx$ on the other, then integrate both sides.</p>
+<div class="rule"><h3>Words you need</h3>
+<p><b>Order</b>: the highest derivative in the equation. $\quad$<b>Degree</b>: the power of that highest derivative.</p>
+$$\left(\frac{d^2x}{dt^2}\right)^3+2\left(\frac{dx}{dt}\right)^5=7$$<p>This one is second order, degree three.</p>
+<p><b>General solution</b>: still has $c$. $\quad$<b>Particular solution</b>: $c$ is found from the <b>boundary conditions</b>.</p></div>
+<div class="rule"><h3>The three types</h3>
+$$\dd{y}{x}=f(x)\;\Rightarrow\;y=\int f(x)\,dx$$
+$$\dd{y}{x}=f(y)\;\Rightarrow\;\int\frac{dy}{f(y)}=\int dx$$
+$$\dd{y}{x}=f(x)\cdot f(y)\;\Rightarrow\;\int\frac{dy}{f(y)}=\int f(x)\,dx$$</div>
+<div class="how"><h3>How to solve</h3><ol><li>Get $\dd{y}{x}$ alone.</li><li>Separate the letters.</li><li>Integrate both sides and write $+c$ <b>once</b>.</li><li>If they give a condition, put it in, find $c$, and write the full answer again.</li></ol></div>`,
+ex('o2', 'General solution', 'Lecture 7 Problem 2, Section 7', r`Determine the general solution of $x\dd{y}{x}=2-4x^3$`, r`
+\dd{y}{x}=\frac2x-\frac{4x^3}{x}
+dy=\left(\frac2x-4x^2\right)dx
+\int dy=\int\left(\frac2x-4x^2\right)dx
+! y=2\ln x-\frac43x^3+c`),
+ex('o4', 'Particular solution', 'Lecture 7 Problem 4, Section 7', r`Solve $2t\left(t-\dd{\theta}{t}\right)=5$, given $\theta=2$ when $t=1$`, r`
+t-\dd{\theta}{t}=\frac{5}{2t}
+\dd{\theta}{t}=t-\frac{5}{2t}
+\int d\theta=\int\left(t-\frac{5}{2t}\right)dt
+\theta=\frac{t^2}{2}-\frac52\ln t+c\qquad\text{general solution}
+# Since θ = 2 when t = 1:
+2=\frac12-\frac52\ln1+c
+c=\frac32
+! \theta=\frac{t^2}{2}-\frac52\ln t+\frac32\qquad\text{particular solution}`),
+ex('oe1', r`Type $\dd{y}{x}=f(y)$`, 'Extra example, the lecture names this type but does not solve one', r`Solve $\dd{y}{x}=3+2y$`, r`
+\frac{dy}{3+2y}=dx
+\int\frac{dy}{3+2y}=\int dx
+! \frac12\ln(3+2y)=x+c`),
+ex('oe2', r`Type $\dd{y}{x}=f(x)\cdot f(y)$`, 'Extra example, the lecture names this type but does not solve one', r`Solve $\dd{y}{x}=2xy$`, r`
+\frac{dy}{y}=2x\,dx
+\int\frac{dy}{y}=\int2x\,dx
+\ln y=x^2+c
+y=e^{x^2+c}=e^c\,e^{x^2}
+# Let A = e^c:
+! y=A\,e^{x^2}`),
+{ gen: 'separable', t: 'Find the particular solution' },
+r`<h2>Solve these on paper</h2>`,
+pr('o3', r`$5\dd{y}{x}+2x=3$`, 'Lecture 7 Problem 3', r`Find the particular solution given $y=1\frac25$ when $x=2$.`, r`
+\dd{y}{x}=\frac{3-2x}{5}=\frac35-\frac{2x}{5}
+y=\int\left(\frac35-\frac{2x}{5}\right)dx
+y=\frac{3x}{5}-\frac{x^2}{5}+c
+# Since y = 1⅖ when x = 2:
+\frac75=\frac65-\frac45+c
+c=1
+! y=\frac{3x}{5}-\frac{x^2}{5}+1`),
+pr('o5', r`Bending moment: $\dd{M}{x}=-w(l-x)$`, 'Lecture 7 Problem 5, Section 7', r`$w$ and $l$ are constants. Find $M$ in terms of $x$ given $M=\frac12wl^2$ when $x=0$.`, r`
+dM=(-wl+wx)\,dx
+\int dM=\int(-wl+wx)\,dx
+M=-wlx+\frac12wx^2+c\qquad\text{general solution}
+# Since M = ½wl² when x = 0:
+c=\frac12wl^2
+M=\frac12wl^2-wlx+\frac12wx^2
+M=\frac12w(l^2-2lx+x^2)
+! M=\frac12w(l-x)^2\qquad\text{particular solution}`),
+pr('o178-1', r`$\dd{y}{x}=\cos4x-2x$`, 'Section 7, Lecture 7 Exercise 178, 1', 'Solve.', r`
+dy=(\cos4x-2x)\,dx
+\int dy=\int(\cos4x-2x)\,dx
+! y=\frac14\sin4x-x^2+c`),
+pr('o178-2', r`$2x\dd{y}{x}=3-x^3$`, 'Section 7, Lecture 7 Exercise 178, 2', 'Solve.', r`
+\dd{y}{x}=\frac{3}{2x}-\frac{x^3}{2x}
+dy=\left(\frac{3}{2x}-\frac12x^2\right)dx
+\int dy=\int\left(\frac{3}{2x}-\frac12x^2\right)dx
+! y=\frac32\ln x-\frac16x^3+c`),
+pr('o178-3', r`$\dd{y}{x}+x=3$`, 'Section 7, Lecture 7 Exercise 178, 3', r`Solve, given $y=2$ when $x=1$.`, r`
+dy=(3-x)\,dx
+\int dy=\int(3-x)\,dx
+y=3x-\frac12x^2+c
+# Since y = 2 when x = 1:
+2=3-\frac12+c
+c=-\frac12
+! y=3x-\frac12x^2-\frac12`),
+pr('o178-4', r`$3\dd{y}{\theta}+\sin\theta=0$`, 'Section 7 Assignment, Exercise 178, 4', r`Solve, given $y=\frac23$ when $\theta=\frac\pi3$.`, r`
+\dd{y}{\theta}=-\frac13\sin\theta
+\int dy=-\frac13\int\sin\theta\,d\theta
+y=\frac13\cos\theta+c
+# Since y = ⅔ when θ = π/3:
+\frac23=\frac13\left(\frac12\right)+c
+c=\frac12
+! y=\frac13\cos\theta+\frac12`),
+pr('o178-5', r`$\frac{1}{e^x}+2=x-3\dd{y}{x}$`, 'Section 7 Assignment, Exercise 178, 5', r`Solve, given $y=1$ when $x=0$.`, r`
+3\dd{y}{x}=x-2-e^{-x}
+\dd{y}{x}=\frac13\left(x-2-e^{-x}\right)
+y=\frac13\left(\frac{x^2}{2}-2x+e^{-x}\right)+c
+# Since y = 1 when x = 0:
+1=\frac13(1)+c
+c=\frac23
+! y=\frac16\left(x^2-4x+\frac{2}{e^x}+4\right)`),
+pr('o178-6', r`$\dd{y}{x}+\frac{x^2}{2}=3x$`, 'Section 7 Assignment, Exercise 178, 6', r`The gradient of a curve is given by this equation. Find the equation of the curve.`, r`
+\dd{y}{x}=3x-\frac{x^2}{2}
+\int dy=\int\left(3x-\frac{x^2}{2}\right)dx
+! y=\frac32x^2-\frac{x^3}{6}+c
+# The slide cuts the question here. If a point is given, put it in to find c.`),
+]});
+
+LESSONS.push({ id: 'exact', t: 'Exact equations', src: 'Lecture 9', part: 'Differential equations', body: [
+r`<p class="lead">Write the equation as $M\,dx+N\,dy=0$, test it, then use one formula.</p>
+<div class="rule"><h3>The test</h3>$$\pd{M}{y}=\pd{N}{x}\;\Rightarrow\;\text{exact}$$
+<h3>The solution</h3>$$\underset{(y\text{ constant})}{\int M\,dx}\;+\;\underset{(\text{terms free from }x)}{\int N\,dy}=c$$</div>
+<div class="how"><h3>How to solve</h3><ol><li>Arrange as $M\,dx+N\,dy=0$. $M$ is everything with $dx$, $N$ everything with $dy$, signs included.</li><li>Find $\pd{M}{y}$ and $\pd{N}{x}$. If equal, write “the equation is exact”.</li><li>Integrate all of $M$ by $x$, with $y$ constant.</li><li>From $N$, take <b>only the terms that have no $x$</b> and integrate them by $y$. If there are none, use $0$.</li><li>Add them and write $=c$.</li></ol></div>`,
+ex('q1', r`Starting from $\dd{y}{x}$`, 'Lecture 9 Problem 1', r`Solve $\dd{y}{x}+\frac{y\cos x+\sin y+y}{\sin x+x\cos y+x}=0$`, r`
+(y\cos x+\sin y+y)\,dx+(\sin x+x\cos y+x)\,dy=0
+M=y\cos x+\sin y+y
+N=\sin x+x\cos y+x
+\pd{M}{y}=\cos x+\cos y+1
+\pd{N}{x}=\cos x+\cos y+1
+\pd{M}{y}=\pd{N}{x}\qquad\text{The equation is exact.}
+\int M\,dx+\int N\,dy=c
+# Every term of N has x, so the second integral is 0:
+\int(y\cos x+\sin y+y)\,dx+\int0\,dy=c
+! y\sin x+(\sin y+y)\,x=c`),
+ex('q3', 'Watch the signs', 'Lecture 9 Problem 3', r`Solve $(x+y-1)\,dy-(x-y+2)\,dx=0$`, r`
+M=-(x-y+2)
+N=x+y-1
+\pd{M}{y}=1,\qquad\pd{N}{x}=1
+\pd{M}{y}=\pd{N}{x}\qquad\text{The equation is exact.}
+# Terms of N free from x: y − 1
+\int-(x-y+2)\,dx+\int(y-1)\,dy=c
+-\frac{x^2}{2}+xy-2x+\frac{y^2}{2}-y=c
+! x^2-y^2-2xy+4x+2y=c_1`),
+{ gen: 'exact', t: 'Solve the exact equation' },
+r`<h2>Solve these on paper</h2>`,
+pr('q2', r`$\left(1+e^{\frac xy}\right)dx+e^{\frac xy}\left(1-\frac xy\right)dy=0$`, 'Lecture 9 Problem 2', 'Solve.', r`
+M=1+e^{\frac xy}
+N=e^{\frac xy}\left(1-\frac xy\right)
+\pd{M}{y}=e^{\frac xy}\left(\frac{-x}{y^2}\right)
+\pd{N}{x}=e^{\frac xy}\left(\frac{-1}{y}\right)+\left(1-\frac xy\right)e^{\frac xy}\left(\frac1y\right)
+\pd{N}{x}=e^{\frac xy}\left(\frac{-x}{y^2}\right)
+\pd{M}{y}=\pd{N}{x}\qquad\text{The equation is exact.}
+\int\left(1+e^{\frac xy}\right)dx+\int0\,dy=c
+x+\frac{e^{\frac xy}}{\frac1y}=c
+! x+y\,e^{\frac xy}=c`),
+pr('q4', r`$(e^y+1)\cos x\,dx+e^y\sin x\,dy=0$`, 'Lecture 9 Problem 4', 'Solve.', r`
+M=(e^y+1)\cos x
+N=e^y\sin x
+\pd{M}{y}=e^y\cos x
+\pd{N}{x}=e^y\cos x
+\pd{M}{y}=\pd{N}{x}\qquad\text{The equation is exact.}
+\int(e^y+1)\cos x\,dx+\int0\,dy=c
+! (e^y+1)\sin x=c`),
+r`<div class="warn"><b>Slide mistake.</b> The lecture ends problem 4 with $e^y\sin x=c$ and loses the $+1$. $(e^y+1)$ is constant when you integrate by $x$, so it stays: $(e^y+1)\sin x=c$.</div>`,
+]});
+
+LESSONS.push({ id: 'linear', t: 'Linear equations with constant coefficients', src: 'Lecture 9', part: 'Differential equations', body: [
+r`<p class="lead">Change the equation into an ordinary equation in $m$. Its roots give you the answer directly.</p>
+<div class="rule"><h3>Symbols</h3><p>$D$ means $\dd{}{x}$, so $D^2y=\frac{d^2y}{dx^2}$ and $D^3y=\frac{d^3y}{dx^3}$.</p><p>The equation is written $f(D)\,y=0$. The <b>auxiliary equation (A.E)</b> is $f(m)=0$.</p></div>
+<div class="rule"><h3>From the roots to the answer</h3><table class="tb"><thead><tr><th>Roots of the A.E</th><th>Complementary function $y_c$</th></tr></thead><tbody>
+<tr><td>Real and different: $m_1,m_2,m_3$</td><td>$c_1e^{m_1x}+c_2e^{m_2x}+c_3e^{m_3x}$</td></tr>
+<tr><td>Two equal: $m_1,m_1,m_3$</td><td>$(c_1+c_2x)\,e^{m_1x}+c_3e^{m_3x}$</td></tr>
+<tr><td>Three equal: $m_1,m_1,m_1$</td><td>$(c_1+c_2x+c_3x^2)\,e^{m_1x}$</td></tr></tbody></table>
+<p class="src">The lecture table has the first two rows. The third continues the same pattern.</p></div>
+<div class="warn"><b>Slide mistake.</b> The lecture prints $(c_1+c_2)e^{m_1x}$ for equal roots, in the table and in problem 1. The $x$ is missing. $c_1+c_2$ would be only one constant. The correct form is $(c_1+c_2x)e^{m_1x}$, and the lecture itself writes it that way in problem 2.</div>
+<div class="how"><h3>How to solve</h3><ol><li>Write it with $D$.</li><li>Change $D$ to $m$ and put it $=0$.</li><li>Factor. For third or fourth degree, try $m=1,-1,2,-2$ until one gives $0$, then divide.</li><li>Write $y$ from the table.</li></ol></div>`,
+ex('n1', 'Third order, two equal roots', 'Lecture 9 Solved problem 1', r`Solve $\frac{d^3y}{dx^3}-3\dd{y}{x}+2y=0$`, r`
+(D^3-3D+2)\,y=0
+\text{A.E:}\quad m^3-3m+2=0
+# m = 1 works, because 1 − 3 + 2 = 0. Divide by (m − 1):
+(m-1)(m^2+m-2)=0
+(m-1)(m-1)(m+2)=0
+m=1,\;1,\;-2
+! y=(c_1+c_2x)\,e^{x}+c_3\,e^{-2x}`),
+ex('n2', 'Fourth order, two pairs', 'Lecture 9 Solved problem 2', r`Solve $(D^4-2D^3-3D^2+4D+4)\,y=0$`, r`
+\text{A.E:}\quad m^4-2m^3-3m^2+4m+4=0
+# m = −1 works, because 1 + 2 − 3 − 4 + 4 = 0:
+(m+1)(m^3-3m^2+4)=0
+# m = −1 works again, because −1 − 3 + 4 = 0:
+(m+1)(m+1)(m^2-4m+4)=0
+(m+1)^2(m-2)^2=0
+m=-1,\;-1,\;2,\;2
+! y=(c_1+c_2x)\,e^{-x}+(c_3+c_4x)\,e^{2x}`),
+{ gen: 'linear', t: 'Find the roots and the solution' },
+r`<h2>Solve these on paper</h2><p class="src">The lecture has only the two problems above, so these are extra ones of the same type.</p>`,
+pr('n3', r`$\frac{d^2y}{dx^2}-5\dd{y}{x}+6y=0$`, 'Extra', 'Solve.', r`
+(D^2-5D+6)\,y=0
+m^2-5m+6=0
+(m-2)(m-3)=0
+m=2,\;3
+! y=c_1e^{2x}+c_2e^{3x}`),
+pr('n4', r`$\frac{d^2y}{dx^2}+4\dd{y}{x}+4y=0$`, 'Extra', 'Solve.', r`
+(D^2+4D+4)\,y=0
+m^2+4m+4=0
+(m+2)^2=0
+m=-2,\;-2
+! y=(c_1+c_2x)\,e^{-2x}`),
+pr('n5', r`$(D^3-6D^2+11D-6)\,y=0$`, 'Extra', 'Solve.', r`
+m^3-6m^2+11m-6=0
+# m = 1 works, because 1 − 6 + 11 − 6 = 0:
+(m-1)(m^2-5m+6)=0
+(m-1)(m-2)(m-3)=0
+m=1,\;2,\;3
+! y=c_1e^{x}+c_2e^{2x}+c_3e^{3x}`),
+r`<details class="xtra"><summary>If the roots are complex (not in your lecture)</summary><p>If the roots are $m=\alpha\pm i\beta$ then $y=e^{\alpha x}(c_1\cos\beta x+c_2\sin\beta x)$. Example: $m^2+4=0$ gives $m=\pm2i$, so $y=c_1\cos2x+c_2\sin2x$. Your lecture’s table stops before this case, so ask if it is included.</p></details>`,
+]});
+
+/* Every "prove", "show" and "verify" question of the course on one page, then extra ones of the same kind. {ref} points at a question already in a lesson. */
+const ref = id => ({ k: 'ref', id });
+LESSONS.push({ id: 'proofs', t: 'Prove that questions', src: 'All lectures, sections and sheets', part: 'For the quiz', body: [
+r`<p class="lead">Every “prove that”, “show that” and “verify that” from your files, then extra ones. Solve on paper first, then open the solution one line at a time.</p>
+<div class="how"><h3>How to write any proof</h3><ol><li>Simplify the function first: split $\ln$, change roots to powers, name the brackets.</li><li>Find each derivative the question uses. Number the results $(1),(2),(3)$.</li><li>Multiply each one by the letter beside it in the question.</li><li>Add them, or work out the L.H.S alone and the R.H.S alone.</li><li>The last line must be exactly what they asked you to prove.</li></ol></div>
+<h2>Partial derivatives</h2>`,
+ref('p3'), ref('e139-8'), ref('x1'), ref('x2'), ref('x5'), ref('s4-4-1'), ref('s4-4-2'), ref('x4'), ref('x3'), ref('x14-3'),
+r`<h2>Second order, the sum is zero</h2>`,
+ref('x6'), ref('x14-4'), ref('x14-5'), ref('x14-6'), ref('x14-7'),
+r`<h2>Chain rule</h2>`,
+ref('c3'), ref('c1'), ref('c2'),
+r`<h2>Jacobian and dependence</h2>`,
+ref('j4'), ref('f1'), ref('j2'), ref('f2ii'),
+r`<h2>Extra proofs of the same kind</h2><p class="src">These are not from your files. They are the usual questions on the same lessons.</p>`,
+pr('v1', r`$u=\ln(x^2+y^2)$`, 'Extra, second order', r`Prove that $\pds{u}{x}+\pds{u}{y}=0$`, r`
+\pd{u}{x}=\frac{2x}{x^2+y^2}
+\pds{u}{x}=\frac{2(x^2+y^2)-2x(2x)}{(x^2+y^2)^2}
+\pds{u}{x}=\frac{2y^2-2x^2}{(x^2+y^2)^2}\quad\to(1)
+\pd{u}{y}=\frac{2y}{x^2+y^2}
+\pds{u}{y}=\frac{2(x^2+y^2)-2y(2y)}{(x^2+y^2)^2}
+\pds{u}{y}=\frac{2x^2-2y^2}{(x^2+y^2)^2}\quad\to(2)
+# Add (1) and (2):
+! \pds{u}{x}+\pds{u}{y}=0`),
+pr('v2', r`$z=e^{ax}\sin ay$`, 'Extra, second order', r`Show that $\pds{z}{x}+\pds{z}{y}=0$`, r`
+\pd{z}{x}=a\,e^{ax}\sin ay
+\pds{z}{x}=a^2e^{ax}\sin ay\quad\to(1)
+\pd{z}{y}=a\,e^{ax}\cos ay
+\pds{z}{y}=-a^2e^{ax}\sin ay\quad\to(2)
+# Add (1) and (2):
+! \pds{z}{x}+\pds{z}{y}=0`),
+pr('v3', r`$u=\frac{x^2+y^2}{x+y}$`, 'Extra, first order', r`Prove that $x\pd{u}{x}+y\pd{u}{y}=u$`, r`
+\pd{u}{x}=\frac{2x(x+y)-(x^2+y^2)}{(x+y)^2}=\frac{x^2+2xy-y^2}{(x+y)^2}
+\pd{u}{y}=\frac{2y(x+y)-(x^2+y^2)}{(x+y)^2}=\frac{y^2+2xy-x^2}{(x+y)^2}
+x\pd{u}{x}=\frac{x^3+2x^2y-xy^2}{(x+y)^2}\quad\to(1)
+y\pd{u}{y}=\frac{y^3+2xy^2-x^2y}{(x+y)^2}\quad\to(2)
+# Add (1) and (2):
+x\pd{u}{x}+y\pd{u}{y}=\frac{x^3+x^2y+xy^2+y^3}{(x+y)^2}
+=\frac{x^2(x+y)+y^2(x+y)}{(x+y)^2}
+=\frac{(x+y)(x^2+y^2)}{(x+y)^2}
+=\frac{x^2+y^2}{x+y}
+! x\pd{u}{x}+y\pd{u}{y}=u`),
+pr('v4', r`$z=f(x^2-y^2)$`, 'Extra, chain rule', r`Prove that $y\pd{z}{x}+x\pd{z}{y}=0$`, r`
+# Let:
+u=x^2-y^2,\qquad z=f(u)
+\pd{z}{x}=\dd{z}{u}\pd{u}{x}=2x\dd{z}{u}
+y\pd{z}{x}=2xy\dd{z}{u}\quad\to(1)
+\pd{z}{y}=\dd{z}{u}\pd{u}{y}=-2y\dd{z}{u}
+x\pd{z}{y}=-2xy\dd{z}{u}\quad\to(2)
+# Add (1) and (2):
+! y\pd{z}{x}+x\pd{z}{y}=0`),
+pr('v5', r`$u=f\left(\frac xy,\;\frac yz,\;\frac zx\right)$`, 'Extra, chain rule', r`Prove that $x\pd{u}{x}+y\pd{u}{y}+z\pd{u}{z}=0$`, r`
+# Let:
+r=\frac xy,\qquad s=\frac yz,\qquad t=\frac zx
+\pd{u}{x}=\pd{u}{r}\pd{r}{x}+\pd{u}{s}\pd{s}{x}+\pd{u}{t}\pd{t}{x}
+\pd{u}{x}=\frac1y\pd{u}{r}-\frac{z}{x^2}\pd{u}{t}
+x\pd{u}{x}=\frac xy\pd{u}{r}-\frac zx\pd{u}{t}\quad\to(1)
+\pd{u}{y}=-\frac{x}{y^2}\pd{u}{r}+\frac1z\pd{u}{s}
+y\pd{u}{y}=-\frac xy\pd{u}{r}+\frac yz\pd{u}{s}\quad\to(2)
+\pd{u}{z}=-\frac{y}{z^2}\pd{u}{s}+\frac1x\pd{u}{t}
+z\pd{u}{z}=-\frac yz\pd{u}{s}+\frac zx\pd{u}{t}\quad\to(3)
+# Add (1), (2) and (3):
+! x\pd{u}{x}+y\pd{u}{y}+z\pd{u}{z}=0`, { tree: 'u:r,s,t:x,y,z' }),
+pr('v6', r`$z=f(x+ct)+g(x-ct)$`, 'Extra, chain rule', r`Prove that $\pds{z}{t}=c^2\pds{z}{x}$`, r`
+\pd{z}{x}=f'(x+ct)+g'(x-ct)
+\pds{z}{x}=f''(x+ct)+g''(x-ct)\quad\to(1)
+\pd{z}{t}=c\,f'(x+ct)-c\,g'(x-ct)
+\pds{z}{t}=c^2f''(x+ct)+c^2g''(x-ct)
+\pds{z}{t}=c^2\left[f''(x+ct)+g''(x-ct)\right]\quad\to(2)
+# From (1) and (2):
+! \pds{z}{t}=c^2\pds{z}{x}`),
+pr('v7', r`$z=f(x,y),\;x=r\cos\theta,\;y=r\sin\theta$`, 'Extra, chain rule', r`Prove that $\left(\pd{z}{x}\right)^2+\left(\pd{z}{y}\right)^2=\left(\pd{z}{r}\right)^2+\frac{1}{r^2}\left(\pd{z}{\theta}\right)^2$`, r`
+\pd{z}{r}=\pd{z}{x}\pd{x}{r}+\pd{z}{y}\pd{y}{r}
+\pd{z}{r}=\pd{z}{x}\cos\theta+\pd{z}{y}\sin\theta\quad\to(1)
+\pd{z}{\theta}=\pd{z}{x}(-r\sin\theta)+\pd{z}{y}(r\cos\theta)
+\frac1r\pd{z}{\theta}=-\pd{z}{x}\sin\theta+\pd{z}{y}\cos\theta\quad\to(2)
+# Square (1) and (2) and add. The middle terms cancel:
+\text{R.H.S}=\left(\pd{z}{x}\right)^2(\cos^2\theta+\sin^2\theta)
+\qquad+\left(\pd{z}{y}\right)^2(\sin^2\theta+\cos^2\theta)
+=\left(\pd{z}{x}\right)^2+\left(\pd{z}{y}\right)^2
+! \text{R.H.S}=\text{L.H.S}`, { tree: 'z:x,y:r,θ' }),
+pr('v8', r`$x=r\cos\theta,\;y=r\sin\theta$`, 'Extra, Jacobian', r`Verify that $J\,J'=1$`, r`
+J=\frac{\partial(x,y)}{\partial(r,\theta)}=\begin{vmatrix}\cos\theta&-r\sin\theta\\\sin\theta&r\cos\theta\end{vmatrix}
+=r\cos^2\theta+r\sin^2\theta
+J=r\quad\to(1)
+# Now write r and θ using x and y:
+r=\sqrt{x^2+y^2},\qquad\theta=\tan^{-1}\left(\frac yx\right)
+r_x=\frac xr,\qquad r_y=\frac yr
+\theta_x=\frac{-y}{r^2},\qquad\theta_y=\frac{x}{r^2}
+J'=\frac{\partial(r,\theta)}{\partial(x,y)}=\begin{vmatrix}\frac xr&\frac yr\\[6pt]\frac{-y}{r^2}&\frac{x}{r^2}\end{vmatrix}
+=\frac{x^2+y^2}{r^3}=\frac{r^2}{r^3}
+J'=\frac1r\quad\to(2)
+# Multiply (1) and (2):
+! J\,J'=r\cdot\frac1r=1`),
+pr('v9', r`$u=\frac{x-y}{x+y},\quad v=\frac{xy}{(x+y)^2}$`, 'Extra, dependence', 'Prove that they are functionally dependent and find the relation.', r`
+u_x=\frac{2y}{(x+y)^2},\qquad u_y=\frac{-2x}{(x+y)^2}
+v_x=\frac{y(y-x)}{(x+y)^3},\qquad v_y=\frac{x(x-y)}{(x+y)^3}
+J=u_xv_y-u_yv_x
+=\frac{2xy(x-y)}{(x+y)^5}+\frac{2xy(y-x)}{(x+y)^5}
+=0
+# So u and v are functionally dependent. The relation:
+u^2=\frac{(x-y)^2}{(x+y)^2}=\frac{(x+y)^2-4xy}{(x+y)^2}
+! u^2=1-4v`),
+pr('v10', r`$(3x^2+4xy)\,dx+(2x^2+2y)\,dy=0$`, 'Extra, exact', 'Prove that the equation is exact, then solve it.', r`
+M=3x^2+4xy
+N=2x^2+2y
+\pd{M}{y}=4x,\qquad\pd{N}{x}=4x
+\pd{M}{y}=\pd{N}{x}\qquad\text{The equation is exact.}
+\int(3x^2+4xy)\,dx+\int2y\,dy=c
+! x^3+2x^2y+y^2=c`),
+]});
+
+const RULES = r`
+<h2>Derivatives</h2><table class="tb g2"><tbody>
+<tr><td>$\dd{}{x}x^n=n\,x^{n-1}$</td><td>$\dd{}{x}(u)^n=n\,u^{n-1}\,u'$</td></tr>
+<tr><td>$\dd{}{x}e^{u}=u'\,e^{u}$</td><td>$\dd{}{x}\ln u=\frac{u'}{u}$</td></tr>
+<tr><td>$\dd{}{x}\sin u=u'\cos u$</td><td>$\dd{}{x}\cos u=-u'\sin u$</td></tr>
+<tr><td>$\dd{}{x}\tan u=u'\sec^2u$</td><td>$\dd{}{x}\sqrt u=\frac{u'}{2\sqrt u}$</td></tr>
+<tr><td>$\dd{}{x}\sin^{-1}u=\frac{u'}{\sqrt{1-u^2}}$</td><td>$\dd{}{x}\tan^{-1}u=\frac{u'}{1+u^2}$</td></tr>
+<tr><td>Product: $(uv)'=u'v+uv'$</td><td>Quotient: $\left(\frac uv\right)'=\frac{v\,u'-u\,v'}{v^2}$</td></tr></tbody></table>
+<h2>Integrals</h2><table class="tb g2"><tbody>
+<tr><td>$\int x^n\,dx=\frac{x^{n+1}}{n+1}+c$</td><td>$\int\frac{dx}{x}=\ln x+c$</td></tr>
+<tr><td>$\int e^{ax}\,dx=\frac1a\,e^{ax}+c$</td><td>$\int\frac{f'(x)}{f(x)}\,dx=\ln f(x)+c$</td></tr>
+<tr><td>$\int\cos ax\,dx=\frac1a\sin ax+c$</td><td>$\int\sin ax\,dx=-\frac1a\cos ax+c$</td></tr>
+<tr><td>$\int f'\,f^n\,dx=\frac{f^{n+1}}{n+1}+c$</td><td>$\int f'\,e^{f}\,dx=e^{f}+c$</td></tr></tbody></table>
+$$\int\sqrt{x^2+a^2}\,dx=\frac x2\sqrt{x^2+a^2}+\frac{a^2}{2}\ln\left(x+\sqrt{x^2+a^2}\right)+c$$
+<h2>Logs and powers</h2><table class="tb g2"><tbody>
+<tr><td>$\ln ab=\ln a+\ln b$</td><td>$\ln\frac ab=\ln a-\ln b$</td></tr>
+<tr><td>$\ln a^n=n\ln a$</td><td>$\ln1=0,\quad\ln e=1$</td></tr>
+<tr><td>$\frac{1}{x^n}=x^{-n}$</td><td>$\sqrt x=x^{\frac12}$</td></tr></tbody></table>
+<h2>Trigonometry</h2><table class="tb g2"><tbody>
+<tr><td>$\sin^2\theta+\cos^2\theta=1$</td><td>$\sin2\theta=2\sin\theta\cos\theta$</td></tr>
+<tr><td>$\cos2\theta=\cos^2\theta-\sin^2\theta$</td><td>$\cos\frac\pi4=\sin\frac\pi4=\frac{1}{\sqrt2}$</td></tr>
+<tr><td>$\cos\frac\pi3=\frac12,\quad\sin\frac\pi3=\frac{\sqrt3}{2}$</td><td>$\cos\frac{3\pi}{2}=0,\quad\sin\frac{3\pi}{2}=-1$</td></tr></tbody></table>`;
+
+const FORMULAS = [
+['domain', 'Domain', r`$$\sqrt{\;\ge0\;}\qquad\ln(\;>0\;)\qquad\text{denominator}\ne0$$`],
+['limits', 'Limits', r`<p>$\frac00$: factor, or conjugate. No limit: put $y=mx$ and $m$ stays.</p>`],
+['partial', 'Partial derivatives', r`$$f_x:\;y\text{ constant}\qquad f_y:\;x\text{ constant}\qquad f_{xy}=f_{yx}$$`],
+['chain', 'Chain rule', r`$$\pd{z}{x}=\pd{z}{u}\pd{u}{x}+\pd{z}{v}\pd{v}{x}$$$$\dd{z}{t}=\pd{z}{x}\dd{x}{t}+\pd{z}{y}\dd{y}{t}$$`],
+['jacobian', 'Jacobian', r`$$\J{u,v}{x,y}=\begin{vmatrix}u_x&u_y\\v_x&v_y\end{vmatrix}=u_xv_y-u_yv_x\qquad JJ'=1$$`],
+['depend', 'Dependence', r`$$J=0\;\Rightarrow\;\text{dependent}\qquad J\ne0\;\Rightarrow\;\text{independent}$$`],
+['maxmin', 'Max and min', r`$$f_x=0,\;f_y=0\qquad\D=f_{xx}f_{yy}-(f_{xy})^2$$<p>$\D>0,f_{xx}<0$: max. $\;\D>0,f_{xx}>0$: min. $\;\D<0$: saddle. $\;\D=0$: fails.</p>`],
+['taylor', 'Taylor', r`$$\begin{aligned}f(x,y)={}&f+f_x(x-a)+f_y(y-b)+\tfrac12f_{xx}(x-a)^2\\&+f_{xy}(x-a)(y-b)+\tfrac12f_{yy}(y-b)^2+\cdots\end{aligned}$$`],
+['double', 'Double and triple integrals', r`<p>Inside first, other letters constant. If stuck, draw the region and reverse the order.</p>`],
+['separable', 'Separation of variables', r`$$\int\frac{dy}{f(y)}=\int f(x)\,dx+c$$`],
+['exact', 'Exact', r`$$\pd{M}{y}=\pd{N}{x}\qquad\underset{(y\text{ constant})}{\int M\,dx}+\underset{(\text{free from }x)}{\int N\,dy}=c$$`],
+['linear', 'Constant coefficients', r`$$f(m)=0$$$$m_1\ne m_2:\quad y=c_1e^{m_1x}+c_2e^{m_2x}$$$$m_1=m_2:\quad y=(c_1+c_2x)e^{m_1x}$$`]];
+
+const FIXES = [
+['domain', 'Lecture 1, level curves', r`Lists $z=6$ for $z=\sqrt{35-x^2-y^2}$`, r`Impossible, the biggest $z$ is $\sqrt{35}\cong5.92$`],
+['depend', 'Lecture 3, dependence 2 (i)', r`$J=-e^x$`, r`$J=-e^{2x}$`],
+['maxmin', 'Section 4, Q1', r`$\D=-15$ at $(0,0)$, saddle point`, r`$\D=0$, the test fails`],
+['maxmin', 'Section 4, Q2', r`$\D=48$ at $(2,1)$`, r`$\D=2304$, still a maximum`],
+['taylor', 'Lecture 5, problem 1', r`$f_{xx}=-e^x\cos y$`, r`$f_{xx}=e^x\cos y$`],
+['taylor', 'Lecture 5, problem 2', r`$f_x=-10,\;f_{xy}=4$, answer starts $+10$`, r`$f_x=-4,\;f_{xy}=2$, answer starts $-10$`],
+['double', 'Section 6, example 5', r`Inside limit $\frac{x^2}{2}$`, r`Inside limit $\frac{y^2}{2}$`],
+['exact', 'Lecture 9, exact problem 4', r`$e^y\sin x=c$`, r`$(e^y+1)\sin x=c$`],
+['linear', 'Lecture 9, table and problem 1', r`$(c_1+c_2)e^{m_1x}$`, r`$(c_1+c_2x)e^{m_1x}$`]];
