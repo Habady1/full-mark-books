@@ -4,14 +4,15 @@ const STUDY = {
   set(k, v) { try { localStorage.setItem('study.' + k, v); } catch { /* storage may be off */ } },
   json(k, d) { try { return JSON.parse(this.get(k)) || d; } catch { return d; } },
 
-  /* colour of the site: light, soft (slate, for new visitors) or dark */
-  get mode() { return this.get('mode') || 'soft'; },
+  /* colour of the site. New visitors, and anyone who had a colour that is gone, get sky */
+  looks: { light: 'Light', sky: 'Sky', grey: 'Grey', dark: 'Dark' },
+  get mode() { const m = this.get('mode'); return this.looks[m] ? m : 'sky'; },
   set mode(m) { this.set('mode', m); },
   look(b) {
-    const m = this.mode, r = document.documentElement; r.toggleAttribute('data-dark', m === 'dark'); r.toggleAttribute('data-soft', m === 'soft');
-    if (b) { b.textContent = { light: 'Light', soft: 'Soft', dark: 'Dark' }[m] || 'Soft'; b.title = 'Change the colour'; b.setAttribute('aria-label', `Colour: ${b.textContent}. Press to change`); }
+    const m = this.mode; for (const k of ['sky', 'grey', 'dark']) document.documentElement.toggleAttribute('data-' + k, k === m);
+    if (b) { b.textContent = this.looks[m]; b.title = 'Change the colour'; b.setAttribute('aria-label', `Colour: ${b.textContent}. Press to change`); }
   },
-  next() { this.mode = { light: 'soft', soft: 'dark', dark: 'light' }[this.mode] || 'soft'; },
+  next() { const k = Object.keys(this.looks); this.mode = k[(k.indexOf(this.mode) + 1) % k.length]; },
 
   /* progress for the home page: { done, total, last, lastT } */
   report(id, o) { this.set('done.' + id, JSON.stringify(o)); },
