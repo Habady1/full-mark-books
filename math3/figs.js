@@ -23,8 +23,6 @@ const DOMS = {
   x4: { r: 4, ok: (x, y) => (x + y) * (x - y) >= 0, b: [[[[-5, 5], [5, -5]], 1], [[[-5, -5], [5, 5]], 0]], hole: [0, 0], l: [['x + y = 0', 1.2, -3], ['y = x', 1.3, 3]], n: 'The right and the left parts, with the solid line but without y = x.' },
   x5: { r: 4, ok: (x, y) => x > y * y, b: [[curve(t => [t * t, t], -2.8, 2.8), 0]], l: [['x = y²', 1.2, 2.4]], n: 'Inside the sideways parabola. The curve is not included.' },
   x6: { r: 4.2, ok: (x, y) => x * x + y * y >= 4, b: [[circ(2), 1]], l: [['x² + y² = 4', 1.55, 1.9]], n: 'Outside the circle of radius 2, with the circle itself.' },
-  x7: { r: 4.4, ok: (x, y) => x * x + y * y <= 9, b: [[circ(3), 1]], l: [['x² + y² = 9', 2.3, 2.6]], n: 'Inside the circle of radius 3, with the circle itself.' },
-  x8: { r: 2.6, ok: (x, y) => x * x + 9 * y * y < 9, b: [[circ(3).map(([x, y]) => [x, y / 3]), 0]], l: [['x² + 9y² = 9', 1.3, 1.3]], n: 'Inside the ellipse. The ellipse is not included.' },
 };
 function setup(cv, h) {
   const w = cv.clientWidth || 300, d = window.devicePixelRatio || 1;
@@ -65,8 +63,6 @@ const REGS = {
   r52: { x: [-.25, 2.5], y: [-.25, 1.4], p: [[0, 0], [2, 0], [2, 1]], c: [[0, 0], [2, 1]], l: [['y = ½x', .62, .62], ['x = 2', 2.04, .55], ['y = 0', .9, -.16]], s: [1.35, 0, .675], n: 'The arrow is the inside integral: y from 0 to ½x. Then x goes from 0 to 2.' },
   r53: { x: [-.3, 2.7], y: [-.3, 2.5], p: [...curve(t => [t * t / 2, t], 0, 2), [0, 2]], c: curve(t => [t * t / 2, t], 0, 2), l: [['y = √(2x)', 1.0, .95], ['y = 2', .8, 2.12], ['x = 0', -.28, 1.1]], s: [.6, Math.sqrt(1.2), 2], n: 'The arrow is the inside integral: y from √(2x) up to 2. Then x goes from 0 to 2.' },
   x1: { x: [-.25, 1.5], y: [-.2, 1.2], p: [[0, 0], [1, 0], [1, 1]], c: [[0, 0], [1, 1]], l: [['y = x', .25, .62], ['x = 1', 1.05, .5], ['y = 0', .4, -.13]], s: [.7, 0, .7], n: 'The base of the solid. The arrow is y from 0 to x. Then x goes from 0 to 1.' },
-  x2: { x: [-2.6, 2.6], y: [-3.4, 1.5], p: [...curve(t => [t, 1 - t * t], -Math.SQRT2, Math.SQRT2), ...curve(t => [t, t * t - 3], Math.SQRT2, -Math.SQRT2)], c: curve(t => [t, 1 - t * t], -Math.SQRT2, Math.SQRT2), l: [['y = 1 − x²', .95, .75], ['y = x² − 3', 1.05, -2.5]], s: [-.6, -2.64, .64], n: 'The arrow goes from the lower curve up to the upper curve. x goes from −√2 to √2.' },
-  x3: { x: [-1, 7], y: [-1, 9.8], p: [[1, 5], ...curve(t => [t, 6 * t - t * t], 1, 6), [3, 0]], c: curve(t => [t, 6 * t - t * t], 0, 6), l: [['y = 6x − x²', 4.7, 8.2], ['2y + 5x = 15', -3.7, 5.1], ['3', 2.7, -.75], ['6', 5.8, -.75]], s: [2, 2.5, 8], n: 'From 1 to 3 the bottom is the line. From 3 to 6 the bottom is the x axis.' },
 };
 function drawRegion(cv, R) {
   const [g, w, h] = setup(cv, Math.min(260, cv.clientWidth * .7)), k = Math.min(w / (R.x[1] - R.x[0]), h / (R.y[1] - R.y[0])), ox = (w - k * (R.x[1] - R.x[0])) / 2, X = x => ox + (x - R.x[0]) * k, Y = y => h - (y - R.y[0]) * k;

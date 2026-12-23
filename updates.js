@@ -1,11 +1,7 @@
 /* What's new, on the home page. Newest first. To tell people about something: add a block on top with a new id.
    Until a visitor opens the window, the home page shows the newest title and the pins write NEW. go = where the button leads (may be left out). */
 const UPDATES = [
-  { id: 'real-exams', day: '23 December', t: 'Real exams', d: '10 final exams with every question solved: 8 for Math 3 and 2 for AI. You can also open the real PDF of each one.', go: [['math3/#real', 'Math 3 exams'], ['ai/#real', 'AI exams']] },
-  { id: 'why', day: '23 December', t: 'The Why? button', d: 'Explanations stay closed until you press Why? beside a step.' },
-  { id: 'trees', day: '23 December', t: 'Drawn puzzles in AI', d: 'The 8-puzzle and the games are drawn as trees from top to bottom, the way you draw them on paper.', go: [['ai/#puzzle', 'Open the 8-puzzle']] },
-  { id: 'calls', day: '22 December', t: 'Calls and voice messages', d: 'The chat has calls, group calls, voice messages and a message sound.' },
-  { id: 'ai', day: '22 December', t: 'New subject: AI', d: 'Six lessons with drawings, quizzes and practice with new numbers.', go: [['ai/', 'Open AI']] }
+  { id: 'solve-exams', day: '23 December', t: 'Solve real exams', d: 'The recent final exams: 3 for Math 3 and 2 for AI. Type your answers on the site, check them and see your score.', go: [['math3/#real', 'Math 3 exams'], ['ai/#real', 'AI exams']] }
 ];
 const NEWS = {
   seen: () => STUDY.json('news', []),

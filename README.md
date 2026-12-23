@@ -46,9 +46,11 @@ Voice messages, calls and the message sound are in `calls.js`. The sound of a ca
 The papers are in `exams/`. The questions are in `math3/exams.js` and `ai/exams.js`:
 - `XQ` holds the questions that are not already in a lesson. They use the same line format as the lessons. They do not count in the percentages.
 - `EXAMS` lists the papers: `f` is the PDF name, `q` is `[title, page, [label, question id], …]`. The same question in two papers has one id.
+- `ASK` says what the student types for each question and how it is checked (`math3/answers.js`, and at the end of `ai/exams.js`). A question without fields is solved on paper and marked by the student.
+- `exam.js` draws the list, the papers and the score for both subjects.
 - `METHODS` holds the methods that the lecture files do not explain. A question points to one with `need`.
 
-To add a paper: put the PDF in `exams/`, add its new questions to `XQ`, add one block to `EXAMS`.
+To add a paper: put the PDF in `exams/`, add its new questions to `XQ`, its fields to `ASK`, and one block to `EXAMS`.
 
 ## What's new
 The home page reads `updates.js`. Put a new block with a new `id` on top. Every visitor sees the yellow button and the word NEW until they open the window.

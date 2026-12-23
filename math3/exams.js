@@ -53,21 +53,6 @@ x^2+y^2\ge4
 ! D=\{(x,y):x^2+y^2\ge4\}
 # Draw a solid circle of radius 2 and shade outside it.
 ? $4=2^2$, so the radius is $2$.`, { fig: { d: 'x6' } });
-xq('x-dom7', 'domain', 'Domain, inside a circle', r`Find and sketch the domain of $f(x,y)=\sqrt{9-x^2-y^2}$`, r`
-9-x^2-y^2\ge0
-? It is under the root, so it must be $0$ or positive.
--x^2-y^2\ge-9
-x^2+y^2\le9
-? Multiply both sides by $-1$. This flips $\ge$ to $\le$.
-! D=\{(x,y):x^2+y^2\le9\}
-# Draw a solid circle of radius 3 and shade inside it.`, { fig: { d: 'x7' } });
-xq('x-dom8', 'domain', 'Domain, inside an ellipse', r`Find the domain of $F(x,y)=\ln(9-x^2-9y^2)$`, r`
-9-x^2-9y^2>0
-? It is inside $\ln$, so it must be positive.
-x^2+9y^2<9
-\frac{x^2}{9}+y^2<1
-? Divide by $9$. This is an ellipse: $3$ on the $x$ axis and $1$ on the $y$ axis.
-! D=\left\{(x,y):\frac{x^2}{9}+y^2<1\right\}`, { fig: { d: 'x8' } });
 xq('x-lim1', 'limits', 'Limit that does not exist', r`Show that $\lim_{(x,y)\to(0,0)}\frac{x^2-y^2}{x^2+y^2}$ does not exist`, r`
 # Let y = mx:
 \lim_{x\to0}\frac{x^2-(mx)^2}{x^2+(mx)^2}
@@ -77,20 +62,6 @@ xq('x-lim1', 'limits', 'Limit that does not exist', r`Show that $\lim_{(x,y)\to(
 # The value changes with m.
 ? $m=0$ gives $1$, but $m=1$ gives $0$. A limit must be one number.
 ! \text{The limit does not exist}`);
-xq('x-lim2', 'limits', 'Limit with roots', r`Evaluate $\lim_{(x,y)\to(0,0)}\frac{x^2-xy}{\sqrt x-\sqrt y}$, $\;x\ne y$`, r`
-=\lim_{(x,y)\to(0,0)}\frac{x(x-y)}{\sqrt x-\sqrt y}
-? The point gives $\frac00$, so factor. Take $x$ out.
-=\lim_{(x,y)\to(0,0)}\frac{x(\sqrt x-\sqrt y)(\sqrt x+\sqrt y)}{\sqrt x-\sqrt y}
-? $x-y=(\sqrt x)^2-(\sqrt y)^2$, a difference of squares.
-=\lim_{(x,y)\to(0,0)}x(\sqrt x+\sqrt y)
-=0(0+0)
-! =0`);
-xq('x-lim3', 'limits', 'Limit, factor and cancel', r`Evaluate $\lim_{(x,y)\to(1,1)}\frac{2x^2-xy-y^2}{x^2-y^2}$`, r`
-=\lim_{(x,y)\to(1,1)}\frac{(2x+y)(x-y)}{(x+y)(x-y)}
-? The point gives $\frac00$, so factor.<br>Check the top: $2x^2-2xy+xy-y^2=2x^2-xy-y^2$.
-=\lim_{(x,y)\to(1,1)}\frac{2x+y}{x+y}
-=\frac{2+1}{1+1}
-! =\frac32`);
 
 /* ---------- partial derivatives ---------- */
 xq('x-def1', 'partial', 'Partial derivatives from the definition', r`Using the basic definition of partial derivative, find $\pd{f}{x}$ and $\pd{f}{y}$ for $f(x,y)=xy^2+yx^2+5$`, r`
@@ -114,30 +85,6 @@ f_x=\lim_{\Delta x\to0}\frac{f(x+\Delta x,y)-f(x,y)}{\Delta x}
 ? Every term without $\Delta x$ cancels. Now you can divide by $\Delta x$.
 =\lim_{\Delta x\to0}(y^2+2xy+y\,\Delta x)
 ! f_x=y^2+2xy`);
-xq('x-def3', 'second', 'Mixed derivative from the definition', r`Using the definition of partial derivative, find $f_{xy}$ for $f(x,y)=xy^2+x^2y+4$`, r`
-# First find f_x:
-f_x=\lim_{\Delta x\to0}\frac{(x+\Delta x)y^2+(x+\Delta x)^2y+4-(xy^2+x^2y+4)}{\Delta x}
-=\lim_{\Delta x\to0}\frac{y^2\,\Delta x+2xy\,\Delta x+y(\Delta x)^2}{\Delta x}
-f_x=y^2+2xy
-? Divide by $\Delta x$, then $\Delta x$ goes to $0$.
-# Now use the definition again on f_x, with y:
-f_{xy}=\lim_{\Delta y\to0}\frac{(y+\Delta y)^2+2x(y+\Delta y)-(y^2+2xy)}{\Delta y}
-? $f_{xy}$ means $f_x$ differentiated by $y$. So put $y+\Delta y$ in $f_x$.
-=\lim_{\Delta y\to0}\frac{2y\,\Delta y+(\Delta y)^2+2x\,\Delta y}{\Delta y}
-=\lim_{\Delta y\to0}(2y+\Delta y+2x)
-! f_{xy}=2y+2x`);
-xq('x-def4', 'second', 'Mixed derivative from the definition', r`Using the definition of partial derivative, find $f_{xy}$ for $f(x,y)=x^2y^2+3$`, r`
-# First find f_x:
-f_x=\lim_{\Delta x\to0}\frac{(x+\Delta x)^2y^2+3-(x^2y^2+3)}{\Delta x}
-=\lim_{\Delta x\to0}\frac{2x\,\Delta x\,y^2+(\Delta x)^2y^2}{\Delta x}
-f_x=2xy^2
-? Divide by $\Delta x$, then $\Delta x$ goes to $0$.
-# Now use the definition again on f_x, with y:
-f_{xy}=\lim_{\Delta y\to0}\frac{2x(y+\Delta y)^2-2xy^2}{\Delta y}
-? $f_{xy}$ means $f_x$ differentiated by $y$. So put $y+\Delta y$ in $f_x$.
-=\lim_{\Delta y\to0}\frac{4xy\,\Delta y+2x(\Delta y)^2}{\Delta y}
-=\lim_{\Delta y\to0}(4xy+2x\,\Delta y)
-! f_{xy}=4xy`);
 xq('x-slope', 'partial', 'Slope of the tangent line', r`Let $f(x,y)=4-2x^2-y^2$. Find the slope of the tangent line at the point $(1,1,1)$ on the curve formed by the intersection of the surface $z=f(x,y)$ and (i) the plane $y=1$, (ii) the plane $x=1$`, r`
 # (i) The plane y = 1:
 f_x=-4x
@@ -169,14 +116,6 @@ xq('x-sec', 'second', 'Second partial derivatives', r`Find the second partial de
 ! \pds{z}{y}=-16\sin(2x+4y)
 ! \pdm{z}{x}{y}=-8\sin(2x+4y)
 ? Take $\pd{z}{y}=4\cos(2x+4y)$ and differentiate it by $x$: $4\times2=8$.`);
-xq('x-sinxy', 'partial', 'Show that, with $\\sin xy$', r`If $z=\sin xy$, show that $\frac1y\pd{z}{x}=\frac1x\pd{z}{y}$`, r`
-\pd{z}{x}=y\cos xy
-? $y$ is a number here. The inside $xy$ by $x$ gives $y$.
-\frac1y\pd{z}{x}=\cos xy\quad\to(1)
-\pd{z}{y}=x\cos xy
-\frac1x\pd{z}{y}=\cos xy\quad\to(2)
-# From (1) and (2):
-! \frac1y\pd{z}{x}=\frac1x\pd{z}{y}`);
 xq('x-sinxy2', 'second', 'Prove that, with $\\sin xy$', r`If $z=\sin xy$, prove that $\frac1y\pd{z}{x}=\frac1x\pd{z}{y}$ and $z_{xy}-z_{yx}=0$`, r`
 z_x=y\cos xy
 \frac1yz_x=\cos xy\quad\to(1)
@@ -190,15 +129,6 @@ z_{xy}=\cos xy-xy\sin xy
 z_{yx}=\cos xy-xy\sin xy
 ? Differentiate $z_y=x\cos xy$ by $x$, also with the product rule.
 ! z_{xy}-z_{yx}=0`);
-xq('x-wave', 'second', 'Show that it is a solution', r`Show that the function $U(x,y)=\sin(ay)\cos(x)$ is a solution to $\pds{U}{y}-a^2\pds{U}{x}=0$`, r`
-\pd{U}{y}=a\cos(ay)\cos x
-\pds{U}{y}=-a^2\sin(ay)\cos x\quad\to(1)
-? Every derivative by $y$ brings out one $a$.
-\pd{U}{x}=-\sin(ay)\sin x
-\pds{U}{x}=-\sin(ay)\cos x\quad\to(2)
-# Put (1) and (2) in the equation:
-\pds{U}{y}-a^2\pds{U}{x}=-a^2\sin(ay)\cos x+a^2\sin(ay)\cos x
-! \pds{U}{y}-a^2\pds{U}{x}=0`);
 
 /* ---------- chain rule ---------- */
 xq('x-ch1', 'chain', 'Chain rule with $s$ and $t$', r`Use the chain rule to find $\pd{z}{t},\;\pd{z}{s}$ where $z(x,y)=\sin^{-1}(x+y)$, $\;x=s+t$, $\;y=s-t$. (The paper writes arcsin.)`, r`
@@ -229,68 +159,6 @@ xq('x-ch2', 'chain', 'Chain rule with $u$ and $v$', r`If $z=u^2-v^2$, $\;u=x\cos
 =-4x^2\sin y\cos y
 ! \pd{z}{y}=-2x^2\sin2y
 ? $2\sin y\cos y=\sin2y$.`, { fig: { tree: 'z:u,v:x,y' } });
-xq('x-ch3', 'chain', 'Chain rule at a point', r`Find $\pd{z}{u}$ and $\pd{z}{v}$ if $z=4e^x\ln y$, $\;x=\ln(u\cos v)$, $\;y=u\sin v$ at $(u,v)=\left(2,\frac\pi4\right)$`, r`
-# First the values of x and y at the point:
-e^x=u\cos v=2\cdot\frac{1}{\sqrt2}=\sqrt2
-? $x=\ln(u\cos v)$, so $e^x=u\cos v$. You do not need $x$ itself.
-y=u\sin v=2\cdot\frac{1}{\sqrt2}=\sqrt2
-\pd{z}{x}=4e^x\ln y=4\sqrt2\,\ln\sqrt2=2\sqrt2\,\ln2
-? $\ln\sqrt2=\frac12\ln2$.
-\pd{z}{y}=\frac{4e^x}{y}=\frac{4\sqrt2}{\sqrt2}=4
-\pd{x}{u}=\frac{\cos v}{u\cos v}=\frac1u=\frac12
-\pd{y}{u}=\sin v=\frac{1}{\sqrt2}
-\pd{x}{v}=\frac{-u\sin v}{u\cos v}=-\tan v=-1
-\pd{y}{v}=u\cos v=\sqrt2
-\pd{z}{u}=\pd{z}{x}\pd{x}{u}+\pd{z}{y}\pd{y}{u}
-=2\sqrt2\,\ln2\cdot\frac12+4\cdot\frac{1}{\sqrt2}
-! \pd{z}{u}=\sqrt2\,\ln2+2\sqrt2\cong3.81
-? $\frac{4}{\sqrt2}=2\sqrt2$.
-\pd{z}{v}=\pd{z}{x}\pd{x}{v}+\pd{z}{y}\pd{y}{v}
-=2\sqrt2\,\ln2\,(-1)+4\sqrt2
-! \pd{z}{v}=4\sqrt2-2\sqrt2\,\ln2\cong3.70`, { fig: { tree: 'z:x,y:u,v' } });
-xq('x-ch4', 'chain', 'Chain rule with three letters', r`Let $w=x^2y+y^2z^3$, where $x=r\cos s$, $\;y=r\sin s$ and $z=re^s$. Find the value of $\pd{w}{s}$ when $r=1$ and $s=0$`, r`
-# First the values of x, y and z:
-x=1\cos0=1,\qquad y=1\sin0=0,\qquad z=1e^0=1
-\pd{w}{x}=2xy=0
-\pd{w}{y}=x^2+2yz^3=1
-\pd{w}{z}=3y^2z^2=0
-? Put $x=1$, $y=0$, $z=1$ in each one.
-\pd{x}{s}=-r\sin s=0
-\pd{y}{s}=r\cos s=1
-\pd{z}{s}=re^s=1
-\pd{w}{s}=\pd{w}{x}\pd{x}{s}+\pd{w}{y}\pd{y}{s}+\pd{w}{z}\pd{z}{s}
-=(0)(0)+(1)(1)+(0)(1)
-! \pd{w}{s}=1`, { fig: { tree: 'w:x,y,z:r,s' } });
-xq('x-W', 'chain', 'Function of two brackets', r`If $W=f(x^2-y^2,\;y^2-x^2)$ and $f$ is differentiable, show that $W$ satisfies the equation $y\pd{W}{x}+x\pd{W}{y}=0$`, r`
-# Let:
-r=x^2-y^2,\qquad s=y^2-x^2
-W=f(r,s)
-? You do not know $f$, so give each bracket a name and use the chain rule.
-\pd{r}{x}=2x,\qquad\pd{s}{x}=-2x
-\pd{r}{y}=-2y,\qquad\pd{s}{y}=2y
-\pd{W}{x}=2x\pd{W}{r}-2x\pd{W}{s}
-y\pd{W}{x}=2xy\pd{W}{r}-2xy\pd{W}{s}\quad\to(1)
-\pd{W}{y}=-2y\pd{W}{r}+2y\pd{W}{s}
-x\pd{W}{y}=-2xy\pd{W}{r}+2xy\pd{W}{s}\quad\to(2)
-# Add (1) and (2):
-! y\pd{W}{x}+x\pd{W}{y}=0`, { fig: { tree: 'W:r,s:x,y' } });
-xq('x-tot1', 'chain', 'Total derivative', r`If $F(x,y)=x^2+y^2$, $\;x=e^t$, $\;y=e^{-t}$, find $\dd{F}{t}$ at $t=0$`, r`
-\dd{F}{t}=\pd{F}{x}\dd{x}{t}+\pd{F}{y}\dd{y}{t}
-=2x\,e^t+2y\,(-e^{-t})
-# At t = 0:
-x=e^0=1,\qquad y=e^0=1
-\dd{F}{t}=2(1)(1)-2(1)(1)
-! \dd{F}{t}=0`, { fig: { tree: 'F:x,y:t' } });
-xq('x-tot2', 'chain', 'Total derivative, three letters', r`By using the chain rule, find $\dd{w}{t}$ where $w=\ln(x^2+y^2+z^2)$, $\;x=\cos t$, $\;y=\sin t$, $\;z=4\sqrt t$, at $t=3$`, r`
-\dd{w}{t}=\pd{w}{x}\dd{x}{t}+\pd{w}{y}\dd{y}{t}+\pd{w}{z}\dd{z}{t}
-=\frac{2x(-\sin t)+2y(\cos t)+2z\left(\frac{2}{\sqrt t}\right)}{x^2+y^2+z^2}
-? The derivative of $\ln$ is the derivative of the inside over the inside. And $4\sqrt t$ gives $\frac{4}{2\sqrt t}=\frac{2}{\sqrt t}$.
-2x(-\sin t)+2y\cos t=-2\cos t\sin t+2\sin t\cos t=0
-2z\cdot\frac{2}{\sqrt t}=8\sqrt t\cdot\frac{2}{\sqrt t}=16
-x^2+y^2+z^2=\cos^2t+\sin^2t+16t=1+16t
-\dd{w}{t}=\frac{16}{1+16t}
-# At t = 3:
-! \dd{w}{t}=\frac{16}{49}`, { fig: { tree: 'w:x,y,z:t' } });
 xq('x-tank', 'chain', 'Water tank', r`A water tank has the shape of a circular cone with base radius $2$ m and height $4$ m. The radius of the cone is always half the height. If water is being pumped into the tank at a rate of $2$ m³ per min, find the rate at which the water level is rising when the water is $3$ m deep. (The paper prints “circular half”. It means a cone.)`, r`
 # Given and asked:
 \dd{V}{t}=2,\qquad\text{find }\dd{h}{t}\text{ when }h=3
@@ -348,30 +216,6 @@ f_{xx}=6x,\qquad f_{yy}=2,\qquad f_{xy}=-2
 \D=(6)(2)-(-2)^2=8>0,\qquad f_{xx}=6>0
 f(1,5)=1+25-10+7-40+2=-15
 ! (1,5):\;\text{Local minimum, value }-15`);
-xq('x-ext1', 'maxmin', 'Relative extrema', r`Find the relative extrema of $g(x,y)=4x^2+9y^2+8x-36y+24$ and determine if they are local maximum, local minimum or saddle point`, r`
-g_x=8x+8=0
-x=-1
-g_y=18y-36=0
-y=2
-\text{Point: }(-1,2)
-g_{xx}=8,\qquad g_{yy}=18,\qquad g_{xy}=0
-\D=(8)(18)-0^2=144>0,\qquad g_{xx}=8>0
-? $\D>0$ and $g_{xx}>0$, so it is a minimum.
-g(-1,2)=4+36-8-72+24=-16
-! (-1,2):\;\text{Local minimum, value }-16`);
-xq('x-ext2', 'maxmin', 'Relative extrema', r`Find the relative extrema of $f(x,y)=x^2+xy+2y^2-5x-6y$ and determine if they are local maximum, local minimum or saddle point`, r`
-f_x=2x+y-5=0
-y=5-2x\quad\to(1)
-f_y=x+4y-6=0\quad\to(2)
-# Put (1) in (2):
-x+4(5-2x)-6=0
--7x+14=0
-x=2,\qquad y=1
-f_{xx}=2,\qquad f_{yy}=4,\qquad f_{xy}=1
-\D=(2)(4)-(1)^2=7>0,\qquad f_{xx}=2>0
-? $\D>0$ and $f_{xx}>0$, so it is a minimum.
-f(2,1)=4+2+2-10-6=-8
-! (2,1):\;\text{Local minimum, value }-8`);
 xq('x-tay', 'taylor', 'Second order Taylor polynomial', r`Find the second order Taylor polynomial for $f(x,y)=e^{x+y}-\sin(xy)$ at $(0,0)$`, r`
 f=e^{x+y}-\sin(xy)\qquad\to\quad f(0,0)=1
 ? $e^0=1$ and $\sin0=0$.
@@ -413,36 +257,6 @@ xq('x-dbl2', 'double', 'Double integral, letter limits', r`Evaluate $\int_1^2\!\
 =\left(\frac83-2\right)-\left(\frac13-\frac12\right)
 =\frac23+\frac16
 ! =\frac56`);
-xq('x-area1', 'double', 'Area between two curves', r`Find the area of the region $R$ bounded by $y=1-x^2$ and $y=x^2-3$`, r`
-# Where the curves meet:
-1-x^2=x^2-3
-2x^2=4
-x=\pm\sqrt2
-A=\int_{-\sqrt2}^{\sqrt2}\int_{x^2-3}^{1-x^2}dy\,dx
-? $y$ goes from the lower curve up to the upper curve.
-=\int_{-\sqrt2}^{\sqrt2}(4-2x^2)\,dx
-? $(1-x^2)-(x^2-3)=4-2x^2$.
-=\left[4x-\frac{2x^3}{3}\right]_{-\sqrt2}^{\sqrt2}
-=2\left(4\sqrt2-\frac{4\sqrt2}{3}\right)
-? $(\sqrt2)^3=2\sqrt2$. The two sides are equal, so take one side and multiply by $2$.
-! A=\frac{16\sqrt2}{3}\cong7.54\text{ square units}`, { need: 'area', fig: { reg: 'x2' } });
-xq('x-area2', 'double', 'Area above a line', r`Find the area of the region that lies below the parabola $y=6x-x^2$, above the $x$ axis and above the line $2y+5x=15$`, r`
-# The line:
-y=\frac{15-5x}{2}
-# Where the line meets the parabola:
-6x-x^2=\frac{15-5x}{2}
-2x^2-17x+15=0
-(2x-15)(x-1)=0
-x=1
-? $x=\frac{15}{2}$ is under the $x$ axis, so it is not used.
-# The line meets the x axis at x = 3, and the parabola at x = 6.
-? Line: $15-5x=0$ gives $x=3$. Parabola: $6x-x^2=0$ gives $x=6$.
-A=\int_1^3\int_{\frac{15-5x}{2}}^{6x-x^2}dy\,dx+\int_3^6\int_0^{6x-x^2}dy\,dx
-? From $1$ to $3$ the bottom is the line. From $3$ to $6$ the bottom is the $x$ axis.
-=\int_1^3\left(\frac{17x}{2}-x^2-\frac{15}{2}\right)dx+\int_3^6(6x-x^2)\,dx
-=\left[\frac{17x^2}{4}-\frac{x^3}{3}-\frac{15x}{2}\right]_1^3+\left[3x^2-\frac{x^3}{3}\right]_3^6
-=\frac{31}{3}+18
-! A=\frac{85}{3}\cong28.33\text{ square units}`, { need: 'area', fig: { reg: 'x3' } });
 xq('x-tri1', 'triple', 'Triple integral', r`Evaluate $\int_0^1\!\int_0^{x^2}\!\int_0^{xy}(xy+2z)\,dz\,dy\,dx$`, r`
 =\int_0^1\int_0^{x^2}\left[xyz+z^2\right]_0^{xy}dy\,dx
 ? $x$ and $y$ are numbers while you integrate by $z$.
@@ -453,32 +267,6 @@ xq('x-tri1', 'triple', 'Triple integral', r`Evaluate $\int_0^1\!\int_0^{x^2}\!\i
 ? $(x^2)^3=x^6$, and $x^2\cdot x^6=x^8$.
 =\frac23\left[\frac{x^9}{9}\right]_0^1
 ! =\frac{2}{27}`);
-xq('x-tri2', 'triple', 'Triple integral', r`Evaluate $\int_0^1\!\int_0^{z^2}\!\int_0^3y\cos(z^5)\,dx\,dy\,dz$`, r`
-=\int_0^1\int_0^{z^2}y\cos(z^5)\left[x\right]_0^3dy\,dz
-? The inside is $dx$, and there is no $x$ in the function.
-=3\int_0^1\int_0^{z^2}y\cos(z^5)\,dy\,dz
-=3\int_0^1\cos(z^5)\left[\frac{y^2}{2}\right]_0^{z^2}dz
-=\frac32\int_0^1z^4\cos(z^5)\,dz
-? $(z^2)^2=z^4$. This is what makes the last integral possible.
-=\frac32\cdot\frac15\left[\sin(z^5)\right]_0^1
-? The derivative of $z^5$ is $5z^4$, so divide by $5$.
-! =\frac{3}{10}\sin1\cong0.252`);
-xq('x-ell', 'double', 'Volume of an ellipsoid', r`Find the volume of the ellipsoid given by $4x^2+4y^2+z^2=16$`, r`
-z=\pm\sqrt{16-4x^2-4y^2}
-# At z = 0 the base is a circle:
-x^2+y^2=4
-V=2\iint\sqrt{16-4x^2-4y^2}\,dA
-? The upper half and the lower half are equal, so take one and multiply by $2$.
-# Polar, because the base is a circle:
-x^2+y^2=r^2,\qquad dA=r\,dr\,d\theta
-V=2\int_0^{2\pi}\int_0^2\sqrt{16-4r^2}\;r\,dr\,d\theta
-=2\int_0^{2\pi}\left[-\frac{1}{12}(16-4r^2)^{\frac32}\right]_0^2d\theta
-? The derivative of $16-4r^2$ is $-8r$, so you get $-\frac18\cdot\frac23=-\frac{1}{12}$.
-=2\int_0^{2\pi}\frac{64}{12}\,d\theta
-? $16^{\frac32}=64$.
-=2\cdot\frac{16}{3}\cdot2\pi
-! V=\frac{64\pi}{3}\cong67.02\text{ cubic units}
-? Check with $\frac43\pi abc$: $a=2$, $b=2$, $c=4$ gives the same.`, { need: 'area' });
 
 /* ---------- separation of variables ---------- */
 xq('x-sep1', 'separable', 'Separable, initial value problem', r`Solve the initial value problem $\cos x\,(e^{2y}-y)\dd{y}{x}=e^y\sin2x$, $\;y(0)=0$`, r`
@@ -499,30 +287,6 @@ xq('x-sep2', 'separable', 'Separable', r`Solve $2y\,dy=(x^2+1)\,dx$`, r`
 \int2y\,dy=\int(x^2+1)\,dx
 ? The letters are already separated, so integrate both sides.
 ! y^2=\frac{x^3}{3}+x+c`);
-xq('x-sep3', 'separable', 'Separable, with a condition', r`Solve $y'=\frac{3x^2+4x-4}{2y-4}$, $\;y(1)=3$`, r`
-(2y-4)\,dy=(3x^2+4x-4)\,dx
-? $y'=\dd{y}{x}$. Multiply by $2y-4$ and by $dx$.
-\int(2y-4)\,dy=\int(3x^2+4x-4)\,dx
-y^2-4y=x^3+2x^2-4x+c
-# Since y = 3 when x = 1:
-9-12=1+2-4+c
-c=-2
-! y^2-4y=x^3+2x^2-4x-2`);
-xq('x-sep4', 'separable', 'Separable', r`Solve $(x^2+1)\,dy=xy\,dx$`, r`
-\frac{dy}{y}=\frac{x}{x^2+1}\,dx
-? Divide by $y$ and by $x^2+1$.
-\int\frac{dy}{y}=\frac12\int\frac{2x}{x^2+1}\,dx
-? The derivative of $x^2+1$ is $2x$, so make $2x$ on top and put $\frac12$ outside.
-\ln y=\frac12\ln(x^2+1)+\ln c
-? Write the constant as $\ln c$. Then everything goes in one $\ln$.
-! y=c\sqrt{x^2+1}`);
-xq('x-sep5', 'separable', 'Separable', r`Solve $(1+x)\,dy-y\,dx=0$`, r`
-(1+x)\,dy=y\,dx
-\frac{dy}{y}=\frac{dx}{1+x}
-\int\frac{dy}{y}=\int\frac{dx}{1+x}
-\ln y=\ln(1+x)+\ln c
-? Write the constant as $\ln c$. Then everything goes in one $\ln$.
-! y=c(1+x)`);
 
 /* ---------- homogeneous ---------- */
 const H = { need: 'homo' }, L = { need: 'lin' };
@@ -554,72 +318,6 @@ e^{-v}\,dv=\frac{dx}{x}
 # Now go back from v to y:
 v=\frac yx
 ! -e^{-\frac yx}=\ln x+c`, H);
-xq('x-hom3', 'separable', 'Homogeneous, with a condition', r`Solve $2(x+2y)\,dx+(y-x)\,dy=0$, $\;y(1)=0$`, r`
-\dd{y}{x}=\frac{2x+4y}{x-y}
-? Move the $dx$ part to the other side and divide by $y-x$. The minus turns $y-x$ into $x-y$.
-# Let:
-y=vx,\qquad\dd{y}{x}=v+x\dd{v}{x}
-v+x\dd{v}{x}=\frac{2+4v}{1-v}
-x\dd{v}{x}=\frac{2+4v-v+v^2}{1-v}=\frac{v^2+3v+2}{1-v}
-\frac{1-v}{(v+1)(v+2)}\,dv=\frac{dx}{x}
-\left(\frac{2}{v+1}-\frac{3}{v+2}\right)dv=\frac{dx}{x}
-? Partial fractions of $\frac{1-v}{(v+1)(v+2)}$.<br>$v=-1$ gives $\frac{2}{1}=2$.<br>$v=-2$ gives $\frac{3}{-1}=-3$.
-2\ln(v+1)-3\ln(v+2)=\ln x+c
-# Since y = 0 when x = 1, v = 0:
-0-3\ln2=0+c
-c=-\ln8
-\frac{(v+1)^2}{(v+2)^3}=\frac x8
-# Now go back from v to y:
-v=\frac yx
-\frac{(x+y)^2\,x}{(2x+y)^3}=\frac x8
-? $(v+1)^2=\frac{(x+y)^2}{x^2}$ and $(v+2)^3=\frac{(2x+y)^3}{x^3}$.
-! (2x+y)^3=8(x+y)^2`, H);
-xq('x-hom4', 'separable', 'Homogeneous, with a condition', r`Solve $2xy\dd{y}{x}=x^2+y^2$, $\;y(1)=0$`, r`
-\dd{y}{x}=\frac{x^2+y^2}{2xy}
-# Let:
-y=vx,\qquad\dd{y}{x}=v+x\dd{v}{x}
-v+x\dd{v}{x}=\frac{1+v^2}{2v}
-x\dd{v}{x}=\frac{1+v^2-2v^2}{2v}=\frac{1-v^2}{2v}
-\frac{2v}{1-v^2}\,dv=\frac{dx}{x}
--\ln(1-v^2)=\ln x+c
-? The derivative of $1-v^2$ is $-2v$, so a minus comes out.
-# Since y = 0 when x = 1, v = 0:
--\ln1=\ln1+c
-c=0
-\frac{1}{1-v^2}=x
-? $-\ln(1-v^2)=\ln\frac{1}{1-v^2}$. Then remove $\ln$ from both sides.
-x\left(1-\frac{y^2}{x^2}\right)=1
-! y^2=x^2-x`, H);
-xq('x-hom5', 'separable', 'Homogeneous', r`Solve $(3xy-y^2)\,dx+x(x-y)\,dy=0$`, r`
-\dd{y}{x}=\frac{y^2-3xy}{x^2-xy}
-# Let:
-y=vx,\qquad\dd{y}{x}=v+x\dd{v}{x}
-v+x\dd{v}{x}=\frac{v^2-3v}{1-v}
-x\dd{v}{x}=\frac{v^2-3v-v+v^2}{1-v}=\frac{2v^2-4v}{1-v}
-\frac{1-v}{v^2-2v}\,dv=\frac{2\,dx}{x}
--\frac12\ln(v^2-2v)=2\ln x+c_1
-? The derivative of $v^2-2v$ is $-2(1-v)$. So $-\frac12$ comes out.
-\ln(v^2-2v)+4\ln x=-2c_1
-x^4(v^2-2v)=c
-? Two $\ln$ that are added become one $\ln$ of a product. $e^{-2c_1}$ is still a constant, so call it $c$.
-# Now go back from v to y:
-v=\frac yx
-! x^2y^2-2x^3y=c`, H);
-xq('x-hom6', 'separable', 'Homogeneous', r`Solve $(y^2+xy)\,dx+x^2\,dy=0$`, r`
-\dd{y}{x}=-\frac{y^2+xy}{x^2}
-# Let:
-y=vx,\qquad\dd{y}{x}=v+x\dd{v}{x}
-v+x\dd{v}{x}=-v^2-v
-x\dd{v}{x}=-(v^2+2v)
-\frac{dv}{v(v+2)}=-\frac{dx}{x}
-\frac12\left(\frac1v-\frac{1}{v+2}\right)dv=-\frac{dx}{x}
-? Partial fractions of $\frac{1}{v(v+2)}$.<br>$v=0$ gives $\frac12$.<br>$v=-2$ gives $-\frac12$.
-\ln v-\ln(v+2)=-2\ln x+\ln c
-\frac{v}{v+2}=\frac{c}{x^2}
-# Now go back from v to y:
-v=\frac yx
-\frac{y}{y+2x}=\frac{c}{x^2}
-! x^2y=c\,(y+2x)`, H);
 
 /* ---------- exact ---------- */
 xq('x-ex1', 'exact', 'Exact or not', r`Determine whether the following differential equation is exact or not exact and find the general solution: $(e^{2y}-y\cos xy)\,dx+(2xe^{2y}-x\cos xy+2y)\,dy=0$`, r`
@@ -650,28 +348,6 @@ M=ye^{2x}+8,\qquad N=\frac12e^{2x}-7y
 ! \frac12ye^{2x}+8x-\frac72y^2=c
 # In an exam: write the test, then ask about the sign.
 ? The printed one has no simple general solution. This is why it looks like a mistake in the paper.`);
-xq('x-ex3', 'exact', 'Exact', r`Solve $(2xy-\sin x)\,dx+(x^2-\cos y)\,dy=0$`, r`
-M=2xy-\sin x
-N=x^2-\cos y
-\pd{M}{y}=2x,\qquad\pd{N}{x}=2x
-\pd{M}{y}=\pd{N}{x}\qquad\text{The equation is exact.}
-# Terms of N free from x: −cos y
-\int(2xy-\sin x)\,dx+\int-\cos y\,dy=c
-! x^2y+\cos x-\sin y=c
-? The integral of $-\sin x$ is $+\cos x$.`);
-xq('x-ex4', 'exact', 'Exact, with a condition', r`Solve $(xy^2-\sin x\cos x)\,dx+(yx^2-y)\,dy=0$, $\;y(0)=3$`, r`
-M=xy^2-\sin x\cos x
-N=yx^2-y
-\pd{M}{y}=2xy,\qquad\pd{N}{x}=2xy
-\pd{M}{y}=\pd{N}{x}\qquad\text{The equation is exact.}
-# Terms of N free from x: −y
-\int(xy^2-\sin x\cos x)\,dx+\int-y\,dy=c
-\frac{x^2y^2}{2}-\frac{\sin^2x}{2}-\frac{y^2}{2}=c
-? $\cos x$ is the derivative of $\sin x$, so $\int\sin x\cos x\,dx=\frac{\sin^2x}{2}$.
-# Since y = 3 when x = 0:
-0-0-\frac92=c
-! x^2y^2-\sin^2x-y^2=-9
-? Multiply everything by $2$.`);
 
 /* ---------- linear, first order ---------- */
 xq('x-lin1', 'separable', 'Linear, initial value problem', r`Solve the initial value problem $\dd{y}{x}-2xy=2$, $\;y(0)=1$`, r`
@@ -712,35 +388,6 @@ y\,x^{-4}=\int xe^x\,dx+c
 y\,x^{-4}=xe^x-e^x+c
 ? By parts: $u=x$ and $dv=e^xdx$.
 ! y=x^5e^x-x^4e^x+c\,x^4`, L);
-xq('x-lin4', 'separable', 'Linear', r`Solve $y'+3x^2y=6x^2$`, r`
-P=3x^2,\qquad Q=6x^2
-? Compare with $\dd{y}{x}+Py=Q$.
-\mu=e^{\int3x^2\,dx}=e^{x^3}
-y\,e^{x^3}=\int6x^2e^{x^3}\,dx+c
-? The rule is $y\,\mu=\int\mu\,Q\,dx+c$.
-y\,e^{x^3}=2e^{x^3}+c
-? The derivative of $x^3$ is $3x^2$, and $6x^2$ is $2$ times it.
-! y=2+c\,e^{-x^3}`, L);
-xq('x-lin5', 'separable', 'Linear', r`Solve $\dd{y}{x}+3y=3x^2e^{-3x}$`, r`
-P=3,\qquad Q=3x^2e^{-3x}
-? Compare with $\dd{y}{x}+Py=Q$.
-\mu=e^{\int3\,dx}=e^{3x}
-y\,e^{3x}=\int e^{3x}\cdot3x^2e^{-3x}\,dx+c
-? The rule is $y\,\mu=\int\mu\,Q\,dx+c$.
-y\,e^{3x}=\int3x^2\,dx+c=x^3+c
-! y=(x^3+c)\,e^{-3x}`, L);
-xq('x-lin6', 'separable', 'Linear', r`Solve $y'-2y+x^2-2e^{2x}\sin x\cos x=0$`, r`
-y'-2y=e^{2x}\sin2x-x^2
-? $2\sin x\cos x=\sin2x$.
-P=-2,\qquad Q=e^{2x}\sin2x-x^2
-\mu=e^{\int-2\,dx}=e^{-2x}
-y\,e^{-2x}=\int\sin2x\,dx-\int x^2e^{-2x}\,dx+c
-? The rule is $y\,\mu=\int\mu\,Q\,dx+c$. In the first part $e^{-2x}$ cancels $e^{2x}$.
-\int\sin2x\,dx=-\frac12\cos2x
-\int x^2e^{-2x}\,dx=-e^{-2x}\left(\frac{x^2}{2}+\frac x2+\frac14\right)
-? By parts two times.
-y\,e^{-2x}=-\frac12\cos2x+e^{-2x}\left(\frac{x^2}{2}+\frac x2+\frac14\right)+c
-! y=-\frac12e^{2x}\cos2x+\frac{x^2}{2}+\frac x2+\frac14+c\,e^{2x}`, L);
 
 /* ---------- second order, constant coefficients ---------- */
 xq('x-2nd1', 'linear', 'Second order, with conditions', r`Solve the second order differential equation using the characteristic equation: $y''+11y'+24y=0$, $\;y(0)=0$, $\;y'(0)=-7$`, r`
@@ -779,47 +426,6 @@ m^2-6m+8=0
 (m-2)(m-4)=0
 m=2,\;4
 ! y=c_1e^{2x}+c_2e^{4x}`);
-xq('x-2nd4', 'linear', 'Second order, with conditions', r`Solve $y''-6y'+8y=0$, $\;y(0)=1$, $\;y'(0)=3$`, r`
-m^2-6m+8=0
-(m-2)(m-4)=0
-m=2,\;4
-y=c_1e^{2x}+c_2e^{4x}
-# Since y(0) = 1:
-1=c_1+c_2\quad\to(1)
-y'=2c_1e^{2x}+4c_2e^{4x}
-# Since y'(0) = 3:
-3=2c_1+4c_2\quad\to(2)
-# (2) minus 2 times (1):
-1=2c_2
-c_2=\frac12,\qquad c_1=\frac12
-! y=\frac12e^{2x}+\frac12e^{4x}`);
-xq('x-2nd5', 'linear', 'Second order, equal roots', r`Solve $\frac{d^2y}{dx^2}-10\dd{y}{x}+25y=0$`, r`
-m^2-10m+25=0
-(m-5)^2=0
-m=5,\;5
-! y=(c_1+c_2x)\,e^{5x}
-? The root comes twice, so the second one gets an $x$.`);
-xq('x-2nd6', 'linear', 'Second order, complex roots', r`Solve $y''-4y'+13y=0$`, r`
-m^2-4m+13=0
-m=\frac{4\pm\sqrt{16-52}}{2}
-? It does not factor, so use $m=\frac{-b\pm\sqrt{b^2-4ac}}{2a}$.
-m=\frac{4\pm6i}{2}=2\pm3i
-? $\sqrt{-36}=6i$. So $a=2$ and $b=3$.${CX}
-! y=e^{2x}(c_1\cos3x+c_2\sin3x)`);
-xq('x-2nd7', 'linear', 'Second order, with conditions', r`Solve the initial value problem $y''+3y'-10y=0$, $\;y(0)=4$, $\;y'(0)=-2$`, r`
-m^2+3m-10=0
-(m-2)(m+5)=0
-m=2,\;-5
-y=c_1e^{2x}+c_2e^{-5x}
-# Since y(0) = 4:
-4=c_1+c_2\quad\to(1)
-y'=2c_1e^{2x}-5c_2e^{-5x}
-# Since y'(0) = −2:
--2=2c_1-5c_2\quad\to(2)
-# 5 times (1), plus (2):
-18=7c_1
-c_1=\frac{18}{7},\qquad c_2=\frac{10}{7}
-! y=\frac{18}{7}e^{2x}+\frac{10}{7}e^{-5x}`);
 
 /* ---------- undetermined coefficients ---------- */
 const UC = { need: 'uc' }, VP = { need: 'vp' };
@@ -837,60 +443,6 @@ x:\quad-2A-2B=1\;\Rightarrow\;B=1
 \text{number:}\quad2A-B-2C=-5\;\Rightarrow\;C=\frac12
 y_p=-\frac32x^2+x+\frac12
 ! y=c_1e^{2x}+c_2e^{-x}-\frac32x^2+x+\frac12`, UC);
-xq('x-uc2', 'linear', 'Undetermined coefficients, cosine', r`Solve $y''+2y'+y=3\cos2x$ by using the undetermined coefficients method`, r`
-m^2+2m+1=0
-(m+1)^2=0
-y_c=(c_1+c_2x)\,e^{-x}
-# The right side is a cosine, so let:
-y_p=A\cos2x+B\sin2x
-? Always write both, because differentiating $\cos$ gives $\sin$.
-y_p'=-2A\sin2x+2B\cos2x
-y_p''=-4A\cos2x-4B\sin2x
-# Put them in the equation and compare:
-\cos2x:\quad-4A+4B+A=3\;\Rightarrow\;-3A+4B=3\quad\to(1)
-\sin2x:\quad-4B-4A+B=0\;\Rightarrow\;B=-\frac43A\quad\to(2)
-# Put (2) in (1):
--\frac{25}{3}A=3
-A=-\frac{9}{25},\qquad B=\frac{12}{25}
-! y=(c_1+c_2x)\,e^{-x}-\frac{9}{25}\cos2x+\frac{12}{25}\sin2x`, UC);
-xq('x-uc3', 'linear', 'Undetermined coefficients, sine', r`Find the general solution, by using the undetermined coefficients method, for $y''+y=\sin(2x)$`, r`
-m^2+1=0
-m=\pm i
-y_c=c_1\cos x+c_2\sin x
-# Let:
-y_p=A\cos2x+B\sin2x
-y_p''=-4A\cos2x-4B\sin2x
--3A\cos2x-3B\sin2x=\sin2x
-? Add $y_p''$ and $y_p$: $-4A+A=-3A$, and the same for $B$.
-A=0,\qquad B=-\frac13
-! y=c_1\cos x+c_2\sin x-\frac13\sin2x`, UC);
-xq('x-uc4', 'linear', 'Undetermined coefficients, third degree', r`Using the method of undetermined coefficients, find the general solution of $y''+y'-2y=5-4x^3$`, r`
-m^2+m-2=0
-(m-1)(m+2)=0
-y_c=c_1e^x+c_2e^{-2x}
-# The right side is a third degree polynomial, so let:
-y_p=Ax^3+Bx^2+Cx+D
-? Write all the powers, also the ones that are not in the question.
-y_p'=3Ax^2+2Bx+C,\qquad y_p''=6Ax+2B
-# Put them in the equation and compare:
-x^3:\quad-2A=-4\;\Rightarrow\;A=2
-x^2:\quad3A-2B=0\;\Rightarrow\;B=3
-x:\quad6A+2B-2C=0\;\Rightarrow\;C=9
-\text{number:}\quad2B+C-2D=5\;\Rightarrow\;D=5
-! y=c_1e^x+c_2e^{-2x}+2x^3+3x^2+9x+5`, UC);
-xq('x-uc5', 'linear', 'Undetermined coefficients', r`Solve the nonhomogeneous equation (method of undetermined coefficients): $y''-2y'-3y=1-x^2$`, r`
-m^2-2m-3=0
-(m-3)(m+1)=0
-y_c=c_1e^{3x}+c_2e^{-x}
-# Let:
-y_p=Ax^2+Bx+C
-y_p'=2Ax+B,\qquad y_p''=2A
-# Put them in the equation and compare:
-x^2:\quad-3A=-1\;\Rightarrow\;A=\frac13
-x:\quad-4A-3B=0\;\Rightarrow\;B=-\frac49
-\text{number:}\quad2A-2B-3C=1\;\Rightarrow\;C=\frac{5}{27}
-? $\frac23+\frac89-3C=1$, so $3C=\frac59$.
-! y=c_1e^{3x}+c_2e^{-x}+\frac13x^2-\frac49x+\frac{5}{27}`, UC);
 
 /* ---------- variation of parameters ---------- */
 xq('x-vp1', 'linear', 'Variation of parameters', r`Find the general solution of $y''-y=x$ using the method of variation of parameters`, r`
@@ -907,62 +459,6 @@ y_p=u_1y_1+u_2y_2
 =\frac12(-x-1)-\frac12(x-1)
 =-x
 ! y=c_1e^x+c_2e^{-x}-x`, VP);
-xq('x-vp2', 'linear', 'Variation of parameters, exponential', r`Solve $y''-3y'+2y=e^{3x}$ by using the variation of parameters method`, r`
-m^2-3m+2=0
-(m-1)(m-2)=0
-y_c=c_1e^x+c_2e^{2x}
-y_1=e^x,\qquad y_2=e^{2x},\qquad g=e^{3x}
-W=\begin{vmatrix}e^x&e^{2x}\\e^x&2e^{2x}\end{vmatrix}=2e^{3x}-e^{3x}=e^{3x}
-? The second row is the derivative of the first row.
-u_1=-\int\frac{y_2\,g}{W}\,dx=-\int e^{2x}\,dx=-\frac12e^{2x}
-u_2=\int\frac{y_1\,g}{W}\,dx=\int e^x\,dx=e^x
-y_p=u_1y_1+u_2y_2
-=-\frac12e^{3x}+e^{3x}
-=\frac12e^{3x}
-! y=c_1e^x+c_2e^{2x}+\frac12e^{3x}`, VP);
-xq('x-vp3', 'linear', 'Variation of parameters', r`Find the general solution, by using the variation of parameters method, for $y''+y'-6y=36x$`, r`
-m^2+m-6=0
-(m-2)(m+3)=0
-y_c=c_1e^{2x}+c_2e^{-3x}
-y_1=e^{2x},\qquad y_2=e^{-3x},\qquad g=36x
-W=\begin{vmatrix}e^{2x}&e^{-3x}\\2e^{2x}&-3e^{-3x}\end{vmatrix}=-3e^{-x}-2e^{-x}=-5e^{-x}
-? The second row is the derivative of the first row.
-u_1=-\int\frac{y_2\,g}{W}\,dx=\frac{36}{5}\int xe^{-2x}\,dx=\frac{36}{5}\left(-\frac x2-\frac14\right)e^{-2x}
-? $\frac{e^{-3x}}{e^{-x}}=e^{-2x}$. Then by parts.
-u_2=\int\frac{y_1\,g}{W}\,dx=-\frac{36}{5}\int xe^{3x}\,dx=-\frac{36}{5}\left(\frac x3-\frac19\right)e^{3x}
-y_p=u_1y_1+u_2y_2
-=\frac{36}{5}\left(-\frac x2-\frac14-\frac x3+\frac19\right)
-=-6x-1
-? $-\frac x2-\frac x3=-\frac{5x}{6}$ and $-\frac14+\frac19=-\frac{5}{36}$.
-! y=c_1e^{2x}+c_2e^{-3x}-6x-1`, VP);
-xq('x-vp4', 'linear', 'Variation of parameters', r`Using the method of variation of parameters, find the general solution of $y''+y'=x$`, r`
-m^2+m=0
-m(m+1)=0
-m=0,\;-1
-y_c=c_1+c_2e^{-x}
-? $e^{0x}=1$, so the first one is only $c_1$.
-y_1=1,\qquad y_2=e^{-x},\qquad g=x
-W=\begin{vmatrix}1&e^{-x}\\0&-e^{-x}\end{vmatrix}=-e^{-x}
-u_1=-\int\frac{y_2\,g}{W}\,dx=\int x\,dx=\frac{x^2}{2}
-u_2=\int\frac{y_1\,g}{W}\,dx=-\int xe^x\,dx=-(xe^x-e^x)
-? By parts.
-y_p=u_1y_1+u_2y_2=\frac{x^2}{2}-x+1
-! y=c_1+c_2e^{-x}+\frac{x^2}{2}-x
-? The $1$ is a constant, so it goes inside $c_1$.`, VP);
-xq('x-vp5', 'linear', 'Variation of parameters, $xe^x$', r`Solve the nonhomogeneous equation (method of variation of parameters): $y''+y'-2y=xe^x$`, r`
-m^2+m-2=0
-(m-1)(m+2)=0
-y_c=c_1e^x+c_2e^{-2x}
-y_1=e^x,\qquad y_2=e^{-2x},\qquad g=xe^x
-W=\begin{vmatrix}e^x&e^{-2x}\\e^x&-2e^{-2x}\end{vmatrix}=-2e^{-x}-e^{-x}=-3e^{-x}
-? The second row is the derivative of the first row.
-u_1=-\int\frac{y_2\,g}{W}\,dx=\frac13\int x\,dx=\frac{x^2}{6}
-? $\frac{e^{-2x}\cdot xe^x}{e^{-x}}=x$.
-u_2=\int\frac{y_1\,g}{W}\,dx=-\frac13\int xe^{3x}\,dx=-\frac13\left(\frac x3-\frac19\right)e^{3x}
-? By parts.
-y_p=u_1y_1+u_2y_2=\left(\frac{x^2}{6}-\frac x9+\frac{1}{27}\right)e^x
-! y=c_1e^x+c_2e^{-2x}+\left(\frac{x^2}{6}-\frac x9\right)e^x
-? $\frac{1}{27}e^x$ is a number times $e^x$, so it goes inside $c_1e^x$.`, VP);
 
 /* ---------- series and numerical methods ---------- */
 xq('x-ps', 'linear', 'Power series', r`$y''+11y'+24y=0$, $\;y(0)=0$, $\;y'(0)=-7$. Find $y$ as a polynomial of degree $4$, using the power series method`, r`
@@ -984,70 +480,6 @@ a_3=-\frac{679}{6}
 12a_4=\frac{7469}{2}-924=\frac{5621}{2}
 a_4=\frac{5621}{24}
 ! y=-7x+\frac{77}{2}x^2-\frac{679}{6}x^3+\frac{5621}{24}x^4`, { need: 'ps' });
-xq('x-eul', 'separable', 'Exact value and Euler’s method', r`Find the exact value of $y(0.8)$ if $y'-3y=6$, $\;y(0)=3$, and use Euler’s method to find an approximate value of $y(0.8)$ (using $h=0.2$)`, r`
-# Exact value:
-\frac{dy}{3y+6}=dx
-? $y'=3y+6$. Put every $y$ with $dy$.
-\frac13\ln(3y+6)=x+c_1
-3y+6=c\,e^{3x}
-# Since y = 3 when x = 0:
-c=15
-y=5e^{3x}-2
-y(0.8)=5e^{2.4}-2
-! y(0.8)\cong53.12
-# Euler's method:
-y_{n+1}=y_n+h\,f(x_n,y_n)=y_n+0.2(3y_n+6)
-? $f$ is $y'$, so $f=3y+6$.
-y_0=3
-y(0.2)=3+0.2(15)=6
-y(0.4)=6+0.2(24)=10.8
-y(0.6)=10.8+0.2(38.4)=18.48
-y(0.8)=18.48+0.2(61.44)=30.768
-! y(0.8)\cong30.77\text{ by Euler}
-? Euler is far from the exact value here, because $h=0.2$ is big and $y$ grows fast.`, { need: 'num' });
-xq('x-tode', 'separable', 'Taylor series method', r`Find $y(0.2)$ for $y'=x^2y-1$, $\;y(0)=1$ with $h=0.1$, using the Taylor series method of order two`, r`
-y_{n+1}=y_n+h\,y_n'+\frac{h^2}{2}y_n''
-y'=x^2y-1
-y''=2xy+x^2y'
-? Differentiate $x^2y$ with the product rule. $y$ depends on $x$, so it gives $y'$.
-# At x = 0, y = 1:
-y'=0-1=-1,\qquad y''=0
-y(0.1)=1+0.1(-1)+0=0.9
-# At x = 0.1, y = 0.9:
-y'=(0.01)(0.9)-1=-0.991
-y''=2(0.1)(0.9)+(0.01)(-0.991)=0.17009
-y(0.2)=0.9+0.1(-0.991)+\frac{0.01}{2}(0.17009)
-! y(0.2)\cong0.80175`, { need: 'num' });
-xq('x-rk1', 'separable', 'Runge-Kutta, two steps', r`Solve the initial value problem $y'=-2xy^2$, $\;y(0)=1$ with $h=0.2$, to compute $y(0.4)$ using the fourth order Runge-Kutta method`, r`
-f(x,y)=-2xy^2
-# First step: x = 0, y = 1
-k_1=0.2\,f(0,\,1)=0
-k_2=0.2\,f(0.1,\,1)=-0.04
-? $x+\frac h2=0.1$ and $y+\frac{k_1}{2}=1$.
-k_3=0.2\,f(0.1,\,0.98)=-0.038416
-? $y+\frac{k_2}{2}=1-0.02=0.98$.
-k_4=0.2\,f(0.2,\,0.961584)=-0.073972
-? $y+k_3=1-0.038416$.
-y(0.2)=1+\frac16(k_1+2k_2+2k_3+k_4)=0.961533
-# Second step: x = 0.2, y = 0.961533
-k_1=0.2\,f(0.2,\,0.961533)=-0.073964
-k_2=0.2\,f(0.3,\,0.924551)=-0.102575
-k_3=0.2\,f(0.3,\,0.910245)=-0.099426
-k_4=0.2\,f(0.4,\,0.862107)=-0.118917
-y(0.4)=0.961533+\frac16(k_1+2k_2+2k_3+k_4)
-! y(0.4)\cong0.86205`, { need: 'num' });
-xq('x-rk2', 'separable', 'Runge-Kutta, one step', r`Find $y(1.2)$ for the initial value problem $\dd{y}{x}=1+\frac yx$, $\;y(1)=1$ with $h=0.2$, using the Runge-Kutta method of fourth order`, r`
-f(x,y)=1+\frac yx
-# One step: x = 1, y = 1
-k_1=0.2\,f(1,\,1)=0.4
-k_2=0.2\,f(1.1,\,1.2)=0.418182
-? $x+\frac h2=1.1$ and $y+\frac{k_1}{2}=1.2$.
-k_3=0.2\,f(1.1,\,1.209091)=0.419835
-? $y+\frac{k_2}{2}=1+0.209091$.
-k_4=0.2\,f(1.2,\,1.419835)=0.436639
-? $y+k_3=1+0.419835$.
-y(1.2)=1+\frac16(k_1+2k_2+2k_3+k_4)
-! y(1.2)\cong1.41878`, { need: 'num' });
 
 /* ---------- the papers ---------- */
 const EXAMS = [
@@ -1062,27 +494,7 @@ const EXAMS = [
     ['Question 5, 8 marks', 2, ['a.', 'x-ex2'], ['b.', 'x-2nd3']]] },
   { id: 'may25', t: 'Second term 2025', by: 'Dr Hussein Elmasry and Dr Ahmed Shehata', d: '40 marks, 3 hours', f: 'math3-term2-2025', n: 2, q: [
     ['Question 1, 20 marks', 1, ['(a) 1', 'x-dom5'], ['(a) 2', 'x-dom6'], ['(b) 1', 's2-2'], ['(b) 2', 's2-8'], ['(c)', 'x-crit'], ['(d) 1', 'x-sep2'], ['(d) 2', 'x-hom1'], ['(d) 3', 'x-ex1'], ['(d) 4', 'x-lin3']],
-    ['Question 2, 20 marks', 1, ['(a)', 'x-def2'], ['(b) 1', 'x-ch2'], ['(b) 2', 'x-sinxy2'], ['(c) 1', 'x-dbl2'], ['(c) 2', 'x-tri1'], ['(d) 1', 'x-uc1', 2], ['(d) 2', 'x-vp1', 2], ['(d) 3', 'x-ps', 2]]] },
-  { id: 'jan23', t: 'January 2023', by: 'Dr Lamyaa Essam El Din', d: '3 hours', f: 'math3-jan-2023', n: 2, q: [
-    ['Question 1', 1, ['a)', 's1-5'], ['b)', 'x-lim2'], ['c)', 'x-wave'], ['d)', 'x-tot1'], ['e)', 'x-ext1']],
-    ['Question 2', 1, ['a)', 'x-sep3'], ['b)', 'x-hom3'], ['c)', 'x-lin4'], ['d)', 'x-ex3']],
-    ['Question 3', 1, ['a)', 'x-2nd4'], ['b)', 'x-uc2'], ['c)', 'x-vp2']],
-    ['Question 4', 2, ['a)', 'x-tode'], ['b)', 'x-rk1']]] },
-  { id: 'jan22', t: 'First term 2021-2022', by: 'Dr Lamyaa Essam El Din', d: 'Civil, 90 marks, 3 hours', f: 'math3-term1-2022', n: 2, q: [
-    ['Question 1, 30 marks', 1, ['a)', 'x-dom8'], ['b)', 'x-lim3'], ['c)', 'x-sinxy'], ['d)', 'x-tot2'], ['e)', 'x-ext2']],
-    ['Question 2, 35 marks', 1, ['2.1 a)', 'x-sep4'], ['2.1 b)', 'x-hom4'], ['2.1 c)', 'x-hom5'], ['2.1 d)', 'x-lin5'], ['2.2', 'x-area1'], ['2.3', 'x-tri2']],
-    ['Question 3, 25 marks', 2, ['a)', 'x-2nd5'], ['b)', 'x-2nd6'], ['c)', 'x-uc3'], ['d)', 'x-vp3'], ['e)', 'x-rk2']]] },
-  { id: 'jan21', t: 'First term 2020-2021', by: 'Dr Hussein Elmasry', d: '90 marks, 3 hours', f: 'math3-term1-2021', n: 2, q: [
-    ['Question 1, 45 marks', 1, ['a (1)', 'x-dom1'], ['a (2)', 'x-dom2'], ['b (a)', 's2-8'], ['b (b)', 's2-11'], ['c (1)', 'x-def4'], ['c (2)', 'x-W'], ['d', 'x-crit'], ['e', 'x-ch3']],
-    ['Question 2, 45 marks', 1, ['a (1)', 'x-hom6'], ['a (2)', 'x-ex4'], ['b', 'x-eul'], ['c (1)', 'x-area2'], ['c (2)', 'x-tri1', 2], ['d', 'x-uc4', 2], ['e', 'x-vp4', 2]]] },
-  { id: 'jan20', t: 'First term 2019-2020', by: 'Dr Hussein Elmasry', d: '90 marks, 3 hours', f: 'math3-term1-2020', n: 2, q: [
-    ['Question 1, 27 marks', 1, ['(1)', 's1-7'], ['(2) a', 's2-5'], ['(2) b', 's2-7'], ['(3)', 'x-def4'], ['(4)', 'x-W'], ['(5)', 'x-crit']],
-    ['Question 2, 27 marks', 1, ['(1)', 'x-hom6'], ['(2)', 'x-ex4'], ['(3)', 'x-lin6']],
-    ['Question 3, 18 marks', 2, ['(1)', 'x-area2'], ['(2)', 'x-tri1'], ['(3)', 'x-ell']],
-    ['Question 4, 18 marks', 2, ['(1)', 'x-uc4'], ['(2)', 'x-vp4']]] },
-  { id: 'sum20', t: 'Summer 2020', by: 'Dr Hussein Elmasry', d: '90 marks, 3 hours', f: 'math3-summer-2020', n: 2, q: [
-    ['Question 1, 35 marks', 1, ['(1) a', 'x-dom1'], ['(1) b', 'x-dom7'], ['(1) c', 'x-dom2'], ['(2) a', 's2-11'], ['(2) b', 's2-8'], ['(3)', 'x-def3'], ['(4) a', 'x-ch4'], ['(4) b', 'x-sinxy'], ['(5)', 'x-crit']],
-    ['Question 2, 55 marks', 2, ['(1)', 'x-sep5'], ['(2)', 'x-hom1'], ['(3)', 'x-ex1'], ['(4)', 'x-lin3'], ['(5)', 'x-2nd7'], ['(6)', 'x-uc5'], ['(7)', 'x-vp5']]] }
+    ['Question 2, 20 marks', 1, ['(a)', 'x-def2'], ['(b) 1', 'x-ch2'], ['(b) 2', 'x-sinxy2'], ['(c) 1', 'x-dbl2'], ['(c) 2', 'x-tri1'], ['(d) 1', 'x-uc1', 2], ['(d) 2', 'x-vp1', 2], ['(d) 3', 'x-ps', 2]]] }
 ];
 
 /* Methods that the exams use and your lecture files do not explain. */
@@ -1092,13 +504,10 @@ const METHODS = [
 ['lin', 'Linear equations, first order', r`$$\dd{y}{x}+P\,y=Q$$<p>$P$ and $Q$ have only $x$ or numbers.</p>
 <ol><li>Divide until $\dd{y}{x}$ is alone.</li><li>Read $P$ (with its sign) and $Q$.</li><li>Find $\mu=e^{\int P\,dx}$.</li><li>Write $y\,\mu=\int\mu\,Q\,dx+c$.</li><li>Divide by $\mu$.</li></ol><p>Remember: $e^{n\ln x}=x^n$.</p>`],
 ['rates', 'Rate of change with time', r`<ol><li>Write what is given and what is asked, as derivatives by $t$.</li><li>Write the formula that joins the letters, like $V=\frac13\pi r^2h$.</li><li>Use the shape to keep only one letter.</li><li>Differentiate both sides by $t$.</li><li>Put the numbers in <b>after</b> you differentiate.</li></ol>`],
-['area', 'Area and volume with a double integral', r`$$A=\iint dy\,dx\qquad V=\iint z\,dy\,dx$$<ol><li>Find where the curves meet. These are the limits of $x$.</li><li>$y$ goes from the lower curve to the upper curve.</li><li>If the lower curve changes, cut the region in two.</li><li>For a circle use polar: $x^2+y^2=r^2$ and $dA=r\,dr\,d\theta$.</li></ol>`],
 ['uc', 'Undetermined coefficients', r`$$y=y_c+y_p$$<ol><li>Find $y_c$ from the roots, with the right side $=0$.</li><li>Choose $y_p$ from the right side:</li></ol>
 <table class="tb"><thead><tr><th>Right side</th><th>Let $y_p=$</th></tr></thead><tbody><tr><td>polynomial, degree 2</td><td>$Ax^2+Bx+C$</td></tr><tr><td>$e^{kx}$</td><td>$Ae^{kx}$</td></tr><tr><td>$\sin kx$ or $\cos kx$</td><td>$A\cos kx+B\sin kx$</td></tr></tbody></table>
 <ol start="3"><li>Put $y_p$ in the equation and compare the two sides to find $A,B,C$.</li><li>If $y_p$ is already in $y_c$, multiply it by $x$.</li></ol>`],
 ['vp', 'Variation of parameters', r`<ol><li>Find $y_c=c_1y_1+c_2y_2$ from the roots.</li><li>$g$ is the right side, when $y''$ stands alone.</li><li>Find $W=\begin{vmatrix}y_1&y_2\\y_1'&y_2'\end{vmatrix}$</li></ol>
 $$u_1=-\int\frac{y_2\,g}{W}\,dx\qquad u_2=\int\frac{y_1\,g}{W}\,dx$$$$y_p=u_1y_1+u_2y_2$$`],
-['ps', 'Power series', r`<ol><li>Let $y=a_0+a_1x+a_2x^2+a_3x^3+a_4x^4$.</li><li>$a_0=y(0)$ and $a_1=y'(0)$.</li><li>Put $y,y',y''$ in the equation.</li><li>The total of every power of $x$ must be $0$. This gives $a_2$, then $a_3$, then $a_4$.</li></ol>`],
-['num', 'Numerical methods', r`<p>You have $y'=f(x,y)$ and a step $h$.</p><p><b>Euler</b></p>$$y_{n+1}=y_n+h\,f(x_n,y_n)$$<p><b>Taylor, order two</b></p>$$y_{n+1}=y_n+h\,y_n'+\frac{h^2}{2}y_n''$$<p><b>Runge-Kutta, order four</b></p>
-$$\begin{aligned}k_1&=h\,f(x,\;y)\\k_2&=h\,f\left(x+\tfrac h2,\;y+\tfrac{k_1}{2}\right)\\k_3&=h\,f\left(x+\tfrac h2,\;y+\tfrac{k_2}{2}\right)\\k_4&=h\,f(x+h,\;y+k_3)\end{aligned}$$$$y_{n+1}=y_n+\frac16(k_1+2k_2+2k_3+k_4)$$`]
+['ps', 'Power series', r`<ol><li>Let $y=a_0+a_1x+a_2x^2+a_3x^3+a_4x^4$.</li><li>$a_0=y(0)$ and $a_1=y'(0)$.</li><li>Put $y,y',y''$ in the equation.</li><li>The total of every power of $x$ must be $0$. This gives $a_2$, then $a_3$, then $a_4$.</li></ol>`]
 ];

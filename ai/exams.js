@@ -186,3 +186,20 @@ const EXAMS = [
     ['Question 1, 25 marks', 2, ['1', 'x24-1']], ['Question 2, 15 marks', 5, ['2', 'x24-2']]] }
 ];
 const METHODS = [];
+
+/* what to type for every question. t: order (letters in order) | num | word (any of the words) */
+const order = (l, a, hint = 'A B C') => ({ l, t: 'order', a, hint }), anum = (l, a) => ({ l, t: 'num', a });
+const ASK = {
+  'x25-1': [anum('(b) How many paths go from A to G?', 3), order('(c) The optimal path', 'ADHG'), anum('Its cost', 11)],
+  'x25-2': [order('The path from S to G', 'SACG'), anum('Its cost', 8)],
+  'x25-3a': [['P', /perform/], ['E', /environ/], ['A', /actuat/], ['S', /sens/]].map(([l, a]) => ({ l, t: 'word', a })),
+  'x25-4': [order('The path that it finds', 'SBG'), anum('The goal is found at $k=$', 2)],
+  'x25-5': [order('(a) The path of depth-first search', 'CBG'), order('(b) The path of breadth-first search', 'CBG')],
+  'x25-6': [order('The tiles that you move, in order', '654', '1 2 3')]
+};
+const TYPE = { num: 'a number' }, KEYS = {}, readAsk = () => '';
+const checkAsk = (f, v) => {
+  v = String(v ?? '').trim(); if (!v) return null; if (f.t === 'word') return f.a.test(v.toLowerCase());
+  if (f.t === 'num') { const n = parseFloat(v.replace(/[^\d.-]/g, '')); return isFinite(n) ? n === f.a : null; }
+  return v.toUpperCase().replace('START', 'S').replace(/[^A-Z0-9]/g, '') === f.a;
+};
