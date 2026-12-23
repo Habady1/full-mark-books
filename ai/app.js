@@ -41,6 +41,8 @@ function lit(li) {                                                              
 
 const LES = Object.fromEntries(LESSONS.map(l => [l.id, l])), ITEMS = {};
 LESSONS.forEach(l => l.body.forEach(b => { if (b.k) ITEMS[b.id] = { ...b, les: l.id }; }));
+XQ.forEach(b => { if (b.k) ITEMS[b.id] = { ...b, real: 1, src: 'Final exam: ' + EXAMS.filter(x => x.q.some(g => g.slice(2).some(q => q[1] === b.id))).map(x => x.t).join(', ') }; });   // the real exams do not count in the percentages
+let lab = {};                                                                    // on an exam page: the letter of a question and its place in the PDF
 const GRP = id => MAIN.find(g => id in g.in);
 const prs = l => l.body.filter(b => b.k === 'pr' || b.k === 'ex');                // every example and question of your files
 const gitems = g => Object.keys(g.in).flatMap(id => prs(LES[id]));
@@ -55,13 +57,14 @@ function mark(id, v) {                                                          
   if (v !== 1 || was === 1) return;
   band.wave(0, 0, 1.3); if (b4 < 100 && score(g) === 100) STUDY.toast(`${g.t}: 100%`);
 }
-const TOP = [['quiz', 'Quizzes'], ['revision', 'Revision sheet'], ['slide-mistakes', 'Slide mistakes']];
+const TOP = [['real', 'Real exams'], ['quiz', 'Quizzes'], ['revision', 'Revision sheet'], ['slide-mistakes', 'Slide mistakes']];
 const MORE = [['sheets', 'Find by sheet or lecture'], ['my-mistakes', 'My mistakes']];
 const plain = s => s.replace(/\$[^$]*\$/g, '').trim();
 
 /* ---------- side list ---------- */
 const at = (id, cur) => cur === id ? ' aria-current="page"' : '';
 function side(cur) {
+  if (cur.startsWith('real')) cur = 'real';
   const G = LES[cur] && GRP(cur), more = TOP.map(([id, t]) => `<a href="#${id}"${at(id, cur)}>${t}</a>`).join('');
   $('#side').innerHTML = MAIN.map(g => `<a href="#${Object.keys(g.in)[0]}"${G === g ? ' aria-current="page"' : ''}><span>${g.t}</span><b>${score(g)}%</b></a>`).join('') + `<div class="more">${more}</div>`;
   $('.links').innerHTML = more;
@@ -70,11 +73,11 @@ function side(cur) {
 /* ---------- pieces ---------- */
 const fig = b => b.fig ? `<figure>${pic(...(([n, ...q]) => [n, q.join(' ')])(b.fig.split(' ')), 'Drawing of this question')}</figure>` : '';
 const paper = s => `<div class="sbox"><div class="st">Solution<span></span></div><ol class="paper">${lines(s)}</ol></div>`;
-const card = (b, attr, right, body) => `<article class="item" ${attr}><div class="t"><h3>${M(b.t)}</h3><p class="src">${right}</p></div><div class="b"><p class="q">${M(b.q)}</p>${fig(b)}${body}</div></article>`;
+const card = (b, attr, right, body) => `<article class="item" ${attr}><div class="t"><h3${lab[b.id] ? ` data-n="${lab[b.id].n}"` : ''}>${M(b.t)}</h3><p class="src">${right}</p></div><div class="b"><p class="q">${M(b.q)}</p>${fig(b)}${body}</div></article>`;
 const got1 = b => S.pr[b.id] === 1;
 const exHTML = b => card(b, `id="i-${b.id}"`, b.src, paper(b.sol) + `<div class="btns"><button type="button" class="${got1(b) ? '' : 'alt'}" data-ok="${b.id}" aria-pressed="${got1(b)}">${got1(b) ? 'Got it' : 'I got it'}</button></div>`);
-const prHTML = b => card(b, `id="i-${b.id}" data-pr="${b.id}"`, `${b.src}${S.pr[b.id] === 1 ? ' <b class="ok">Got it</b>' : S.pr[b.id] === 0 ? ' <b class="no">Not yet</b>' : ''}`,
-  `<div class="sol"></div><div class="btns"><button type="button" data-a="next">Show next line</button><button type="button" data-a="all" class="alt">Show the solution</button></div>`);
+const prHTML = b => card(b, `id="i-${b.id}" data-pr="${b.id}"`, `${lab[b.id]?.r || b.src}${S.pr[b.id] === 1 ? ' <b class="ok">Got it</b>' : S.pr[b.id] === 0 ? ' <b class="no">Not yet</b>' : ''}`,
+  `${b.need ? method(b.need) : ''}<div class="sol"></div><div class="btns"><button type="button" data-a="next">Show next line</button><button type="button" data-a="all" class="alt">Show the solution</button></div>`);
 function genHTML(id, t) {
   return `<section class="gen" data-gen="${id}"><div class="t"><h2>${t}</h2><p class="src">New numbers every time</p></div><div class="b gb"></div></section>`;
 }
@@ -98,7 +101,7 @@ const QZ = {}; LESSONS.forEach(l => l.body.forEach(b => { if (b.qz) QZ[b.id] = b
 const home = () => {
   const cur = LES[S.last] && GRP(S.last), g = cur || MAIN.find(x => score(x) < 100) || MAIN[0], to = cur ? S.last : Object.keys(g.in)[0], c = count(LESSONS.flatMap(prs));
   return `<div class="in"><h1>Artificial Intelligence</h1><p class="lead"><b>${STUDY.pct(c)}%</b> ${c.done} of ${c.total} questions</p>
-  <div class="btns"><a class="btn" href="#${to}">${cur ? 'Continue' : 'Start'}</a><a class="btn alt" href="#quiz">Quizzes</a><a class="btn alt" href="#random">Random question</a></div>
+  <div class="btns"><a class="btn" href="#${to}">${cur ? 'Continue' : 'Start'}</a><a class="btn alt" href="#real">Real exams</a><a class="btn alt" href="#quiz">Quizzes</a><a class="btn alt" href="#random">Random question</a></div>
   <ol class="rows">${MAIN.map(x => `<li><a href="#${Object.keys(x.in)[0]}" data-pin="${x.id}"><span>${x.t}</span><b>${score(x)}%</b></a></li>`).join('')}</ol></div>`;
 };
 const lesson = l => {
@@ -140,6 +143,7 @@ const some = (g, n) => {                                                        
 };
 const DEFQ = {}; LESSONS.forEach(l => l.body.forEach(b => { if (b.def && b.qz === 'fill') b.list.forEach((x, i) => { DEFQ[`${b.id}:${i}`] = { t: '', q: x[0], sol: '! ' + x[1], src: b.src, les: l.id }; }); }));
 const QK = Object.values(QZ).filter(b => b.qz === 'tf' || b.qz === 'mc').map(b => b.id), lesOf = {}; LESSONS.forEach(l => l.body.forEach(b => { if (b.qz) lesOf[b.id] = l.id; }));
+XQ.forEach(b => { if (b.qz) QZ[b.id] = b; });                                    // after QK, so the quizzes do not take them
 const part = (...ls) => rnd(ls.flatMap(l => prs(LES[l])).map(b => b.id));
 const quick = (n, g) => shuf(QK.filter(q => !g || lesOf[q] in g.in).flatMap(q => QZ[q].list.map((_, i) => [q, i]))).slice(0, n);
 const defs = g => Object.keys(DEFQ).filter(k => DEFQ[k].les in g.in);
@@ -183,11 +187,31 @@ const quizPage = () => {
 };
 let one = '';
 const random = () => {
-  const all = Object.values(ITEMS).filter(b => b.k === 'pr'), rest = all.filter(b => S.pr[b.id] !== 1 && b.id !== one), b = rnd(rest.length ? rest : all); one = b.id;
+  const all = Object.values(ITEMS).filter(b => b.k === 'pr' && !b.real), rest = all.filter(b => S.pr[b.id] !== 1 && b.id !== one), b = rnd(rest.length ? rest : all); one = b.id;
   return `<h1>Random question</h1><p class="src">${GRP(b.les).t}</p>${prHTML(b)}<div class="btns"><button type="button" data-x="rand">Another one</button><a class="btn alt" href="#${b.les}">Open the lesson</a></div>`;
 };
 const useful = () => `<h2 style="margin-top:34px">Also useful</h2><div class="btns">${MORE.map(([id, t]) => `<a class="btn alt" href="#${id}">${t}</a>`).join('')}</div>`;
 const revision = () => `<h1>Revision sheet</h1><p>The steps and the words to remember, in the order of the lessons.</p>` + FORMULAS.map(f => `<section class="rv"><h2><a href="#${f[0]}">${f[1]}</a></h2>${M(f[2])}</section>`).join('') + useful();
+
+/* ---------- real exams: the papers of exams.js, each question with its solution and a link to its page in the PDF ---------- */
+const xids = x => x.q.flatMap(g => g.slice(2).map(a => a[1])), came = id => EXAMS.filter(x => xids(x).includes(id));
+const pdf = (x, p, t, c = '') => `<a${c ? ` class="${c}"` : ''} href="../exams/${x.f}.pdf${p ? '#page=' + p : ''}" target="_blank" rel="noopener">${t}</a>`;
+const real = () => {
+  const list = (h, L, who = 1) => !L.length ? '' : `${h ? `<h2 class="xh">${h}</h2>` : ''}<ol class="rows two">${L.map(x => { const p = xids(x).map(i => ITEMS[i]).filter(Boolean); return `<li><a href="#real-${x.id}"><span>${x.t}<small>${who ? x.by + '<br>' : ''}${x.d}</small></span>${p.length ? `<b>${STUDY.pct(count(p))}%</b>` : ''}</a>${pdf(x, 0, 'PDF', 'pdf')}</li>`; }).join('')}</ol>`, own = EXAMS.filter(x => x.mine);
+  return `<h1>Real exams</h1><p class="lead">Final exams of the academy. Tap an exam for the solutions, or PDF for the real paper.</p>`
+    + (own.length ? list(own[0].by, own, 0) + list('Other doctors', EXAMS.filter(x => !x.mine)) : list('', EXAMS))
+    + (METHODS.length ? `<h2 class="xh">Methods that are not in your lecture files</h2><p>These exams use them. They are also under the questions that need them.</p>${METHODS.map(m => method(m[0], 1)).join('')}` : '');
+};
+const method = (id, plain) => { const m = METHODS.find(x => x[0] === id); return m ? `<details class="xtra meth"><summary>${plain ? m[1] : 'Method: ' + m[1].toLowerCase()}</summary>${M(m[2])}${plain ? '' : '<p class="src">This method is not in your lecture files.</p>'}</details>` : ''; };
+const realPage = x => {
+  const next = EXAMS[EXAMS.indexOf(x) + 1];
+  return `<h1>${x.t}</h1><p class="src">${x.by}<br>${x.d}</p><div class="btns">${pdf(x, 0, 'Open the real exam (PDF)', 'btn')}<a class="btn alt" href="#real">All real exams</a></div>${x.note ? `<p class="src">${x.note}</p>` : ''}<div class="pills"></div>`
+    + x.q.map(([t, p, ...L]) => `<h2 class="xq">${t}</h2>` + L.map(([n, id, pg]) => {
+      const b = ITEMS[id], at = pdf(x, pg || p, `PDF page ${pg || p}`), c = came(id).length; if (b) { lab[id] = { n, r: `${at}${c > 1 ? `. Came in ${c} exams` : ''}${b.real ? '' : `. Same as ${b.src}`}` }; return prHTML(b); }
+      return qzHTML({ ...QZ[id], src: at });
+    }).join('')).join('')
+    + `<nav class="pn" aria-label="Next">${next ? `<a class="btn" href="#real-${next.id}">Next exam: ${next.t}</a>` : '<a class="btn" href="#real">All real exams</a>'}</nav>`;
+};
 
 /* ---------- show a page ---------- */
 /* Long formulas: first make them a little smaller, then let that line scroll by itself. */
@@ -197,28 +221,30 @@ function fit(root = document) {
     const r = W / k.scrollWidth; if (r < 1) k.style.fontSize = Math.max(.68, r * .985) + 'em'; e.classList.toggle('long', k.scrollWidth > W + 1); });
   $$('.im', root).forEach(e => { e.style.fontSize = ''; e.classList.remove('long'); const w = e.parentElement.closest('p,li,td,h2,h3,button,label,legend,summary,span:not(.im),div')?.clientWidth || 0; const n = e.firstElementChild?.getBoundingClientRect().width || 0; if (w && n > w) { e.style.fontSize = Math.max(.68, w / n * .97) + 'em'; if (e.firstElementChild.getBoundingClientRect().width > w + 1) e.classList.add('long'); } });
 }
-const PAGES = { home, revision, sheets, 'slide-mistakes': slide, 'my-mistakes': mine, quiz: quizzes, random };
+const PAGES = { home, real, revision, sheets, 'slide-mistakes': slide, 'my-mistakes': mine, quiz: quizzes, random };
 /* the pins at the top of a page. They take the shape of the lesson, or your percentage */
 const deck = document.createElement('div'); deck.className = 'deck'; deck.innerHTML = '<canvas aria-hidden="true"></canvas>';
 $('#main').append(deck); const band = Pins(deck.firstChild, { band: 1, high: 1, pitch: 52, center: () => [0, .02, .96, .84] });
 function bandTo(id, m) {
-  const pc = exam && id === 'quiz' && full() ? Math.round(100 * got(exam) / total(exam)) + '%' : '', n = LES[id] ? GRP(id).id : id === 'home' ? 'ai' : id === 'quiz' && exam ? pc || (MAIN.some(g => g.id === exam.q) ? exam.q : 'ai') : '';
+  const pc = exam && id === 'quiz' && full() ? Math.round(100 * got(exam) / total(exam)) + '%' : '', n = LES[id] ? GRP(id).id : id === 'home' || id === 'real' ? 'ai' : id === 'quiz' && exam ? pc || (MAIN.some(g => g.id === exam.q) ? exam.q : 'ai') : '';
   if (!n || !band.ok) return; deck.classList.toggle('tall', id === 'home'); $('.in', m).prepend(deck); band.show(n);
 }
 document.addEventListener('pointerover', e => { const a = e.target.closest?.('[data-pin]'); if (a && e.pointerType === 'mouse') band.show(a.dataset.pin); });
 document.addEventListener('focusin', e => { const a = e.target.closest?.('[data-pin]'); if (a) band.show(a.dataset.pin); });
 function show(keep) {
   let id = location.hash.slice(1) || 'home', jump = null;
-  if (id.startsWith('go-') && ITEMS[id.slice(3)]) { jump = id.slice(3); id = ITEMS[jump].les; }
+  if (id.startsWith('go-') && ITEMS[id.slice(3)]) { jump = id.slice(3); id = ITEMS[jump].real ? 'real-' + came(jump)[0].id : ITEMS[jump].les; }
   if (id === 'mock-exam') id = 'quiz';
   if (id.startsWith('quiz-') || id.startsWith('vs~')) { const q = id.slice(5); if (id[0] === 'v') challenge(decodeURIComponent(id)); else if (QUIZ.some(x => x.id === q) && (exam?.q !== q || exam.done)) exam = newExam(q); id = 'quiz'; history.replaceState(null, '', '#quiz'); save(); }
-  if (!PAGES[id] && !LES[id]) id = 'home';
+  const X = id.startsWith('real-') && EXAMS.find(x => 'real-' + x.id === id); lab = {};
+  if (!X && !PAGES[id] && !LES[id]) id = id.startsWith('real') ? 'real' : 'home';
   if (LES[id]) { S.last = id; save(); }
-  const m = $('#main'); m.innerHTML = id === 'home' ? home() : `<div class="in">${PAGES[id] ? PAGES[id]() : lesson(LES[id])}</div>`;
+  const m = $('#main'); m.innerHTML = id === 'home' ? home() : `<div class="in">${X ? realPage(X) : PAGES[id] ? PAGES[id]() : lesson(LES[id])}</div>`;
   $$('[data-draw]', m).forEach(e => { const [n, ...q] = e.dataset.draw.trim().split(' '); e.insertAdjacentHTML('afterbegin', pic(n, q.join(' '))); }); $$('[data-board]', m).forEach(e => e.insertAdjacentHTML('afterbegin', bos(e.dataset.board.replace(/^%\s*/, ''))));
   $$('[data-gen]', m).forEach(b => fillGen(b, b.dataset.gen));
   const P = $('.pills', m);                                        // jump buttons to the parts of this lesson
-  if (P) { const T = [['.rule', 'Rules'], ['.how', 'How to solve'], ['.item[id]:not([data-pr])', 'Solved examples'], ['[data-pr]', 'Questions'], ['.qz:not(.df)', 'Quick questions'], ['.df', 'Definitions']].filter(([q]) => $(q, m)); P.innerHTML = T.map(([q, t], i) => `<button type="button" data-to="${i}">${t}</button>`).join(''); P._t = T.map(([q]) => $(q, m)); }
+  if (P && X) { const T = $$('.xq', m); P.innerHTML = T.map((e, i) => `<button type="button" data-to="${i}">${e.textContent.split(',')[0]}</button>`).join(''); P._t = T; }
+  else if (P) { const T = [['.rule', 'Rules'], ['.how', 'How to solve'], ['.item[id]:not([data-pr])', 'Solved examples'], ['[data-pr]', 'Questions'], ['.qz:not(.df)', 'Quick questions'], ['.df', 'Definitions']].filter(([q]) => $(q, m)); P.innerHTML = T.map(([q, t], i) => `<button type="button" data-to="${i}">${t}</button>`).join(''); P._t = T.map(([q]) => $(q, m)); }
   bandTo(id, m); side(id); closeMenu(); fit(m);
   if (jump) { const e = $('#i-' + jump); e.classList.add('hit'); e.scrollIntoView(); if (ITEMS[jump].k === 'pr') reveal(e, true); }
   else if (!keep) { scrollTo(0, 0); }
@@ -243,7 +269,7 @@ document.addEventListener('click', e => {
   const card = b.closest('[data-pr]'), box = b.closest('[data-gen]'), D = b.dataset;
   if (D.a && card) {
     if (D.a === 'next') reveal(card); else if (D.a === 'all') reveal(card, true);
-    else { if (D.a !== 'hide') { mark(card.dataset.pr, D.a === 'got' ? 1 : 0); side(location.hash.slice(1).replace(/^go-.*/, m => ITEMS[m.slice(3)]?.les) || 'home'); }
+    else { if (D.a !== 'hide') { mark(card.dataset.pr, D.a === 'got' ? 1 : 0); side(location.hash.slice(1).replace(/^go-.*/, m => ITEMS[m.slice(3)]?.real ? 'real' : ITEMS[m.slice(3)]?.les) || 'home'); }
       const t = document.createElement('div'); t.innerHTML = prHTML(ITEMS[card.dataset.pr]); const n = t.firstElementChild, y = card.getBoundingClientRect().top; card.replaceWith(n); fit(n); if (y < 60) n.scrollIntoView(); }
   } else if (D.g && box) {
     const p = box._p, id = box.dataset.gen, msg = $('.msg', box);

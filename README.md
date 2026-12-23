@@ -41,3 +41,14 @@ Drawings are made with `tree('name', 'A(4=B,C(D,E))', { goal: 'E' })` and `graph
 `server/setup.sql`, then `server/part2.sql`, are run once in the Supabase SQL Editor. The project's address and publishable key are in `server.js`.
 
 Voice messages, calls and the message sound are in `calls.js`. The sound of a call goes straight between the browsers. If two networks block that, a call needs a relay (TURN) server added to `ICE` in `screen.js`.
+
+## Real exams
+The papers are in `exams/`. The questions are in `math3/exams.js` and `ai/exams.js`:
+- `XQ` holds the questions that are not already in a lesson. They use the same line format as the lessons. They do not count in the percentages.
+- `EXAMS` lists the papers: `f` is the PDF name, `q` is `[title, page, [label, question id], …]`. The same question in two papers has one id.
+- `METHODS` holds the methods that the lecture files do not explain. A question points to one with `need`.
+
+To add a paper: put the PDF in `exams/`, add its new questions to `XQ`, add one block to `EXAMS`.
+
+## What's new
+The home page reads `updates.js`. Put a new block with a new `id` on top. Every visitor sees the yellow button and the word NEW until they open the window.

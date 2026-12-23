@@ -92,3 +92,19 @@ body:has(.shell) .top #look { border-color: var(--edge); background: var(--pale)
 .callbar .row2 { display: flex; gap: 8px; } .callbar button { min-height: 46px; padding: 8px 16px; border: 0; border-radius: 99px; background: color-mix(in srgb, currentColor 18%, transparent); color: inherit; font: 600 15px/1.2 var(--font); cursor: pointer; justify-content: center; text-align: center; } .callbar button[hidden] { display: none; } .callbar .row2 button { flex: 1; } .callbar .off { background: var(--paper); color: var(--ink); } .callbar .bye { background: #c62f3a; color: #fff; } .callbar button:focus-visible { outline: 3px solid var(--p1); outline-offset: 2px; } .callbar button:disabled { opacity: .55; }
 .timer.note { position: fixed; z-index: 28; inset: 16px 0 auto; margin-inline: auto; } :root[data-call] .sharing, :root[data-call] .chat:not([hidden]) ~ .sharing { bottom: 220px; } :root[data-call] .toast { z-index: 31; }
 @media (max-width: 620px) { .callbar { left: 12px; bottom: 12px; padding: 12px; } .chat:not([hidden]) ~ .callbar { bottom: 80px; } :root[data-call] .chat .sc { padding-bottom: 176px; } }
+
+/* ---------- real exams ---------- */
+.rows.two li { display: flex; align-items: center; } .rows.two li > a:first-child { flex: 1; min-width: 0; }
+.rows.two .pdf { flex: none; justify-content: center; min-width: 72px; min-height: 46px; margin: 0 14px 0 4px; padding: 6px 16px; border: 1.5px solid var(--blue); border-radius: 99px; color: var(--blue); font-size: 15px; } .rows.two .pdf::before { content: none; } .rows.two .pdf:hover { background: var(--blue2); }
+@media (max-width: 600px) { .rows.two li > a:first-child { padding-right: 10px; } .rows.two li > a:first-child::before { content: none; } .rows.two .pdf { min-width: 62px; margin-right: 12px; padding-inline: 10px; } }
+.xh { margin: 38px 0 14px; } .xh + .rows { margin-top: 0; } .btns + .src { margin-top: 18px; }
+.xq { margin: 44px 0 0; padding-top: 26px; border-top: 1px solid var(--line); } .xq + .item { margin-top: 18px; }
+.item[id] h3[data-n]::before { content: attr(data-n); }
+.item .meth { margin: 14px 0; } .item .meth summary { font-size: 16px; } .meth .src { padding-bottom: 14px; }
+.tank .wat { fill: var(--blue); opacity: .28; } .tank .out { fill: none; stroke: var(--ink); stroke-width: 2.2; } .tank .dim { fill: none; stroke: var(--blue); stroke-width: 1.6; }
+
+/* ---------- what is new, on the home page ---------- */
+.newsbox { width: min(520px, calc(100vw - 28px)); max-height: calc(100dvh - 40px); overflow-y: auto; } .newsbox ol { list-style: none; margin: 0; padding: 0; } .newsbox li { padding: 18px 0; border-top: 1px solid var(--line); }
+.newsbox li.hot { margin: 0 -14px 12px; padding: 16px 18px 18px; border: 0; border-radius: 20px; background: var(--blue2); } .newsbox li:not(.hot):first-child { border: 0; padding-top: 4px; }
+.newsbox h3 { display: flex; align-items: center; gap: 10px; margin: 0; font-size: 18px; font-weight: 600; line-height: 1.3; } .newsbox i { padding: 3px 10px; border-radius: 99px; background: var(--btn); color: #fff; font-style: normal; font-size: 13px; } .newsbox small { color: var(--soft); font-size: 14px; } .newsbox p { margin: 6px 0 0; color: var(--ink); font-size: 16px; }
+.newsbox .acts { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; } .newsbox .acts a { display: inline-flex; align-items: center; min-height: 46px; padding: 6px 18px; border-radius: 99px; background: var(--btn); color: #fff; font-weight: 600; font-size: 15px; text-decoration: none; }

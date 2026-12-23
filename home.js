@@ -7,9 +7,9 @@ const exam = n => n === null ? 'Exam date' : n > 1 ? `Exam in ${n} days` : n ===
 let i = Math.max(0, SUBJECTS.findIndex(s => s.id === STUDY.get('at'))), step = 0, timer;
 
 /* the board shows the subject, then how much you finished, then the days left */
-const scenes = s => { const n = left(s); return [s.id, STUDY.pct(STUDY.read(s.id)) + '%', ...(n > 0 ? [`${n}\n${n === 1 ? 'DAY' : 'DAYS'}`] : n === 0 ? ['TODAY'] : [])]; };
+const scenes = s => { const n = left(s); return [s.id, ...(NEWS.fresh().length ? ['NEW'] : []), STUDY.pct(STUDY.read(s.id)) + '%', ...(n > 0 ? [`${n}\n${n === 1 ? 'DAY' : 'DAYS'}`] : n === 0 ? ['TODAY'] : [])]; };
 const ticking = () => { const s = TIMER.s; return s.phase ? TIMER.clock() : ''; };
-const play = k => { clearTimeout(timer); if (k && ticking()) { board.show(ticking()); step = 9; return; } const S = scenes(SUBJECTS[i]); step = k % S.length; board.show(S[step]); if (!matchMedia('(prefers-reduced-motion: reduce)').matches) timer = setTimeout(() => play(step + 1), step ? 3800 : ticking() ? 3500 : 9000); };
+const play = k => { clearTimeout(timer); if (k && ticking()) { board.show(ticking()); step = 9; return; } const S = scenes(SUBJECTS[i]); step = k % S.length; board.show(S[step]); if (!matchMedia('(prefers-reduced-motion: reduce)').matches) timer = setTimeout(() => play(step + 1), step ? 3800 : ticking() || NEWS.fresh().length ? 3500 : 9000); };
 function show() {
   STUDY.look($('#look'));
   const s = SUBJECTS[i], o = STUDY.read(s.id), go = o?.last, n = left(s);
@@ -29,6 +29,10 @@ addEventListener('keydown', e => { if (e.target.matches('input')) return; if (e.
 addEventListener('pageshow', e => { document.body.classList.remove('gone'); if (e.persisted) board.land?.(); show(); play(0); });
 addEventListener('storage', show);
 addEventListener('timer', () => { if (step === 9 || (ticking() && step)) play(ticking() ? 1 : 0); });          // while the timer runs, the pins are the clock
+
+/* what is new: loud until it is opened once, then only a small word */
+NEWS.button(); $('#news').onclick = () => NEWS.open(); addEventListener('news', () => play(0));
+addEventListener('storage', e => { if (e.key === 'study.news') NEWS.button(); });
 
 /* put it on the phone or computer like an app */
 let ask = null;
