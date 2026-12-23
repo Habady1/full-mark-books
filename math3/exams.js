@@ -65,6 +65,7 @@ xq('x-lim1', 'limits', 'Limit that does not exist', r`Show that $\lim_{(x,y)\to(
 
 /* ---------- partial derivatives ---------- */
 xq('x-def1', 'partial', 'Partial derivatives from the definition', r`Using the basic definition of partial derivative, find $\pd{f}{x}$ and $\pd{f}{y}$ for $f(x,y)=xy^2+yx^2+5$`, r`
+# Δx is how much x moved. Δy is how much y moved. Leave them as letters.
 \pd{f}{x}=\lim_{\Delta x\to0}\frac{f(x+\Delta x,y)-f(x,y)}{\Delta x}
 =\lim_{\Delta x\to0}\frac{(x+\Delta x)y^2+y(x+\Delta x)^2+5-(xy^2+yx^2+5)}{\Delta x}
 ? Put $x+\Delta x$ in place of every $x$, then subtract $f$.
@@ -78,6 +79,7 @@ xq('x-def1', 'partial', 'Partial derivatives from the definition', r`Using the b
 =\lim_{\Delta y\to0}(2xy+x\,\Delta y+x^2)
 ! \pd{f}{y}=2xy+x^2`);
 xq('x-def2', 'partial', 'Partial derivative from the definition', r`Using the definition of partial derivative, find $f_x$ for $f(x,y)=xy^2+x^2y+4$`, r`
+# Δx is how much x moved. Leave it as a letter.
 f_x=\lim_{\Delta x\to0}\frac{f(x+\Delta x,y)-f(x,y)}{\Delta x}
 =\lim_{\Delta x\to0}\frac{(x+\Delta x)y^2+(x+\Delta x)^2y+4-(xy^2+x^2y+4)}{\Delta x}
 ? Put $x+\Delta x$ in place of every $x$, then subtract $f$.

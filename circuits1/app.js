@@ -35,7 +35,7 @@ function mark(id, v) {                                                          
   if (v !== 1 || was === 1) return;
   band.wave(0, 0, 1.3); if (b4 < 100 && score(g) === 100) STUDY.toast(`${g.t}: 100%`);
 }
-const TOP = [['quiz', 'Quizzes'], ['revision', 'Revision sheet'], ['lab', 'Circuit lab']];
+const TOP = [['quiz', 'Quizzes'], ['revision', 'Revision sheet'], ['lab', 'Circuit lab'], ['symbols', 'Symbols']];
 const MORE = [['which', 'Which method?'], ['slide-mistakes', 'Mistakes in the slides'], ['sheets', 'Find by sheet or lecture'], ['my-mistakes', 'My mistakes']];
 const plain = s => s.replace(/\$[^$]*\$/g, '').trim();
 
@@ -84,7 +84,7 @@ const lesson = l => {
   const g = GRP(l.id), T = Object.entries(g.in), n = T.findIndex(([id]) => id === l.id), next = T[n + 1], after = MAIN[MAIN.indexOf(g) + 1];
   const gens = l.body.filter(x => x.gen), body = l.body.filter(x => !x.gen);
   return `<h1>${g.t}</h1><p class="src">${g.src}</p>`
-    + (T.length > 1 ? `<nav class="tabs" aria-label="Parts of this lesson">${T.map(([id, t]) => `<a href="#${id}"${id === l.id ? ' aria-current="page"' : ''}>${t}</a>`).join('')}</nav>` : '') + `<div class="pills"></div>`
+    + (T.length > 1 ? `<nav class="tabs" aria-label="Parts of this lesson">${T.map(([id, t]) => `<a href="#${id}"${id === l.id ? ' aria-current="page"' : ''}>${t}</a>`).join('')}</nav>` : '') + `<div class="pills"></div>${M(SYM.box(l.id))}`
     + body.map(x => typeof x === 'string' ? M(x) : x.qz ? qzHTML(x) : x.k === 'ex' ? exHTML(x) : prHTML(x)).join('')
     + (gens.length ? `<details class="xtra gens"><summary>Extra practice with new numbers</summary><p class="src">The same kinds of questions, but the numbers are not from your files. It does not count in your percentage.</p>${gens.map(x => genHTML(x.gen, x.t)).join('')}</details>` : '')
     + `<nav class="pn" aria-label="Next">${next ? `<a class="btn" href="#${next[0]}">Next: ${next[1]}</a>` : `<a class="btn" href="#quiz-${g.id}">Quiz on this lesson</a>${after ? `<a class="btn alt" href="#${Object.keys(after.in)[0]}">Next lesson: ${after.t}</a>` : ''}`}</nav>
@@ -226,7 +226,7 @@ function fit(root = document) {
     const r = W / k.scrollWidth; if (r < 1) k.style.fontSize = Math.max(.68, r * .985) + 'em'; e.classList.toggle('long', k.scrollWidth > W + 1); });
   $$('.im', root).forEach(e => { e.style.fontSize = ''; e.classList.remove('long'); const w = e.parentElement.closest('p,li,td,h2,h3,button,label,legend,summary,span:not(.im),div')?.clientWidth || 0; const n = e.firstElementChild?.getBoundingClientRect().width || 0; if (w && n > w) { e.style.fontSize = Math.max(.68, w / n * .97) + 'em'; if (e.firstElementChild.getBoundingClientRect().width > w + 1) e.classList.add('long'); } });
 }
-const PAGES = { home, revision, sheets, which, lab: labPage, 'slide-mistakes': slide, 'my-mistakes': mine, quiz: quizzes, random };
+const PAGES = { home, revision, symbols: () => `<h1>Symbols</h1>${M(SYM.page())}`, sheets, which, lab: labPage, 'slide-mistakes': slide, 'my-mistakes': mine, quiz: quizzes, random };
 /* the pins at the top of a page. They take the shape of the lesson, or your percentage */
 const deck = document.createElement('div'); deck.className = 'deck'; deck.innerHTML = '<canvas aria-hidden="true"></canvas>';
 $('#main').append(deck); const band = Pins(deck.firstChild, { band: 1, high: 1, pitch: 52, center: () => [0, .02, .96, .84] });

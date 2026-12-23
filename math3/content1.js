@@ -246,9 +246,24 @@ r`<p class="lead">Differentiate with respect to one letter and treat every other
 <h3>Definition</h3>
 $$\pd{z}{x}=\lim_{\Delta x\to0}\frac{f(x+\Delta x,y)-f(x,y)}{\Delta x}$$
 $$\pd{z}{y}=\lim_{\Delta y\to0}\frac{f(x,y+\Delta y)-f(x,y)}{\Delta y}$$
-<p>$\Delta x$ is one symbol, called delta $x$. It means a small step in $x$. The printed slide writes it $\delta x$.</p></div>
+<p>$\Delta x$ is how much $x$ moved. The printed slide writes it $\delta x$. <a href="#delta">See it with real numbers</a></p></div>
 <div class="how"><h3>How to solve</h3><ol><li>Rewrite roots and fractions as powers: $\frac{1}{\sqrt{x^2+y^2}}=(x^2+y^2)^{-\frac12}$.</li><li>For $f_x$: a term with no $x$ becomes $0$. A number or a $y$ that multiplies $x$ stays.</li><li>Function inside a function: derivative of the outside, times the derivative of the inside.</li></ol></div>
 <p>The derivative rules you need are on the <a href="#rules">Rules page</a>.</p>`,
+r`<div class="rule" id="delta"><h3>What is $\Delta x$? See it with real numbers</h3>
+<p>Take $f=3x-2y$. The question is: <b>if I move $x$ a little, how much does $f$ move?</b></p>
+<table class="tb"><thead><tr><th></th><th>$x$</th><th>$y$</th><th>$f=3x-2y$</th></tr></thead><tbody>
+<tr><td>Before</td><td>$2$</td><td>$1$</td><td>$6-2=4$</td></tr>
+<tr><td>After</td><td>$2.1$</td><td>$1$</td><td>$6.3-2=4.3$</td></tr>
+<tr><td><b>Moved by</b></td><td><b>$0.1$</b></td><td>$0$</td><td><b>$0.3$</b></td></tr></tbody></table>
+<p>$x$ moved by $0.1$. <b>That $0.1$ is $\Delta x$.</b> It is only a name for “how much $x$ moved”.</p>
+<p>Now divide: how much $f$ moved, over how much $x$ moved.</p>$$\frac{0.3}{0.1}=3$$<p>So $f_x=3$. When $x$ moves, $f$ moves $3$ times as much.</p>
+<h3>The definition says the same thing</h3><table class="tb"><tbody>
+<tr><td>$f(x+\Delta x,y)$</td><td>$f$ after the move, $4.3$</td></tr><tr><td>$f(x,y)$</td><td>$f$ before the move, $4$</td></tr><tr><td>Top: after $-$ before</td><td>how much $f$ moved, $0.3$</td></tr><tr><td>Bottom: $\Delta x$</td><td>how much $x$ moved, $0.1$</td></tr></tbody></table>
+<h3>Why $\Delta x\to0$?</h3><p>If there is a square, the answer changes with the size of the move. Take $f=x^2$ at $x=3$, so $f=9$ before the move:</p>
+<table class="tb"><thead><tr><th>$\Delta x$</th><th>$f$ after</th><th>$f$ moved</th><th>Divide</th></tr></thead><tbody>
+<tr><td>$1$</td><td>$16$</td><td>$7$</td><td>$7$</td></tr><tr><td>$0.1$</td><td>$9.61$</td><td>$0.61$</td><td>$6.1$</td></tr><tr><td>$0.01$</td><td>$9.0601$</td><td>$0.0601$</td><td>$6.01$</td></tr></tbody></table>
+<p>The smaller the move, the closer you get to $6$. So $6$ is the derivative at $x=3$. The rule gives the same: $2x=2(3)=6$.</p>
+<h3>In the exam</h3><p>Do not choose a number for $\Delta x$. Leave it as a letter, cancel it from the top and the bottom, then put $\Delta x=0$ in what is left.</p></div>`,
 ex('p1', 'Polynomial', 'Lecture 2 Problem 1, Section 2, Sheet 4 [2] 5', r`$z=5x^4+2x^3y^2-3y$. Find $\pd{z}{x}$ and $\pd{z}{y}$`, r`
 \pd{z}{x}=5(4x^3)+2(3x^2)y^2-0
 ? $y$ is a number here. $y^2$ multiplies $x^3$, so it stays. $-3y$ stands alone, so it becomes $0$.
@@ -289,6 +304,7 @@ t=2\pi\sqrt l\;g^{-\frac12}
 ! \pd{t}{g}=-\pi\sqrt{\frac{l}{g^3}}
 ? $g^{-\frac32}=\frac{1}{\sqrt{g^3}}$, so both roots join into one.`),
 ex('s4-1-2', 'Using the definition', 'Sheet 4 [1] 2', r`Use the definition to find $f_x$ and $f_y$ for $f(x,y)=x^2y^2+xy-7$`, r`
+# Δx is how much x moved. Δy is how much y moved. Leave them as letters.
 f_x=\lim_{\Delta x\to0}\frac{(x+\Delta x)^2y^2+(x+\Delta x)y-7-(x^2y^2+xy-7)}{\Delta x}
 ? This is the definition:<br>1. Put $x+\Delta x$ in place of every $x$.<br>2. Subtract $f$.<br>3. Divide by $\Delta x$.
 =\lim_{\Delta x\to0}\frac{2x\,\Delta x\,y^2+(\Delta x)^2y^2+y\,\Delta x}{\Delta x}
@@ -304,14 +320,22 @@ f_y=\lim_{\Delta y\to0}\frac{x^2(y+\Delta y)^2+x(y+\Delta y)-7-(x^2y^2+xy-7)}{\D
 { gen: 'partial', t: 'Find both partial derivatives' },
 r`<h2>Solve these on paper</h2><h3>Using the definition</h3>`,
 pr('s4-1-1', r`$f(x,y)=3x-2y$`, 'Sheet 4 [1] 1', r`Find $f_x$ and $f_y$ using the definition.`, r`
+# Δx is how much x moved. Δy is how much y moved. Leave them as letters.
 f_x=\lim_{\Delta x\to0}\frac{3(x+\Delta x)-2y-(3x-2y)}{\Delta x}
 ? The definition: put $x+\Delta x$ in place of $x$, subtract $f$, divide by $\Delta x$.
+=\lim_{\Delta x\to0}\frac{3x+3\Delta x-2y-3x+2y}{\Delta x}
+? Open the brackets: $3(x+\Delta x)=3x+3\Delta x$, and the minus changes the signs of $(3x-2y)$.
 =\lim_{\Delta x\to0}\frac{3\Delta x}{\Delta x}
+? $3x$ cancels $-3x$, and $-2y$ cancels $+2y$.
 ! f_x=3
+? $\Delta x$ on top cancels $\Delta x$ at the bottom.
 f_y=\lim_{\Delta y\to0}\frac{3x-2(y+\Delta y)-(3x-2y)}{\Delta y}
+? The same definition for $y$: put $y+\Delta y$ in place of $y$.
+=\lim_{\Delta y\to0}\frac{3x-2y-2\Delta y-3x+2y}{\Delta y}
 =\lim_{\Delta y\to0}\frac{-2\Delta y}{\Delta y}
 ! f_y=-2`),
 pr('s4-1-3', r`$f(x,y)=\sqrt x-\sqrt y$`, 'Sheet 4 [1] 3', r`Find $f_x$ and $f_y$ using the definition.`, r`
+# Δx is how much x moved. Δy is how much y moved. Leave them as letters.
 f_x=\lim_{\Delta x\to0}\frac{\sqrt{x+\Delta x}-\sqrt x}{\Delta x}
 ? Put $x+\Delta x$ in place of $x$ and subtract $f$. The two $\sqrt y$ cancel.
 =\lim_{\Delta x\to0}\frac{\sqrt{x+\Delta x}-\sqrt x}{\Delta x}\cdot\frac{\sqrt{x+\Delta x}+\sqrt x}{\sqrt{x+\Delta x}+\sqrt x}

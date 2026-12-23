@@ -81,7 +81,7 @@ function parseC(txt, ov = {}, keys = []) {
   C.w.filter(w => !w.key || keys.includes(w.key)).forEach(w => w.p.slice(1).forEach((b, i) => { const a = w.p[i]; Object.keys(up).forEach(q => { if (on(pt(q), a, b)) up[find(q)] = find(pk(a)); }); }));
   C.g.forEach(g => { up[find(pk(g.p))] = find(pk(C.g[0].p)); });
   C.node = p => find(pk(p));
-  C.gnd = !C.el.length ? '' : C.g.length ? C.node(C.g[0].p) : C.node((C.el.find(e => e.k === 'V' && e.b) || C.el[0]).b);
+  C.gnd = !C.el.length ? '' : C.g.length ? C.node(C.g[0].p) : C.node((C.el.find(e => e.k === 'V' && e.b) || C.el[0]).b || C.el[0].out || C.el[0].a);
   C.at = n => { const x = C.n.find(q => q.n === n) || C.t.find(q => q.n === n); return x && C.node(x.p); };
   return C;
 }
@@ -169,7 +169,7 @@ function draw(C, st = {}, o = {}) {
     }
     if (e.s) { const [x, y] = e.a; box(x - .2, y); dg(e.a); L.push(`<circle ${cl('tm', litE.has(e.n))} cx="${f(x)}" cy="${f(y)}" r="5"/>`); text(x - .25, y + .12, `${e.lab ? e.lab + ' = ' : ''}${shv(o.val?.[e.n] !== undefined ? o.val[e.n] + 'V' : e.v)}`, 'end', 'lb', litE.has(e.n)); continue; }
     const [ax, ay] = e.a, [bx, by] = e.b, len = Math.hypot(bx - ax, by - ay), ux = (bx - ax) / len, uy = (by - ay) / len, on = litE.has(e.n), dead = off.includes(e.n);
-    const h = e.k === 'R' ? .62 : e.k === 'B' ? .55 : .46, c = +(e.at || .5) * len, px = d => [ax + ux * d, ay + uy * d], [mx, my] = px(c); box(ax, ay); box(bx, by); dg(e.a); dg(e.b);
+    const h = e.k === 'R' ? .62 : e.k === 'B' ? .55 : .46, c = +(e.at || .5) * len, px = d => [ax + ux * d, ay + uy * d], [mx, my] = px(c); box(ax, ay); box(bx, by); if (h < .5) { box(mx - uy * h, my - ux * h); box(mx + uy * h, my + ux * h); } dg(e.a); dg(e.b);
     line(e.a, px(c - h), C.node(e.a)); line(px(c + h), e.b, C.node(e.b));
     if (on) L.unshift(`<path class="glow" d="M${P(...px(Math.max(0, c - h - .1)))}L${P(...px(Math.min(len, c + h + .1)))}"/>`);
     const rot = `transform="translate(${P(mx, my)}) rotate(${(Math.atan2(uy, ux) * 180 / Math.PI).toFixed(2)})"`, H = h * U;
@@ -201,7 +201,7 @@ function draw(C, st = {}, o = {}) {
   const off2 = { t: [0, -.3, 'middle'], b: [0, .5, 'middle'], l: [-.25, .13, 'end'], r: [.25, .13, 'start'], tl: [-.18, -.18, 'end'], tr: [.18, -.18, 'start'], bl: [-.18, .42, 'end'], br: [.18, .42, 'start'] };
   C.n.filter(vis).forEach(n => { const [dx, dy, an] = off2[n.d]; text(n.p[0] + dx, n.p[1] + dy, n.lab ?? n.n, an, 'nd', litN.has(C.node(n.p))); if (n.lab !== '') L.push(`<circle ${cl('dt', litN.has(C.node(n.p)))} cx="${f(n.p[0])}" cy="${f(n.p[1])}" r="4.4"/>`); });
   C.t.filter(vis).forEach(n => { const [dx, dy, an] = off2[n.d]; L.push(`<circle ${cl('tm', litN.has(C.node(n.p)))} cx="${f(n.p[0])}" cy="${f(n.p[1])}" r="5"/>`); box(n.p[0] + .15, n.p[1] + .15); if (n.lab !== '') text(n.p[0] + dx, n.p[1] + dy, n.lab ?? n.n, an, 'nd', litN.has(C.node(n.p))); });
-  C.m.filter(vis).forEach(m => { const [x, y] = m.p, on = (st.m || []).includes(m.n), r = 21; L.push(`<g ${cl('ms', on)} transform="translate(${P(x, y)})"><path d="M${-r * .77},${r * .64}A${r},${r} 0 1 1 ${r * .77},${r * .64}"/><path class="hd" d="M${r * .77 - 7},${r * .64 + 6}l-1,-11l10,5z"/></g>`); text(x, y + .12, m.n, 'middle', 'pv', on); });
+  C.m.filter(vis).forEach(m => { box(m.p[0] - .5, m.p[1] - .5); box(m.p[0] + .5, m.p[1] + .5); const [x, y] = m.p, on = (st.m || []).includes(m.n), r = 21; L.push(`<g ${cl('ms', on)} transform="translate(${P(x, y)})"><path d="M${-r * .77},${r * .64}A${r},${r} 0 1 1 ${r * .77},${r * .64}"/><path class="hd" d="M${r * .77 - 7},${r * .64 + 6}l-1,-11l10,5z"/></g>`); text(x, y + .12, m.n, 'middle', 'pv', on); });
   C.l.filter(vis).forEach(l => text(l.p[0], l.p[1], l.s));
   C.a.filter(vis).forEach(a => { const ang = { r: 0, d: 90, l: 180, u: 270 }[a.d], [x, y] = a.p; L.push(`<g ${cl('ar cu', true)} transform="translate(${P(x, y)}) rotate(${ang})"><path class="hd" d="M9,0L-5,-6L-5,6Z"/></g>`); a.d === 'r' || a.d === 'l' ? text(x, y - .24, a.l, 'middle', 'pv') : text(x + .28, y + .13, a.l, 'start', 'pv'); });
   const m = .22, W = x1 - x0 + 2 * m, H = y1 - y0 + 2 * m;

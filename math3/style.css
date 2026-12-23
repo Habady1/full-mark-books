@@ -78,8 +78,6 @@ main:focus { outline: 0; }
 .tb { width: 100%; border-collapse: separate; border-spacing: 0; background: var(--paper); border: 1px solid var(--line); border-radius: 12px; overflow: hidden; }
 .tb th, .tb td { padding: 10px 14px; text-align: left; vertical-align: middle; border-bottom: 1px solid var(--line); }
 .tb tr:last-child td { border-bottom: 0; }
-/* symbols: the symbol on the left, its name and meaning on the right */
-.sym { margin: 10px 0 18px; } .sym td:first-child { width: 220px; font-size: 19px; } .sym td > b:first-child { display: block; font-weight: 600; margin-bottom: 3px; } .syms h3 { margin: 18px 0 0; }
 .tb thead th { background: var(--pale); font-weight: 600; }
 
 /* a question card, and the solution box inside it */
@@ -150,7 +148,7 @@ button.alt:hover, .btn.alt:hover { background: var(--blue2); }
   body { font-size: 16px; } .lead { font-size: 17px; } .brand span { display: none; }
   .shell { padding: 12px 8px 70px; } .in { padding: 20px 12px; }
   .item, .gen { padding: 14px 10px; } .rule, .warn, .rv { padding: 13px 14px; } .q { padding: 10px 12px; } .paper { padding: 6px 8px 8px; } .paper li { padding-inline: 4px; } .paper .fin { padding-inline: 10px; } .sbox > .st { padding-inline: 12px; }
-  .tb th, .tb td { padding: 8px 9px; } .sym td:first-child { width: 118px; font-size: 16px; } .mk { gap: 5px; } .mk button { width: 42px; } figure { padding: 8px; }
+  .tb th, .tb td { padding: 8px 9px; } .mk { gap: 5px; } .mk button { width: 42px; } figure { padding: 8px; }
   .g2, .g2 tbody { display: block; } .g2 tr { display: grid; }
 }
 @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }

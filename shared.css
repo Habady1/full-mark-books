@@ -119,3 +119,7 @@ body:has(.shell) .top #look { border-color: var(--edge); background: var(--pale)
 .xc .pick { display: flex; flex-wrap: wrap; gap: 8px; } .xc .pick [aria-pressed=true] { background: var(--btn); color: #fff; border-color: var(--btn); } .xc .right .pick [aria-pressed=true] { border-color: var(--ok); box-shadow: 0 0 0 2px var(--ok); } .xc .wrong .pick [aria-pressed=true] { border-color: var(--red); box-shadow: 0 0 0 2px var(--red); }
 .xc .fld { margin: 12px 0; } .xc .read { min-height: 0; } .xc .read:empty { display: none; }
 @media (max-width: 600px) { .xs { top: 66px; padding: 5px 14px 8px; border-radius: 14px; } .xs b { font-size: 17px; } .xs i { height: 5px; margin-top: 2px; } .xc { scroll-margin-top: 130px; } }
+/* symbols: the symbol on the left, its name and meaning on the right */
+.sym { margin: 10px 0 18px; } .sym td:first-child { width: 200px; font-size: 19px; } .sym td > b:first-child { display: block; font-weight: 600; margin-bottom: 3px; } .syms h3 { margin: 18px 0 0; }
+.sym .ck { margin: 0; max-width: 150px; }
+@media (max-width: 600px) { .sym td:first-child { width: 118px; font-size: 16px; } .sym .ck { max-width: 104px; } }

@@ -27,14 +27,15 @@ const SYMBOLS = [
 [r`$\frac00$`, 'zero over zero', r`Not an answer yet. Simplify, then put the point in again.`],
 [r`$y=mx$`, 'a line through the origin', r`$m$ is the slope. A different $m$ is a different path to $(0,0)$.`]]],
 ['partial', 'Partial derivatives', [
-[r`$\dd{y}{x}$`, 'd y by d x', r`The normal derivative. There is only one letter, $x$.`],
-[r`$\partial$`, 'curly d', r`Same idea as $d$, but the function has two or more letters.`],
-[r`$\pd{z}{x}$`, 'partial z by x', r`Differentiate by $x$. Treat $y$ as a number.`],
+[r`$\dd{y}{x}$`, 'd y by d x', r`How fast $y$ changes when $x$ changes. If $y=x^2$, it is $2x$.`],
+[r`$\partial$`, 'curly d', r`Same job as $d$. You use it when the function has two or more letters.`],
+[r`$\pd{z}{x}$`, 'partial z by x', r`How fast $z$ changes when <b>only $x$</b> moves. $y$ stays still, so treat it as a number.`],
 [r`$f_x$`, 'f x', r`A shorter way to write $\pd{f}{x}$. If $f=x^2y$, then $f_x=2xy$.`],
-[r`$f_y$`, 'f y', r`Differentiate by $y$. Treat $x$ as a number. If $f=x^2y$, then $f_y=x^2$.`],
-[r`$\Delta x$`, 'delta x', r`A small step in $x$. From $2$ to $2.1$, $\Delta x=0.1$. It is <b>one symbol</b>, not $\Delta$ times $x$. The printed slide writes it $\delta x$, the doctor writes $\Delta x$ by hand.`],
-[r`$f(x+\Delta x,y)$`, 'f after the step', r`Put $x+\Delta x$ in place of every $x$. Leave $y$ alone.`],
-[r`$\displaystyle\lim_{\Delta x\to0}$`, 'limit as delta x goes to 0', r`Make the step smaller and smaller. At the end, put $\Delta x=0$.`]]],
+[r`$f_y$`, 'f y', r`Only $y$ moves, $x$ is a number. If $f=x^2y$, then $f_y=x^2$.`],
+[r`$\Delta x$`, 'delta x', r`<b>How much $x$ moved.</b> If $x$ was $2$ and became $2.1$, it moved by $0.1$, so $\Delta x=0.1$. You need it to see how much $f$ moves with it. Read the two together as one name, it is not $\Delta$ times $x$. <a href="#delta">See it with real numbers</a>`],
+[r`$f(x+\Delta x,y)$`, 'f after the move', r`$x+\Delta x$ is the new $x$: $2+0.1=2.1$. So write $x+\Delta x$ in place of every $x$, and leave $y$ alone.`],
+[r`$f(x+\Delta x,y)-f(x,y)$`, 'after minus before', r`How much $f$ moved. Then you divide by how much $x$ moved.`],
+[r`$\displaystyle\lim_{\Delta x\to0}$`, 'delta x goes to 0', r`Make the move smaller and smaller. In your steps: cancel $\Delta x$ first, then put $\Delta x=0$ in what is left.`]]],
 ['second', 'Second derivatives', [
 [r`$f_{xx}=\pds{f}{x}$`, 'f x x', r`Differentiate by $x$, then by $x$ again. If $f=x^2y$, then $f_{xx}=2y$.`],
 [r`$f_{yy}=\pds{f}{y}$`, 'f y y', r`Differentiate by $y$, then by $y$ again.`],
@@ -93,9 +94,4 @@ const SYMBOLS = [
 [r`$y_p$`, 'particular solution', r`The part of the answer that comes from the right hand side. The full answer is $y=y_c+y_p$.`],
 [r`$W$`, 'Wronskian', r`A determinant of $y_1,y_2$ and their derivatives: $\;W=y_1y_2'-y_2y_1'$`]], 'Your lecture files do not have these.']];
 
-const symRows = g => `<table class="tb sym"><tbody>${g[2].map(s => `<tr><td>${s[0]}</td><td><b>${s[1]}</b>${s[2]}</td></tr>`).join('')}</tbody></table>`;
-/* inside a lesson: only its own symbols. In an exam: all of them */
-const symBox = id => { const G = SYMBOLS.filter(g => id ? g[0] === id : 1); return G.length ? `<details class="xtra syms"><summary>What do the symbols mean?</summary>${G.map(g => (id ? '' : `<h3>${g[1]}</h3>${g[3] ? `<p class="src">${g[3]}</p>` : ''}`) + symRows(g)).join('')}${id ? `<p><a href="#symbols">All the symbols</a></p>` : ''}</details>` : ''; };
-const symPage = () => `<p>What each one is called and what it means.</p>
-<div class="rule"><h3>One letter, different meanings</h3><p>$D$ in a domain: the points you are allowed to use.</p><p>$\\D$ in max and min: the number that tells you the type of the point.</p><p>$D$ in differential equations: “differentiate”.</p></div>`
-  + SYMBOLS.map(g => `<h2>${g[1]}</h2>${g[3] ? `<p class="src">${g[3]}</p>` : ''}${symRows(g)}`).join('');
+const SYM = STUDY.symbols(SYMBOLS, s => s, `<div class="rule"><h3>One letter, different meanings</h3><p>$D$ in a domain: the points you are allowed to use.</p><p>$\\D$ in max and min: the number that tells you the type of the point.</p><p>$D$ in differential equations: “differentiate”.</p></div>`);
