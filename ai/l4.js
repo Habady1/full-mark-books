@@ -32,12 +32,12 @@ ex('be-66', 'Robot: straight-line distance', 'Lecture 5 & 6, slide 66', r`A robo
 <g fill="currentColor" font-size="9" font-weight="600"><text x="154" y="14">N</text><text x="177" y="93">goal</text><text x="-20" y="23">Y<tspan font-size="6" dy="2">N</tspan></text><text x="146" y="131">X<tspan font-size="6" dy="2">N</tspan></text><text x="178" y="50">h(N)</text></g></svg>`, r`
 The heuristic is the straight-line distance from N to the goal.
 = h(N)=\sqrt{(X_g-X_N)^2+(Y_g-Y_N)^2}
-? N, its point and the goal make a right triangle. One side is the difference in X, the other side is the difference in Y. h is the long side.
+? It is a right triangle: one side is the difference in X, the other is the difference in Y. h is the long side.
 Count the squares in the picture: N is at (15, 10) and the goal is at (19, 4).
 = h(N)=\sqrt{(19-15)^2+(4-10)^2}
 = h(N)=\sqrt{16+36}=\sqrt{52}
 ! $h(N)\approx 7.2$ squares
-? The numbers are counted from the picture. The slide gives only the formula. The real path is longer, because the wall is in the way. h is only an estimate.`),
+? The numbers are counted from the picture. The real path is longer, because the wall is in the way. h is only an estimate.`),
 r`<h2>Sheet 5, Best First Search</h2>`,
 pr('s5-b1', 'Greedy search on a tree', 'Sheet 5, Best First, Question 1', r`Using Best First Search, find the path from A to the goal G. Fill the Open, Close and X table. The number beside each node is h(n); the numbers on the lines are edge costs.<figure data-draw="sb1"></figure>`, r`
 @@ sb1 cur=A
@@ -45,46 +45,46 @@ The letter C is written on three circles and F on three circles. Each circle is 
 || Open:5 | Close:5 | X:1
 | A5 |  | A ~ cur=A
 | D3, B4, C5 | A5 | D ~ cur=D open=B,C closed=A
-? A has three children: B4, C5 and D3. They are sorted by h, so D3 is first. The edge costs 5, 6 and 4 are not used, because greedy means $f=h$.
+? Sort the children by h: D3, B4, C5.<br>The edge costs 5, 6 and 4 are not used, because greedy means $f=h$.
 | C2, B4, C5, I5 | D3, A5 | C ~ cur=C2 open=B,C,I closed=A,D
-? This C2 is the child of D. Its h is 2, so it goes in front of B4.
+? This C2 is the child of D. 2 is smaller than 4, so it goes in front of B4.
 | F3, B4, C5, I5 | C2, D3, A5 | F ~ cur=F2 open=B,C,I closed=A,D,C2
 | B4, C5, I5 | F3, C2, D3, A5 | B ~ cur=B open=C,I closed=A,D,C2,F2
-? F has no children, so nothing new is added. The search goes back up to B4, because it is now first in Open. The best node can be on any level.
+? F has no children. B4 is now first in Open, so go back up to it.
 | C1, E3, C5, I5 | B4, F3, C2, D3, A5 | C ~ cur=C1 open=E,C,I closed=A,D,C2,F2,B
 | E3, F3, C5, I5 | C1, B4, F3, C2, D3, A5 | E ~ cur=E open=F1,C,I closed=A,D,C2,F2,B,C1
-? E and F both have 3. This is a tie. Your files give no rule for a tie in best-first. Here the letter that comes first in the alphabet is taken, so E. If you take F first, you get one more row and the same path.
+? E and F both have 3. Your files give no rule for a tie, so take the first letter in the alphabet: E.
 | G0, F3, C5, I5 | E3, C1, B4, F3, C2, D3, A5 | G ~ cur=G open=F1,C,I closed=A,D,C2,F2,B,C1,E
 X = G is the goal, so stop.
 @ sb1 path=A,B,E,G closed=D,C2,F2,C1 
-? Go back from G to its parent each time: G came from E, E from B, B from A. D, C and F were opened but they are not on this path.
+? Go back from G to its parent each time: G came from E, E from B, B from A.
 ! Path: A → B → E → G, cost = 10
-? The cost is the sum of the edge costs on the path: 5, 4 and 1.`),
+? Add the edge costs on the path: 5, 4 and 1.`),
 pr('s5-b2', 'Greedy search on a graph', 'Sheet 5, Best First, Question 2', r`Using Best First Search (greedy, ordered by h), find the path from A to the goal G. Fill the Open, Close and X table. The number beside each node is h(n); the numbers on the lines are edge costs.<br><b>Note.</b> The text says “from A”, but the yellow start circle in the drawing is S. So the solution starts at S.<br>Here the h of each node is written inside its circle, after the letter.<figure data-draw="sb2"></figure>`, r`
 @@ sb2 cur=S
 || Open:4 | Close:4 | X:1
 | S5 |  | S ~ cur=S
 | A3, B4 | S5 | A ~ cur=A open=B closed=S
-? A has h = 3 and B has h = 4. A is smaller, so A is first. The line to B is cheaper (2, not 5), but greedy does not look at it.
+? 3 is smaller than 4, so A is first. Greedy does not look at the edge costs.
 | G0, B4 | A3, S5 | G ~ cur=G open=B closed=S,A
-? G is the child of A. The goal has h = 0, so it goes to the front of Open.
+? The goal has h = 0, so it goes to the front of Open.
 X = G is the goal, so stop.
 @ sb2 path=S,A,G
 ! Path: S → A → G, cost = 10
-? If you must start from A, as the text says, the table has two rows only: A3, then G0. The path is A → G with cost 5.`),
+? If you must start from A, as the text says: A3, then G0. The path is A → G with cost 5.`),
 ex('be-astar', 'The same graph with f = g + h', 'Lecture 5 & 6, slide 67, on the graph of Sheet 5 (not asked in the sheet)', r`Take the graph of Question 2 again. Order Open by $f(N)=g(N)+h(N)$ and compare the answer with greedy. The number after each letter in the drawing is h.<figure data-draw="sb2"></figure>`, r`
 @@ sb2 cur=S
 || Open:4 | Close:4 | X:1
 | S5 |  | S ~ cur=S
 | B6, A8 | S5 | B ~ cur=B open=A closed=S
-? The number is now g + h. For B: g = 2 and h = 4, so f = 6. For A: g = 5 and h = 3, so f = 8.
+? Now the number is g + h.<br>B: 2 + 4 = 6.<br>A: 5 + 3 = 8.
 | C6, A8, D8 | B6, S5 | C ~ cur=C open=A,D closed=S,B
-? g is counted from the start S. For C: g is 2 + 2 = 4 and h = 2, so f = 6. For D: g = 3 and h = 5, so f = 8.
+? g is counted from the start S.<br>C: 4 + 2 = 6.<br>D: 3 + 5 = 8.
 | G6, A8, D8 | C6, B6, S5 | G ~ cur=G open=A,D closed=S,B,C
-? For G: g = 6 and h = 0, so f = 6. At the goal f is the real cost of the path.
+? G: 6 + 0 = 6. At the goal f is the real cost of the path.
 @ sb2 path=S,B,C,G
 ! Path: S → B → C → G, cost = 6
-? Greedy gave 10. It was fast, but it did not see that S → A → G is expensive. With g in the formula the cost already paid is counted too.`),
+? Greedy gave 10, because it did not see that S → A → G is expensive.`),
 { qz: 'tf', id: 'be-tf', t: 'True or false', src: 'Lecture 5 & 6, slides 63 to 74 (not questions of the doctor)', list: [
   [r`In best-first search the open list is sorted.`, 1], [r`Greedy best-first uses $f(N)=g(N)+h(N)$.`, 0, r`Greedy uses $f(N)=h(N)$ only.`],
   [r`$g(N)$ is the cost from N to the goal.`, 0, r`$g(N)$ is the cost from the initial node to N. The estimate from N to the goal is $h(N)$.`],
@@ -108,14 +108,17 @@ ex('be-astar', 'The same graph with f = g + h', 'Lecture 5 & 6, slide 67, on the
     e1: ['_83/214/765', 3, 6], e2: ['283/714/_65', 4, 6], e3: ['8_3/214/765', 3, 5], e4: ['83_/214/765', 4, 6], f1: ['_23/184/765', 2, 2], f2: ['23_/184/765', 4, 4], k: ['123/_84/765', 1, 1], k2: ['123/784/_65', 2, 2], goal: [GOAL, 0, 0] };
   const T = { a: 'b c d', c: 'e f g', e: 'e1 e2', e1: 'e3', e3: 'e4', f: 'f1 f2', f1: 'k', k: 'k2 goal' };
   const mk = (note, stop = '') => { const go = (id, g) => `${id}:${Z[id][0]}#${note(id, g)}` + (T[id] && !stop.split(' ').includes(id) ? `(${T[id].split(' ').map(k => go(k, g + 1)).join(',')})` : ''); return go('a', 0); };
-  tree('pz68', mk(id => 'h = ' + Z[id][1]), { goal: 'goal', dir: 1 });
-  tree('pz69', mk((id, g) => g + '+' + Z[id][1], 'e1'), { goal: 'goal', dir: 1 });
-  tree('pz70', mk(id => 'h = ' + Z[id][2], 'e'), { goal: 'goal', dir: 1 });
-  const nt = (id, g) => `${id}:${Z[id][0]}#${id}: f=${g + Z[id][1]}`;
-  tree('pz76', `${nt('a', 0)}(${nt('b', 1)},${nt('c', 1)}(${nt('e', 2)},${nt('f', 2)}(goal:${GOAL}#Goal: g=5),${nt('g', 2)}),${nt('d', 1)})`, { goal: 'goal', dir: 1 });
-  // board with a value under it: q('c', 'h', 'best')
-  const q = (id, how, fl = '', g = 0) => B(Z[id][0], '', how === 'h' ? 'h = ' + Z[id][1] : how === 's' ? 'h = ' + Z[id][2] : `f = ${g}+${Z[id][1]} = ${g + Z[id][1]}`, 'small' + (fl ? ',' + fl : ''));
-  const l = (id, how, fl, g) => q(id, how, fl, g).replace(';;', `;${id};`);
+  const seat = Object.fromEntries([...GOAL.replace(/\D/g, '')].map(t => [t, GOAL.split('/').flatMap((q, y) => [...q].map((v, x) => [v, x, y])).find(q => q[0] === t).slice(1)]));
+  const off = id => Z[id][0].split('/').flatMap((q, y) => [...q].map((v, x) => /\d/.test(v) && Math.abs(seat[v][0] - x) + Math.abs(seat[v][1] - y) ? [v, Math.abs(seat[v][0] - x) + Math.abs(seat[v][1] - y)] : 0)).filter(Boolean);
+  const bad = id => off(id).map(q => q[0]).join(', '), far = id => off(id).map(q => `tile ${q[0]}: ${q[1]}`).join(', ');        // the tiles out of place, and how far each one is
+  tree('pz68', mk(id => Z[id][1]), { boards: 1, colour: 1, goal: 'goal' });
+  tree('pz69', mk((id, g) => g + '+' + Z[id][1], 'e1'), { boards: 1, colour: 1, goal: 'goal' });
+  tree('pz70', mk(id => Z[id][2], 'e'), { boards: 1, colour: 1, goal: 'goal' });
+  const nt = (id, g) => `${id}:${Z[id][0]}#f[${id}]=${g + Z[id][1]}`;
+  tree('pz76', `${nt('a', 0)}(${nt('b', 1)},${nt('c', 1)}(${nt('e', 2)},${nt('f', 2)}(goal:${GOAL}#Goal),${nt('g', 2)}),${nt('d', 1)})`, { boards: 1, goal: 'goal', dash: 'b,d,e,g', at: { goal: 5 }, lv: [0, 1, 2, 2.66, 3.02, 3.6], heads: [0, 1, 2, 3, 4, 5].map(g => `g(n)=${g}`) });
+  tree('pz75', `a:${Z.a[0]}(b:${Z.b[0]},c:${Z.c[0]},d:${Z.d[0]})`, { boards: 1, gap: 40, rows: [['Tiles out~of place', { b: 5, c: 3, d: 5 }], ['Sum of distance~of place', { b: 6, c: 4, d: 6 }], ['2x direct tile~reversals', { b: 0, c: 0, d: 0 }]] });
+  tree('ttt71', 's:___/___/___(a:x__/___/___(a1:xo_/___/___,a2:x_o/___/___,a3:x__/__o/___,a4:x__/___/__o,a5:x__/_o_/___),b:___/_x_/___(b1:o__/_x_/___,b2:_o_/_x_/___),c:_x_/___/___(c1:ox_/___/___,c2:_x_/o__/___,c3:_x_/___/o__,c4:_x_/___/_o_,c5:_x_/_o_/___))', { boards: 1, cell: 14, gap: 10 });
+  tree('ttt72', 's:___/___/___(a:x__/___/___#3,b:___/_x_/___#4(b1:o__/_x_/___(p1:o__/xx_/___#3,p2:o__/_x_/x__#4,p3:o__/_x_/_x_#4,p4:o__/_x_/__x#5),b2:_o_/_x_/___(q1:_o_/_x_/x__#5,q2:_o_/xx_/___#4,q3:_o_/_x_/_x_#4,q4:xo_/_x_/___#3)),c:_x_/___/___#2)', { boards: 1, round: 1, cell: 16, gap: 13, dash: 'a,c,p1,p2,p3,q2,q3,q4' });
 
   LESSONS.push({ id: 'puzzle', t: '8-puzzle heuristics', src: 'Lecture 5 & 6', body: [
 r`<p class="lead">The board has 8 tiles and one empty place. A move slides one tile into the empty place. The number h says how far a board is from the goal.</p>
@@ -126,144 +129,159 @@ r`<p class="lead">The board has 8 tiles and one empty place. A move slides one t
 <p>Slide 75 gives only the name of the third one. How to count it is not in your files. It is the usual meaning of the name.</p>
 <p>Here the marked tiles are out of place. There are 4, so h = 4.</p><figure data-board="${B(Z.a[0], 'Board', 'h = 4')} | ${GOAL};Goal;h = 0;goal"></figure></div>
 <div class="how"><h3>How to solve a puzzle question</h3><ol>
-<li>Draw the start board and the goal board.</li>
-<li>Find the empty place. Every tile that touches it can move, so each one gives one child.</li>
-<li>Draw every child. Do not draw the board you came from again.</li>
-<li>Mark the tiles that are out of place and write h under the board. If the question uses $f=g+h$, write g + h. Here g is the number of moves from the start.</li>
-<li>Open the board with the smallest number. Stop when h = 0.</li></ol></div>
+<li>Draw <b>one tree of boards</b>, not a table. The start board is at the top. The empty square is black.</li>
+<li>Find the empty square. Every tile that touches it can slide into it. Each slide is one new board.</li>
+<li>Draw the new boards in a row below, with an arrow to each one. Do not draw the board you came from again.</li>
+<li>Write the number under every board: h, or g + h if the question uses $f=g+h$. Here g is the number of moves from the start, so it is the row of the tree.</li>
+<li>Go on from the board with the smallest number. Stop when h = 0. That board is the goal.</li></ol></div>
 <div class="warn"><b>Careful.</b> Never count the empty place. Only the tiles 1 to 8 are counted.</div>`,
 ex('pz-64', 'Count the misplaced tiles', 'Lecture 5 & 6, slide 64', r`Find h(N) = number of misplaced tiles.<figure data-board="5_8/421/736;N | 123/456/78_;goal"></figure>`, r`
 Compare the two boards place by place.
 % ${B('5_8/421/736', 'N', 'h = 6', '', '123/456/78_')} | 123/456/78_;goal;h = 0;goal
-? 4 and 7 are on the same place in both boards, so they are not counted. The empty place is not a tile, so it is not counted.
+? 4 and 7 are already in their place. The empty place is not a tile.
 Out of place: 5, 8, 2, 1, 3, 6
 ! h(N) = 6`),
 ex('pz-65', 'Sum of the distances', 'Lecture 5 & 6, slide 65', r`Find h(N) = sum of the distances of every tile to its goal position.<figure data-board="5_8/421/736;N | 123/456/78_;goal"></figure>`, r`
-Take the tiles of N row by row. Count the moves of each tile to its goal place.
-% ${B('5_8/421/736', 'N', '', '', '123/456/78_')} | 123/456/78_;goal;;goal
-|| Tile:1 | How it goes to its place:4 | Distance:2
-| 5 | 1 down, 1 right | 2
-? 5 is in the top left corner of N. In the goal it is in the centre. A tile moves only left, right, up or down, never on the diagonal. So it needs 2 moves, not 1.
-| 8 | 2 down, 1 left | 3
-| 4 | already there | 0
-| 2 | 1 up | 1
-| 1 | 1 up, 2 left | 3
-| 7 | already there | 0
-| 3 | 2 up, 1 right | 3
-| 6 | 1 up | 1
+Count the moves of each tile to its goal place. Here the small number in the corner is its distance.
+% 5_8/421/736;N;;d52,d83,d40,d21,d13,d70,d33,d61 | 123/456/78_;goal;;goal
+? Example: 5 must go 1 down and 1 right, so 2 moves. A tile never moves on the diagonal.
+5: 1 down, 1 right = 2. &nbsp; 8: 2 down, 1 left = 3. &nbsp; 4: already there = 0.
+2: 1 up = 1. &nbsp; 1: 1 up, 2 left = 3. &nbsp; 7: already there = 0.
+3: 2 up, 1 right = 3. &nbsp; 6: 1 up = 1.
+Write only this line under the boards, like the slide:
 = h(N)=2+3+0+1+3+0+3+1
 ! h(N) = 13
-? This number is larger than 6, because it also says how far each tile is, not only that it is wrong.`),
+? It is larger than 6, because it also counts how far each tile is.`),
 ex('pz-75', 'The table with the three heuristics', 'Lecture 5 & 6, slide 75', r`Find the three heuristic values for every child of this board.<figure data-board="283/164/7_5;Start | 123/8_4/765;Goal"></figure>`, r`
-The empty place touches 7, 6 and 5. So there are three children.
-% ${B(Z.b[0], 'Child 1', '7 moved right')} | ${B(Z.c[0], 'Child 2', '6 moved down')} | ${B(Z.d[0], 'Child 3', '5 moved left')}
-? The marked tiles are out of place. Compare each child with the goal: 1 2 3 on top, 8 and 4 at the sides, 7 6 5 at the bottom.
-|| No.:1 | Tiles out of place:2 | Sum of distance of place:2.4 | 2x the number of direct tile reversals:2.4
-| 1 | 5 | 6 | 0
-? Out of place: 2, 8, 1, 6, 7. Tile 8 needs 2 moves (1 left, 1 down) and the other four need 1 move each. The sum is 6.
-| 2 | 3 | 4 | 0
-? Out of place: 2, 8, 1. Tile 8 needs 2 moves, 2 and 1 need 1 move each. The sum is 4.
-| 3 | 5 | 6 | 0
-? Direct reversal means that two neighbour tiles stand in each other’s place. No child has such a pair, so the last column is 0.
-! Child 2 is the best: 3 tiles out of place, sum 4`),
+This is the drawing of the slide. The three numbers of every board stand below it.
+@ pz75
+? The empty square touches 7, 6 and 5, so one of these three can move.
+Left board. Out of place: ${bad('b')}. That is 5 tiles.
+? Tile 8 needs 2 moves, the other four need 1 move each. The sum is 6.
+Middle board. Out of place: ${bad('c')}. That is 3 tiles.
+? Tile 8 needs 2 moves, 2 and 1 need 1 move each. The sum is 4.
+Right board. Out of place: ${bad('d')}. That is 5 tiles.
+? Tile 8 needs 2 moves, the other four need 1 move each. The sum is 6.
+The last row is 0 for all three boards.
+? A direct reversal is two neighbour tiles in each other’s place. No board here has one.
+! The middle board is the best: 3 tiles out of place, sum 4`),
 ex('pz-rev', 'When is the third heuristic not 0?', 'Lecture 5 & 6, slide 75 (this board is not in your files)', r`On slide 75 the third column is always 0. Find the third heuristic, 2x the number of direct tile reversals, for this other board.<figure data-board="213/8_4/765;Board | 123/8_4/765;Goal"></figure>`, r`
 % ${B('213/8_4/765', 'Board', '2, 1')} | 123/8_4/765;Goal;1, 2;goal
-? 1 stands in the place of 2, and 2 stands in the place of 1. They are neighbours, so this is one direct reversal.
+? 1 and 2 are neighbours and each one is in the place of the other. This is one direct reversal.
 = 2\times 1=2
 ! The value is 2`),
-r`<h2>The puzzle trees of the lecture</h2><p>The slides 68 to 70 show coloured boards. The colours here are changed back to numbers. The start and the goal are the boards of slide 75. In all steps below, the marked tiles are out of place.</p>`,
+r`<h2>The puzzle trees of the lecture</h2><p>Every answer here is <b>one drawing</b>. First you see the finished drawing. Then the same drawing grows step by step, so you can draw it with it.</p><p>The colours are the colours of the slides. The slides have no numbers on the tiles. The numbers here come from the boards of slide 75, which are the same boards.</p>`,
 ex('pz-68', 'Greedy with misplaced tiles', 'Lecture 5 & 6, slide 68', r`Solve the 8-puzzle by greedy best-first search. $f(N)=h(N)$ = number of misplaced tiles.<figure data-board="283/164/7_5;Start | 123/8_4/765;Goal"></figure>`, r`
-Step 1. Make the children of the start.
-% ${q('a', 'h')} > ${q('b', 'h')} | ${q('c', 'h', 'best')} | ${q('d', 'h')}
-? 3 is the smallest h, so the middle board is opened.
-Step 2. Open the board with h = 3.
-% ${q('c', 'h')} > ${q('e', 'h')} | ${q('f', 'h')} | ${q('g', 'h')}
-? Two boards have h = 3. This is a tie. The slide opens both. The upper one is opened first here.
-Step 3. Go on from the first board with h = 3.
-% ${q('e', 'h')} > ${q('e1', 'h', 'best')} | ${q('e2', 'h')}
-% ${q('e1', 'h')} > ${q('e3', 'h')} > ${q('e4', 'h')}
-? h stays 3 and then goes up to 4. The slide stops this branch here. One more child of the board with h = 3 is not on the slide, but it does not help (see the page “Mistakes in the slides”). So the search goes back to the other board with h = 3, which is still in open.
-Step 4. Go on from the second board with h = 3.
-% ${q('f', 'h')} > ${q('f1', 'h', 'best')} | ${q('f2', 'h')}
-Step 5. Open the board with h = 2, then the board with h = 1.
-% ${q('f1', 'h')} > ${q('k', 'h', 'best')}
-% ${q('k', 'h')} > ${q('k2', 'h')} | ${q('goal', 'h', 'goal')}
-The whole tree of the slide:
+<b>Draw this.</b> The number under every board is h. The green path is the solution.
 @ pz68 path=a,c,f,f1,k,goal
+<b>Step 1.</b> Draw the start board. Write 4 under it.
+@ pz68 show=a
+? These tiles are not in their goal place: ${bad('a')}. So h = 4.
+<b>Step 2.</b> The empty square touches 7, 6 and 5. Slide each one into it. Draw the three new boards below.
+@ pz68 show=a,b,c,d new=b,d best=c
+? Tiles out of place:<br>Left board: ${bad('b')}, so 5.<br>Middle board: ${bad('c')}, so 3.<br>Right board: ${bad('d')}, so 5.<br>Go on from the smallest, 3.
+<b>Step 3.</b> Draw the new boards of the board with 3.
+@ pz68 show=a,b,c,d,e,f,g new=g best=e,f
+? Two boards have 3. The slide opens both. Start with the left one.
+<b>Step 4.</b> Go down from the left board with 3.
+@ pz68 show=a,b,c,d,e,f,g,e1,e2,e3,e4 new=e1,e2,e3,e4
+? h goes up to 4, so this branch stops. (One more board with 3 is not on the slide. See “Mistakes in the slides”.)
+<b>Step 5.</b> Go back to the other board with 3.
+@ pz68 show=a,b,c,d,e,f,g,e1,e2,e3,e4,f1,f2 new=f2 best=f1
+? 2 is now the smallest number.
+<b>Step 6.</b> Go on from 2, then from 1, until h = 0.
+@ pz68 new=k2 path=a,c,f,f1,k,goal
+? h = 0: every tile is in its place. This is the goal, so stop.
 ! The goal is reached in 5 moves: 6 down, 8 down, 2 right, 1 up, 8 left`),
 ex('pz-69', 'The same puzzle with g + h', 'Lecture 5 & 6, slide 69', r`Solve the same puzzle with $f(N)=g(N)+h(N)$, where h(N) = number of misplaced tiles.<figure data-board="283/164/7_5;Start | 123/8_4/765;Goal"></figure>`, r`
-Step 1. The start has g = 0, so f = 0+4. Its children have g = 1.
-% ${q('a', 'f', '', 0)} > ${q('b', 'f', '', 1)} | ${q('c', 'f', 'best', 1)} | ${q('d', 'f', '', 1)}
-? g is the number of moves from the start. It goes up by 1 on every level of the tree.
-Step 2. Open the board with f = 4. Its children have g = 2.
-% ${q('c', 'f', '', 1)} > ${q('e', 'f', '', 2)} | ${q('f', 'f', '', 2)} | ${q('g', 'f', '', 2)}
-? Two boards have f = 5. The slide opens both.
-Step 3. Open the first board with f = 5.
-% ${q('e', 'f', '', 2)} > ${q('e1', 'f', '', 3)} | ${q('e2', 'f', '', 3)}
-? These boards have f = 6 and f = 7. The other board still has f = 5, so this branch stops here. Greedy went two boards deeper on slide 68, because it did not count g.
-Step 4. Open the second board with f = 5, then always the board with f = 5.
-% ${q('f', 'f', '', 2)} > ${q('f1', 'f', 'best', 3)} | ${q('f2', 'f', '', 3)}
-% ${q('f1', 'f', '', 3)} > ${q('k', 'f', 'best', 4)}
-% ${q('k', 'f', '', 4)} > ${q('k2', 'f', '', 5)} | ${q('goal', 'f', 'goal', 5)}
-The whole tree. Under every board: g+h.
+<b>Draw this.</b> Under every board write g+h, like the slide.
 @ pz69 path=a,c,f,f1,k,goal
-! The goal is reached with f = 5+0, so the path has 5 moves`),
+<b>Step 1.</b> Draw the start board. Write 0+4 under it.
+@ pz69 show=a
+? g = 0, because there are no moves yet.<br>h = 4, these tiles are out of place: ${bad('a')}.
+<b>Step 2.</b> Draw the three new boards. All of them have g = 1.
+@ pz69 show=a,b,c,d new=b,d best=c
+? g goes up by 1 in every row. 1+3 = 4 is the smallest.
+<b>Step 3.</b> Draw the new boards of 1+3. Now g = 2.
+@ pz69 show=a,b,c,d,e,f,g new=g best=e,f
+? Two boards have 2+3 = 5. The slide opens both.
+<b>Step 4.</b> Open the left one.
+@ pz69 show=a,b,c,d,e,f,g,e1,e2 new=e1,e2
+? 3+3 = 6 and 3+4 = 7, but the other board still has 5. So leave this branch.
+<b>Step 5.</b> Open the other board with 5.
+@ pz69 show=a,b,c,d,e,f,g,e1,e2,f1,f2 new=f2 best=f1
+<b>Step 6.</b> Go on from the board with 5 every time: 3+2, then 4+1, then 5+0.
+@ pz69 new=k2 path=a,c,f,f1,k,goal
+! The goal is reached with 5+0, so the path has 5 moves`),
 ex('pz-70', 'Greedy with the sum of distances', 'Lecture 5 & 6, slide 70', r`Solve the same puzzle with $f(N)=h(N)=\sum$ distances of tiles to goal.<figure data-board="283/164/7_5;Start | 123/8_4/765;Goal"></figure>`, r`
-Step 1. For the start: tiles 1, 2 and 6 are 1 move away and tile 8 is 2 moves away. So h = 5.
-% ${q('a', 's')} > ${q('b', 's')} | ${q('c', 's', 'best')} | ${q('d', 's')}
-Step 2. Open the board with h = 4.
-% ${q('c', 's')} > ${q('e', 's')} | ${q('f', 's', 'best')} | ${q('g', 's')}
-? Now there is no tie. In the first child tile 1 moved away from its corner, so its sum is 5. In the second child tile 8 moved nearer, so its sum is 3.
-Step 3. Open the smallest h every time.
-% ${q('f', 's')} > ${q('f1', 's', 'best')} | ${q('f2', 's')}
-% ${q('f1', 's')} > ${q('k', 's', 'best')}
-% ${q('k', 's')} > ${q('k2', 's')} | ${q('goal', 's', 'goal')}
-The whole tree:
+<b>Draw this.</b> The number under every board is the sum of the distances.
 @ pz70 path=a,c,f,f1,k,goal
+? The white boards on the slide are never opened here. You do not have to draw them.
+<b>Step 1.</b> Draw the start board. Write 5 under it.
+@ pz70 show=a
+? Count the moves of every tile to its goal place:<br>${far('a')}. The sum is 5.
+<b>Step 2.</b> Draw the three new boards.
+@ pz70 show=a,b,c,d new=b,d best=c
+? Middle board: ${far('c')}. The sum is 4, the smallest.
+<b>Step 3.</b> Draw the new boards of 4.
+@ pz70 show=a,b,c,d,e,f,g new=e,g best=f
+? Left board: ${far('e')}. The sum is 5.<br>Middle board: ${far('f')}. The sum is 3.<br>There is no tie now, so open only the middle one.
+<b>Step 4.</b> Draw the new boards of 3.
+@ pz70 show=a,b,c,d,e,f,g,f1,f2 new=f2 best=f1
+<b>Step 5.</b> Go on from 2, then from 1, until the number is 0.
+@ pz70 new=k2 path=a,c,f,f1,k,goal
 ! The goal is reached in 5 moves, and no wrong board is opened`),
 r`<div class="rule"><h3>Compare the three trees</h3><table class="tb"><thead><tr><th>f(N)</th><th>Boards opened before the goal</th><th>Moves</th></tr></thead><tbody>
 <tr><td>h = misplaced tiles</td><td>8</td><td>5</td></tr><tr><td>g + h, h = misplaced tiles</td><td>6</td><td>5</td></tr><tr><td>h = sum of distances</td><td>5</td><td>5</td></tr></tbody></table><p>The numbers are counted from the trees on slides 68, 69 and 70. A better heuristic opens fewer boards.</p></div>`,
 ex('pz-76', 'The tree with f(a) to f(g)', 'Lecture 5 & 6, slide 76', r`Solve the 8-puzzle with $f(n)=h(n)+g(n)$. h is the number of tiles out of place. Name the boards a, b, c, … and write f under each one.<figure data-board="283/164/7_5;Start | 123/8_4/765;Goal"></figure>`, r`
-Level g(n) = 0 and level g(n) = 1.
-% ${l('a', 'f', '', 0)} > ${l('b', 'f', '', 1)} | ${l('c', 'f', 'best', 1)} | ${l('d', 'f', '', 1)}
-? f(c) = 4 is the smallest, so c is opened.
-Level g(n) = 2.
-% ${l('c', 'f', '', 1)} > ${l('e', 'f', '', 2)} | ${l('f', 'f', 'best', 2)} | ${l('g', 'f', '', 2)}
-? e and f have the same value 5. The slide goes on from f. It is the right one: its child has f = 3+2 = 5, but the children of e have 6 and 7.
-Levels g(n) = 3, 4 and 5. The slide draws one long arrow from f to the goal. These are the boards between them:
-% ${q('f', 'f', '', 2)} > ${q('f1', 'f', '', 3)} > ${q('k', 'f', '', 4)} > ${q('goal', 'f', 'goal', 5)}
-The tree of the slide:
-@ pz76 path=a,c,f,goal
+<b>Draw this.</b> A normal arrow goes to the board you continue with. A dashed arrow goes to a board you leave. Write the g(n) levels at the side.
+@ pz76 best=c,f
+<b>Step 1.</b> Draw the start board a at the level g(n) = 0.
+@ pz76 show=a
+? Out of place: ${bad('a')}. So f(a) = 4 + 0 = 4.
+<b>Step 2.</b> Draw b, c and d at the level g(n) = 1.
+@ pz76 show=a,b,c,d new=b,d best=c
+? f(b) = 5 + 1 = 6.<br>f(c) = 3 + 1 = 4.<br>f(d) = 5 + 1 = 6.<br>c is the smallest, so its arrow is not dashed.
+<b>Step 3.</b> Draw e, f and g at the level g(n) = 2.
+@ pz76 show=a,b,c,d,e,f,g new=e,g best=f
+? f(e) = 3 + 2 = 5.<br>f(f) = 3 + 2 = 5.<br>f(g) = 4 + 2 = 6.<br>Go on from f, because the next board after f still has 5. After e you get 6 and 7.
+<b>Step 4.</b> Draw one long arrow from f to the goal at the level g(n) = 5.
+@ pz76 best=f,goal
+? The slide leaves out the boards at g(n) = 3 and g(n) = 4. They are in the drawing of slide 69.
 ! f(a)=4, f(b)=6, f(c)=4, f(d)=6, f(e)=5, f(f)=5, f(g)=6. Path: a → c → f → … → Goal in 5 moves`),
 r`<h2>Tic-tac-toe: make the tree smaller</h2><div class="rule"><ul><li><b>Symmetry reduction</b>: boards that are the same after you turn or mirror them are drawn only once.</li><li><b>Heuristic reduction</b>: give every board a number and go on only from the best one.</li></ul></div>`,
 ex('pz-71', 'Symmetry reduction', 'Lecture 5 & 6, slide 71', r`Draw the first two levels of tic-tac-toe with symmetry reduction.`, r`
-Level 1. X has 9 places, but only 3 of them are different: a corner, the centre, the middle of a side.
-% ___/___/___;Start;;small > x__/___/___;corner;;small | ___/_x_/___;centre;;small | _x_/___/___;side;;small
-? All 4 corners become the same board when you turn the paper. The 4 sides too. So 9 boards become 3.
-Level 2. O plays after X in the corner: 5 different boards.
-% xo_/___/___;;;small | x_o/___/___;;;small | x__/__o/___;;;small | x__/___/__o;;;small
-% x__/_o_/___;;;small
-O plays after X in the centre: 2 different boards.
-% o__/_x_/___;;;small | _o_/_x_/___;;;small
+<b>Draw this.</b>
+@ ttt71
+<b>Step 1.</b> Draw the empty board. Below it draw only 3 boards: X in a corner, X in the centre, X on a side.
+@ ttt71 show=s,a,b,c new=a,b,c
+? When you turn the paper, all 4 corners are the same board, and all 4 sides too. So 9 boards become 3.
+<b>Step 2.</b> X is in the corner. O has 5 different places.
+@ ttt71 show=s,a,b,c,a1,a2,a3,a4,a5 new=a1,a2,a3,a4,a5
+<b>Step 3.</b> X is in the centre. O has 2 different places.
+@ ttt71 show=s,a,b,c,a1,a2,a3,a4,a5,b1,b2 new=b1,b2
 ? Around the centre there are only corners and sides, so 2 boards are enough.
-O plays after X on the side: 5 different boards.
-% ox_/___/___;;;small | _x_/o__/___;;;small | _x_/___/o__;;;small | _x_/___/_o_;;;small
-% _x_/_o_/___;;;small
+<b>Step 4.</b> X is on the side. O has 5 different places.
+@ ttt71 new=c1,c2,c3,c4,c5
 ! Level 1 has 3 boards, not 9. Level 2 has 5 + 2 + 5 = 12 boards, not 72
-? 72 is 9 places for X times 8 places left for O.`),
-ex('pz-72', 'Heuristic reduction', 'Lecture 5 & 6, slide 72', r`Give every board a heuristic value and go on only from the best board.`, r`
-The value is the number of lines where X can still win: lines that have an X and no O.
-? The slide does not write this rule in words. It draws the lines through the centre X, and this rule gives all its numbers except one (see the end).
-Level 1. Count the lines through X.
-% x__/___/___;;3;small | ___/_x_/___;;4;small,best | _x_/___/___;;2;small
-? A corner is on 3 lines: a row, a column and a diagonal. The centre is on 4 lines: a row, a column and 2 diagonals. A side is on 2 lines. So X takes the centre.
-Level 2. O has two different answers: a corner or a side.
-% ___/_x_/___;;;small > o__/_x_/___;O in a corner;;small | _o_/_x_/___;O on a side;;small
-Level 3, O in a corner. X tries 4 places.
-% o__/xx_/___;;3;small | o__/_x_/x__;;4;small | o__/_x_/_x_;;4;small | o__/_x_/__x;;5;small,best
-Level 3, O on a side. X tries 4 places.
-% _o_/_x_/x__;;5;small,best | _o_/xx_/___;;4;small | _o_/_x_/_x_;;4;small | xo_/_x_/___;;4;small
-? The slide writes 3 under the last board. By counting it is 4: the middle row, the left column and the 2 diagonals. The best board is the same.
+? 9 places for X, then 8 places left for O.`),
+ex('pz-72', 'Heuristic reduction', 'Lecture 5 & 6, slide 72', r`Draw the tic-tac-toe tree with heuristic reduction. Give every board a value and go on only from the best one.`, r`
+<b>Draw this.</b> The value stands in a circle under the board. A normal arrow goes to the board that is used. A dashed arrow goes to a board that is left out.
+@ ttt72 best=b,p4,q1
+<b>The value</b> is the number of lines where X can still win: lines that have an X and no O.
+% x__/___/___;corner;3 lines;r0,c0,x1 | ___/_x_/___;centre;4 lines;r1,c1,x1,x2,best | _x_/___/___;side;2 lines;r0,c1
+? The slide draws these lines only for the centre. It does not write the rule in words.
+<b>Step 1.</b> Draw the empty board and the 3 boards of X with 3, 4 and 2.
+@ ttt72 show=s,a,b,c new=a,c best=b
+? 4 is the largest, so go on from the centre. The other two arrows are dashed.
+<b>Step 2.</b> O answers. There are 2 different boards: O in a corner and O on a side.
+@ ttt72 show=s,a,b,c,b1,b2 new=b1,b2
+? The other corners and sides are the same boards when you turn the paper.
+<b>Step 3.</b> X plays again after O in the corner. Draw 4 boards and count the lines.
+@ ttt72 show=s,a,b,c,b1,b2,p1,p2,p3,p4 new=p1,p2,p3 best=p4
+<b>Step 4.</b> X plays again after O on the side. Draw 4 boards and count the lines.
+@ ttt72 new=q2,q3,q4 best=q1
+? The slide writes 3 under the last board, but counting its lines gives 4. The best is 5 both ways, so the answer does not change.
 ! X plays the centre (4). Then X plays a corner with value 5 in both cases`),
 { qz: 'tf', id: 'pz-tf', t: 'True or false', src: 'Lecture 5 & 6, slides 64 to 76 (not questions of the doctor)', list: [
   ['The empty place is counted as a misplaced tile.', 0, 'Only the tiles 1 to 8 are counted.'], ['When h = 0 the board is the goal.', 1],
@@ -281,7 +299,7 @@ Level 3, O on a side. X tries 4 places.
   /* ================= Hill climbing ================= */
   graph('sh1', { n: { A: [2.2, 0, 'A9'], B: [0.7, 1.2, 'B10'], C: [2.2, 1.2, 'C8'], D: [3.5, 1.2, 'D4'], E: [0, 2.4, 'E8'], F: [1.6, 2.4, 'F8'], G: [2.9, 2.4, 'G5'], K: [4.5, 2.3, 'K'], H: [3.7, 3.4, 'H4'] }, e: ['A-B', 'A-C', 'A-D', 'B-E', 'C-F', 'C-G', 'D-K', 'G-H', 'H-K'], goal: 'K' });
   const S5 = ['123/86_/754', '123/8_6/754', '12_/863/754', '123/864/75_', '123/864/7_5', '123/864/_75', GOAL];
-  const s = (i, h, t = '', fl = '') => B(S5[i], t, 'h = ' + h, 'small' + (fl ? ',' + fl : ''));
+  tree('sh2', `s:${S5[0]}#h = 3(l:${S5[1]}#h = 3,m:${S5[2]}#h = 4,r:${S5[3]}#h = 2(t:${S5[4]}#h = 1(u:${S5[5]}#h = 2,z:${S5[6]}#h = 0)))`, { boards: 1, goal: 'z' });
 
   LESSONS.push({ id: 'hill', t: 'Hill climbing', src: 'Lecture 5 & 6, Sheet 5', body: [
 r`<p class="lead">Hill climbing looks only at the children of the current state, moves to the best one, and forgets all the others.</p>
@@ -301,7 +319,7 @@ pr('s5-h1', 'Simple hill climbing on a tree', 'Sheet 5, Hill Climbing, Question 
 @@ sh1 cur=A
 || Current state:3 | Children:4 | First better child:3
 | A9 | B10, C8, D4 | C8 ~ cur=A open=B,C,D
-? Look from left to right. B has 10, which is not lower than 9, so B is left out. C has 8, which is lower than 9, so move to C at once. Simple hill climbing does not look at D.
+? Look from left to right.<br>B has 10, not lower than 9, so leave it.<br>C has 8, lower than 9, so move to C at once. Do not look at D.
 | C8 | F8, G5 | G5 ~ cur=C open=F,G closed=A path=A,C
 ? F also has 8. Equal is not better, so F is not taken.
 | G5 | H4 | H4 ~ cur=G open=H closed=A,C path=A,C,G
@@ -314,47 +332,41 @@ pr('s5-h1b', 'The same tree with steepest-ascent', 'Sheet 5, Question 1 with the
 @@ sh1 cur=A
 || Current state:3 | Children:4 | Best child:3
 | A9 | B10, C8, D4 | D4 ~ cur=A open=B,C,D
-? All three children are compared. D has the lowest h, 4, and 4 is lower than 9. So move to D.
+? Compare all three children. D has the lowest h, 4, and it is lower than 9. Move to D.
 | D4 | K0 | K0 ~ cur=D open=K closed=A path=A,D
 | K0 | goal, stop |  ~ cur=K path=A,D,K
 @ sh1 path=A,D,K
-! Final path: A → D → K
-? This path is shorter, because all the children were compared before the move.`),
+! Final path: A → D → K`),
 pr('s5-h2', 'Steepest-ascent on the 8-puzzle', 'Sheet 5, Hill Climbing, Question 2', r`Given the initial state of an 8-puzzle problem and the final state to be reached, find the most cost effective path to reach the final state from the initial state using the Hill Climbing algorithm.<figure data-board="123/86_/754;Initial state | 123/8_4/765;Final state"></figure>`, r`
-Use h = number of tiles out of place.
-? The sheet does not say which h to use. This one is from slide 64. The sum of distances gives the same path.
+<b>Draw this.</b> h = number of tiles out of place. The green path is the answer.
+@ sh2 path=s,r,t,z
+? The sheet does not say which h to use. This one is from slide 64.
+<b>Step 1.</b> Compare the initial state with the final state. Write h under it.
 % ${B(S5[0], 'Initial state', 'h = 3')} | ${GOAL};Final state;h = 0;goal
-? The marked tiles 6, 5 and 4 are not on their final place, so h = 3.
-Step 1. The empty place touches 6, 3 and 4. So there are three children.
-% ${s(0, 3, 'Current')} > ${s(1, 3, '6 right')} | ${s(2, 4, '3 down')} | ${s(3, 2, '4 up', 'best')}
-? 4 up puts tile 4 on its final place, so h goes from 3 to 2. The other two children are not better than 3.
-Step 2. The empty place is now in the bottom right corner.
-% ${s(3, 2, 'Current')} > ${s(4, 1, '5 right', 'best')}
-? The other child is the board we came from (4 down). It has h = 3, so it is never the best child. It is not drawn again.
-Step 3. The empty place is in the middle of the bottom row.
-% ${s(4, 1, 'Current')} > ${s(5, 2, '7 right')} | ${s(6, 0, '6 down', 'goal')}
-? The third child (5 left) is the board we came from, so it is not drawn. h = 0 means that all tiles are in place. This is the final state, so stop.
-The table with the h values only. On paper, draw the boards inside it.
-|| Current state:3 | Children:3 | Best child:3
-| 3 | 3, 4, 2 | 2 (4 up)
-| 2 | 1 | 1 (5 right)
-| 1 | 2, 0 | 0 (6 down)
+? 6, 5 and 4 are not in their final place, so h = 3.
+<b>Step 2.</b> The empty square touches 6, 3 and 4. Draw the three children.
+@ sh2 show=s,l,m,r new=l,m best=r
+? From left to right:<br>6 right, h = 3.<br>3 down, h = 4.<br>4 up, h = 2. Only this one is better than 3.
+<b>Step 3.</b> Go on from h = 2. The empty square is in the bottom right corner. The new child is 5 right.
+@ sh2 show=s,l,m,r,t best=t
+? The other child is the board before. Do not draw it again.
+<b>Step 4.</b> Go on from h = 1. Draw 7 right (h = 2) and 6 down (h = 0).
+@ sh2 new=u path=s,r,t,z
+? h = 0 is the final state, so stop.
 ! 4 up, 5 right, 6 down. The path cost is 3 moves
-% ${s(0, 3)} > ${s(3, 2)} > ${s(4, 1)} > ${s(6, 0, '', 'goal')}
-? Three tiles are out of place and one move fixes only one tile. So no path can have fewer than 3 moves.`),
+? Three tiles are out of place and one move fixes only one tile. So 3 moves is the smallest.`),
 r`<h2>When hill climbing fails</h2>`,
 ex('hi-local', 'A local maximum on the 8-puzzle', 'Lecture 5 & 6, slides 68, 70 and 73 (not a question in your files)', r`Use hill climbing on the puzzle of the lecture. First with h = misplaced tiles, then with h = sum of distances.<figure data-board="283/164/7_5;Start | 123/8_4/765;Goal"></figure>`, r`
-First, h = number of misplaced tiles.
-% ${q('a', 'h')} > ${q('b', 'h')} | ${q('c', 'h', 'best')} | ${q('d', 'h')}
-% ${q('c', 'h')} > ${q('e', 'h')} | ${q('f', 'h')} | ${q('g', 'h')}
-? The current board has 3. Its children have 3, 3 and 4. Equal is not better (Sheet 5), so no child is taken and hill climbing stops here.
+<b>First, h = number of misplaced tiles.</b> Draw the children and go to the smallest one.
+@ pz68 show=a,b,c,d,e,f,g new=e,f,g best=c
+? The children have 3, 3 and 4. Equal is not better (Sheet 5), so hill climbing stops here.
 The board is not the goal. This is a local maximum, so hill climbing fails.
-Now, h = sum of distances.
-% ${q('c', 's')} > ${q('e', 's')} | ${q('f', 's', 'best')} | ${q('g', 's')}
-? The same board has 4 now, and one child has 3. So there is a better child and the climb goes on.
-% ${q('f', 's')} > ${q('f1', 's')} > ${q('k', 's')} > ${q('goal', 's', 'goal')}
+<b>Now, h = sum of distances.</b> Draw the same boards with the other number.
+@ pz70 show=a,b,c,d,e,f,g new=e,g best=c,f
+? The same board now has 4, and one child has 3. So the climb goes on.
+@ pz70 path=a,c,f,f1,k,goal
 ! Misplaced tiles: it stops at h = 3. Sum of distances: it reaches the goal
-? The second function gives more information about the board. This is what slide 73 means by “sufficiently informative”.`),
+? This is what slide 73 means by “sufficiently informative”.`),
 { qz: 'tf', id: 'hi-tf', t: 'True or false', src: 'Lecture 5 & 6, slide 73, and Sheet 5 (not questions of the doctor)', list: [
   ['Hill climbing keeps an open list.', 0, 'It keeps no open or closed lists.'], ['Hill climbing can go back to an older node.', 0, 'It does not backtrack.'], ['In Sheet 5 a lower h is better.', 1],
   ['Hill climbing always finds the goal.', 0, 'It fails when it stops at a local maximum.'], ['Steepest-ascent moves to a child that has the same h.', 0, 'The child must be better than the current node.']] },

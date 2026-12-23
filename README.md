@@ -30,6 +30,10 @@ Lessons are in `ai/l1.js` to `ai/l5.js`. `ai/core.js` has the list of lessons, `
 | `@ name state` | a still drawing |
 | `% 283/164/7_5;Start;h = 3 > 123/8_4/765;Goal` | puzzle boards |
 
+A line that starts with `? ` explains the line above it. It stays closed behind a small Why? button (`STUDY.why`). Write it only where a student would ask, in one or two short sentences, and use `<br>` between steps.
+
+A puzzle answer is one tree of boards from top to bottom, never a table: `tree('name', 'a:283/164/7_5#4(b:283/164/_75#5)', { boards: 1 })`, then `@ name show=a,b new=b best=b path=a,b`. The board shows only what is in `show`, so the same tree can grow step by step. An action stands on its arrow: `% vac:A,dA >Suck> vac:A`.
+
 Drawings are made with `tree('name', 'A(4=B,C(D,E))', { goal: 'E' })` and `graph('name', { n: { A: [0, 0] }, e: ['A-B 4'] })`.
 
 ## Chat

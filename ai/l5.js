@@ -53,7 +53,7 @@ ex('mm-5', 'The first small tree', 'Lecture 8, slide 5', r`The root is MAX. The 
   ['MAX | biggest child | 5', 'R:5', 'R', '', r`The root is MAX. Its children are now 2 and 5, and MAX picks the bigger one.`],
 ], 'R,B,B1') + r`
 ! Root value = 5. MAX plays the right move (B), then MIN plays 5.
-? MAX does not go left to reach 8. In A it is MIN's turn, and MIN would play 2.`, ''),
+? In A it is MIN's turn, and MIN would play 2, not 8.`, ''),
 
 ex('mm-6', 'Minimax tree with 5 levels', 'Lecture 8, slide 6', r`The levels are 0 (max), 1 (min), 2 (max), 3 (min), 4 (max). The leaves are 10, +∞, 5, −10, 7, 5, −∞, −7, −5. Fill the tree and find the move of MAX.`, play('g6', UP, [
   ['3 (min) | smallest child | 10, 5, −10, 5, −∞, −7', 'A11:10,A12:5,A21:-10,B11:5,B12:-inf,B21:-7', 'A11,A12,A21,B11,B12,B21', '', r`We start just above the leaves. The first node has 10 and +∞, and the smaller is 10. The last node has −7 and −5, and −7 is smaller. A node with one child just takes the value of that child.`],
@@ -67,29 +67,29 @@ r`<div class="rule"><h3>Nim (splitting stacks)</h3><ul><li>Start with one stack 
 
 ex('mm-7', 'Exhaustive minimax for Nim with 7', 'Lecture 8, slide 7', r`Draw the full tree of Nim that starts with 7. MIN plays first. Give each node 0 or 1. Who wins?`, r`
 Draw all the moves. Write MIN and MAX in turn, starting with MIN.
-? From 7 the unequal splits are 6-1, 5-2 and 4-3. A stack of 2 or 1 cannot be split, because 2 gives only the equal split 1-1.
+? The unequal splits of 7 are 6-1, 5-2 and 4-3. A 2 gives only 1-1, which is equal, so it cannot be split.
 ${nim('')}
 Give the leaves their value: 1 if MAX wins, 0 if MIN wins.
 ${nim('leaf')}
-? Look at whose turn it is at the leaf. In 2-2-1-1-1 it is MIN's turn and MIN cannot move, so MAX wins: 1. In 2-2-2-1 and 2-1-1-1-1-1 it is MAX's turn and MAX cannot move, so MIN wins: 0.
+? Look at whose turn it is at the leaf. This player cannot move, so the other one wins.<br>2-2-1-1-1: MIN cannot move, so 1.<br>2-2-2-1 and 2-1-1-1-1-1: MAX cannot move, so 0.
 Now go up. MAX takes the maximum, MIN takes the minimum.
 || Level:2 | Node:3 | Children:3 | Value:2
 | MIN | 3-1-1-1-1 | 0 | 0
 | MAX | 4-1-1-1 | 0 | 0
 | MAX | 3-2-1-1 | 1 | 1
 | MIN | 5-1-1 | 0, 1 | 0
-? 5-1-1 can become 4-1-1-1 (value 0) or 3-2-1-1 (value 1). It is MIN's turn, so it takes 0.
+? The children have 0 and 1. It is MIN's turn, so it takes 0.
 | MIN | 4-2-1 | 1 | 1
 | MIN | 3-2-2 | 0 | 0
 | MIN | 3-3-1 | 1 | 1
 | MAX | 6-1 | 0, 1 | 1
-? 6-1 can become 5-1-1 (value 0) or 4-2-1 (value 1). It is MAX's turn, so it takes 1.
+? The children have 0 and 1. It is MAX's turn, so it takes 1.
 | MAX | 5-2 | 1, 0 | 1
 | MAX | 4-3 | 1, 1 | 1
 | MIN | 7 | 1, 1, 1 | 1
 ? The root is MIN and wants 0, but all three children are 1.
 ${nim('all', ['7', '6-1', '4-2-1', '3-2-1-1', '2-2-1-1-1'])}
-? Dashed lines touch a node with value 0. MAX always moves along a solid line. The thick path is one example game.
+? Dashed lines touch a node with value 0. MAX always moves along a solid line.
 ! The root is 1, so MAX wins, for every first move of MIN.`, ''),
 
 r`<div class="rule"><h3>Fixed ply depth</h3><ul><li>One <b>ply</b> is one move of one player, so one level down in the tree.</li><li><b>Exhaustive</b> minimax goes down to the end of the game, like Nim 7.</li><li>Minimax to a <b>fixed ply depth</b> stops after a fixed number of plies.</li><li>The last states get a number from an <b>evaluation function</b>: how good this state is for the player.</li><li>Then the values go up with the same MAX and MIN rules.</li></ul></div>
@@ -164,7 +164,7 @@ ex('ab-13', 'Alpha-beta example, step by step', 'Lecture 8, slides 13 to 25', r`
   ['leaf 7 | C2 ≥ 7 | ', 'C2:≥7', 'C2,x13', ''],
   ['cut | C = 5, root = 5 | leaf 5 (the last)', 'C:5,R:5', 'C2', 'C2-x14', r`Compare C2 ≥ 7 with C ≤ 5 above it. 7 is bigger than 5, so MIN at C keeps 5 and never chooses C2. The root had 4 and now gets 5. α went up from 4 to 5.`],
 ], 'R,C,C1,x11') + r`
-? This is the final figure of slide 25. The slide marks the pruned nodes with big circles and says "nodes that were never explored".
+? This is the final figure of slide 25. The big circles are the pruned nodes.
 Pruned: leaf 2 under A2, node B2 with 9 and 5, node B3 with 3 and 1, the last leaf 5 under C2.
 ! Root value = 5. Path: root, C, C1, leaf 5. Never explored: 8 nodes (6 leaves and 2 MAX nodes).
 ? Minimax with no pruning also gives 5, so the cuts did not change the answer.`, ''),
@@ -183,7 +183,7 @@ ex('ab-12', 'Alpha-beta illustration', 'Lecture 8, slide 12', r`The levels are M
   ['leaf 5 | D7 = 5, C1 = 5, C ≤ 5 | ', 'D7:5,C1:5,C:≤5', 'C,x11', ''],
   ['cut | root = 6 | C2 and all below it', 'R:6', 'C', 'C-C2', r`Compare C ≤ 5 with the root ≥ 6. 5 is smaller than 6, so MAX never chooses C. The node C2 (8 on the slide), its children 8 and 6, and the leaves 9, 8, 6 are not explored.`],
 ], 'R,B,B1,D4,x7') + r`
-? The slide writes 4, 6 and 5 where we write ≤ 4, ≤ 6 and ≤ 5. These nodes were stopped early, so ≤ shows that they were not finished.
+? The slide writes 4, 6 and 5. We write ≤, because these nodes were stopped early.
 Pruned: leaf 5 under D2, leaf 9 under D5, node C2 with all its subtree.
 ! Root value = 6. Path: root, B, B1, D4, leaf 6.`, ''),
 

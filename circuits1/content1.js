@@ -142,7 +142,7 @@ l=b-n+1=5-3+1=3
 ex('k-2', 'KCL around a closed area', 'Lecture 3 & 4, Example 2', r`Determine the current $I$. The whole box is taken as one node.`, 'l34ex2', r`
 # Leaving +, entering −:
 I+4-(-3)-2=0
-? The $-3$ A and the 2 A arrows go in, so both get a minus. $-(-3)$ becomes $+3$.
+? The $-3$ A and the 2 A go in, so both get a minus. $-(-3)$ becomes $+3$.
 I+5=0
 ! I=-5\Am
 # The minus sign means the real current goes opposite to the arrow.`),
@@ -419,7 +419,7 @@ ex('n-1', 'Two nodes', 'Lecture 5 & 6', r`Calculate the node voltages.`, 'l56ex1
 -7V_1+13V_2=-168\qquad(2)
 # Solve (1) and (2):
 \Delta=\begin{vmatrix}4&-1\\-7&13\end{vmatrix}=52-7=45
-? $\Delta$ is the numbers of $V_1$ and $V_2$ in (1) and (2). For $\Delta_1$, the right side replaces the first column. For $\Delta_2$, it replaces the second.
+? $\Delta$: the numbers of $V_1$ and $V_2$.<br>$\Delta_1$: the right side replaces column 1.<br>$\Delta_2$: the right side replaces column 2.
 \Delta_1=\begin{vmatrix}6&-1\\-168&13\end{vmatrix}=78-168=-90
 \Delta_2=\begin{vmatrix}4&6\\-7&-168\end{vmatrix}=-672+42=-630
 V_1=\frac{-90}{45}=-2\Vo,\qquad V_2=\frac{-630}{45}=-14\Vo
@@ -478,7 +478,7 @@ ex('s56-3', 'Supernode', 'Lecture 5 & 6, Sheet 5 & 6, 3', r`For the circuit show
 # KCL at the supernode:
 @ s56q3 e:I1,R2,R3,I2,V1
 -2+\frac{v_1-0}{2}+\frac{v_2-0}{4}+7=0
-? You do not know the current of the 2 V source. Taking both nodes as one keeps it inside, so it is not in the equation.
+? You do not know the current of the 2 V source. Take both nodes as one, so it stays inside.
 2v_1+v_2=-20
 v_2=-20-2v_1\qquad(1)
 # KVL for the 2 V source:
@@ -577,7 +577,7 @@ ex('m-1', 'Three meshes and a dependent source', 'Lecture 7 & 8', r`Use mesh ana
 -i_1-i_2+2i_3=0\qquad(3)
 # Solve with determinants:
 \Delta=\begin{vmatrix}11&-5&-6\\-5&19&-2\\-1&-1&2\end{vmatrix}=192
-? $\Delta$ is the numbers of $i_1$, $i_2$ and $i_3$. For $\Delta_1$, the right side replaces the first column, and so on.
+? $\Delta$: the numbers of $i_1$, $i_2$ and $i_3$.<br>$\Delta_1$: the right side replaces column 1, and so on.
 \Delta_1=\begin{vmatrix}12&-5&-6\\0&19&-2\\0&-1&2\end{vmatrix}=432
 \Delta_2=\begin{vmatrix}11&12&-6\\-5&0&-2\\-1&0&2\end{vmatrix}=144
 \Delta_3=\begin{vmatrix}11&-5&12\\-5&19&0\\-1&-1&0\end{vmatrix}=288
@@ -628,7 +628,7 @@ R_{11}=20+10=30
 R_{22}=10+30+10=50
 R_{33}=10+12+8=30
 R_{12}=R_{21}=-10,\quad R_{23}=R_{32}=-10,\quad R_{13}=R_{31}=0
-? In a shared resistor the two clockwise currents go opposite ways, so it gets a minus. Meshes 1 and 3 share nothing, so 0.
+? A shared resistor gets a minus, because the two currents go opposite ways.<br>Meshes 1 and 3 share nothing, so 0.
 V_1=20-10=10
 ? A source that pushes clockwise is $+$, and one that pushes against it is $-$.
 V_2=10+15=25
@@ -664,7 +664,7 @@ ex('sm-1', 'Supermesh', 'Lecture 7 & 8', r`Find $i_1$ and $i_2$ using mesh analy
 # KVL around the supermesh, the 2 Ω and the 6 A are left out:
 @ l78ex2 e:V1,R1,R3,R4
 -20+6i_1+10i_2+4i_2=0
-? You do not know the voltage of a current source, so go around it and never through it.
+? You do not know the voltage of a current source, so go around it.
 6i_1+14i_2=20\qquad(1)
 # KCL for the 6 A source:
 @ l78ex2 e:I1,R2

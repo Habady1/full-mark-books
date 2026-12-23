@@ -75,7 +75,7 @@ x(100-x-2y)=0\quad\to(2)
 # The numbers are positive, so solve the brackets:
 100-2x-y=0
 200-2x-4y=0
-? This is the second bracket times $2$, so $2x$ cancels when you subtract.
+? This is the second bracket times $2$. Now $2x$ cancels when you subtract.
 # Subtract them:
 -100+3y=0
 y=\frac{100}{3}
@@ -98,7 +98,7 @@ x=0,\;\pm1
 f_y=-4y+4y^3=0
 -4y(1-y^2)=0
 y=0,\;\pm1
-? $x$ and $y$ are found separately, so every $x$ goes with every $y$. That is nine points.
+? Every $x$ goes with every $y$, so there are nine points.
 f_{xx}=4-12x^2,\qquad f_{yy}=-4+12y^2,\qquad f_{xy}=0
 \D=(4-12x^2)(-4+12y^2)
 ? $f_{xy}=0$, because no term has $x$ and $y$ together.
@@ -211,7 +211,7 @@ $$\begin{aligned}\frac{1}{3!}\big[&f_{xxx}(x-a)^3+3f_{xxy}(x-a)^2(y-b)\\&+3f_{xy
 <div class="how"><h3>How to solve</h3><ol><li>Read $a$ and $b$ from the question. “In powers of $(x-1)$ and $(y+2)$” means $a=1,\;b=-2$.</li><li>Make a list of six lines: $f,\,f_x,\,f_y,\,f_{xy},\,f_{xx},\,f_{yy}$. Beside each one, its value at $(a,b)$.</li><li>Put the six numbers in the standard form.</li><li>Take the common factor out.</li></ol></div>`,
 ex('t1', 'The lecture example', 'Lecture 5 Problem 1, Section 5 Q1', r`Expand $e^x\cos y$ about the point $\left(1,\frac\pi4\right)$`, r`
 f=e^x\cos y\qquad\to\quad f\left(1,\tfrac\pi4\right)=\frac{e}{\sqrt2}
-? Write $1$ in place of $x$ and $\frac\pi4$ in place of $y$. $\cos\frac\pi4=\sin\frac\pi4=\frac{1}{\sqrt2}$ and $e^1=e$. Do the same in every line below.
+? Put $x=1$ and $y=\frac\pi4$ in. $\cos\frac\pi4=\sin\frac\pi4=\frac{1}{\sqrt2}$ and $e^1=e$.<br>Do the same in every line below.
 f_x=e^x\cos y\qquad\to\quad f_x\left(1,\tfrac\pi4\right)=\frac{e}{\sqrt2}
 f_y=-e^x\sin y\qquad\to\quad f_y\left(1,\tfrac\pi4\right)=-\frac{e}{\sqrt2}
 ? The derivative of $\cos y$ is $-\sin y$. $e^x$ is a number here.
@@ -219,13 +219,13 @@ f_{xy}=-e^x\sin y\qquad\to\quad f_{xy}\left(1,\tfrac\pi4\right)=-\frac{e}{\sqrt2
 f_{xx}=e^x\cos y\qquad\to\quad f_{xx}\left(1,\tfrac\pi4\right)=\frac{e}{\sqrt2}
 f_{yy}=-e^x\cos y\qquad\to\quad f_{yy}\left(1,\tfrac\pi4\right)=-\frac{e}{\sqrt2}
 ! \begin{aligned}e^x\cos y=\frac{e}{\sqrt2}\Big[&1+(x-1)-\left(y-\tfrac\pi4\right)\\&-(x-1)\left(y-\tfrac\pi4\right)+\tfrac12(x-1)^2\\&-\tfrac12\left(y-\tfrac\pi4\right)^2+\cdots\Big]\end{aligned}
-? These six numbers go into Taylor's formula with $a=1$ and $b=\frac\pi4$. All of them have $\frac{e}{\sqrt2}$, so it comes out in front.`),
+? Put these six numbers in Taylor's formula. $\frac{e}{\sqrt2}$ is in all of them, so take it out.`),
 r`<div class="warn"><b>Slide mistake.</b> Lecture 5 writes $f_{xx}=-e^x\cos y$. It has no minus: differentiating $e^x\cos y$ by $x$ changes nothing. The section and the final answer are right.</div>`,
 ex('t2', 'Polynomial, third order', 'Lecture 5 Problem 2, Section 5', r`Expand $x^2y+3y-2$ in powers of $(x-1)$ and $(y+2)$`, r`
 a=1,\qquad b=-2
 ? $(y+2)=(y-(-2))$, so $b=-2$.
 f=x^2y+3y-2\qquad\to\quad f(1,-2)=-2-6-2=-10
-? The number is $f$ with $x=1$ and $y=-2$ put in. Do the same in every line below.
+? Put $x=1$ and $y=-2$ in $f$. Do the same in every line below.
 f_x=2xy\qquad\to\quad f_x(1,-2)=-4
 f_y=x^2+3\qquad\to\quad f_y(1,-2)=4
 f_{xx}=2y\qquad\to\quad f_{xx}(1,-2)=-4
@@ -233,7 +233,7 @@ f_{xy}=2x\qquad\to\quad f_{xy}(1,-2)=2
 f_{yy}=0
 f_{xxy}=2
 f_{xxx}=f_{xyy}=f_{yyy}=0
-? $f$ is a polynomial, so its derivatives end. That is why this answer has no dots at the end.
+? $f$ is a polynomial, so its derivatives end. This is why there are no dots at the end.
 \begin{aligned}f={}&-10-4(x-1)+4(y+2)+\tfrac12(-4)(x-1)^2\\&+2(x-1)(y+2)+\tfrac16\left[3(2)(x-1)^2(y+2)\right]\end{aligned}
 ? $\frac16=\frac{1}{3!}$, and the $3$ is in front of $f_{xxy}$ in the third order formula.
 ! \begin{aligned}x^2y+3y-2={}&-10-4(x-1)+4(y+2)\\&-2(x-1)^2+2(x-1)(y+2)\\&+(x-1)^2(y+2)\end{aligned}`),
@@ -242,7 +242,7 @@ r`<div class="warn"><b>Slide mistakes.</b> In this problem Lecture 5 writes $f_x
 r`<h2>Solve these on paper</h2>`,
 pr('t3', r`$f(x,y)=x\,e^y$ near $(1,0)$`, 'Section 5 Q2', 'Expand.', r`
 f=xe^y\qquad\to\quad f(1,0)=1
-? The number is $f$ with $x=1$ and $y=0$ put in, and $e^0=1$. Do the same in every line below.
+? Put $x=1$ and $y=0$ in. $e^0=1$. Do the same in every line below.
 f_x=e^y\qquad\to\quad f_x(1,0)=1
 f_y=xe^y\qquad\to\quad f_y(1,0)=1
 f_{xy}=e^y\qquad\to\quad f_{xy}(1,0)=1
@@ -279,7 +279,7 @@ ex('i50', 'Limits with a letter', 'Lecture 6 Example 50, Section 6 Ex 2', r`Eval
 ! =\frac13`),
 ex('i52', 'Reverse the order', 'Lecture 6 Example 52, Section 6 Ex 4', r`Evaluate $\iint_R e^{x^2}\,dx\,dy$ where $R:\;2y\le x\le2$ and $0\le y\le1$`, r`
 # This cannot be integrated by x, so integrate by y first.
-? $\int e^{x^2}\,dx$ needs an $x$ beside it, and there is none. After changing the order, the $x$ appears.
+? $\int e^{x^2}\,dx$ needs an $x$ beside it. Change the order, and the $x$ appears.
 # From the drawing: y goes from 0 up to the line, x goes from 0 to 2.
 x=2y\;\Rightarrow\;y=\frac x2
 I=\int_0^2\int_0^{\frac x2}e^{x^2}\,dy\,dx
@@ -297,7 +297,7 @@ ex('i53', 'Reverse the order, with a root', 'Lecture 6 Example 53, Section 6 Ex 
 # From the drawing: y goes from the curve up to 2, x goes from 0 to 2.
 x=\frac{y^2}{2}\;\Rightarrow\;y=\sqrt{2x}
 I=\int_0^2\int_{\sqrt{2x}}^2\frac{y}{\sqrt{x^2+y^2+1}}\,dy\,dx
-? By $x$ it is hard. By $y$ it is easy, because the $y$ on top is half the derivative of $x^2+y^2+1$.
+? By $x$ it is hard. By $y$ it is easy: the $y$ on top is half the derivative of $x^2+y^2+1$.
 =\int_0^2\left[\sqrt{x^2+y^2+1}\right]_{\sqrt{2x}}^2dx
 =\int_0^2\left[\sqrt{x^2+5}-\sqrt{x^2+2x+1}\right]dx
 ? At the lower limit $y^2=2x$. And $x^2+2x+1=(x+1)^2$, so that root disappears.
@@ -506,7 +506,7 @@ N=\sin x+x\cos y+x
 ? The integral of $\cos x$ is $\sin x$. $\sin y+y$ has no $x$, so it is only multiplied by $x$.`),
 ex('q3', 'Watch the signs', 'Lecture 9 Problem 3', r`Solve $(x+y-1)\,dy-(x-y+2)\,dx=0$`, r`
 M=-(x-y+2)
-? $M$ is what multiplies $dx$ and $N$ is what multiplies $dy$. The minus is in front of the $dx$ part, so it belongs to $M$.
+? $M$ multiplies $dx$ and $N$ multiplies $dy$. The minus belongs to $M$.
 N=x+y-1
 \pd{M}{y}=1,\qquad\pd{N}{x}=1
 \pd{M}{y}=\pd{N}{x}\qquad\text{The equation is exact.}
@@ -521,7 +521,7 @@ pr('q2', r`$\left(1+e^{\frac xy}\right)dx+e^{\frac xy}\left(1-\frac xy\right)dy=
 M=1+e^{\frac xy}
 N=e^{\frac xy}\left(1-\frac xy\right)
 \pd{M}{y}=e^{\frac xy}\left(\frac{-x}{y^2}\right)
-? $e$ to a power stays the same, times the derivative of the power. The derivative of $\frac xy$ by $y$ is $\frac{-x}{y^2}$.
+? $e$ to a power stays, times the derivative of the power. $\frac xy$ by $y$ gives $\frac{-x}{y^2}$.
 \pd{N}{x}=e^{\frac xy}\left(\frac{-1}{y}\right)+\left(1-\frac xy\right)e^{\frac xy}\left(\frac1y\right)
 ? Product rule, because $x$ is in both parts of $N$.
 \pd{N}{x}=e^{\frac xy}\left(\frac{-x}{y^2}\right)
@@ -559,14 +559,14 @@ ex('n1', 'Third order, two equal roots', 'Lecture 9 Solved problem 1', r`Solve $
 (D^3-3D+2)\,y=0
 ? $D$ means $\frac{d}{dx}$, so $D^3y$ is the third derivative. Then take $y$ out.
 \text{A.E:}\quad m^3-3m+2=0
-? $y=e^{mx}$ solves this type, and every derivative brings down one $m$. So $D$ becomes $m$.
+? Put $y=e^{mx}$. Every derivative brings down one $m$, so write $m$ in place of $D$.
 # m = 1 works, because 1 − 3 + 2 = 0. Divide by (m − 1):
 (m-1)(m^2+m-2)=0
-? There is no rule for $m^3$, so try small numbers ($1$, $-1$, $2$) until one gives $0$. If $m=1$ works, $(m-1)$ is a factor.
+? Try $1$, $-1$, $2$ in place of $m$ until you get $0$. $m=1$ works, so $(m-1)$ is a factor.
 (m-1)(m-1)(m+2)=0
 m=1,\;1,\;-2
 ! y=(c_1+c_2x)\,e^{x}+c_3\,e^{-2x}
-? $m=1$ comes twice. $c_1e^x+c_2e^x$ would be only one constant, so the second one gets an $x$.`),
+? $m=1$ comes twice, so the second one gets an $x$.`),
 ex('n2', 'Fourth order, two pairs', 'Lecture 9 Solved problem 2', r`Solve $(D^4-2D^3-3D^2+4D+4)\,y=0$`, r`
 \text{A.E:}\quad m^4-2m^3-3m^2+4m+4=0
 # m = −1 works, because 1 + 2 − 3 − 4 + 4 = 0:

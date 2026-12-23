@@ -26,8 +26,10 @@ const STUDY = {
   async send(text, url) {
     try { if (navigator.share) { await navigator.share({ text, url }); return; } } catch (e) { if (e.name === 'AbortError') return; }
     try { await navigator.clipboard.writeText(text + ' ' + url); this.toast('Link copied. Paste it to your friend'); } catch { prompt('Copy this link', url); }
-  }
+  },
+  why: h => `<li class="why"><button type="button" class="wq" aria-expanded="false"><i>Why</i>?</button><div hidden>${h}</div></li>`     // the explanation of the line above, closed until it is asked for
 };
+document.addEventListener('click', e => { const b = e.target.closest?.('.wq'); if (!b) return; const li = b.parentNode, on = li.classList.toggle('open'); b.nextElementSibling.hidden = !on; b.setAttribute('aria-expanded', on); });
 STUDY.look();
 if (STUDY.get('out') === 'locked') document.documentElement.toggleAttribute('data-gone', true);       // a locked visitor gets an empty 404 page, see chat.js
 if ('serviceWorker' in navigator && location.protocol.startsWith('http')) addEventListener('load', () => navigator.serviceWorker.register(new URL('sw.js', document.querySelector('script[src*="study.js"]').src)).catch(() => {}));

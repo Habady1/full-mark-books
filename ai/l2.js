@@ -2,9 +2,9 @@
 {
 /* ---------- drawings ---------- */
 // the vacuum world graph of slide 24: eight pictures, the actions L, R and S on the arrows
-const room = (x, y, n, at, dirt) => `<g class="nd"><rect class="bd" x="${x}" y="${y}" width="50" height="58" rx="6"/><rect class="bd" x="${x + 50}" y="${y}" width="50" height="58" rx="6"/>`
-  + [0, 1].map(i => dirt.includes('AB'[i]) ? [[12, 48], [21, 51], [30, 48], [38, 51]].map(([a, b]) => `<circle class="dt" cx="${x + i * 50 + a}" cy="${y + b}" r="3.4"/>`).join('') : '').join('')
-  + `<g transform="translate(${x + 25 + at * 50},${y + 25})"><circle class="rb" r="14"/><circle class="re" cx="-5" cy="-3" r="2.4"/><circle class="re" cx="5" cy="-3" r="2.4"/><path class="rl" d="M-5,5h10"/></g></g><text class="ct" x="${x + 9}" y="${y - 12}">${n}</text>`;
+const room = (x, y, n, at, dirt) => `<g class="nd"><rect class="bd" x="${x}" y="${y}" width="50" height="58"/><rect class="bd" x="${x + 50}" y="${y}" width="50" height="58"/>`
+  + [0, 1].map(i => dirt.includes('AB'[i]) ? [[12, 48], [21, 51], [30, 48], [38, 51]].map(([a, b]) => `<ellipse class="dt" cx="${x + i * 50 + a}" cy="${y + b}" rx="4.2" ry="3"/>`).join('') : '').join('')
+  + `<g class="vm" transform="translate(${x + 5 + at * 50},${y + 9}) scale(.78)"><path d="M4,28L16,15H31L33,28Z"/><path d="M31,20L40,4Q48,-3 51,6V24"/><path d="M41,8Q49,2 50,8V24H38Z"/><circle cx="39" cy="28" r="4.4"/><circle cx="49" cy="28" r="4.4"/></g></g><text class="ct" x="${x + 9}" y="${y - 12}">${n}</text>`;
 const arr = (x, y, a) => `<path class="hd" transform="translate(${x},${y}) rotate(${a})" d="M0,0L-11,-5.5L-11,5.5Z"/>`;
 const say = (x, y, t) => `<text class="ct" style="font-size:21px" x="${x}" y="${y}">${t}</text>`;
 const pair = (x, y, n, dirt, sl, sr) => room(x, y, n, 0, dirt) + room(x + 146, y, n + 1, 1, dirt)
@@ -26,6 +26,8 @@ const KON = `<svg class="dr" viewBox="0 0 380 300" style="--w:380px" role="img" 
 const city = { A: [0, 1.9, 'A', 'Arad'], Z: [.28, .95, 'Z', 'Zerind'], O: [.9, 0, 'O', 'Oradea'], S: [1.9, 2.1, 'S', 'Sibiu'], F: [4.45, 2.1, 'F', 'Fagaras'], T: [0, 3.1, 'T', 'Timisoara'], L: [.95, 3.9, 'L', 'Lugoj'], M: [.95, 4.9, 'M', 'Mehadia'], D: [.95, 5.9, 'D', 'Dobreta'], R: [2.35, 3.1, 'R', 'Rimnicu V.'], P: [3.3, 4.1, 'P', 'Pitesti'], C: [2.05, 5.9, 'C', 'Craiova'], B: [4.5, 5.3, 'B', 'Bucharest'] };
 graph('sp-rom', { n: city, e: ['A-Z 75', 'Z-O 71', 'O-S 151', 'A-S 140', 'A-T 118', 'T-L 111', 'L-M 70', 'M-D 75', 'D-C 120', 'C-R 146', 'C-P 138', 'S-F 99', 'S-R 80', 'R-P 97', 'P-B 101', 'F-B 211'], goal: 'B' });
 graph('sp-romtree', { n: { A: [2.9, 0, 'A', 'Arad'], S: [1.5, 1.6, 'S', 'Sibiu'], T: [3.2, 1.6, 'T', 'Timisoara'], Z: [4.3, 1.6, 'Z', 'Zerind'], A2: [0, 3.2, 'A', 'Arad'], F: [.95, 3.2, 'F', 'Fagaras'], O: [1.9, 3.2, 'O', 'Oradea'], R: [3, 3.2, 'R', 'Rimnicu V.'] }, e: ['A-S', 'A-T', 'A-Z', 'S-A2', 'S-F', 'S-O', 'S-R'] });
+tree('sp8', 's:724/5_6/831(l:724/_56/831#left,r:724/56_/831#right,u:7_4/526/831#up,d:724/536/8_1#down)', { boards: 1 });
+tree('ttt9', 's:___/___/___(a:x__/___/___,b:_x_/___/___,c:__x/___/___,d:___/x__/___,e:___/_x_/___(o1:o__/_x_/___,o2:_o_/_x_/___,o3:__o/_x_/___,o4:___/ox_/___,o5:___/_xo/___,o6:___/_x_/o__,o7:___/_x_/_o_,o8:___/_x_/__o),f:___/__x/___,g:___/___/x__,h:___/___/_x_,i:___/___/__x)', { boards: 1, cell: 15, gap: 11 });
 tree('sp-car', '1(2(yes=5,no=6(yes=7,no=8(yes=9,no=10))),3,4)');
 graph('sp-tsp', { n: { A: [2, 0], B: [4, 1.4], C: [3.2, 3.5], D: [.8, 3.5], E: [0, 1.4] }, e: ['A-B', 'B-C', 'C-D', 'D-E', 'E-A', 'A-C', 'A-D', 'B-D', 'B-E', 'C-E'] });
 tree('sp-family', 'You(P1:P(G1:G,G2:G),P2:P(G3:G,G4:John))', {});
@@ -65,14 +67,14 @@ r`<p class="lead">Many problems are solved the same way: start in one state, try
 
 ex('sp-rom', 'Romania', 'Lecture 4, slide 18', r`You are on vacation in Romania, now in Arad. Your flight leaves tomorrow from Bucharest. Write the search problem and find the optimal solution.`, r`
 @ sp-rom cur=A
-? The letter in a circle is the first letter of the city. The cities after Bucharest are on the slide. They are not needed for this trip.
+? The letter is the first letter of the city. The cities after Bucharest are not needed for this trip.
 <b>Initial state:</b> Arad
 <b>Actions:</b> go from one city to another
 <b>Transition model:</b> if you go from city A to city B, you end up in city B
 <b>Goal state:</b> Bucharest
 <b>Path cost:</b> sum of the edge costs (total distance)
 <b>State space:</b> all the cities of the map. The cities are the nodes and the roads are the links.
-? Slide 19 asks this. From Arad you can reach every city on the map, so every city is a state.
+? From Arad you can reach every city on the map, so every city is a state.
 || Path:3 | Path cost:1
 | Arad, Sibiu, Fagaras, Bucharest | 450
 ? 140 + 99 + 211. These are the numbers on the roads of the map.
@@ -85,26 +87,18 @@ ex('sp-vac', 'Vacuum world', 'Lecture 4, slides 23 and 24', r`Write the states, 
 <b>States:</b> agent location and dirt location
 <b>Actions:</b> Left (L), Right (R), Suck (S)
 = 2\times 2\times 2=8\ \text{states}
-? The robot is in A or B (2). Room A is dirty or clean (2). Room B is dirty or clean (2).
+? A or B: 2. Room A dirty or clean: 2. Room B dirty or clean: 2.
 = n\times 2^n\ \text{states for } n \text{ locations}
-? The robot has n places. Each of the n rooms is dirty or clean. So the state space grows exponentially.
+? The robot has n places. Each of the n rooms is dirty or clean.
 <b>Transition model</b> (the state space graph of slide 24):
 <figure>VACUUM</figure>
-? The arrow shows the action. L in the left room and R in the right room change nothing, so the arrow comes back to the same state. S in a clean room also changes nothing.
-The same graph as a table (the numbers are only names for the pictures):
-|| State:1 | L:1 | R:1 | S:1
-| 1 | 1 | 2 | 3
-? In state 1 the robot is in A and both rooms are dirty. S cleans room A only, so we get state 3.
-| 2 | 1 | 2 | 6
-| 3 | 3 | 4 | 3
-| 4 | 3 | 4 | 8
-| 5 | 5 | 6 | 7
-| 6 | 5 | 6 | 6
-| 7 | 7 | 8 | 7
-| 8 | 7 | 8 | 8
+? L in the left room, R in the right room and S in a clean room change nothing. So the arrow comes back to the same state.
+The numbers 1 to 8 are only names for the pictures. They are not on the slide.
+? Example: in state 1 both rooms are dirty. S cleans room A only, so it goes to state 3.
 The goal is that both rooms are clean (the slide does not write a goal). A solution from state 1 is S, R, S:
-% vac:A,dA,dB;1;start > vac:A,dB;3;after S
-% vac:B,dB;4;after R > vac:B;8;after S;goal
+% vac:A,dA,dB;1;start >S> vac:A,dB;3
+% vac:A,dB;3 >R> vac:B,dB;4
+% vac:B,dB;4 >S> vac:B;8;goal;goal
 ! 2 rooms: 8 states. n rooms: $n\times 2^n$ states. Goal states: 7 and 8`.replace('VACUUM', VAC)),
 
 ex('sp-8p', 'The 8-puzzle', 'Lecture 4, slide 25', r`Write the 8-puzzle as a search problem and show the states you can reach with one move from the start state.`, r`
@@ -112,12 +106,11 @@ ex('sp-8p', 'The 8-puzzle', 'Lecture 4, slide 25', r`Write the 8-puzzle as a sea
 <b>States:</b> locations of the tiles
 <b>Actions:</b> move the blank left, right, up, down
 <b>Path cost:</b> 1 per move
-The states after one move:
-% 724/_56/831;left;5 moved;t5 | 724/56_/831;right;6 moved;t6
-% 7_4/526/831;up;2 moved;t2 | 724/536/8_1;down;3 moved;t3
-? The blank is in the middle, so all four moves are possible. In a corner only two are possible.
+<b>Draw the states after one move:</b>
+@ sp8 new=l,r,u,d
+? The blank is in the middle, so four tiles can move: 5, 6, 2 and 3.
 = \frac{9!}{2}=181440\ \text{states}
-? 9! is the number of ways to put 8 tiles and one blank in 9 places. Only half of them can be reached by moves (the reason for the half is not in your files).
+? 9! is the number of ways to put 8 tiles and one blank in 9 places. Only half can be reached (the reason is not in your files).
 ! 8-puzzle: 181,440 states. 15-puzzle: about 10 trillion. 24-puzzle: about $10^{25}$`),
 
 ex('sp-ttt', 'Tic-tac-toe', 'Lecture 4, slides 8 and 27', r`Write tic-tac-toe as [N, A, S, GD]. Draw the first moves.`, r`
@@ -125,16 +118,9 @@ ex('sp-ttt', 'Tic-tac-toe', 'Lecture 4, slides 8 and 27', r`Write tic-tac-toe as
 <b>A:</b> legal moves, by placing an X or an O in an unused location
 <b>S:</b> an empty board
 <b>GD:</b> a board with three X in a row, column or diagonal
-<div class="bos"><span class="bo"><svg viewBox="0 0 82 82" width="82" role="img" aria-label="Empty board"><rect class="bd" x="2" y="2" width="78" height="78" rx="8"/><path class="gl" d="M29,7v68M53,7v68M7,29h68M7,53h68"/></svg></span></div>
-X has 9 possible first moves:
-% x__/___/___;;;small | _x_/___/___;;;small | __x/___/___;;;small
-% ___/x__/___;;;small | ___/_x_/___;;;best,small | ___/__x/___;;;small
-% ___/___/x__;;;small | ___/___/_x_;;;small | ___/___/__x;;;small
-X played in the middle. Now O has 8 possible moves:
-% o__/_x_/___;;;small | _o_/_x_/___;;;small | __o/_x_/___;;;small
-% ___/ox_/___;;;small | ___/_xo/___;;;small | ___/_x_/o__;;;small
-% ___/_x_/_o_;;;small | ___/_x_/__o;;;small
-? One place is used by X, so 8 places are left for O.
+<b>Draw this</b>, like slide 8. The empty board is at the top.
+@ ttt9
+? X has 9 places. The slide goes on from X in the middle, so O has 8 places left.
 = 9!=362880\ \text{paths}
 ? 9 choices, then 8, then 7, until 1.
 ! The arcs are directed and there are no cycles, so the graph is a directed acyclic graph (DAG)
@@ -147,7 +133,7 @@ ex('sp-tsp', 'Traveling salesperson', 'Lecture 4, slide 28', r`A salesperson has
 <b>GD:</b> an entire path that is a complete circuit with minimum cost
 ? Here the goal is a property of the path, not of one city.
 @ sp-tsp cur=A path=A,B,C,D,E,A
-? This is one possible circuit from home A. The slide has no drawing and no costs, so this is only an example.
+? This is one possible example from home A. The slide has no drawing and no costs.
 = (n-1)!=(5-1)!=4!=24
 ? The home city is fixed. Only the order of the other 4 cities can change.
 ! $(n-1)!$ different paths. For 5 cities: 24 paths`),
@@ -171,7 +157,7 @@ ex('sp-car', 'Mechanical fault diagnosing', 'Lecture 4, slide 9', r`Show how fin
 | 8 | Won’t turn over | Do the lights come on?
 | 9 | Battery ok | 
 | 10 | Battery dead | 
-? Every answer takes you to a new state. The marked path is: engine trouble, no, no, no.
+? The marked path is: engine trouble, no, no, no.
 ! The leaves are the diagnoses, for example "battery dead"`),
 
 r`<h2>How search works</h2>
@@ -187,9 +173,9 @@ ex('sp-tree', 'Tree search on the Romania map', 'Lecture 4, slides 50 to 52', r`
 | 1 | Arad | Sibiu, Timisoara, Zerind ~ cur=A open=S,T,Z hide=A2,F,O,R
 ? These three cities have a road from Arad on the map.
 | 2 | Sibiu | Arad, Fagaras, Oradea, Rimnicu Vilcea, Timisoara, Zerind ~ closed=A cur=S open=A2,F,O,R,T,Z
-? Arad comes again because you can drive back. It is a repeated state. With an explored set, Arad is not added.
+? You can drive back, so Arad comes again. With an explored set, it is not added.
 ! The next node on the slide is Rimnicu Vilcea. The slides stop here
-? The search strategy chooses the node. The small numbers on the slides (393 = 140 + 253) belong to the <a href="#best">best-first</a> lesson.`),
+? The strategy chooses the node. The small numbers on the slides belong to the <a href="#best">best-first</a> lesson.`),
 
 r`<h2>Data-driven or goal-driven</h2>
 <div class="rule"><h3>The two directions</h3><p><b>Data-driven search (forward chaining):</b> start from the given data and go toward a goal.<br><b>Goal-driven search (backward chaining):</b> start from the goal and go back to the facts or data.</p>
@@ -211,7 +197,7 @@ pr('sp-e2', 'Examples of heuristics', 'Lecture 4, slide 12', r`Give examples of 
 <b>Medicine:</b> the physician evaluates only several possible diagnoses.
 <b>Mathematics:</b> the mathematician chooses a strategy that worked before for a similar proof.
 <b>Driving:</b> take the road that points toward the city you want.
-? The first three persons are on slide 7. The driving example is not in your files. Any rule from experience is a correct answer.
+? The first three are on slide 7. The driving example is not in your files. Any rule from experience is correct.
 ! A heuristic is a rule from experience that makes the search smaller`),
 
 pr('sp-e3', 'Königsberg bridges and the Euler tour', 'Lecture 4, slides 21 and 31', r`Describe using drawing the Königsberg problem “Euler tour”.`, r`
@@ -219,24 +205,24 @@ The city has 2 riverbanks and 2 islands. They are connected by 7 bridges.
 <b>Problem:</b> can you walk through the city and cross every bridge exactly once?
 Draw each piece of land as a node and each bridge as a line:
 <figure>KONIG</figure>
-? R1 and R2 are riverbank 1 and 2. I1 and I2 are island 1 and 2. The numbers 1 to 7 are the bridge numbers of the slide.
+? R1 and R2 are the riverbanks. I1 and I2 are the islands. 1 to 7 are the bridges.
 || Node:2.6 | Bridges:3 | How many:2.2
 | Riverbank 1 | 2, 3, 4 | 3 (odd)
 | Riverbank 2 | 5, 6, 7 | 3 (odd)
 | Island 1 | 1, 2, 3, 5, 6 | 5 (odd)
 | Island 2 | 1, 4, 7 | 3 (odd)
 Every time you enter a node you must leave it by another bridge. So bridges are used in pairs.
-? Only the first and the last node of the walk may have an odd number of bridges. Here all four are odd. This rule is Euler’s answer. It is not written in your files.
+? Only the first and the last node may have an odd number of bridges. Here all four are odd. (Euler’s rule, not in your files.)
 ! The walk is impossible. The Königsberg graph has no Euler tour`.replace('KONIG', KON)),
 
 pr('sp-e4a', 'Cousin with a known ancestor', 'Lecture 4, slide 31, (a)', r`You have met a person who claims to be your distant cousin, with a common ancestor named John Doe. You would like to verify her claim. Is goal-driven or data-driven search preferable? Justify.`, r`
 The goal is given in the problem: John Doe is an ancestor of you both.
 Start from this claim and look for the facts that prove it: your parents, their parents, until John Doe. Then do the same for her.
 @ sp-family path=G4,P2,You
-? Every person has only 2 parents, but John Doe can have very many descendants. So going back from you, and then from her, has few branches.
+? Every person has only 2 parents, but John Doe can have very many descendants. So going back has fewer branches.
 The other data (parents, birth papers) are not given. You must collect them.
 ! Goal-driven search
-? Slide 30: goal-driven is right if the goal is given and the data must be acquired by the problem solver.`),
+? Slide 30: goal-driven is right if the goal is given and you must get the data yourself.`),
 
 pr('sp-e4b', 'Cousin with an unknown ancestor', 'Lecture 4, slide 31, (b)', r`Another person claims to be your distant cousin. He does not know the common ancestor’s name but knows that it was no more than eight generations back. You would like to either find this ancestor or determine that she did not exist. Which search is preferable? Justify.`, r`
 No goal is given. We do not know the name of the ancestor.
@@ -244,9 +230,9 @@ There are many possible goals: any ancestor in the last 8 generations.
 = 2^8=256\ \text{ancestors in generation } 8
 ? Every person has 2 parents, so each generation back has twice as many people.
 Start from the known data (you and him), go back one generation at a time, and compare the two lists.
-? The limit of 8 generations makes the search stop. If no name is in both lists, she did not exist.
+? The limit of 8 generations stops the search. If no name is in both lists, she did not exist.
 ! Data-driven search
-? Slide 30: data-driven is right if there are many potential goals and it is difficult to form a goal.`),
+? Slide 30: data-driven is right if there are many goals and it is difficult to form one.`),
 
 pr('sp-e4c', 'Theorem prover', 'Lecture 4, slide 31, (c)', r`A theorem prover for plane geometry. Which search is preferable? Justify.`, r`
 The goal is given: it is the theorem we want to prove.
@@ -316,22 +302,22 @@ ex('bk-57', 'Backtrack search on the graph of the lecture', 'Lecture 4, slide 57
 || <span style="font-size:clamp(9.5px,2.65vw,.85em)">Iteration #</span>:1.62 | CS:.83 | SL:1.47 | NSL:2.35 | DE:1.86
 | 0 | A | [A] | [A] | [ ] ~ cur=A
 | 1 | B | [BA] | [BCDA] | [ ] ~ cur=B open=C,D path=A,B
-? B, C, D are the children of A. They go to the front of NSL. B is first, so it is the new CS.
+? B, C, D go to the front of NSL. B is first, so it is the new CS.
 | 2 | E | [EBA] | [EFBCDA] | [ ] ~ cur=E open=F,C,D path=A,B,E
 | 3 | H | [HEBA] | [HIEFBCDA] | [ ] ~ cur=H open=I,F,C,D path=A,B,E,H
 |  | I | [EBA] | [IEFBCDA] | [H] ~ cur=I open=F,C,D closed=H path=A,B,E
-? H has no children, so it is a dead end. H goes to DE and is deleted from SL and NSL. Now I is first in NSL.
+? H has no children: dead end.<br>Put H in DE and delete it from SL and NSL. I is next.
 | 4 | I | [IEBA] | [IEFBCDA] | [H] ~ cur=I open=F,C,D closed=H path=A,B,E,I
-? I is not the first in SL (E is). So I is a new node, and it is added to SL.
+? The first in SL is E, not I. So I is new, and it is added to SL.
 |  | E | [EBA] | [EFBCDA] | [IH] ~ cur=E open=F,C,D closed=I,H path=A,B,E
 |  | F | [BA] | [FBCDA] | [EIH] ~ cur=F open=C,D closed=E,I,H path=A,B
-? E came back as CS and it is the first in SL. Its children H and I are both in DE, so E is dead too.
+? E is first in SL again. Its children H and I are both in DE, so E is dead too.
 | 5 | F | [FBA] | [FBCDA] | [EIH] ~ cur=F open=C,D closed=E,I,H path=A,B,F
 | 6 | J | [JFBA] | [JFBCDA] | [EIH] ~ cur=J open=C,D closed=E,I,H path=A,B,F,J
 |  | F | [FBA] | [FBCDA] | [JEIH] ~ cur=F open=C,D closed=J,E,I,H path=A,B,F
 |  | B | [BA] | [BCDA] | [FJEIH] ~ cur=B open=C,D closed=F,J,E,I,H path=A,B
 |  | C | [A] | [CDA] | [BFJEIH] ~ cur=C open=D closed=B,F,J,E,I,H
-? J is dead, then F, then B. All of B’s children failed. The next node in NSL is C.
+? J, F and B are dead now. The next node in NSL is C.
 | 7 | C | [CA] | [CDA] | [BFJEIH] ~ cur=C open=D closed=B,F,J,E,I,H path=A,C
 | 8 | G | [GCA] | [GCDA] | [BFJEIH] ~ cur=G open=D closed=B,F,J,E,I,H path=A,C,G
 ? The children of C are F and G. F is in DE, so only G is added.
@@ -342,15 +328,15 @@ r`<div class="rule"><h3>Backtracking and depth-first search</h3><p>Sheet 3 uses 
 
 pr('s4-3', 'Constraint satisfaction problem', 'Sheet 4, Q3', r`$A=\{1,2,3\}$, $B=\{1,2,3\}$, $C=\{1,2,3\}$.<br>Constraints: $A>B$, $B\ne C$, $A\ne C$.<br>Solve this constraint satisfaction problem using the suitable algorithm.<br><small>There is no lecture about constraint satisfaction in your files. The answer uses backtracking from Lecture 4.</small>`, r`
 <b>Suitable algorithm:</b> backtracking. Give a value to A, then B, then C. If a constraint is broken, go back and try the next value.
-? Values are tried in the order 1, 2, 3 (our choice, the sheet gives no order). A constraint is checked when both of its letters have a value.
+? The order 1, 2, 3 is our choice. Check a constraint when both of its letters have a value.
 @@ bk-csp cur=s hide=A1,A2
 || A:1 | B:1 | C:1 | Check:4
 | 1 | 1 | - | A > B is broken ~ path=s,A1 cut=A1-B11 hide=B12,B13,A2
 | 1 | 2 | - | A > B is broken ~ path=s,A1 cut=A1-B11,A1-B12 hide=B13,A2
 | 1 | 3 | - | A > B is broken, go back to A ~ cut=s-A1,A1-B11,A1-B12,A1-B13 hide=A2
-? B has no more values. No number in the list is smaller than 1, so A = 1 is a dead end.
+? B has no more values. Nothing is smaller than 1, so A = 1 is a dead end.
 | 2 | 1 | 1 | B ≠ C is broken ~ path=s,A2,B21 cut=s-A1,A1-B11,A1-B12,A1-B13,B21-C1 hide=C2,C3
-? A = 2 and B = 1 is allowed because 2 > 1. So we go down to C.
+? 2 > 1, so this is allowed. Go down to C.
 | 2 | 1 | 2 | A ≠ C is broken ~ path=s,A2,B21 cut=s-A1,A1-B11,A1-B12,A1-B13,B21-C1,B21-C2 hide=C3
 | 2 | 1 | 3 | all constraints are true ~ path=s,A2,B21,C3 cut=s-A1,A1-B11,A1-B12,A1-B13,B21-C1,B21-C2
 ! A = 2, B = 1, C = 3
@@ -362,21 +348,21 @@ If the question asks for <b>all</b> solutions, continue. With A = 2, the values 
 | 3 | 1 | 2
 | 3 | 2 | 1
 ! All solutions (A, B, C): (2, 1, 3), (3, 1, 2), (3, 2, 1)
-? Quick check (this method is not in your files): A > B means that A cannot be 1 and B cannot be 3. So A is 2 or 3, and B is 1 or 2.`),
+? Quick check (not in your files): A > B, so A cannot be 1 and B cannot be 3.`),
 
 r`<h2>Exercises of the lecture</h2><p>For each problem the doctor asks four things: a representation of the state, the initial and final states, the operators with their conditions, and the first two levels of the graph.</p>`,
 
 pr('bk-mc', 'Missionaries and cannibals', 'Lecture 4, slides 59 and 60, Problem 1', r`Three cannibals and three missionaries come to a crocodile infested river. There is a boat on their side that can be used by either one or two persons. If cannibals outnumber the missionaries at any time, the cannibals eat the missionaries. How can they use the boat to cross the river so that all missionaries survive? Formalize the problem in terms of state-space search.`, r`
 <b>1. State:</b> [M, C, B]
-? M = missionaries on the start side. C = cannibals on the start side. B = 1 if the boat is on the start side, 0 if not. The other side is what is left from 3 and 3.
+? M = missionaries and C = cannibals on the start side.<br>B = 1 if the boat is on the start side, 0 if not.
 <b>2. Initial state:</b> [3, 3, 1]
 <b>Final state:</b> [0, 0, 0]
 <b>3. Operators:</b> the boat takes M, MM, C, CC or MC to the other side.
-? One or two persons can use the boat, so there are only these 5 choices.
+? The boat takes one or two persons, so there are only 5 choices.
 <b>Conditions:</b> the persons must be on the side of the boat. On each side the missionaries are 0, or not fewer than the cannibals.
 <b>4. First two levels</b> (331 means [3, 3, 1]):
 @ bk-mc2 cut=s-a,s-b
-? If M or MM crosses (230 and 130), more cannibals than missionaries are left on the start side. These two are cut. From 310 one C comes back, and from 220 one M comes back. Both give the same state 321. From 320 the only move goes back to 331, so it has no new child.
+? 230 and 130 are cut: more cannibals than missionaries on the start side.<br>310 and 220 both go to 321.<br>320 only goes back to 331.
 <b>Solution</b>, 11 crossings:
 @@ bk-mc cur=a
 || #:1 | Boat:2 | Start side:2.6 | Other side:2.6 | State:1.6
@@ -396,7 +382,7 @@ pr('bk-mc', 'Missionaries and cannibals', 'Lecture 4, slides 59 and 60, Problem 
 | 10 | ← C | CC | MMM C | 021 ~ cur=k path=a,b,c,d,e,f,g,h,i,j,k
 | 11 | CC → | - | MMM CCC | 000 ~ cur=l path=a,b,c,d,e,f,g,h,i,j,k,l
 ! Everybody crosses in 11 crossings, and no missionary is eaten
-? There are 4 shortest solutions. The first step can be MC, and step 10 can bring back M. All have 11 crossings.`),
+? There are 4 shortest solutions. All have 11 crossings.`),
 
 pr('bk-farm', 'Farmer, dog, rabbit and lettuce', 'Lecture 4, slides 59 and 60, Problem 2', r`A farmer with his dog, rabbit and lettuce come to the east side of a river they wish to cross. There is a boat at the river’s edge, but only the farmer can row. The boat can only hold two things (including the rower) at any one time. If the dog is ever left alone with the rabbit, the dog will eat it. If the rabbit is ever left alone with the lettuce, the rabbit will eat it. How can the farmer get across the river so that all four arrive safely on the other side?`, r`
 <b>1. State:</b> [F, D, R, L]
@@ -407,7 +393,7 @@ pr('bk-farm', 'Farmer, dog, rabbit and lettuce', 'Lecture 4, slides 59 and 60, P
 <b>Conditions:</b> the thing he takes must be on his side. After the crossing, D and R are not together without F, and R and L are not together without F.
 <b>4. First two levels:</b>
 @ bk-farm2 cut=s-x,s-y,s-z
-? Only R is safe first. Taking D leaves R with L. Taking L leaves D with R. Crossing alone leaves D, R and L together. In the second level F comes back alone.
+? Take D: R is left with L. Take L: D is left with R. Cross alone: all three are left together.<br>So only R is safe. Then F comes back alone.
 <b>Solution</b>, 7 crossings:
 @@ bk-farm cur=a
 || #:1 | Boat:2 | East:2.2 | West:2.2 | State:2.6
@@ -422,7 +408,7 @@ pr('bk-farm', 'Farmer, dog, rabbit and lettuce', 'Lecture 4, slides 59 and 60, P
 ? The dog does not eat lettuce, so D and L can stay together.
 | 7 | F, R → | - | F D R L | WWWW ~ cur=h path=a,b,c,d,e,f,g,h
 ! Rabbit over, back alone, dog over, rabbit back, lettuce over, back alone, rabbit over
-? There is one more solution with 7 crossings: take the lettuce in step 3 and the dog in step 5 (nodes 9 and 10 in the drawing).`),
+? One more solution with 7 crossings: the lettuce in step 3 and the dog in step 5.`),
 
 { qz: 'tf', id: 'bk-tf', t: 'True or false', src: 'Lecture 4, extra practice', list: [
   ['SL holds the states of the current path.', 1],

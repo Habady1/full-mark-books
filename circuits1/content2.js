@@ -8,11 +8,11 @@ ex('s9-2', 'One voltage and one current source', 'Lecture 9, Sheet 9, 2', r`Use 
 # The 6 V source alone, the 3 A is open:
 @ s9q2 off:I1
 v_1=\frac{4}{4+8}(6)=2\Vo
-? The open source carries no current, so the 8 Ω and the 4 Ω are one path in series. That is a voltage divider, and $v$ is on the 4 Ω, so 4 goes on top.
+? The open source has no current, so the 8 Ω and the 4 Ω are in series.<br>Voltage divider: $v$ is on the 4 Ω, so 4 goes on top.
 # The 3 A source alone, the 6 V is a short:
 @ s9q2 off:V1
 i_3=\frac{8}{4+8}(3)=2\Am
-? The 6 V is now a wire, so the 8 Ω and the 4 Ω are in parallel. That is a current divider, so the other resistor, 8, goes on top.
+? The 6 V is now a wire, so the 8 Ω and the 4 Ω are in parallel.<br>Current divider: the other resistor, 8, goes on top.
 v_2=4i_3=4(2)=8\Vo
 # Total:
 v=v_1+v_2=2+8
@@ -52,7 +52,7 @@ pr('p-abc', 'Two sources with kΩ', 'Lecture 9, circuits A, B and C', r`Find $v_
 # The 20 V source alone:
 @ l9abc off:V2
 v_{o1}=\frac{10}{6+10+4}(20)=10\Vo
-? The 10 V is now a wire, so all the resistors are in series. $v_o$ is on the 10 kΩ, so 10 goes on top.
+? The 10 V is now a wire, so all the resistors are in series.<br>$v_o$ is on the 10 kΩ, so 10 goes on top.
 # The 10 V source alone, its current goes the other way:
 @ l9abc off:V1
 v_{o2}=-\frac{10}{6+10+4}(10)=-5\Vo
@@ -342,7 +342,7 @@ r`<p class="lead">Find which input the signal goes to and you know the formula.<
 <div class="warn"><b>Output current.</b> $i_o$ from the op-amp feeds the load <b>and</b> the feedback resistor. Add both.</div>`,
 ex('o-1', 'Inverting', 'Lecture 13 & 14, Example 1', r`The circuit has $v_i=0.5$ V. Calculate the output voltage $v_o$ and the current in the 10 kΩ resistor.`, 'op1:V1=0.5V', r`
 v_o=-\frac{R_f}{R_{in}}v_i=-\frac{25}{10}(0.5)
-? $v_i$ goes to the $-$ input, so this is the inverting circuit. $R_f=25$ kΩ joins the output to the input, and $R_{in}=10$ kΩ is at $v_i$.
+? $v_i$ goes to the $-$ input, so this is inverting.<br>$R_f=25$ kΩ joins the output to the input. $R_{in}=10$ kΩ is at $v_i$.
 v_o=-1.25\Vo
 # The − input is a virtual ground, 0 V:
 i=\frac{v_i-0}{10\times 10^3}=\frac{0.5}{10\times 10^3}

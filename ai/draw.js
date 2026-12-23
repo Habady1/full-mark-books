@@ -46,23 +46,23 @@ const Draw = (() => {
   }
 
   /* ---------- boards ---------- */
-  function cells(rows, x, y, c, fl = [], cls = '') {
-    const R = rows.split('/'), hl = fl.filter(f => /^t./.test(f)).map(f => f[1]);
-    let h = `<rect class="bd ${cls}" x="${x - 3}" y="${y - 3}" width="${3 * c + 6}" height="${3 * c + 6}" rx="${c * .22 + 3}"/>`;
-    R.forEach((q, j) => [...q].forEach((v, i) => { if (v === '_') return; const X = x + i * c, Y = y + j * c, xo = /[xo]/i.test(v);
-      h += (xo ? '' : `<rect class="tl${hl.includes(v) ? ' hl' : ''}" x="${X + 1.5}" y="${Y + 1.5}" width="${c - 3}" height="${c - 3}" rx="${c * .2}"/>`) + `<text class="${xo ? 'xo ' + v.toLowerCase() : hl.includes(v) ? 'tt hl' : 'tt'}" x="${X + c / 2}" y="${Y + c / 2}" style="font-size:${c * (xo ? .72 : .56)}px">${xo ? v.toUpperCase() : E(v)}</text>`; }));
-    if (/[xo]/i.test(rows) || rows === '___/___/___') for (const k of [1, 2]) h += `<path class="gl" d="M${x + k * c},${y + 2}v${3 * c - 4}M${x + 2},${y + k * c}h${3 * c - 4}"/>`;
-    return h;
+  function cells(rows, x, y, c, fl = [], cls = '', colour) {                     // a square grid as on paper. fl: t5 = tile 5 is marked, d52 = a small 2 in the corner of tile 5, r0 c1 x1 x2 = a line through a row, a column, a diagonal
+    const R = rows.split('/'), hl = fl.filter(f => /^t./.test(f)).map(f => f[1]), far = Object.fromEntries(fl.filter(f => /^d\d\d$/.test(f)).map(f => [f[1], f[2]])), num = /\d/.test(rows), w = 3 * c;
+    let h = `<rect class="bd ${cls}" x="${x}" y="${y}" width="${w}" height="${w}"/>`;
+    R.forEach((q, j) => [...q].forEach((v, i) => { const X = x + i * c, Y = y + j * c, xo = /[xo]/i.test(v), k = v === '_' ? (num ? (colour ? 'em lit' : 'em') : '') : colour ? 'k' + v : hl.includes(v) ? 'hl' : '';
+      if (k) h += `<rect class="${k}" x="${X}" y="${Y}" width="${c}" height="${c}"/>`; if (v !== '_') h += `<text class="${xo ? 'xo ' + v.toLowerCase() : colour ? 'tt ink' : hl.includes(v) ? 'tt hl' : 'tt'}" x="${X + c / 2}" y="${Y + c / 2 + .5}" style="font-size:${c * (xo ? .78 : .66)}px">${xo ? v.toUpperCase() : E(v)}</text>`; if (far[v]) h += `<text class="fa" x="${X + c - 6}" y="${Y + 8}" style="font-size:${c * .3}px">${far[v]}</text>`; }));
+    h += `<path class="gl" d="M${x + c},${y}v${w}M${x + 2 * c},${y}v${w}M${x},${y + c}h${w}M${x},${y + 2 * c}h${w}"/><rect class="bo2 ${cls}" x="${x}" y="${y}" width="${w}" height="${w}"/>`;
+    const e = 5, L = fl.map(f => /^r\d$/.test(f) ? `M${x - e},${y + (+f[1] + .5) * c}h${w + 2 * e}` : /^c\d$/.test(f) ? `M${x + (+f[1] + .5) * c},${y - e}v${w + 2 * e}` : f === 'x1' ? `M${x - e},${y - e}l${w + 2 * e},${w + 2 * e}` : f === 'x2' ? `M${x + w + e},${y - e}l${-w - 2 * e},${w + 2 * e}` : '').join(''); return h + (L ? `<path class="winl" d="${L}"/>` : '');
   }
   function vac(t) {                                                              // two rooms, the robot and the dirt
     const p = t.slice(4).split(',').map(s => s.trim()), at = p[0] === 'B' ? 1 : 0;
-    return `<svg class="vc" viewBox="0 0 150 86" width="150" role="img" aria-label="Robot in room ${p[0]}, ${[p.includes('dA') && 'dirt in A', p.includes('dB') && 'dirt in B'].filter(Boolean).join(', ') || 'both rooms clean'}">` + [0, 1].map(i => `<rect class="bd" x="${3 + i * 72}" y="3" width="72" height="80" rx="9"/><text class="rm" x="${12 + i * 72}" y="17">${'AB'[i]}</text>` + (p.includes('dAdB'.slice(i * 2, i * 2 + 2)) ? [[20, 70], [31, 74], [42, 69], [52, 74], [37, 66]].map(([x, y]) => `<circle class="dt" cx="${x + i * 72}" cy="${y}" r="3.4"/>`).join('') : '')).join('')
-      + `<g transform="translate(${39 + at * 72},38)"><circle class="rb" r="16"/><circle class="re" cx="-5" cy="-3" r="2.6"/><circle class="re" cx="5" cy="-3" r="2.6"/><path class="rl" d="M-6,5h12"/></g></svg>`;
+    return `<svg class="vc" viewBox="0 0 150 86" width="150" role="img" aria-label="Vacuum cleaner in room ${p[0]}, ${[p.includes('dA') && 'dirt in A', p.includes('dB') && 'dirt in B'].filter(Boolean).join(', ') || 'both rooms clean'}">` + [0, 1].map(i => `<rect class="bd" x="${3 + i * 72}" y="3" width="72" height="80"/><text class="rm" x="${12 + i * 72}" y="17">${'AB'[i]}</text>` + (p.includes('dAdB'.slice(i * 2, i * 2 + 2)) ? [[20, 71], [29, 66], [31, 76], [41, 70], [51, 75], [52, 65]].map(([x, y]) => `<ellipse class="dt" cx="${x + i * 72}" cy="${y}" rx="4.6" ry="3.2"/>`).join('') : '')).join('')
+      + `<g class="vm" transform="translate(${14 + at * 72},22)"><path d="M4,28L16,15H31L33,28Z"/><path d="M31,20L40,4Q48,-3 51,6V24"/><path d="M41,8Q49,2 50,8V24H38Z"/><circle cx="39" cy="28" r="4.4"/><circle cx="49" cy="28" r="4.4"/></g></svg>`;
   }
   function boards(line) {
-    const T = line.trim().split(/\s+([|>])\s+/), out = [];
+    const T = line.trim().split(/\s+(\||>|>[^>|]+>)\s+/), out = [];
     T.forEach((t, i) => {
-      if (i % 2) { if (t === '>') out.push('<span class="ar" aria-hidden="true"><svg viewBox="0 0 34 16" width="34"><path d="M1,8H31M25,2l7,6l-7,6"/></svg></span>'); return; }
+      if (i % 2) { if (t[0] === '>') out.push('<span class="ar">' + (t.length > 1 ? `<b>${E(t.slice(1, -1))}</b>` : '') + '<svg aria-hidden="true" viewBox="0 0 34 16" width="34"><path d="M1,8H31M25,2l7,6l-7,6"/></svg></span>'); return; }
       const [rows, title = '', cap = '', f = ''] = t.split(';').map(s => s.trim()), fl = f.split(',').map(s => s.trim()).filter(Boolean);
       if (!isB(rows) && !rows.startsWith('vac:')) throw Error('board: ' + rows);
       const c = fl.includes('small') ? 24 : 34, w = 3 * c + 8;
@@ -71,10 +71,30 @@ const Draw = (() => {
     return `<div class="bos">${out.join('')}</div>`;
   }
 
+  /* ---------- a tree of boards, from top to bottom ----------
+     tree('t', 'a:283/164/7_5#4(b:…,c:…)', { boards: 1, heads: ['g(n)=0'], title, dash: 'b,d', round: 1, colour: 1, cell: 22, rows: [['Sum', { b: 6 }]] })
+     state: show=a,b,c new=b,c best=c path=a,c */
+  function sheet(name, D, st, alt) {
+    const { N } = memo[name]?.D === D ? memo[name].G : (memo[name] = { D, G: parse(D.tree) }).G, V = Object.values(N), S = { show: V.map(n => n.id), new: [], best: [], path: [] };
+    for (const t of String(st || '').trim().split(/\s+/).filter(Boolean)) { const [k, v] = t.split('='); if (!S[k]) throw Error('state: ' + t); S[k] = v.split(','); S[k].forEach(id => { if (!N[id]) throw Error(`${name}: no board "${id}"`); }); }
+    const c = D.cell || 21, w = 3 * c, note = V.some(n => n.note) ? (D.round ? 27 : 23) : 0, gapX = D.gap || 15, step = w + note + (D.cell < 18 ? 40 : 44), dash = String(D.dash || '').split(','), goal = String(D.goal || '').split(',');
+    if (!memo[name].done) { memo[name].done = 1; for (const id in D.at) N[id].d = D.at[id]; const lay = n => { let P = null; n.off = 0; n.kids.forEach(id => { const k = N[id], Q = lay(k); let o = 0; if (P) o = Math.max(...Q.slice(0, P.length).map(([lo], d) => P[d][1] - lo + 1)); k.at = o; P = P ? Array.from({ length: Math.max(P.length, Q.length) }, (_, d) => [P[d] ? P[d][0] : Q[d][0] + o, Q[d] ? Q[d][1] + o : P[d][1]]) : Q; }); if (!P) return [[0, 0]]; const m = (N[n.kids[0]].at + N[n.kids.at(-1)].at) / 2; n.kids.forEach(id => { N[id].at -= m; }); return [[0, 0], ...P.map(([a, b]) => [a - m, b - m])]; }, go = (n, x) => { n.cx = x; n.kids.forEach(id => go(N[id], x + N[id].at)); }; const root = V.find(n => !n.up); lay(root); go(root, 0); }
+    const lv = D.lv || [], X = n => n.cx * (w + gapX), Y = n => (lv[n.d] ?? n.d) * step, on = V.filter(n => S.show.includes(n.id)), has = id => S.show.includes(id); let L = '', P = '', T = '';
+    for (const n of on) {
+      const x = X(n), y = Y(n), k = [S.best.includes(n.id) && 'best', S.new.includes(n.id) && 'new', S.path.includes(n.id) && 'path', goal.includes(n.id) && 'goal'].filter(Boolean).join(' ');
+      if (n.up && has(n.up)) { const u = N[n.up], x1 = X(u), y1 = Y(u) + w / 2 + (u.note ? note + 1 : 4), x2 = x, y2 = y - w / 2 - 4, l = Math.hypot(x2 - x1, y2 - y1), a = (x2 - x1) / l, b = (y2 - y1) / l, q = S.path.includes(n.id) && S.path.includes(u.id) ? 'path' : dash.includes(n.id) ? 'dash' : ''; L += `<path class="ed ${q}" d="M${x1.toFixed(1)},${y1.toFixed(1)}L${(x2 - a * 6).toFixed(1)},${(y2 - b * 6).toFixed(1)}"/><path class="hd ${q === 'path' ? q : ''}" d="M${x2},${y2}L${x2 - a * 10 - b * 5},${y2 - b * 10 + a * 5}L${x2 - a * 10 + b * 5},${y2 - b * 10 - a * 5}Z"/>`; }
+      P += `<g class="${k}">${cells(n.label, x - w / 2, y - w / 2, c, [], k, D.colour)}` + (n.note ? (D.round ? `<circle class="rd" cx="${x}" cy="${y + w / 2 + 15}" r="10.5"/>` : '') + `<text class="hv" x="${x}" y="${y + w / 2 + (D.round ? 15.5 : 13)}">${num(E(n.note)).replace(/\[(\w+)\]/, '($1)')}</text>` : '') + '</g>';
+    }
+    let x0 = Math.min(...on.map(X)) - w / 2 - 6, x1 = Math.max(...on.map(X)) + w / 2 + 6, y0 = Math.min(...on.map(Y)) - w / 2 - 6, y1 = Math.max(...on.map(Y)) + w / 2 + note + 5;
+    if (D.heads) { const m = Math.max(...on.map(n => n.d)), W = Math.max(...D.heads.map(t => t.length)) * 8.6 + 14; x0 -= W; D.heads.forEach((t, d) => { if (d <= m) T += `<text class="lv" x="${x0 + 2}" y="${(lv[d] ?? d) * step}">${E(t)}</text>`; }); if (!on.some(n => n.up)) y0 = Math.min(y0, -w / 2 - 6); }
+    if (D.rows) { x0 -= 118; D.rows.forEach(([t, v], i) => { const y = y1 + 17 + i * 34; t.split('~').forEach((q, j, A) => { T += `<text class="lv" x="${x0 + 2}" y="${y + (j - (A.length - 1) / 2) * 15}">${E(q)}</text>`; }); for (const id in v) T += `<text class="hv" x="${X(N[id])}" y="${y}">${v[id]}</text>`; T += `<path class="gl" d="M${x0},${y - 17}H${x1}"/>`; }); y1 += D.rows.length * 34 + 4; }
+    const W = x1 - x0, H = y1 - y0; return `<svg class="dr sh" viewBox="${x0.toFixed(1)} ${y0.toFixed(1)} ${W.toFixed(1)} ${H.toFixed(1)}" style="--w:${Math.round(W)}px" role="img" aria-label="${E(alt || 'Tree of boards')}">${L}${P}${T}</svg>`;
+  }
+
   /* ---------- trees and graphs ---------- */
   const R = 17, Q = 20;
   function svg(name, st = '', alt = '') {
-    const D = DRAW[name]; if (!D) throw Error('no drawing called ' + name);
+    const D = DRAW[name]; if (!D) throw Error('no drawing called ' + name); if (D.boards) return sheet(name, D, st, alt);
     const G = memo[name]?.D === D ? memo[name].G : (memo[name] = { D, G: shape(D) }).G, { N, ed } = G, S = state(st, N), C = id => [...(S.C[id] || [])], goal = String(D.goal || '').split(',').map(s => s.trim()), V = Object.values(N);
     goal.filter(Boolean).forEach(g => { if (!N[g]) throw Error(`${name}: goal ${g}`); });
     const box = n => isB(String(n.label)), lv = n => D.levels && n.kids.length ? D.levels[n.d] : '', leaf = n => D.levels && !n.kids.length;

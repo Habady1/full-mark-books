@@ -84,13 +84,13 @@ r`<p class="lead">This lecture is words only. Learn the four approaches, the thr
 <h2>Exercises of Lecture 1</h2>`,
 pr('l1-q1', 'Define Artificial Intelligence', 'Lecture 1, slide 33, Q1', r`Define Artificial Intelligence.`, r`
 ! Artificial Intelligence is the science of making machines that think like people, act like people, think rationally, or act rationally.
-? This is the sentence of slide 8. The four parts of it are the four approaches of the next question.`),
+? This is the sentence of slide 8. Its four parts are the four approaches.`),
 pr('l1-q2', 'The four approaches', 'Lecture 1, slide 33, Q2', r`What are the four main approaches to defining AI?`, r`
 || Approach:5 | Its name:6
 | Thinking like humans | Cognitive Modelling approach
 ? It asks how the human mind works. This is cognitive science and neuroscience.
 | Acting like humans | Turing Test approach
-? It does not ask how the machine thinks. The machine only has to act like a person. This is from Alan Turing.
+? The machine only has to act like a person. This is from Alan Turing.
 | Thinking rationally | Laws of Thought approach
 ? It asks for the correct way of thinking, without mistakes. This started with Aristotle.
 | Acting rationally | Rational Agent approach
@@ -98,13 +98,13 @@ pr('l1-q2', 'The four approaches', 'Lecture 1, slide 33, Q2', r`What are the fou
 ! Two words (think, act) with two ways (like humans, rationally) give the four approaches.`),
 pr('l1-q3', 'The birth of AI', 'Lecture 1, slide 33, Q3', r`When and where was AI officially born?`, r`
 ! In 1956, at the Dartmouth Workshop.
-? The slide shows the proposal of this workshop, by John McCarthy and Claude Shannon. They asked to work on it together for one summer.`),
+? The slide shows the proposal of this workshop, by John McCarthy and Claude Shannon.`),
 pr('l1-q4', 'Three applications', 'Lecture 1, slide 33, Q4', r`Give three examples of applications of AI in daily life.`, r`
 1. Web search engines (software systems).
 2. Medical diagnosis (medicine).
 3. Autonomous vehicles (transportation).
 ! Search engines, medical diagnosis, autonomous vehicles.
-? Any three from the applications table are right. Take them from different areas, so the answer looks complete.`),
+? Any three from the applications table are right. Take them from different areas.`),
 pr('l1-q5', 'Thinking or acting rationally', 'Lecture 1, slide 33, Q5', r`What is the difference between thinking rationally and acting rationally in AI?`, r`
 || Thinking rationally:1 | Acting rationally:1
 | Looks at the <b>thought process</b>. | Looks at the <b>action</b> (the decision).
@@ -119,7 +119,7 @@ r`<p class="src">Q1 of this true or false part is not a sentence that can be tru
 <h2>Questions inside the slides</h2>`,
 pr('l1-reflex', 'Is a reflex agent rational?', 'Lecture 1, slide 15', r`Does a reflex agent act rationally?`, r`
 It can be rational, but not always.
-? Slide 11 says that rational looks only at the decision, not at the thinking behind it. So an agent that does not plan can still choose the best action.
+? Slide 11: rational looks only at the decision, not at the thinking behind it.
 Example: the vacuum agent sees dirt and sucks. This is the best action, with no planning.
 It is not rational when the first good looking action gives a bad result later.
 ! Yes, it can. A reflex agent acts rationally when the action it selects is also the best one.
@@ -134,13 +134,13 @@ The slide gives no answers. These are general answers that are not in your files
 | Play a decent game of tennis | Yes, a simple game
 | Grab a particular cup and put it on a shelf | Yes
 | Unload any dishwasher in any home | No
-? “Any home” is a new and unknown place each time. This is much harder than one known place.
+? “Any home” is a new place each time. This is much harder.
 | Drive safely along the highway | Yes
 | Drive safely along Egyptian Media Production City | Not sure
-? A highway has clear lanes. A crowded street has people and cars that are hard to predict.
+? A highway has clear lanes. People and cars in a crowded street are hard to predict.
 | Buy a week's worth of groceries on the web | Yes
 | Buy a week's worth of groceries at Berkeley Bowl | No
-? On the web it is only typing. Berkeley Bowl is a real shop, so a robot must walk, find and carry the food.
+? On the web it is only typing. In a real shop a robot must walk, find and carry the food.
 | Discover and prove a new mathematical theorem | Partly
 | Perform a surgical operation | With a doctor, not alone
 | Unload a known dishwasher with a person | Yes
@@ -187,33 +187,31 @@ r`<p class="lead">An agent sees with sensors and acts with actuators. Before you
 <div class="warn"><b>Careful.</b> Do not mix sensors and actuators. A camera <b>takes in</b> (sensor). A brake or a horn <b>does</b> something (actuator).</div>
 <h2>Examples of the lecture</h2>`,
 ex('p-vac', 'Vacuum agent', 'Lecture 2, slide 16', r`Two rooms, A and B. The percept is [location, status]. The actions are Left, Right, Suck, NoOp.<br><b>function</b> Vacuum_Agent([location, status]) returns an action<br><i>if</i> status = Dirty <i>then</i> return Suck<br><i>else if</i> location = A <i>then</i> return Right<br><i>else if</i> location = B <i>then</i> return Left<br>Start in A, both rooms dirty. Which actions does it do?`, r`
-% vac:A,dA,dB;Start;[A, Dirty] > vac:A,dB;Suck;[A, Clean]
-% vac:B,dB;Right;[B, Dirty] > vac:B;Suck;[B, Clean]
-|| Percept:4 | Action:3
-| [A, Dirty] | Suck
-? The first line asks about the status. Dirty, so Suck. It does not ask about the room.
-| [A, Clean] | Right
-? Not dirty, so go to the second line: location = A gives Right.
-| [B, Dirty] | Suck
-| [B, Clean] | Left
-? Not dirty and not in A, so the third line: location = B gives Left.
+The picture is the vacuum cleaner in room A. The small stones are the dirt. Read the function from the top and do the first line that fits.
+<b>1.</b> It is in A and A is dirty. The percept is [A, Dirty].
+% vac:A,dA,dB;before >Suck> vac:A,dB;after
+? Line 1 of the function: status = Dirty, so return Suck.
+<b>2.</b> It is in A and A is clean. The percept is [A, Clean].
+% vac:A,dB;before >Right> vac:B,dB;after
+? A is not dirty, so go to line 2: location = A, so return Right.
+<b>3.</b> It is in B and B is dirty. The percept is [B, Dirty].
+% vac:B,dB;before >Suck> vac:B;after
+? Line 1 again: status = Dirty, so return Suck.
 ! Suck, Right, Suck. Now both rooms are clean. The next action is Left.
-? The function never returns NoOp, so this agent keeps moving Left and Right when all is clean. It is a reflex agent: it looks only at the current percept.`),
+? It never returns NoOp, so it keeps moving. It is a reflex agent: it looks only at the current percept.`),
 ex('p-spam', 'PEAS of a spam filter', 'Lecture 2, slide 20', r`Write the PEAS of a spam filter.`, r`
 || PEAS:5 | Spam filter:7
 | Perfor&shy;mance measure | Minimizing false positives, false negatives
-? These are the two kinds of mistake. False positive: a wanted email is marked as spam. False negative: a spam email is marked as wanted.
+? False positive: a wanted email is marked as spam.<br>False negative: a spam email is marked as wanted.
 | Environ&shy;ment | A user's email account, email server
 | Actuators | Mark as spam, delete, etc.
-? These are the things the filter does to an email.
 | Sensors | Incoming messages, other information about user's account
-? The filter has no camera. What it “sees” is the text that comes in.
 ! P: false positives and negatives. E: email account and server. A: mark as spam, delete. S: incoming messages.`),
 ex('p-matrix', 'Two spam filters', 'Lecture 2, slide 22', r`Two agents filter the same 1,000 emails. Agent 1 makes 12 errors. Agent 2 makes 38 errors. Is Agent 2 worse?`, r`
 <b>Agent 1</b>
 || Spam filter decides:4 | Correct class: wanted:4 | Correct class: spam:4
 | wanted | 189 | 1
-? 189 and 799 are right, because the decision and the correct class are the same. 1 and 11 are errors.
+? 189 and 799 are right. 1 and 11 are errors.
 | spam | 11 | 799
 Errors of Agent 1: 11 + 1 = 12
 <b>Agent 2</b>
@@ -223,23 +221,23 @@ Errors of Agent 1: 11 + 1 = 12
 Errors of Agent 2: 0 + 38 = 38
 || Error:5 | Agent 1:3 | Agent 2:3
 | Wanted email deleted | 11 | 0
-? This error is severe. The filter deletes spam, so the user loses an important email.
+? Severe: the user loses an important email.
 | Spam in the inbox | 1 | 38
-? This error is small. The user deletes the email by hand.
+? Small: the user deletes the email by hand.
 ! No. Agent 2 makes more errors, but Agent 1 loses 11 important emails. The two errors have different severity, so each error must be weighted with its cost factor.
-? Try it with cost factors (these numbers are not in your files): 10 for a lost email and 1 for a spam email. Agent 1 costs 11 × 10 + 1 × 1 = 111. Agent 2 costs 0 × 10 + 38 × 1 = 38. So Agent 2 is better.`),
+? Example (these numbers are not in your files): a lost email costs 10, a spam email costs 1.<br>Agent 1: 11 × 10 + 1 × 1 = 111.<br>Agent 2: 0 × 10 + 38 × 1 = 38, so it is better.`),
 r`<h2>Sheet 1 and the exercises</h2>`,
 pr('s1-1', 'Goal-based and cost-based agents', 'Sheet 1, Q1 and Lecture 2, slide 23', r`Explain the difference between Goal-based Agent and Cost-based Agent with one example each.`, r`
 || Goal-based agent:1 | Cost-based agent:1
 | Its actions depend on the goal. | Its goal is to minimize the cost of wrong decisions in the long term.
 | It asks: did I reach the goal? | It asks: how much did my mistakes cost?
-? All mistakes are the same for a goal-based agent. A cost-based agent gives each kind of mistake its own cost factor.
+? Goal-based: all mistakes are the same.<br>Cost-based: each kind of mistake has its own cost factor.
 | Example: a mobile robot that moves from room 112 to room 179. | Example: a spam filter.
-? If the goal is room 105, the robot takes different actions. This is what “depend on the goal” means.
+? For room 105 the robot takes other actions. This is what “depend on the goal” means.
 ! Goal-based: reach the goal (robot to room 179). Cost-based: make the cost of errors as small as possible (spam filter).`),
 pr('s1-2', 'Why PEAS?', 'Sheet 1, Q2 and Lecture 2, slide 23', r`Why do we use the PEAS framework to describe task environments? Mention its four components.`, r`
 We use PEAS to specify the task environment clearly before we design the agent.
-? The sensors, the actuators and the environment decide which techniques can select rational actions (Lecture 1, slide 14). So we must know them first.
+? They decide which techniques can work (Lecture 1, slide 14).
 || Component:5 | Meaning:7
 | Perfor&shy;mance measure | A function the agent is maximizing (or minimizing)
 | Environ&shy;ment | A formal representation for world states
@@ -251,15 +249,15 @@ pr('s1-3', 'Vacuum percepts and actuators', 'Sheet 1, Q3', r`In the Vacuum Clean
 % vac:A,dA,dB;;Percept: [A, Dirty]
 || Part:3 | Vacuum agent:7
 | Percepts | Location and status, like [A, Dirty]
-? Percepts are what comes in: which room am I in, and is it dirty?
+? Percepts are what comes in: which room, and is it dirty?
 | Actuators (actions) | Left, Right, Suck, NoOp
-? The slide does not name the parts of the robot. It gives only the actions. The parts that do them are the wheels (Left, Right) and the suction (Suck), but these two words are not in your files.
+? The slide gives only the actions. The words “wheels” and “suction” are not in your files.
 ! Percepts: location and status [A, Dirty]. Actuators do the actions Left, Right, Suck, NoOp.`),
 pr('s1-4', 'Spam filter: goal or cost?', 'Sheet 1, Q4', r`Suppose we design a spam email filter. Is it a Goal-based or Cost-based agent? Why?`, r`
 It is a cost-based agent.
 1. It makes two types of errors: a wanted email is deleted, or a spam email stays in the inbox.
 2. The first error is severe, because the user loses an important email. The second is only annoying.
-? So the number of errors is not enough. In the lecture, 12 errors were worse than 38 errors.
+? In the lecture, 12 errors were worse than 38 errors.
 3. So each error is weighted with its cost factor, and the agent minimizes the total cost.
 ! Cost-based, because its errors have different severity and it must minimize their cost, not only their number.`),
 pr('s1-5', 'Why is cost-based sometimes better?', 'Sheet 1, Q5', r`Why can a Cost-based agent sometimes be preferred over a Goal-based agent? Give a real-life scenario.`, r`
@@ -270,7 +268,7 @@ A cost-based agent gives each error a cost, so it avoids the severe errors first
 || Agent:3 | Errors:3 | Wanted emails lost:4
 | Agent 1 | 12 | 11
 | Agent 2 | 38 | 0
-? A goal-based choice takes Agent 1, because 12 is smaller than 38. The user wants Agent 2, because no important email is lost.
+? Goal-based takes Agent 1, because 12 is smaller than 38.<br>The user wants Agent 2, because no important email is lost.
 ! Cost-based is preferred when errors have different severity. Example: the spam filter, where losing a wanted email costs much more than seeing a spam email.`),
 pr('s1-6', 'Autonomous taxi', 'Sheet 1, Q6 and Lecture 2, slide 19', r`Imagine an Autonomous Taxi agent. Identify its PEAS components. Would you classify it as Goal-based or Cost-based? Justify your answer.`, r`
 || PEAS:5 | Autonomous taxi:7
@@ -280,21 +278,21 @@ pr('s1-6', 'Autonomous taxi', 'Sheet 1, Q6 and Lecture 2, slide 19', r`Imagine a
 | Actuators | Steering wheel, accelerator, brake, signal, horn
 ? All of these do something to the car or to the people around it.
 | Sensors | Cameras, LIDAR, speedometer, GPS, odometer, engine sensors, keyboard
-? All of these bring information in. The keyboard is a sensor because the customer types the destination on it.
+? All of these bring information in. On the keyboard the customer types the destination.
 <b>Goal-based or cost-based?</b>
 It has a goal: take the customer to the destination.
 But its errors have very different costs: hitting a pedestrian is much worse than arriving 5 minutes late.
-? The PEAS table comes from the lecture. The type is not written in the lecture. It is reasoned from the rule of the spam filter: errors of different severity mean cost-based.
+? The type is not written in the lecture. The reason: errors of different severity mean cost-based.
 ! Cost-based. It also has a goal (the destination), but it must minimize the cost of its errors, and safety errors cost the most.`),
 pr('p-cap', 'Capacities of an intelligent agent', 'Lecture 2, slide 23', r`What are the basic capacities of an Intelligent Agent? Illustrate using a diagram.`, r`
 ${LOOP}
-? The arrows 1 and 4 go to the agent, because it receives them. The arrow 3 goes to the environment, because the agent changes it. Reason and Learn stay inside the agent.
+? 1 and 4 go to the agent, because it receives them.<br>3 goes to the environment, because the agent changes it.<br>Reason and Learn stay inside the agent.
 || Capacity:3 | Fields that help it:7
 | 1: Sense | Natural Language Understanding, Computer Vision, Speech Recognition, Physiological Sensing
 | 2: Reason | Reasoning, Decision Theory, Knowledge Representation
 | 3: Act | Natural Language Generation, Robotics, Human Computer/Robot Interaction
 | 4: Get Feedback and 5: Learn | Machine Learning, Mining of Interaction Logs
-? The diagram is slide 14. The names of the fields are on slide 15, next to the arrows. The grouping of the last row with feedback and learning is reasoned from that picture.
+? The diagram is on slide 14. The names of the fields are on slide 15.
 ! Sense, Reason, Act, Get Feedback, Learn.`),
 { qz: 'fill', id: 'd-peas', def: 1, t: 'Definitions', src: 'Lecture 2', list: [
   [r`What is an <b>agent</b>?`, r`Anything that perceives its environment through sensors and acts upon that environment through actuators.`],
@@ -343,11 +341,11 @@ ex('e-33', 'Four environments', 'Lecture 2, slide 33', r`Characterize these envi
 | Observ&shy;able | Fully | Fully
 ? All the letters and all the chess pieces are in front of the agent.
 | Determi&shy;nistic | Determi&shy;nistic | Strategic
-? In chess your move gives one sure result. Only the move of the other player is not known. This is the meaning of strategic.
+? Your move gives one sure result. Only the move of the other player is not known.
 | Episodic | Episodic | Sequential
 ? One word has nothing to do with the next word. In chess each move changes all the moves after it.
 | Static | Static | Semi-dynamic
-? The chess board waits for you, but the clock runs. So the world is the same and your score gets worse.
+? The board waits for you, but the clock runs and your score gets worse.
 | Discrete | Discrete | Discrete
 | Single agent | Single | Multi
 || Property:4 | Scrabble:5 | Autono&shy;mous Driving:5
@@ -367,26 +365,26 @@ r`<h2>Sheet 1</h2>`,
 pr('s1-7', 'Classify five environments', 'Sheet 1, Q7', r`Classify each environment: Fully / Partially observable, Adversarial?, Deterministic / Stochastic, Discrete / Continuous, Single / Multi-agent.<br>Poker Game, Image Analysis System, Interactive English Tutor, Weather Forecasting System, Traffic Control System.`, r`
 || Environment:5 | Classification:7
 | Poker Game | Partially observable<br>Adversarial: yes<br>Stochastic<br>Discrete<br>Multi-agent
-? You cannot see the cards of the others. They play against you. The cards come by luck. The number of cards and moves is fixed. It is like Scrabble in the lecture table.
+? You cannot see the other cards. They play against you. Cards come by luck. Cards and moves can be counted.
 | Image Analysis System | Fully observable<br>Adversarial: no<br>Deterministic<br>Continuous<br>Single agent
-? The whole image is given to the agent. Nobody plays against it. The same image and action give the same result. The colour and light values are continuous.
+? The whole image is given. Nobody plays against it. The same image gives the same result. Colour and light are continuous.
 | Interactive English Tutor | Partially observable<br>Adversarial: no<br>Stochastic<br>Discrete<br>Multi-agent
-? The tutor cannot see what the student has in mind. Nobody knows what the student will answer. Words and exercises can be counted. The student is the second agent, and both want the same goal.
+? You cannot see what the student has in mind. The answer is not sure. Words can be counted. Both want the same goal.
 | Weather Forecasting System | Partially observable<br>Adversarial: no<br>Stochastic<br>Continuous<br>Single agent
-? The sensors do not measure every place. Weather is not certain. Temperature and wind can be any number.
+? The sensors do not measure every place. Weather is not certain. Temperature can be any number.
 | Traffic Control System | Partially observable<br>Adversarial: no<br>Stochastic<br>Continuous<br>Multi-agent (cooperative)
-? The cameras do not see every car. Drivers are hard to predict. Speed and time are continuous. There are many drivers and signals, and they work together so the traffic moves.
+? The cameras do not see every car. Drivers are hard to predict. Speed can be any number. The signals work together.
 <b>From your files:</b> only “weather is stochastic” (Sheet 2, Q8). <b>Reasoned from the definitions:</b> all the other words. The lecture table has no answer for these five, so write the short reason next to each one.
 ! Only poker is adversarial. Only image analysis is fully observable and deterministic. Poker, tutor and traffic are multi-agent.`),
 pr('s1-8', 'Vacuum-cleaning robot', 'Sheet 1, Q8', r`A vacuum-cleaning robot operates in a room divided into a grid of squares. It can detect whether its current square is dirty, and no other agents are present. Classify the environment: Fully / Partially observable, Adversarial?, Deterministic / Stochastic, Discrete / Continuous, Single / Multi-agent, Dynamic / Static.`, r`
 % vac:A,dA,dB;;It senses A only, not B
 || Property:4 | Answer:4
 | Observable | Partially
-? The question says it can detect only its <b>current</b> square. It does not know if the other squares are dirty.
+? It can detect only its <b>current</b> square.
 | Adversarial? | No
 ? The question says no other agents are present, so nobody works against it.
 | Deterministic / Stochastic | Stochastic
-? This is the word of Sheet 2, Q9 for the vacuum robot. The result of an action is not sure: Suck can fail to clean the square.
+? Sheet 2, Q9 uses this word for the vacuum robot. Suck can fail to clean the square.
 | Discrete / Continuous | Discrete
 ? The room is divided into a grid, so the number of squares is fixed.
 | Single / Multi-agent | Single
@@ -394,7 +392,7 @@ pr('s1-8', 'Vacuum-cleaning robot', 'Sheet 1, Q8', r`A vacuum-cleaning robot ope
 ? Nothing changes while it thinks, because no other agent is there to make new dirt.
 ! Partially observable, not adversarial, stochastic, discrete, single agent, static.
 <b>Two files do not agree:</b> in the graph of Lecture 4 (slide 24) each action has one sure result, and that is deterministic.
-? The question does not say if Suck always works. So write your reason next to the word, and ask the doctor which word is wanted.
+? The question does not say if Suck always works. Write your reason, and ask the doctor which word is wanted.
 <b>From the question:</b> partially, discrete, single, not adversarial. <b>From Sheet 2, Q9:</b> stochastic. <b>Reasoned:</b> static.`),
 r`<h2>Exercises of Lecture 2</h2>`,
 pr('e-taxi', 'Taxi: competitive or cooperative?', 'Lecture 2, slides 31 and 34', r`Is the environment of an autonomous taxi driver a competitive multiagent environment or a cooperative multiagent environment?`, r`
@@ -406,13 +404,13 @@ It is multi-agent, because there are other drivers and pedestrians on the road.
 pr('e-34', 'Characterize four task environments', 'Lecture 2, slide 34', r`Characterize the following task environments: Poker Game, Medical Diagnosis, Image Analysis, Interactive English Tutor.`, r`
 || Environment:5 | Six properties:7
 | Poker Game | Partially observable<br>Stochastic<br>Sequential<br>Static<br>Discrete<br>Multi-agent
-? Hidden cards, cards come by luck, each bet changes the rest of the game, and the table waits for your move.
+? Cards are hidden and come by luck. Each bet changes the rest of the game. The table waits for your move.
 | Medical Diagnosis | Partially observable<br>Stochastic<br>Sequential<br>Dynamic<br>Continuous<br>Single agent
-? The doctor cannot see everything in the body. A treatment may work or not. Each test changes the next step. The patient changes with time. Temperature and pressure can be any number.
+? The doctor cannot see everything. A treatment may fail. Each test changes the next step. The patient changes with time. Temperature can be any number.
 | Image Analysis | Fully observable<br>Deterministic<br>Episodic<br>Static<br>Continuous<br>Single agent
-? The whole image is there, and it does not change. One image has nothing to do with the next one, so it is episodic. Sheet 2, Q4 says this too.
+? The whole image is there and does not change. One image has nothing to do with the next one (Sheet 2, Q4).
 | Interactive English Tutor | Partially observable<br>Stochastic<br>Sequential<br>Dynamic<br>Discrete<br>Multi-agent
-? The mind of the student is hidden. The next lesson depends on the last one. The student changes while the tutor thinks.
+? The mind of the student is hidden. Each lesson depends on the last one. The student changes while the tutor thinks.
 The files give no model answer. These are reasoned from the definitions. The properties are the six rows of the table on slide 33.
 <b>Image analysis, static or semi-dynamic?</b> The course textbook (chapter 2, not in your files) writes semi-dynamic. The image does not change, but a slow answer gets a lower score. If you write static, add “the image does not change”.
 ! Poker, Medical Diagnosis and English Tutor: partially observable, stochastic, sequential. Image Analysis: fully observable, deterministic, episodic.`),
@@ -420,7 +418,7 @@ pr('e-known', 'Known and fully observable', 'Lecture 2, slide 34', r`Is the dist
 No, they are different.
 || Known / Unknown:1 | Fully / Partially observable:1
 | Does the agent know the <b>rules</b>? | Can the agent see the <b>complete state</b>?
-? Slide 32 says that known is not a property of the environment. It is about the knowledge of the agent.
+? Slide 32: known is about the knowledge of the agent, not about the environment.
 | Known but partially observable: poker. You know the rules, but you cannot see the cards of the others. | Unknown but fully observable: a new video game. You see the whole screen, but you do not know what the buttons do.
 ! No. Known is about the rules, observable is about the state. An environment can have one without the other.
 ? The slide gives no example. The two examples are reasoned.`),
@@ -434,7 +432,7 @@ pr('e-comm', 'Communication between agents', 'Lecture 2, slide 34', r`Describe b
 In a multi-agent environment the result for one agent depends on the actions of the others.
 If agents tell each other what they will do, all of them can choose better actions.
 Example: the taxi uses its signal and its horn. The other drivers know that it will turn, so there is no accident.
-? Signal and horn are actuators of the taxi in the PEAS table of slide 19. Here their only job is to tell other agents something.
+? Signal and horn are actuators of the taxi. Here they only tell other agents something.
 ! Communication is rational because it increases the performance measure of the agent. Example: a taxi gives a signal before it turns, so the trip is safer.`),
 r`<h2>Sheet 2</h2><p>The title of the sheet says “with Model Answers”, but the file has no answers. These answers are checked with the lecture.</p>`,
 { qz: 'mc', id: 'q2-mc', t: 'Choose', src: 'Sheet 2, Part A', list: [
@@ -526,18 +524,18 @@ pr('m-5v', 'The 5 Vs of big data', 'Lecture 2, slide 58', r`What are the charact
 | Volume | The vast amounts of data generated every second
 | Velocity | The speed at which new data is generated and moves around
 | Variety | The different types of data (tables, photos, video, social media)
-? 80% of the world's data is unstructured. This means it cannot easily be put into tables.
+? This means it cannot easily be put into tables.
 | Veracity | The messiness or trustworthiness of the data
 ? Can we believe this data? With big data the quality and accuracy are less controllable.
 | Value | Big data is useless unless we can turn it into value
 ! Volume (how much), Velocity (how fast), Variety (which types), Veracity (can we trust it), Value (is it useful).
-? The lecture says three more were added later: Visualization, Virality, Viscosity. Then they are the Eight Vs. The question wants only five.`),
+? Three more were added later: Visualization, Virality, Viscosity. The question wants only five.`),
 pr('m-dm', 'Machine learning and data mining', 'Lecture 2, slide 58', r`Compare between Machine Learning and Data-mining.`, r`
 || Machine Learning:1 | Data Mining:1
 | Focuses on <b>prediction</b>. | Focuses on <b>discovery</b>.
 | Uses <b>known</b> properties, learned from the training data. | Finds properties that were <b>unknown</b> before.
 | Performance = the ability to reproduce known knowledge. | Key task = the discovery of previously unknown knowledge.
-? In machine learning the right answers are known, so we can check the result with them. In data mining nobody has the answers before.
+? Machine learning: the right answers are known.<br>Data mining: nobody has the answers before.
 | | It is the analysis step of Knowledge Discovery in Databases (KDD).
 <b>The same in both:</b> they often employ the same methods and overlap significantly.
 ! Machine learning predicts using known properties. Data mining discovers unknown properties.`),
@@ -547,13 +545,13 @@ ${NEST}
 | A part of AI. | A part of Machine Learning.
 | Ability to learn without being explicitly programmed. | Learning based on deep neural network.
 | Input, then Feature extraction, then Classification, then Output. | Input, then Feature extraction + Classification together, then Output.
-? In the picture of slide 42 a person sits at the feature extraction step of machine learning. In deep learning the network does this step by itself.
+? Slide 42: in machine learning a person does the feature extraction. In deep learning the network does it.
 | Two separate steps. | One network with many layers.
 ! Deep learning is a part of machine learning. In machine learning the features are extracted in a separate step, in deep learning the network extracts them itself.`),
 pr('m-sup', 'Supervised learning model', 'Lecture 2, slides 43 and 58', r`Draw a block diagram that describes a generic Supervised Machine Learning model.`, r`
 ${SUP}
 <b>Upper part, training:</b> the training data becomes feature vectors. The feature vectors and the labels go into the algorithm.
-? The labels are the right answers. They are the reason for the name supervised: the algorithm is told the right answer for each example.
+? The labels are the right answers. This is why it is called supervised.
 The result of the training is the predictive model.
 <b>Lower part, using it:</b> the new data becomes one feature vector and goes into the predictive model.
 ? The new data has no label. The label is what we want to find.
@@ -573,7 +571,7 @@ pr('m-app', 'Which approach for each application?', 'Lecture 2, slides 45 and 58
 | Medical image classification | Supervised, classification
 ? The answer is a class, like sick or healthy. The map has “Image Classification” and “Diagnostics” here.
 ! Regression: life expectancy, market, weather. Classification: medical images. Clustering: segmentation, recommender. Reinforcement: robot navigation.
-? The approach of each one is on the map of slide 45. The short reasons are explained here, they are not on the slide.`),
+? The approaches are on slide 45. The short reasons are not on the slide.`),
 { qz: 'fill', id: 'd-ml', def: 1, t: 'Definitions', src: 'Lecture 2', list: [
   [r`What is a <b>learning agent</b>?`, r`An agent that can change itself from training examples, or from positive or negative feedback, so that the average utility of its actions grows over time.`],
   [r`What is <b>Machine Learning</b>?`, r`The ability to learn without being explicitly programmed. It focuses on prediction, based on known properties learned from the training data.`],

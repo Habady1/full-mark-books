@@ -11,7 +11,7 @@ const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;',
 const tex = (t, block) => { try { return katex.renderToString((block ? '' : '\\displaystyle ') + t, { displayMode: !!block, macros: { ...MACROS }, throwOnError: false, strict: 'ignore' }); } catch { return `<code>${esc(t)}</code>`; } };
 const M = s => String(s).replace(/\$\$([\s\S]+?)\$\$|\$([^$]+)\$/g, (m, a, b) => a ? `<div class="eq"><div>${tex(a, 1)}</div></div>` : `<span class="im">${tex(b)}</span>`);
 /* a drawing that cannot be made must not break the page */
-const pic = (n, st, alt) => { try { return `<div class="dw">${Draw.svg(n, st, alt)}</div>`; } catch (e) { console.error(e.message); return ''; } };
+const pic = (n, st, alt) => { try { const s = Draw.svg(n, st, alt), w = / sh"/.test(s) && +s.match(/--w:(\d+)/)[1] > 385; return `<div class="dw">${s}</div>${w ? '<small class="swipe">Swipe the drawing sideways to see all of it</small>' : ''}`; } catch (e) { console.error(e.message); return ''; } };
 const bos = t => { try { return Draw.boards(t); } catch (e) { console.error(e.message); return ''; } };
 const cols = h => h.replace(/^\|\|\s*/, '').split(/\s\|\s?/).map(c => { const m = c.trim().match(/^(.*?)(?::([\d.]+))?$/); return [m[1].trim(), +(m[2] || 1)]; });
 const cell = t => M(t.trim()).replace(/(^|[^\w>&;])-(?=\d)/g, '$1−') || '&nbsp;';
@@ -23,7 +23,7 @@ const lines = s => {
   let g = ''; const L = (Array.isArray(s) ? s : s.trim().split('\n')).map(l => l.trim()).filter(Boolean);
   return L.map((l, i) => {
     const rest = l.slice(2).trim(), more = () => { let k = i + 1; while (L[k]?.startsWith('? ')) k++; return /^\|(?!\|)/.test(L[k] || ''); };
-    if (l.startsWith('? ')) return `<li class="why"><b>Why</b> ${M(rest)}</li>`;
+    if (l.startsWith('? ')) return STUDY.why(M(rest));
     if (l.startsWith('! ')) return `<li class="fin"><div>${M(rest)}</div></li>`;
     if (l.startsWith('= ')) return `<li><div class="eq"><div>${tex(rest, 1)}</div></div></li>`;
     if (l.startsWith('% ')) return `<li class="pic">${bos(rest)}</li>`;
@@ -81,7 +81,7 @@ function genHTML(id, t) {
 const inp = (id, l, k, i, hint) => `<div class="fld${k === 'e' ? ' eqf' : ''}" data-${k}="${i}"><label for="${id}">${M(l)}</label><input type="text" id="${id}" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="done"${hint ? ` placeholder="${hint}"` : ''}><span class="read" aria-live="polite"></span></div>`;
 function fillGen(box, id) {
   const p = GENS[id](); box._p = p; box._done = false; Object.assign(DRAW, p.draw || {});
-  $('.gb', box).innerHTML = `<p class="q">${M(p.q)}</p>${p.fig ? `<figure>${pic(p.fig)}</figure>` : ''}`
+  $('.gb', box).innerHTML = `<p class="q">${M(p.q)}</p>${p.fig ? `<figure>${pic(p.fig)}</figure>` : p.board ? `<figure>${bos(p.board)}</figure>` : ''}`
     + p.f.map((f, i) => f.t === 'pick' ? `<div class="fld" data-f="${i}"><p style="margin:0 0 6px">${M(f.l)}</p><div class="pick">${f.o.map((o, n) => `<button type="button" data-pick="${n}" aria-pressed="false">${o}</button>`).join('')}</div></div>` : inp(`${id}-${i}`, f.l, 'f', i, f.t === 'order' ? 'A B C' : '')).join('')
     + `<p class="msg" role="status"></p><div class="btns"><button type="button" data-g="check">Check my answer</button><button type="button" data-g="sol" class="alt">Show the solution</button><button type="button" data-g="new" class="alt">Another question</button></div><div class="sol"></div>`;
   fit(box);
@@ -192,7 +192,9 @@ const revision = () => `<h1>Revision sheet</h1><p>The steps and the words to rem
 /* ---------- show a page ---------- */
 /* Long formulas: first make them a little smaller, then let that line scroll by itself. */
 function fit(root = document) {
-  $$('.eq', root).forEach(e => { const k = e.firstElementChild; if (!k || !e.clientWidth) return; k.style.fontSize = ''; const c = getComputedStyle(e), W = e.clientWidth - parseFloat(c.paddingLeft) - parseFloat(c.paddingRight), r = W / k.scrollWidth; if (r < 1) k.style.fontSize = Math.max(.68, r * .985) + 'em'; e.classList.toggle('long', k.scrollWidth > W + 1); });
+  $$('li.full', root).forEach(l => l.classList.remove('full'));
+  $$('.eq', root).forEach(e => { const k = e.firstElementChild; if (!k || !e.clientWidth) return; k.style.fontSize = ''; const c = getComputedStyle(e), wide = () => e.clientWidth - parseFloat(c.paddingLeft) - parseFloat(c.paddingRight), li = e.closest('li'); let W = wide(); if (k.scrollWidth > W && li?.nextElementSibling?.matches('.why')) { li.classList.add('full'); W = wide(); }      // a long line keeps its full width, its Why button goes below
+    const r = W / k.scrollWidth; if (r < 1) k.style.fontSize = Math.max(.68, r * .985) + 'em'; e.classList.toggle('long', k.scrollWidth > W + 1); });
   $$('.im', root).forEach(e => { e.style.fontSize = ''; e.classList.remove('long'); const w = e.parentElement.closest('p,li,td,h2,h3,button,label,legend,summary,span:not(.im),div')?.clientWidth || 0; const n = e.firstElementChild?.getBoundingClientRect().width || 0; if (w && n > w) { e.style.fontSize = Math.max(.68, w / n * .97) + 'em'; if (e.firstElementChild.getBoundingClientRect().width > w + 1) e.classList.add('long'); } });
 }
 const PAGES = { home, revision, sheets, 'slide-mistakes': slide, 'my-mistakes': mine, quiz: quizzes, random };

@@ -15,32 +15,32 @@ r`<p class="lead">$z=f(x,y)$ takes a point $(x,y)$ and gives one number $z$. The
 <div class="warn"><b>Careful.</b> When you multiply or divide by a negative number, flip the sign: $-x^2-y^2\ge-25$ becomes $x^2+y^2\le 25$.</div>`,
 ex('d-val', 'Function values', 'Lecture 1, Section 1', r`Find the value: (1) $f(x,y)=x\cos(y)$ at $\left(-3,\frac{3\pi}{2}\right)$ and $\left(2,\frac{\pi}{3}\right)$. (2) $f(x,y)=\frac{x^2+y}{y}$ at $(5,3)$ and $(-4,4)$.`, r`
 f\left(-3,\frac{3\pi}{2}\right)=-3\cos\left(\frac{3\pi}{2}\right)=0
-? The question gives $f(x,y)=x\cos(y)$, so the $\cos$ is already in the function. Write $-3$ in place of $x$ and $\frac{3\pi}{2}$ in place of $y$. Then $\cos\frac{3\pi}{2}=0$, and any number times $0$ is $0$.
+? Put $x=-3$ and $y=\frac{3\pi}{2}$ in $x\cos(y)$.<br>$\cos\frac{3\pi}{2}=0$, so the answer is $0$.
 f\left(2,\frac{\pi}{3}\right)=2\cos\left(\frac{\pi}{3}\right)=1
-? The same function with $x=2$ and $y=\frac{\pi}{3}$. $\cos\frac{\pi}{3}=\frac12$, so $2\cdot\frac12=1$.
+? Put $x=2$ and $y=\frac{\pi}{3}$ in the same function. $\cos\frac{\pi}{3}=\frac12$.
 f(5,3)=\frac{(5)^2+3}{3}=\frac{28}{3}
-? This is the second function, $\frac{x^2+y}{y}$. Write $5$ in place of $x$ and $3$ in place of every $y$.
+? This is the second function. Put $x=5$ and $y=3$ in.
 f(-4,4)=\frac{(-4)^2+4}{4}=5
 # The points on the surface are:
-? A point on the surface is $(x,y,z)$, and $z$ is the value of $f$. So take the point you put in and write its answer as the third number.
+? A point is $(x,y,z)$, and $z$ is the answer you just got.
 ! \left(-3,\frac{3\pi}{2},0\right),\quad\left(2,\frac{\pi}{3},1\right)
 ! \left(5,3,\frac{28}{3}\right),\quad(-4,4,5)`),
 ex('d-25', 'Square root', 'Lecture 1, Section 1', r`Find the domain of $f(x,y)=\sqrt{25-x^2-y^2}$`, r`
 25-x^2-y^2\ge 0
-? $25-x^2-y^2$ is what is under the root in the question. A square root accepts only $0$ or a positive number.
+? A square root accepts only $0$ or a positive number.
 -x^2-y^2\ge -25
 x^2+y^2\le 25
-? Both sides were multiplied by $-1$, and that flips $\ge$ to $\le$.
+? Multiply both sides by $-1$. This flips $\ge$ to $\le$.
 ! D=\{(x,y):x^2+y^2\le 25\}`, { d: 'c25' }),
 ex('d-ln', 'Logarithm', 'Lecture 1', r`Find the domain of $g(x,y)=\ln(x^2-y)$`, r`
 x^2-y>0
-? $x^2-y$ is what is inside the $\ln$ in the question. $\ln$ accepts only positive numbers, and $\ln0$ does not exist, so write $>$ and not $\ge$.
+? $\ln$ accepts only positive numbers, not $0$. So write $>$, not $\ge$.
 x^2>y
 ! D=\{(x,y):y<x^2\}`, { d: 'par' }),
 ex('d-mix', 'Root and fraction together', 'Lecture 1', r`Find the domain of $g(x,y)=\sqrt{\frac{xy}{x^2+y^2}}$`, r`
 # Root:
 \frac{xy}{x^2+y^2}\ge 0
-? This is all that is under the root, so it must be $0$ or positive.
+? It is under the root, so it must be $0$ or positive.
 xy\ge 0
 ? $x^2+y^2$ is never negative, so only $xy$ decides the sign.
 # Denominator:
@@ -70,12 +70,12 @@ r`<div class="warn"><b>Slide mistake.</b> The lecture also lists $z=6$. That giv
 r`<h2>Solve these on paper</h2>`,
 pr('s1-1', r`$f(x,y)=\sqrt{y-x-2}$`, 'Sheet 1, 1', 'Find and sketch the domain.', r`
 y-x-2\ge 0
-? $y-x-2$ is under a square root, so it must be $0$ or positive.
+? It is under the root, so it must be $0$ or positive.
 y-x\ge 2
 ! D=\{(x,y):y-x\ge 2\}`, { d: 's1' }),
 pr('s1-2', r`$f(x,y)=\ln(x^2+y^2-4)$`, 'Sheet 1, 2', 'Find and sketch the domain.', r`
 x^2+y^2-4>0
-? $x^2+y^2-4$ is inside $\ln$, and $\ln$ accepts only positive numbers.
+? It is inside $\ln$, so it must be positive.
 x^2+y^2>4
 ! D=\{(x,y):x^2+y^2>4\}`, { d: 's2' }),
 pr('s1-3', r`$f(x,y)=4x-7y$`, 'Sheet 1, 3', 'Find and sketch the domain.', r`
@@ -87,11 +87,11 @@ pr('s1-4', r`$f(x,y)=\sqrt{9-x^2}$`, 'Sheet 1, 4', 'Find and sketch the domain.'
 -x^2\ge -9
 x^2\le 9
 -3\le x\le 3
-? $x^2\le9$ means $x$ is between $-3$ and $3$. There is no $y$ under the root, so $y$ can be any number.
+? There is no $y$ under the root, so $y$ can be any number.
 ! D=\{(x,y):-3\le x\le 3\}`, { d: 's4' }),
 pr('s1-5', r`$f(x,y)=\ln(y-2x)$`, 'Sheet 1, 5', 'Find and sketch the domain.', r`
 y-2x>0
-? $y-2x$ is inside $\ln$, and $\ln$ accepts only positive numbers.
+? It is inside $\ln$, so it must be positive.
 ! D=\{(x,y):y-2x>0\}`, { d: 's5' }),
 pr('s1-6', r`$h(x,t)=\frac{1}{x+t}$`, 'Sheet 1, 6', 'Find and sketch the domain.', r`
 x+t\ne 0
@@ -101,7 +101,7 @@ x\ne -t
 pr('s1-7', r`$f(x,y)=\frac{\sqrt{x+y+1}}{x-1}$`, 'Sheet 1, 7', 'Find and sketch the domain.', r`
 # Root:
 x+y+1\ge 0
-? $x+y+1$ is under the root on top.
+? It is under the root, so it must be $0$ or positive.
 x+y\ge -1
 # Denominator:
 x-1\ne 0
@@ -110,12 +110,12 @@ x\ne 1
 ? Both conditions must be true together.`, { d: 's7' }),
 pr('s1-8', r`$f(x,y)=x\ln(y^2-x)$`, 'Sheet 1, 8', 'Find and sketch the domain.', r`
 y^2-x>0
-? $y^2-x$ is inside $\ln$. The $x$ in front of $\ln$ can be any number.
+? It is inside $\ln$, so it must be positive. The $x$ in front can be any number.
 y^2>x
 ! D=\{(x,y):y^2>x\}`, { d: 's8' }),
 pr('d-more1', r`$z=\sqrt{4-x^2-y^2}$`, 'Lecture 1', 'Find the domain.', r`
 4-x^2-y^2\ge 0
-? It is under a square root, so it must be $0$ or positive.
+? It is under the root, so it must be $0$ or positive.
 4\ge x^2+y^2
 ! D=\{(x,y):x^2+y^2\le 4\}`, { d: 'c4' }),
 pr('d-more2', r`$z=\ln(1-x-y)$`, 'Lecture 1', 'Find the domain.', r`
@@ -141,15 +141,15 @@ r`<p class="lead">Put the point in. If you get a number, that is the limit. If y
 <p class="src">You have no lecture file on this topic, only Sheets 2 and 3. The methods here are the standard ones for these questions.</p>`,
 ex('s2-3', 'Factor and cancel', 'Sheet 2, 3', r`Find $\lim_{(x,y)\to(1,1)}\frac{xy-y-2x+2}{x-1}$`, r`
 =\lim_{(x,y)\to(1,1)}\frac{y(x-1)-2(x-1)}{x-1}
-? Putting the point in gives $\frac00$, so factor. $xy-y$ shares $y$ and $-2x+2$ shares $-2$. Both leave $x-1$, the part that makes it $0$.
+? The point gives $\frac00$, so factor.<br>Take $y$ out of $xy-y$ and $-2$ out of $-2x+2$. Both leave $x-1$.
 =\lim_{(x,y)\to(1,1)}\frac{(x-1)(y-2)}{x-1}
 =\lim_{(x,y)\to(1,1)}(y-2)
-? You may cancel $x-1$, because $x$ gets close to $1$ but is never equal to it.
+? $x$ gets close to $1$ but is never $1$, so you may cancel $x-1$.
 =1-2
 ! =-1`),
 ex('s2-4', 'Conjugate', 'Sheet 2, 4', r`Find $\lim_{(x,y)\to(2,0)}\frac{\sqrt{2x-y}-2}{2x-y-4}$`, r`
 =\lim_{(x,y)\to(2,0)}\frac{\sqrt{2x-y}-2}{2x-y-4}\cdot\frac{\sqrt{2x-y}+2}{\sqrt{2x-y}+2}
-? Putting the point in gives $\frac00$ and there is a root, so use the conjugate.
+? The point gives $\frac00$ and there is a root. Use the conjugate.
 =\lim_{(x,y)\to(2,0)}\frac{2x-y-4}{(2x-y-4)(\sqrt{2x-y}+2)}
 ? $(a-b)(a+b)=a^2-b^2$, so the root disappears from the top: $(2x-y)-4$.
 =\lim_{(x,y)\to(2,0)}\frac{1}{\sqrt{2x-y}+2}
@@ -158,16 +158,16 @@ ex('s2-4', 'Conjugate', 'Sheet 2, 4', r`Find $\lim_{(x,y)\to(2,0)}\frac{\sqrt{2x
 ! =\frac{1}{4}`),
 ex('s2-9', 'Does not exist', 'Sheet 2, 9', r`Find $\lim_{(x,y)\to(0,0)}\frac{xy}{x^2+y^2}$`, r`
 # Let y = mx:
-? You can reach $(0,0)$ from many directions. $y=mx$ is a straight line through it, a different line for each $m$.
+? $y=mx$ is a line through $(0,0)$. Each $m$ is another direction.
 \lim_{x\to0}\frac{x(mx)}{x^2+(mx)^2}
 =\lim_{x\to0}\frac{mx^2}{x^2(1+m^2)}
 =\frac{m}{1+m^2}
 # The value changes with m.
-? $m=0$ gives $0$ and $m=1$ gives $\frac12$. A limit must be the same number from every direction.
+? $m=0$ gives $0$ but $m=1$ gives $\frac12$. A limit must be one number.
 ! \text{The limit does not exist}`),
 ex('s3-3', 'Continuity', 'Sheet 3, 3', r`Where is $g(x,y)=\frac{x^2+y^2}{x^2-3x+2}$ continuous?`, r`
 x^2-3x+2\ne 0
-? The only problem in this fraction is a denominator of $0$, so find where that happens.
+? Find where the denominator is $0$.
 (x-1)(x-2)\ne 0
 x\ne 1,\quad x\ne 2
 ! \text{Continuous at all }(x,y)\text{ except }x=1\text{ and }x=2`),
@@ -188,10 +188,10 @@ pr('s2-2', r`$\lim_{(x,y)\to(1,1)}\frac{x^2-y^2}{x-y}$`, 'Sheet 2, 2', 'Find the
 pr('s2-5', r`$\lim_{(x,y)\to(4,3)}\frac{\sqrt{x}-\sqrt{y+1}}{x-y-1}$`, 'Sheet 2, 5', 'Find the limit.', r`
 =\lim_{(x,y)\to(4,3)}\frac{\sqrt{x}-\sqrt{y+1}}{x-(y+1)}
 =\lim_{(x,y)\to(4,3)}\frac{\sqrt{x}-\sqrt{y+1}}{(\sqrt{x}-\sqrt{y+1})(\sqrt{x}+\sqrt{y+1})}
-? $x$ and $y+1$ are the squares of the two roots on top, so the denominator is a difference of squares.
+? $x=(\sqrt x)^2$ and $y+1=\left(\sqrt{y+1}\right)^2$, so the bottom is a difference of squares.
 =\lim_{(x,y)\to(4,3)}\frac{1}{\sqrt{x}+\sqrt{y+1}}
 =\frac{1}{\sqrt4+\sqrt4}
-? Put the point in: $x=4$ and $y+1=3+1=4$.
+? Put $x=4$ and $y=3$ in.
 ! =\frac{1}{4}`),
 pr('s2-6', r`$\lim_{(x,y)\to(2,2)}\frac{x+y-4}{\sqrt{x+y}-2}$`, 'Sheet 2, 6', 'Find the limit.', r`
 =\lim_{(x,y)\to(2,2)}\frac{(\sqrt{x+y}-2)(\sqrt{x+y}+2)}{\sqrt{x+y}-2}
@@ -257,16 +257,16 @@ ex('p1', 'Polynomial', 'Lecture 2 Problem 1, Section 2, Sheet 4 [2] 5', r`$z=5x^
 ! \pd{z}{y}=4x^3y-3`),
 ex('p2', 'Two functions multiplied', 'Lecture 2 Problem 2', r`$y=4\sin3x\cos2t$. Find $\pd{y}{x}$ and $\pd{y}{t}$`, r`
 \pd{y}{x}=4\cos2t\,(3\cos3x)
-? The derivative of $\sin$ is $\cos$, so $\sin3x$ gives $\cos3x$, times $3$ from the inside. $\cos2t$ has no $x$, so it only multiplies.
+? $\sin3x$ gives $3\cos3x$. $\cos2t$ has no $x$, so it stays.
 ! \pd{y}{x}=12\cos3x\cos2t
 \pd{y}{t}=4\sin3x\,(-2\sin2t)
-? The derivative of $\cos$ is $-\sin$, so $\cos2t$ gives $-\sin2t$, times $2$ from the inside. $\sin3x$ has no $t$, so it only multiplies.
+? $\cos2t$ gives $-2\sin2t$. $\sin3x$ has no $t$, so it stays.
 ! \pd{y}{t}=-8\sin3x\sin2t`),
 ex('p3', 'Prove that', 'Lecture 2 Problem 3, Sheet 4 [3]', r`$z=\sin xy$. Show that $\frac{1}{y}\pd{z}{x}=\frac{1}{x}\pd{z}{y}$`, r`
 \pd{z}{x}=y\cos xy
-? The question has $\sin$, and the derivative of $\sin$ is $\cos$. The $y$ is the derivative of the inside $xy$ by $x$.
+? $\sin$ becomes $\cos$. Then multiply by the derivative of the inside: $xy$ by $x$ is $y$.
 \pd{z}{y}=x\cos xy
-? The same, but the derivative of the inside $xy$ by $y$ is $x$.
+? The same, but the inside $xy$ by $y$ is $x$.
 \text{L.H.S}=\frac{1}{y}\,(y\cos xy)=\cos xy
 \text{R.H.S}=\frac{1}{x}\,(x\cos xy)=\cos xy
 ! \text{L.H.S}=\text{R.H.S}`),
@@ -289,14 +289,14 @@ t=2\pi\sqrt l\;g^{-\frac12}
 ? $g^{-\frac32}=\frac{1}{\sqrt{g^3}}$, so both roots join into one.`),
 ex('s4-1-2', 'Using the definition', 'Sheet 4 [1] 2', r`Use the definition to find $f_x$ and $f_y$ for $f(x,y)=x^2y^2+xy-7$`, r`
 f_x=\lim_{\Delta x\to0}\frac{(x+\Delta x)^2y^2+(x+\Delta x)y-7-(x^2y^2+xy-7)}{\Delta x}
-? This is the definition: $f(x+\Delta x,y)$ minus $f(x,y)$, all over $\Delta x$. So write $x+\Delta x$ in place of every $x$ in $f$, then subtract the $f$ of the question.
+? This is the definition:<br>1. Put $x+\Delta x$ in place of every $x$.<br>2. Subtract $f$.<br>3. Divide by $\Delta x$.
 =\lim_{\Delta x\to0}\frac{2x\,\Delta x\,y^2+(\Delta x)^2y^2+y\,\Delta x}{\Delta x}
-? Every term without $\Delta x$ cancels, so all that is left can be divided by $\Delta x$.
+? Every term without $\Delta x$ cancels. Now you can divide by $\Delta x$.
 =\lim_{\Delta x\to0}(2xy^2+\Delta x\,y^2+y)
 ! f_x=2xy^2+y
 ? $\Delta x$ goes to $0$, so the term that still has it disappears.
 f_y=\lim_{\Delta y\to0}\frac{x^2(y+\Delta y)^2+x(y+\Delta y)-7-(x^2y^2+xy-7)}{\Delta y}
-? The same definition, but now $y+\Delta y$ goes in place of every $y$.
+? The same definition, with $y+\Delta y$ in place of every $y$.
 =\lim_{\Delta y\to0}\frac{2x^2y\,\Delta y+x^2(\Delta y)^2+x\,\Delta y}{\Delta y}
 =\lim_{\Delta y\to0}(2x^2y+x^2\,\Delta y+x)
 ! f_y=2x^2y+x`),
@@ -304,7 +304,7 @@ f_y=\lim_{\Delta y\to0}\frac{x^2(y+\Delta y)^2+x(y+\Delta y)-7-(x^2y^2+xy-7)}{\D
 r`<h2>Solve these on paper</h2><h3>Using the definition</h3>`,
 pr('s4-1-1', r`$f(x,y)=3x-2y$`, 'Sheet 4 [1] 1', r`Find $f_x$ and $f_y$ using the definition.`, r`
 f_x=\lim_{\Delta x\to0}\frac{3(x+\Delta x)-2y-(3x-2y)}{\Delta x}
-? This is the definition: write $x+\Delta x$ in place of $x$, subtract the $f$ of the question, and divide by $\Delta x$.
+? The definition: put $x+\Delta x$ in place of $x$, subtract $f$, divide by $\Delta x$.
 =\lim_{\Delta x\to0}\frac{3\Delta x}{\Delta x}
 ! f_x=3
 f_y=\lim_{\Delta y\to0}\frac{3x-2(y+\Delta y)-(3x-2y)}{\Delta y}
@@ -312,9 +312,9 @@ f_y=\lim_{\Delta y\to0}\frac{3x-2(y+\Delta y)-(3x-2y)}{\Delta y}
 ! f_y=-2`),
 pr('s4-1-3', r`$f(x,y)=\sqrt x-\sqrt y$`, 'Sheet 4 [1] 3', r`Find $f_x$ and $f_y$ using the definition.`, r`
 f_x=\lim_{\Delta x\to0}\frac{\sqrt{x+\Delta x}-\sqrt x}{\Delta x}
-? From the definition: $x+\Delta x$ in place of $x$, minus $f$. The two $\sqrt y$ cancel.
+? Put $x+\Delta x$ in place of $x$ and subtract $f$. The two $\sqrt y$ cancel.
 =\lim_{\Delta x\to0}\frac{\sqrt{x+\Delta x}-\sqrt x}{\Delta x}\cdot\frac{\sqrt{x+\Delta x}+\sqrt x}{\sqrt{x+\Delta x}+\sqrt x}
-? Putting $\Delta x=0$ gives $\frac00$, so use the conjugate to remove the roots.
+? $\Delta x=0$ gives $\frac00$. Use the conjugate to remove the roots.
 =\lim_{\Delta x\to0}\frac{\Delta x}{\Delta x\,(\sqrt{x+\Delta x}+\sqrt x)}
 ! f_x=\frac{1}{2\sqrt x}
 ? When $\Delta x=0$ the two roots are equal: $\sqrt x+\sqrt x=2\sqrt x$.
@@ -331,37 +331,37 @@ pr('s4-2-1', r`$f(x,y)=xy^4-2x^2y^5+4x^6-3y^2$`, 'Sheet 4 [2] 1', r`Find $f_x$ a
 pr('s4-2-2', r`$f(x,y)=(x-y)\sin(x+y)$`, 'Sheet 4 [2] 2', r`Find $f_x$ and $f_y$.`, r`
 # Product rule: first' × second + first × second'
 f_x=(1)\sin(x+y)+(x-y)\cos(x+y)(1)
-? $1$ is the derivative of $x-y$. The $\cos$ is the derivative of the $\sin$ in the question, and the last $(1)$ is the derivative of its inside.
+? $x-y$ by $x$ gives $1$.<br>$\sin$ becomes $\cos$, times the derivative of its inside, which is $1$ too.
 ! f_x=\sin(x+y)+(x-y)\cos(x+y)
 f_y=(-1)\sin(x+y)+(x-y)\cos(x+y)(1)
-? The derivative of $x-y$ by $y$ is $-1$. That is where the minus comes from.
+? $x-y$ by $y$ gives $-1$. The minus comes from there.
 ! f_y=-\sin(x+y)+(x-y)\cos(x+y)`),
 pr('s4-2-3', r`$f(x,y)=\ln\sqrt{x^2+y^2}$`, 'Sheet 4 [2] 3', r`Find $f_x$ and $f_y$.`, r`
 f=\frac12\ln(x^2+y^2)
 ? The root is a power of $\frac12$, and $\ln$ brings a power down in front.
 f_x=\frac12\cdot\frac{2x}{x^2+y^2}
-? The derivative of $\ln$ is the derivative of the inside over the inside. The inside is $x^2+y^2$, so $2x$ goes on top.
+? $\ln$: the derivative of the inside goes on top, the inside goes below.
 ! f_x=\frac{x}{x^2+y^2}
 f_y=\frac12\cdot\frac{2y}{x^2+y^2}
 ! f_y=\frac{y}{x^2+y^2}`),
 pr('s4-2-4', r`$f(x,y)=xy\,e^{x^2+y^2}$`, 'Sheet 4 [2] 4', r`Find $f_x$ and $f_y$.`, r`
 f_x=y\,e^{x^2+y^2}+xy\,(2x)\,e^{x^2+y^2}
-? $x$ is in both parts, $xy$ and $e^{x^2+y^2}$, so use the product rule. The $2x$ is the derivative of the power.
+? $x$ is in $xy$ and in $e^{x^2+y^2}$, so use the product rule. $2x$ is the derivative of the power.
 ! f_x=y(1+2x^2)\,e^{x^2+y^2}
 f_y=x\,e^{x^2+y^2}+xy\,(2y)\,e^{x^2+y^2}
 ! f_y=x(1+2y^2)\,e^{x^2+y^2}`),
 pr('s4-2-7', r`$z=x^3y^2-\frac{y}{x^2}+\frac1y$`, 'Sheet 4 [2] 7, Lecture 2 Exercise 139', r`Find $\pd{z}{x}$ and $\pd{z}{y}$.`, r`
 z=x^3y^2-y\,x^{-2}+y^{-1}
-? The same question, with the fractions written as negative powers: $\frac{1}{x^2}=x^{-2}$ and $\frac1y=y^{-1}$. Now the power rule works.
+? Write the fractions as powers: $\frac{1}{x^2}=x^{-2}$ and $\frac1y=y^{-1}$. Then use the power rule.
 \pd{z}{x}=3x^2y^2+2y\,x^{-3}
 ! \pd{z}{x}=3x^2y^2+\frac{2y}{x^3}
 \pd{z}{y}=2x^3y-x^{-2}-y^{-2}
 ! \pd{z}{y}=2x^3y-\frac{1}{x^2}-\frac{1}{y^2}`),
 pr('s4-2-8', r`$z=\cos3x\sin4y$`, 'Sheet 4 [2] 8, Section 2', r`Find $\pd{z}{x}$ and $\pd{z}{y}$.`, r`
 ! \pd{z}{x}=-3\sin3x\sin4y
-? The derivative of $\cos$ is $-\sin$, and the $3$ is from the inside $3x$. $\sin4y$ has no $x$, so it only multiplies.
+? $\cos3x$ gives $-3\sin3x$. $\sin4y$ has no $x$, so it stays.
 ! \pd{z}{y}=4\cos3x\cos4y
-? The derivative of $\sin$ is $\cos$, and the $4$ is from the inside $4y$.`),
+? $\sin4y$ gives $4\cos4y$. $\cos3x$ has no $y$, so it stays.`),
 pr('e139-a', r`$z=2xy,\quad z=x^3-2xy+y^2,\quad z=\frac{x}{y}$`, 'Lecture 2 Exercise 139, 1 to 3', r`Find $\pd{z}{x}$ and $\pd{z}{y}$ for each.`, r`
 z=2xy
 ! \pd{z}{x}=2y,\qquad\pd{z}{y}=2x
@@ -373,7 +373,7 @@ z=x\,y^{-1}
 pr('e139-4', r`$z=\sin(4x+3y)$`, 'Section 2, Lecture 2 Exercise 139, 4', r`Find $\pd{z}{x}$ and $\pd{z}{y}$.`, r`
 ! \pd{z}{x}=4\cos(4x+3y)
 ! \pd{z}{y}=3\cos(4x+3y)
-? The derivative of $\sin$ is $\cos$. The number in front is the derivative of the inside: $4$ by $x$ and $3$ by $y$.`),
+? $\sin$ becomes $\cos$, times the derivative of the inside: $4$ by $x$ and $3$ by $y$.`),
 pr('p5', r`Gas: $pV=mRT$`, 'Lecture 2 Problem 5', r`$m$ and $R$ are constants. Find $\pd{p}{T}$ and $\pd{p}{V}$.`, r`
 p=\frac{mRT}{V}
 ? Divide $pV=mRT$ by $V$ to get $p$ alone.
@@ -397,7 +397,7 @@ f_r=\frac{1}{2\pi\sqrt C}\;L^{-\frac12}
 pr('e139-9', r`Plucked string`, 'Lecture 2 Exercise 139, 9', r`$y=\sin\left(\frac{n\pi}{L}\right)x\left\{k\cos\left(\frac{n\pi b}{L}\right)t+c\sin\left(\frac{n\pi b}{L}\right)t\right\}$. Find $\pd{y}{t}$ and $\pd{y}{x}$.`, r`
 # The x and the t are inside the sine and cosine. For t, the first sine is constant:
 ! \pd{y}{t}=\frac{n\pi b}{L}\sin\left(\frac{n\pi}{L}\right)x\left\{c\cos\left(\frac{n\pi b}{L}\right)t-k\sin\left(\frac{n\pi b}{L}\right)t\right\}
-? The derivative of $\cos$ is $-\sin$, so the $k$ term gets the minus. $\frac{n\pi b}{L}$ comes out because it multiplies $t$.
+? $\cos$ gives $-\sin$, so the $k$ term gets the minus. $\frac{n\pi b}{L}$ is the number next to $t$.
 # For x, the whole bracket is constant:
 ! \pd{y}{x}=\frac{n\pi}{L}\cos\left(\frac{n\pi}{L}\right)x\left\{k\cos\left(\frac{n\pi b}{L}\right)t+c\sin\left(\frac{n\pi b}{L}\right)t\right\}`),
 ]});
@@ -414,9 +414,9 @@ $$\dd{}{x}\sin^{-1}x=\frac{1}{\sqrt{1-x^2}}$$$$\dd{}{x}\cos^{-1}x=\frac{-1}{\sqr
 <p class="src">In your slides $\log$ always means $\ln$ (base $e$).</p>`,
 ex('x1', 'Verify the mixed derivatives', 'Lecture 2 Example 1, Dr’s written explanation', r`Verify that $\pdm{u}{x}{y}=\pdm{u}{y}{x}$ where $u=\ln\left(\frac{x^2+y^2}{xy}\right)$`, r`
 u=\ln(x^2+y^2)-\ln x-\ln y
-? $\ln$ of a fraction splits into a subtraction. Three short terms are easier than one big fraction.
+? $\ln$ of a fraction splits into a subtraction. Short terms are easier.
 \pd{u}{x}=\frac{2x}{x^2+y^2}-\frac1x
-? The derivative of $\ln$ is the derivative of the inside over the inside. $\ln y$ has no $x$, so it becomes $0$.
+? $\ln$: the derivative of the inside over the inside. $\ln y$ has no $x$, so it becomes $0$.
 \pdm{u}{y}{x}=\frac{(0)(x^2+y^2)-(2y)(2x)}{(x^2+y^2)^2}-0
 ? Quotient rule by $y$. $2x$ and $\frac1x$ have no $y$, so their derivatives are $0$.
 \pdm{u}{y}{x}=-\frac{4xy}{(x^2+y^2)^2}\quad\to(1)
@@ -427,7 +427,7 @@ u=\ln(x^2+y^2)-\ln x-\ln y
 ! \pdm{u}{x}{y}=\pdm{u}{y}{x}`),
 ex('x4', 'Show that the sum is zero', 'Section 2, Lecture 2 Example 4', r`$u=\sin^{-1}\left(\frac xy\right)+\tan^{-1}\left(\frac yx\right)$. Show that $x\pd{u}{x}+y\pd{u}{y}=0$`, r`
 \pd{u}{x}=\frac{1}{\sqrt{1-\left(\frac xy\right)^2}}\left(\frac1y\right)+\frac{1}{1+\left(\frac yx\right)^2}\left(\frac{-y}{x^2}\right)
-? Two rules: $\sin^{-1}$ of something gives $\frac{1}{\sqrt{1-(\;)^2}}$, and $\tan^{-1}$ gives $\frac{1}{1+(\;)^2}$. Each one is multiplied by the derivative of its inside: $\frac1y$ for $\frac xy$ and $\frac{-y}{x^2}$ for $\frac yx$.
+? $\sin^{-1}(\;)$ gives $\frac{1}{\sqrt{1-(\;)^2}}$ and $\tan^{-1}(\;)$ gives $\frac{1}{1+(\;)^2}$.<br>Multiply each one by the derivative of its inside: $\frac1y$ and $\frac{-y}{x^2}$.
 x\pd{u}{x}=\frac{x}{\sqrt{y^2-x^2}}-\frac{xy}{x^2+y^2}\quad\to(1)
 ? The $y$ went inside the root: $y\sqrt{1-\frac{x^2}{y^2}}=\sqrt{y^2-x^2}$.
 \pd{u}{y}=\frac{1}{\sqrt{1-\left(\frac xy\right)^2}}\left(\frac{-x}{y^2}\right)+\frac{1}{1+\left(\frac yx\right)^2}\left(\frac1x\right)
@@ -436,7 +436,7 @@ y\pd{u}{y}=\frac{-x}{\sqrt{y^2-x^2}}+\frac{xy}{x^2+y^2}\quad\to(2)
 ! x\pd{u}{x}+y\pd{u}{y}=0`),
 ex('x6', 'Three variables', 'Section 2, Lecture 2 Example 6', r`$V=(x^2+y^2+z^2)^{-\frac12}$. Show that $\pds{V}{x}+\pds{V}{y}+\pds{V}{z}=0$`, r`
 \pd{V}{x}=-\frac12(x^2+y^2+z^2)^{-\frac32}(2x)
-? Power rule: the $-\frac12$ comes down and the power becomes $-\frac32$. The $2x$ is the derivative of the inside.
+? Power rule: $-\frac12$ comes down and the power becomes $-\frac32$.<br>$2x$ is the derivative of the inside.
 \pd{V}{x}=-x(x^2+y^2+z^2)^{-\frac32}
 \pds{V}{x}=-(x^2+y^2+z^2)^{-\frac32}+3x^2(x^2+y^2+z^2)^{-\frac52}
 ? $x$ is outside and inside the bracket, so use the product rule.
@@ -470,7 +470,7 @@ a=\sqrt x,\qquad b=\sqrt y,\qquad t=\frac{a-b}{a+b}
 r`<h2>Solve these on paper</h2>`,
 pr('s4-4-1', r`$f(x,y)=\cos2x-x^2e^{5y}+3y^2$`, 'Sheet 4 [4] 1', r`Find the 2nd order derivatives and verify $f_{xy}=f_{yx}$.`, r`
 f_x=-2\sin2x-2xe^{5y}
-? The question has $\cos2x$, and the derivative of $\cos$ is $-\sin$, times $2$ from the inside.
+? $\cos2x$ gives $-2\sin2x$.
 f_y=-5x^2e^{5y}+6y
 ? $\cos2x$ has no $y$, so it becomes $0$. The $5$ is from the power $5y$.
 ! f_{xx}=-4\cos2x-2e^{5y}
@@ -497,7 +497,7 @@ f_{yx}=(-6x^2y+4x^4y^3)\,e^{-x^2y^2}
 ! f_{xy}=f_{yx}`),
 pr('x2', r`$f=\tan^{-1}\left(\frac yx\right)$`, 'Lecture 2 Example 2', r`Verify that $\pdm{f}{y}{x}=\pdm{f}{x}{y}$.`, r`
 \pd{f}{x}=\frac{1}{1+\left(\frac yx\right)^2}\left(\frac{-y}{x^2}\right)=\frac{-y}{x^2+y^2}
-? The derivative of $\tan^{-1}$ is $\frac{1}{1+(\;)^2}$ times the derivative of the inside. Then multiply top and bottom by $x^2$: $x^2\left(1+\frac{y^2}{x^2}\right)=x^2+y^2$.
+? $\tan^{-1}(\;)$ gives $\frac{1}{1+(\;)^2}$ times the derivative of the inside.<br>Then multiply top and bottom by $x^2$.
 \pd{f}{y}=\frac{1}{1+\left(\frac yx\right)^2}\left(\frac1x\right)=\frac{x}{x^2+y^2}
 \pdm{f}{y}{x}=\frac{(x^2+y^2)(-1)-(-y)(2y)}{(x^2+y^2)^2}=\frac{y^2-x^2}{(x^2+y^2)^2}
 ? Quotient rule by $y$, on the $\pd{f}{x}$ you just found.
@@ -520,7 +520,7 @@ u=\frac{x^2+y^2}{x+y}
 ! \text{L.H.S}=\text{R.H.S}`),
 pr('x5', r`$f=x^2\tan^{-1}\left(\frac yx\right)-y^2\tan^{-1}\left(\frac xy\right)$`, 'Lecture 2 Example 5', r`Prove that $\pdm{f}{x}{y}=\pdm{f}{y}{x}$`, r`
 \pd{f}{x}=2x\tan^{-1}\left(\frac yx\right)-\frac{x^2y}{x^2+y^2}-\frac{y^3}{x^2+y^2}
-? $2x$ is the derivative of $x^2$. The two fractions come from $\tan^{-1}$: by $x$, $\tan^{-1}\frac yx$ gives $\frac{-y}{x^2+y^2}$ and $\tan^{-1}\frac xy$ gives $\frac{y}{x^2+y^2}$.
+? $x^2$ gives $2x$.<br>$\tan^{-1}\frac yx$ gives $\frac{-y}{x^2+y^2}$.<br>$\tan^{-1}\frac xy$ gives $\frac{y}{x^2+y^2}$.
 \pd{f}{x}=2x\tan^{-1}\left(\frac yx\right)-y
 ? Join the two fractions: $\frac{y(x^2+y^2)}{x^2+y^2}=y$.
 \pdm{f}{y}{x}=2x\cdot\frac{x}{x^2+y^2}-1=\frac{x^2-y^2}{x^2+y^2}\quad\to(1)
@@ -536,7 +536,7 @@ pr('x14-1', r`$u=e^{x^2+y^2+z^2}$`, 'Section 2, Lecture 2 Exercise 1.4, 1', r`Fi
 ! \frac{\partial^3u}{\partial x\,\partial y\,\partial z}=8xyz\,e^{x^2+y^2+z^2}`),
 pr('x14-2i', r`$u=x^{xy}$`, 'Lecture 2 Exercise 1.4, 2 (i)', 'Find the first order derivatives.', r`
 \ln u=xy\ln x
-? $x$ is in the base and in the power, so the power rule does not work. $\ln$ brings the power down.
+? $x$ is in the base and in the power. Take $\ln$, and the power comes down.
 \frac1u\pd{u}{x}=y\ln x+xy\cdot\frac1x
 ? The derivative of $\ln u$ is $\frac1u$ times the derivative of $u$. Multiply by $u$ at the end.
 ! \pd{u}{x}=x^{xy}(y\ln x+y)
@@ -556,7 +556,7 @@ pr('x14-4', r`$u=e^x(x\cos y-y\sin y)$`, 'Lecture 2 Exercise 1.4, 4', r`Prove th
 ? Product rule. $e^x$ stays $e^x$, and the derivative of the bracket by $x$ is only $\cos y$.
 \pds{u}{x}=e^x(x\cos y-y\sin y+2\cos y)\quad\to(1)
 \pd{u}{y}=e^x(-x\sin y-\sin y-y\cos y)
-? $e^x$ is a number here. By $y$, $\cos y$ gives $-\sin y$, and $y\sin y$ needs the product rule: $\sin y+y\cos y$.
+? $e^x$ is a number here.<br>$\cos y$ gives $-\sin y$.<br>$y\sin y$ needs the product rule: $\sin y+y\cos y$.
 \pds{u}{y}=e^x(-x\cos y-2\cos y+y\sin y)\quad\to(2)
 # Add (1) and (2):
 ! \pds{u}{x}+\pds{u}{y}=0
@@ -672,7 +672,7 @@ $$\frac{\partial(u,v)}{\partial(x,y)}=\frac{\partial(u,v)}{\partial(r,s)}\cdot\f
 <div class="how"><h3>How to solve</h3><ol><li>Look at which letters are on top. Those are the functions, the rows.</li><li>If they give you $u=\dots$ but ask for $\frac{\partial(x,y,z)}{\partial(u,v,w)}$, find $J$ the easy way round, then flip it.</li><li>Write all the derivatives, then the determinant, then open it.</li></ol></div>`,
 ex('j1', 'Find it, then flip it', 'Lecture 3 Jacobian 1, Dr’s written explanation', r`$x+y^2=u,\quad y+z^2=v,\quad z+x^2=w$. Find $\frac{\partial(x,y,z)}{\partial(u,v,w)}$`, r`
 u_x=1,\qquad u_y=2y,\qquad u_z=0
-? $u=x+y^2$. Its derivative by $x$ is $1$, by $y$ is $2y$, and it has no $z$. Do the same for $v$ and $w$.
+? $u=x+y^2$: by $x$ it is $1$, by $y$ it is $2y$, by $z$ it is $0$.<br>Do the same for $v$ and $w$.
 v_x=0,\qquad v_y=1,\qquad v_z=2z
 w_x=2x,\qquad w_y=0,\qquad w_z=1
 \J{u,v,w}{x,y,z}=\begin{vmatrix}1&2y&0\\0&1&2z\\2x&0&1\end{vmatrix}
@@ -688,7 +688,7 @@ y=uv-z=uv-uvw=uv(1-w)
 x=u-(y+z)=u-uv=u(1-v)
 ? Start from the last equation and go back, so each letter is written with $u,v,w$ only.
 \J{x,y,z}{u,v,w}=\begin{vmatrix}1-v&-u&0\\v(1-w)&u(1-w)&-uv\\vw&uw&uv\end{vmatrix}
-? First row: the derivatives of $x=u(1-v)$ by $u$, $v$ and $w$. The second row is $y$ and the third is $z$.
+? Row 1: $x=u(1-v)$ by $u$, $v$ and $w$.<br>Row 2: $y$. Row 3: $z$.
 # R₂ + R₃ → R₂:
 =\begin{vmatrix}1-v&-u&0\\v&u&0\\vw&uw&uv\end{vmatrix}
 ? Adding a row to another does not change the determinant. Here it makes the second row simple.
@@ -698,11 +698,11 @@ x=u-(y+z)=u-uv=u(1-v)
 ! =u^2v`),
 ex('j4', 'Polar', 'Lecture 3 Jacobian 4, Section 3', r`$u=x^2-y^2,\quad v=2xy$ where $x=r\cos\theta,\quad y=r\sin\theta$. Show that $\frac{\partial(u,v)}{\partial(r,\theta)}=4r^3$`, r`
 u=r^2\cos^2\theta-r^2\sin^2\theta=r^2\cos2\theta
-? Put $x=r\cos\theta$ and $y=r\sin\theta$ in $x^2-y^2$. That is where the $\cos$ and $\sin$ come from. Then $\cos^2\theta-\sin^2\theta=\cos2\theta$.
+? Put $x=r\cos\theta$ and $y=r\sin\theta$ in $x^2-y^2$.<br>Then use $\cos^2\theta-\sin^2\theta=\cos2\theta$.
 v=2\,r\cos\theta\,r\sin\theta=r^2\sin2\theta
-? Put the same $x$ and $y$ in $2xy$. Then $2\sin\theta\cos\theta=\sin2\theta$.
+? Put the same $x$ and $y$ in $2xy$. Then use $2\sin\theta\cos\theta=\sin2\theta$.
 \J{u,v}{r,\theta}=\begin{vmatrix}2r\cos2\theta&-2r^2\sin2\theta\\2r\sin2\theta&2r^2\cos2\theta\end{vmatrix}
-? First row: the derivatives of $u$ by $r$ and by $\theta$. The second row is $v$. The derivative of $\cos2\theta$ is $-2\sin2\theta$.
+? Row 1: $u$ by $r$, then by $\theta$.<br>Row 2: the same for $v$.
 =4r^3\cos^22\theta+4r^3\sin^22\theta
 =4r^3(\cos^22\theta+\sin^22\theta)
 ! =4r^3
@@ -711,7 +711,7 @@ v=2\,r\cos\theta\,r\sin\theta=r^2\sin2\theta
 r`<h2>Solve this on paper</h2>`,
 pr('j5', r`$u=\frac{yz}{x},\quad v=\frac{xz}{y},\quad w=\frac{xy}{z}$`, 'Section 3 Assignment, Lecture 3 Jacobian 5', r`Find $\frac{\partial(u,v,w)}{\partial(x,y,z)}$`, r`
 u_x=-\frac{yz}{x^2},\qquad u_y=\frac zx,\qquad u_z=\frac yx
-? $u=yz\cdot x^{-1}$, so by $x$ you get $-yz\,x^{-2}$. By $y$ and by $z$ the other letters are only numbers.
+? $u=yz\cdot x^{-1}$. By $x$ it gives $-yz\,x^{-2}$. By $y$ and $z$ the other letters are numbers.
 v_x=\frac zy,\qquad v_y=-\frac{xz}{y^2},\qquad v_z=\frac xy
 w_x=\frac yz,\qquad w_y=\frac xz,\qquad w_z=-\frac{xy}{z^2}
 J=\begin{vmatrix}-\frac{yz}{x^2}&\frac zx&\frac yx\\[4pt]\frac zy&-\frac{xz}{y^2}&\frac xy\\[4pt]\frac yz&\frac xz&-\frac{xy}{z^2}\end{vmatrix}
@@ -740,7 +740,7 @@ v_x=\frac{1}{1+x^2},\qquad v_y=\frac{1}{1+y^2}
 ? The derivative of $\tan^{-1}x$ is $\frac{1}{1+x^2}$. $\tan^{-1}y$ has no $x$, so it becomes $0$.
 \J{u,v}{x,y}=\begin{vmatrix}\frac{1+y^2}{(1-xy)^2}&\frac{1+x^2}{(1-xy)^2}\\[6pt]\frac{1}{1+x^2}&\frac{1}{1+y^2}\end{vmatrix}
 =\frac{1}{(1-xy)^2}-\frac{1}{(1-xy)^2}=0
-? In each product the same bracket is on top and below, so both give the same thing.
+? In each product the same bracket is on top and below, so it cancels.
 # So u and v are functionally dependent.
 v=\tan^{-1}x+\tan^{-1}y=\tan^{-1}\left(\frac{x+y}{1-xy}\right)
 ? This is the rule for adding two $\tan^{-1}$.
@@ -772,7 +772,7 @@ v=\frac{y\left(\frac xy+1\right)}{y\left(\frac xy-1\right)}
 ! v=\frac{u+1}{u-1}`),
 pr('j2', r`$u=x+y+z$, $\;v=x^2+y^2+z^2-2xy-2yz-2xz$, $\;w=x^3+y^3+z^3-3xyz$`, 'Lecture 3 Jacobian 2, Section 3', 'Show that they are functionally related.', r`
 J=\begin{vmatrix}1&1&1\\2x-2y-2z&2y-2x-2z&2z-2y-2x\\3x^2-3yz&3y^2-3xz&3z^2-3xy\end{vmatrix}
-? The first row is the derivatives of $u$ by $x$, $y$ and $z$. The second row is $v$ and the third is $w$.
+? Row 1: $u$ by $x$, $y$ and $z$.<br>Row 2: $v$. Row 3: $w$.
 # C₂ − C₁ → C₂ and C₃ − C₁ → C₃:
 =\begin{vmatrix}1&0&0\\2x-2y-2z&4(y-x)&4(z-x)\\3x^2-3yz&3(y-x)(x+y+z)&3(z-x)(x+y+z)\end{vmatrix}
 ? With two zeros in the first row, only one small determinant is left to open.

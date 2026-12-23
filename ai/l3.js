@@ -48,7 +48,7 @@ ex('l3-s3dfs', 'Depth first search', 'Sheet 3, page 1, and Lecture 5 & 6, slide 
 ? E and F are the children of B. DFS puts them at the front, before C and D.
 | 3 | E | [HIFCD] | [EBA] ~ cur=E open=H,I,F,C,D closed=B,A
 | 4 | H | [IFCD] | [HEBA] ~ cur=H open=I,F,C,D closed=E,B,A
-? H has no children. Nothing new enters open, so the next X is I.
+? H has no children. The next X is I.
 | 5 | I | [FCD] | [IHEBA] ~ cur=I open=F,C,D closed=H,E,B,A
 | 6 | F | [JCD] | [FIHEBA] ~ cur=F open=J,C,D closed=I,H,E,B,A
 | 7 | J | [CD] | [JFIHEBA] ~ cur=J open=C,D closed=F,I,H,E,B,A
@@ -57,7 +57,7 @@ ex('l3-s3dfs', 'Depth first search', 'Sheet 3, page 1, and Lecture 5 & 6, slide 
 | 9 | G | G is the goal | ~ cur=G closed=C,J,F,I,H,E,B,A path=A,C,G
 G is X now, and G is the goal. Stop. D stays in open and is never visited.
 Go back from the goal: C put G in open, and A put C in open.
-? The path has only the nodes from A to G, not all visited nodes. On page 2 of the sheet the doctor writes the path of this graph as [GCA], which is A, C, G.
+? The path has only the nodes from A to G, not all visited nodes. The doctor writes it backwards: [GCA] is A, C, G.
 ! Traversed path: A → C → G`, 'l3s3'),
 ex('l3-s3bfs', 'Breadth first search', 'Sheet 3, page 3', r`Apply the breadth first search algorithm on the following graph, where the start state is (A) and the desired goal state is (G). Show the successive values of open and closed, and the traversed path.`, r`
 @@ l3s3
@@ -69,13 +69,13 @@ ex('l3-s3bfs', 'Breadth first search', 'Sheet 3, page 3', r`Apply the breadth fi
 | 3 | C | [DEFG] | [CBA] ~ cur=C open=D,E,F,G closed=B,A
 ? The children of C are F and G. F is already in open, so only G is added.
 | 4 | D | [EFG] | [DCBA] ~ cur=D open=E,F,G closed=C,B,A
-? D has no children. Nothing new enters open.
+? D has no children.
 | 5 | E | [FGHI] | [EDCBA] ~ cur=E open=F,G,H,I closed=D,C,B,A
 | 6 | F | [GHIJ] | [FEDCBA] ~ cur=F open=G,H,I,J closed=E,D,C,B,A
 | 7 | G | G is the goal | ~ cur=G closed=F,E,D,C,B,A path=A,C,G
 G is the first node of open, so G is X. It is the goal. Stop.
 Go back from the goal: C put G in open, and A put C in open.
-? The path has only the nodes from A to G, not all visited nodes. On page 2 of the sheet the doctor writes the path of this graph as [GCA], which is A, C, G.
+? The path has only the nodes from A to G, not all visited nodes. The doctor writes it backwards: [GCA] is A, C, G.
 ! Traversed path: A → C → G`, 'l3s3'),
 ex('l3-t15dfs', 'FRINGE steps, depth-first', 'Lecture 5 & 6, slides 23 to 34', r`The start is node 1 and the goal is node 13. New nodes are inserted at the front of the FRINGE. Write the FRINGE at every step.`, r`
 @@ l3t15
@@ -87,7 +87,7 @@ ex('l3-t15dfs', 'FRINGE steps, depth-first', 'Lecture 5 & 6, slides 23 to 34', r
 ? The children of 2 are 4 and 5. They go at the front, before 3.
 | 4 | (8, 9, 5, 3) ~ cur=4 open=8,9,5,3 closed=2,1
 | 8 | (9, 5, 3) ~ cur=8 open=9,5,3 closed=4,2,1
-? 8 has no children. Take it off, and the next node is 9.
+? 8 has no children. The next node is 9.
 | 9 | (5, 3) ~ cur=9 open=5,3 closed=8,4,2,1
 | 5 | (10, 11, 3) ~ cur=5 open=10,11,3 closed=9,8,4,2,1
 | 10 | (11, 3) ~ cur=10 open=11,3 closed=5,9,8,4,2,1
@@ -106,11 +106,11 @@ ex('l3-t15bfs', 'FRINGE steps, breadth-first', 'Lecture 5 & 6, slides 37 to 49',
 | 2 | (3, 4, 5) ~ cur=2 open=3,4,5 closed=1
 ? The children of 2 are 4 and 5. They go at the end, after 3.
 | 3 | (4, 5, 6, 7) ~ cur=3 open=4,5,6,7 closed=2,1
-? 3 is taken before 4, because 3 entered first. So the search finishes a level before it goes down.
+? 3 entered before 4, so it is taken first. A level is finished before the next one.
 | 4 | (5, 6, 7, 8, 9) ~ cur=4 open=5,6,7,8,9 closed=3,2,1
 | 5 | (6, 7, 8, 9, 10, 11) ~ cur=5 open=6,7,8,9,10,11 closed=4,3,2,1
 | 6 | (7, 8, 9, 10, 11, 12, 13) ~ cur=6 open=7,8,9,10,11,12,13 closed=5,4,3,2,1
-? 13 is in the FRINGE now, but we do not stop. We stop when 13 is taken.
+? 13 is in the FRINGE, but stop only when it is taken.
 | 7 | (8, 9, 10, 11, 12, 13, 14, 15) ~ cur=7 open=8,9,10,11,12,13,14,15 closed=6,5,4,3,2,1
 | 8 | (9, 10, 11, 12, 13, 14, 15) ~ cur=8 open=9,10,11,12,13,14,15 closed=7,6,5,4,3,2,1
 ? 8 has no children. The FRINGE only gets shorter from here.
@@ -123,9 +123,9 @@ ex('l3-t15bfs', 'FRINGE steps, breadth-first', 'Lecture 5 & 6, slides 37 to 49',
 r`<h2>Questions</h2>`,
 pr('l3-s50', 'Which data structure?', 'Lecture 5 & 6, slide 50', r`(1) In Depth-First Search, the FRINGE (frontier) is implemented using a … (data-structure)?<br>(2) In Breadth-First Search, the FRINGE (frontier) is implemented using a … (data-structure)?<br>(3) The slide draws arrows on this tree for the two searches. Write the order of the nodes.`, r`
 DFS uses a <b>stack</b>.
-? The newest nodes are at the front and they are taken first: last in, first out.
+? The newest nodes are at the front: last in, first out.
 BFS uses a <b>queue</b>.
-? The oldest nodes are at the front and they are taken first: first in, first out.
+? The oldest nodes are at the front: first in, first out.
 BFS order: 0 → 1 → 2 → 3 → 4 → 5 → 6
 DFS order: 0 → 1 → 3 → 4 → 2 → 5 → 6
 ! DFS: stack. BFS: queue.`, 'l3t7'),
@@ -140,7 +140,7 @@ pr('l3-dbfs', 'Directed graph, BFS', 'Sheet 3, page 4', r`For this directed grap
 ? C goes to B, E and F. B is already visited, so only E and F are added.
 | E | [FG] | A B C E ~ cur=E open=F,G closed=C,B,A
 | F | [GDH] | A B C E F ~ cur=F open=G,D,H closed=E,C,B,A
-? F goes to D and H. G was already in the queue, so D and H go after it.
+? F goes to D and H. G is already in the queue, so they go after it.
 | G | [DH] | A B C E F G ~ cur=G open=D,H closed=F,E,C,B,A
 ? G goes to H. H is already in the queue, so nothing is added.
 | D | [H] | A B C E F G D ~ cur=D open=H closed=G,F,E,C,B,A
@@ -290,7 +290,7 @@ ex('l3-id', 'Iterative deepening, $k=0$ to $4$', 'Lecture 5 & 6, slide 52', r`Re
 ? DFS starts again from A. It now goes down to depth 2.
 | 3 | A B E I F J K C G L D H M N | Cutoff ~ closed=A,B,E,I,F,J,K,C,G,L,D,H,M,N off=O,P,R,S
 | 4 | A B E I F J K O P C G L R | Solution ~ cur=R closed=A,B,E,I,F,J,K,O,P,C,G,L path=A,C,G,L,R
-? R is at depth 4, so it is found only when $k=4$. The search stops there and D is not visited.
+? R is at depth 4, so it is found only when $k=4$. D is not visited.
 Go back from R: its parents are L, G, C and A.
 ! Solution at $k=4$. Path: A → C → G → L → R`, 'l52'),
 r`<h2>Which search is better?</h2>
@@ -322,13 +322,13 @@ ex('l3-wb', 'Depth-first with crossed nodes', 'Lecture 5 & 6, slide 36', r`This 
 | - | (S) ~ open=S cut=B-A2,C-S2,D2-C2,D2-S3
 | S | (A, B, D) ~ cur=S open=A,B2,D cut=B-A2,C-S2,D2-C2,D2-S3
 | A | (B, G1, B, D) ~ cur=A open=B,G1,B2,D closed=S cut=B-A2,C-S2,D2-C2,D2-S3
-? B is written two times. The first B is the child of A, the second B is the child of S. This photo compares only with the current path, so a node that waits in the list can enter again. In the Sheet 3 table you leave it out.
+? The first B is the child of A, the second B is the child of S.<br>This photo compares only with the current path. In the Sheet 3 table you leave the second one out.
 | B | (C, G1, B, D) ~ cur=B open=C,G1,B2,D closed=S,A cut=B-A2,C-S2,D2-C2,D2-S3
-? B also leads back to A. A is already in the path S, A, B, so this A is crossed.
+? B also leads to A. A is already in the path, so it is crossed.
 | C | (F, G2, G1, B, D) ~ cur=C open=F,G2,G1,B2,D closed=S,A,B cut=B-A2,C-S2,D2-C2,D2-S3
 | F | (D, G3, G2, G1, B, D) ~ cur=F open=D2,G3,G2,G1,B2,D closed=S,A,B,C cut=B-A2,C-S2,D2-C2,D2-S3
 | D | (E, G3, G2, G1, B, D) ~ cur=D2 open=E,G3,G2,G1,B2,D closed=S,A,B,C,F cut=B-A2,C-S2,D2-C2,D2-S3
-? D also leads to C and S. Both are already in the path, so both are crossed.
+? D also leads to C and S. Both are already in the path, so they are crossed.
 | E | (G3, G3, G2, G1, B, D) ~ cur=E open=G4,G3,G2,G1,B2,D closed=S,A,B,C,F,D2 cut=B-A2,C-S2,D2-C2,D2-S3
 | G3 | G3 is the goal ~ cur=G4 closed=S,A,B,C,F,D2,E path=S,A,B,C,F,D2,E,G4 cut=B-A2,C-S2,D2-C2,D2-S3
 A crossed line means a repeated state in the current path. This is solution 1.
@@ -369,11 +369,11 @@ ex('l3-u60', 'Uniform cost on a small graph', 'Lecture 5 & 6, slide 60', r`Find 
 || Nodes List:3 | X:.8
 | (S0) | - ~ open=S hide=A,B,C,G1,G2
 | (A1, B5, C15) | S ~ cur=S open=A,B,C hide=G1,G2
-? The numbers 1, 5 and 15 are the costs on the lines from S. The smallest is first.
+? 1, 5 and 15 are the costs on the lines from S. The smallest is first.
 | (B5, G11, C15) | A ~ cur=A open=B,G1,C closed=S hide=G2
-? G11 comes from A: 1 + 10 = 11. G is in the list, but B5 is before it, so we go on.
+? G comes from A: 1 + 10 = 11.<br>B5 is smaller, so B is next.
 | (G10, G11, C15) | B ~ cur=B open=G2,G1,C closed=S,A
-? G10 comes from B: 5 + 5 = 10. It is cheaper than G11, so it goes first.
+? G comes from B: 5 + 5 = 10. It is cheaper than 11, so it goes first.
 | G is the goal | G ~ cur=G2 closed=S,A,B path=S,B,G2
 ! Path: S → B → G, cost 10`, 'l3u60'),
 ex('l3-u61', 'Uniform cost on a graph with numbers', 'Lecture 5 & 6, slide 61', r`Find the shortest path from node 1 to node 5. (The nodes are numbers here, so the cost is written between brackets: 3(9) means node 3 with cost 9. The slide shows the costs in yellow boxes on the graph, and here we also write the Nodes List as in slide 60.)`, r`
@@ -382,13 +382,13 @@ ex('l3-u61', 'Uniform cost on a graph with numbers', 'Lecture 5 & 6, slide 61', 
 | 1(0) | - ~ open=1 note=1:0 hide=z
 | 2(7), 3(9), 6(14) | 1 ~ cur=1 open=2,3,6 note=1:0,2:7,3:9,6:14 hide=z
 | 3(9), 6(14), 4(22) | 2 ~ cur=2 open=3,6,4 closed=1 note=1:0,2:7,3:9,6:14,4:22 hide=z
-? Node 4 comes from 2: 7 + 15 = 22. Node 3 from 2 is 7 + 10 = 17. This is more than 9, so 17 is crossed out.
+? Node 4: 7 + 15 = 22.<br>Node 3: 7 + 10 = 17. This is more than 9, so 17 is crossed out.
 | 6(11), 4(20) | 3 ~ cur=3 open=6,4 closed=1,2 note=1:0,2:7,3:9,6:11,4:20 hide=z
-? Node 6 from 3 is 9 + 2 = 11, less than 14. Node 4 from 3 is 9 + 11 = 20, less than 22. Both get the new cost.
+? Node 6: 9 + 2 = 11, less than 14.<br>Node 4: 9 + 11 = 20, less than 22.<br>Both get the new cost.
 | 4(20), 5(20) | 6 ~ cur=6 open=4,5 closed=1,2,3 note=1:0,2:7,3:9,6:11,4:20,5:20 hide=z
-? Node 5 comes from 6: 11 + 9 = 20. Node 4 has the same cost and it entered first, so it is taken first. If you take 5 first, the path and the cost are the same.
+? Node 5: 11 + 9 = 20. Node 4 also has 20 and it entered first, so take 4.
 | 5(20) | 4 ~ cur=4 open=5 closed=1,2,3,6 note=1:0,2:7,3:9,6:11,4:20,5:20 hide=z
-? Node 5 from 4 is 20 + 6 = 26. This is more than 20, so 20 stays.
+? Node 5: 20 + 6 = 26. This is more than 20, so 20 stays.
 | 5 is the goal | 5 ~ cur=5 closed=1,2,3,6,4 path=1,3,6,5 note=1:0,2:7,3:9,6:11,4:20,5:20 hide=z
 Go back from 5: the cost 20 came from 6, 11 came from 3, and 9 came from 1.
 ! Path: 1 → 3 → 6 → 5, cost 20`, 'l3u61 hide=z'),
@@ -398,15 +398,15 @@ pr('l3-s4q4', 'Shortest path using UCS', 'Sheet 4, Q4', r`Start A. Goal F. Find 
 || Nodes List:3 | X:.8
 | (A0) | - ~ open=A note=A:0 hide=y,z
 | (C3, B4, E7) | A ~ cur=A open=C,B,E note=A:0,B:4,C:3,E:7 hide=y,z
-? A is joined to B, C and E. C has the smallest cost, so C is first.
+? C has the smallest cost, so C is first.
 | (B4, E7, D14) | C ~ cur=C open=B,E,D closed=A note=A:0,B:4,C:3,E:7,D:14 hide=y,z
-? D comes from C: 3 + 11 = 14. From C, B costs 3 + 6 = 9 and E costs 3 + 8 = 11. Both are bigger than before, so B4 and E7 stay.
+? D: 3 + 11 = 14.<br>B: 3 + 6 = 9 and E: 3 + 8 = 11 are bigger than before, so B4 and E7 stay.
 | (E7, D9) | B ~ cur=B open=E,D closed=A,C note=A:0,B:4,C:3,E:7,D:9 hide=y,z
-? D from B is 4 + 5 = 9. It is less than 14, so D9 takes the place of D14.
+? D: 4 + 5 = 9. It is less than 14, so D9 takes its place.
 | (D9, G12) | E ~ cur=E open=D,G closed=A,C,B note=A:0,B:4,C:3,E:7,D:9,G:12 hide=y,z
-? G comes from E: 7 + 5 = 12. D from E is 7 + 2 = 9, the same as before, so D9 stays.
+? G: 7 + 5 = 12.<br>D: 7 + 2 = 9, the same as before.
 | (F11, G12) | D ~ cur=D open=F,G closed=A,C,B,E note=A:0,B:4,C:3,E:7,D:9,G:12,F:11 hide=y,z
-? F comes from D: 9 + 2 = 11. G from D is 9 + 10 = 19, bigger than 12, so G12 stays.
+? F: 9 + 2 = 11.<br>G: 9 + 10 = 19, bigger than 12, so G12 stays.
 | F is the goal | F ~ cur=F closed=A,C,B,E,D path=A,B,D,F note=A:0,B:4,C:3,E:7,D:9,G:12,F:11 hide=y,z
 Go back from F: 11 came from D, 9 came from B, and 4 came from A.
 A → E → D → F also costs 7 + 2 + 2 = 11. We write the first one, because D9 came from B first.

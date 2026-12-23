@@ -12,7 +12,7 @@ const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;',
 const tex = (t, block) => { try { return katex.renderToString((block ? '' : '\\displaystyle ') + t, { displayMode: !!block, macros: { ...MACROS }, throwOnError: false, strict: 'ignore' }); } catch { return `<code>${esc(t)}</code>`; } };
 const M = s => String(s).replace(/\$\$([\s\S]+?)\$\$|\$([^$]+)\$/g, (m, a, b) => a ? `<div class="eq"><div>${tex(a, 1)}</div></div>` : `<span class="im">${tex(b)}</span>`);
 const lines = s => (Array.isArray(s) ? s : s.trim().split('\n')).map(l => l.trim()).filter(Boolean).map(l =>
-  l.startsWith('? ') ? `<li class="why"><b>Why</b> ${M(l.slice(2))}</li>` : l.startsWith('# ') ? `<li class="say">${esc(l.slice(2))}</li>` : l.startsWith('! ') ? `<li class="fin"><div class="eq"><div>${tex(l.slice(2), 1)}</div></div></li>` : `<li><div class="eq"><div>${tex(l, 1)}</div></div></li>`).join('');
+  l.startsWith('? ') ? STUDY.why(M(l.slice(2))) : l.startsWith('# ') ? `<li class="say">${esc(l.slice(2))}</li>` : l.startsWith('! ') ? `<li class="fin"><div class="eq"><div>${tex(l.slice(2), 1)}</div></div></li>` : `<li><div class="eq"><div>${tex(l, 1)}</div></div></li>`).join('');
 
 const LES = Object.fromEntries(LESSONS.map(l => [l.id, l])), ITEMS = {};
 LESSONS.forEach(l => l.body.forEach(b => { if (b.id && b.k !== 'ref') ITEMS[b.id] = { ...b, les: l.id }; }));
@@ -162,7 +162,9 @@ const revision = () => `<h1>Revision sheet</h1><p>The formulas you need, in the 
 /* ---------- show a page ---------- */
 /* Long formulas: first make them a little smaller, then let that line scroll by itself. */
 function fit(root = document) {
-  $$('.eq', root).forEach(e => { const k = e.firstElementChild; if (!k || !e.clientWidth) return; k.style.fontSize = ''; const c = getComputedStyle(e), W = e.clientWidth - parseFloat(c.paddingLeft) - parseFloat(c.paddingRight), r = W / k.scrollWidth; if (r < 1) k.style.fontSize = Math.max(.68, r * .985) + 'em'; e.classList.toggle('long', k.scrollWidth > W + 1); });
+  $$('li.full', root).forEach(l => l.classList.remove('full'));
+  $$('.eq', root).forEach(e => { const k = e.firstElementChild; if (!k || !e.clientWidth) return; k.style.fontSize = ''; const c = getComputedStyle(e), wide = () => e.clientWidth - parseFloat(c.paddingLeft) - parseFloat(c.paddingRight), li = e.closest('li'); let W = wide(); if (k.scrollWidth > W && li?.nextElementSibling?.matches('.why')) { li.classList.add('full'); W = wide(); }      // a long line keeps its full width, its Why button goes below
+    const r = W / k.scrollWidth; if (r < 1) k.style.fontSize = Math.max(.68, r * .985) + 'em'; e.classList.toggle('long', k.scrollWidth > W + 1); });
   $$('.im', root).forEach(e => { e.style.fontSize = ''; e.classList.remove('long'); const w = e.parentElement.closest('p,li,td,h2,h3,button,label,legend,summary,span:not(.im),div')?.clientWidth || 0; const n = e.firstElementChild?.getBoundingClientRect().width || 0; if (w && n > w) { e.style.fontSize = Math.max(.68, w / n * .97) + 'em'; if (e.firstElementChild.getBoundingClientRect().width > w + 1) e.classList.add('long'); } });
 }
 function paint(root) {
