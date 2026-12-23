@@ -245,7 +245,8 @@ r`<p class="lead">Differentiate with respect to one letter and treat every other
 <div class="rule"><h3>Symbols</h3><p>$f_x=\pd{f}{x}$ means $y$ is constant. $\qquad f_y=\pd{f}{y}$ means $x$ is constant.</p><p>Use $\partial$ when there are two or more variables, and $d$ when there is only one.</p>
 <h3>Definition</h3>
 $$\pd{z}{x}=\lim_{\Delta x\to0}\frac{f(x+\Delta x,y)-f(x,y)}{\Delta x}$$
-$$\pd{z}{y}=\lim_{\Delta y\to0}\frac{f(x,y+\Delta y)-f(x,y)}{\Delta y}$$</div>
+$$\pd{z}{y}=\lim_{\Delta y\to0}\frac{f(x,y+\Delta y)-f(x,y)}{\Delta y}$$
+<p>$\Delta x$ is one symbol, called delta $x$. It means a small step in $x$. The printed slide writes it $\delta x$.</p></div>
 <div class="how"><h3>How to solve</h3><ol><li>Rewrite roots and fractions as powers: $\frac{1}{\sqrt{x^2+y^2}}=(x^2+y^2)^{-\frac12}$.</li><li>For $f_x$: a term with no $x$ becomes $0$. A number or a $y$ that multiplies $x$ stays.</li><li>Function inside a function: derivative of the outside, times the derivative of the inside.</li></ol></div>
 <p>The derivative rules you need are on the <a href="#rules">Rules page</a>.</p>`,
 ex('p1', 'Polynomial', 'Lecture 2 Problem 1, Section 2, Sheet 4 [2] 5', r`$z=5x^4+2x^3y^2-3y$. Find $\pd{z}{x}$ and $\pd{z}{y}$`, r`

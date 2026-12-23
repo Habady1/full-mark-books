@@ -1,7 +1,7 @@
 /* Keeps a copy of the site on the device so it opens without internet. With internet you always get the newest version. */
 const NAME = 'full-mark-books';
 const FILES = ['./', 'home.css', 'shared.css', 'home.js', 'study.js', 'pins.js', 'timer.js', 'server.js', 'screen.js', 'calls.js', 'chat.js', 'exam.js', 'subjects.js', 'updates.js', 'icon.svg', 'icon-192.png', 'manifest.webmanifest',
-  ...['', 'style.css', 'gens.js', 'content1.js', 'content2.js', 'answers.js', 'exams.js', 'figs.js', 'app.js'].map(f => 'math3/' + f),
+  ...['', 'style.css', 'gens.js', 'content1.js', 'content2.js', 'symbols.js', 'answers.js', 'exams.js', 'figs.js', 'app.js'].map(f => 'math3/' + f),
   ...['', 'style.css', 'engine.js', 'circuits.js', 'content1.js', 'content2.js', 'gens.js', 'app.js'].map(f => 'circuits1/' + f),
   ...['', 'style.css', 'core.js', 'l1.js', 'l2.js', 'l3.js', 'l4.js', 'l5.js', 'exams.js', 'gens.js', 'draw.js', 'app.js'].map(f => 'ai/' + f)];
 const K = 'https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/';
