@@ -1,8 +1,8 @@
-/* المرجع, on the home page: the lectures, sections, sheets and old exams each subject is made from.
+/* Reference / المرجع, on the home page: the lectures, sections, sheets and old exams each subject is made from.
    To add one: put it under the subject's id. exams = [name, doctor, page]. */
 const REFS = {
   math3: {
-    lec: 'Lectures 1 to 7, Lecture 9', sec: 'Sections 1 to 7', note: 'شرح الدكتور المكتوب',
+    lec: 'Lectures 1 to 7, Lecture 9', sec: 'Sections 1 to 7', note: 'and the doctor’s written explanation',
     sheets: [['Sheet 1', 'Domain'], ['Sheet 2', 'Limits'], ['Sheet 3', 'Continuity'], ['Sheet 4', 'Partial derivatives']],
     exams: [['January 2025', 'Dr Mahmoud Al Nahhass', 'jan25'], ['January 2024', 'Dr Mahmoud Al Nahhass', 'jan24'], ['Second term 2025', 'Dr Hussein Elmasry and Dr Ahmed Shehata', 'may25']]
   },
@@ -17,13 +17,24 @@ const REFS = {
   }
 };
 const REF = {
+  book: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 6.6C10 5 7 4.4 3.5 4.6v13.6c3.5-.2 6.5.4 8.5 2 2-1.6 5-2.2 8.5-2V4.6C17 4.4 14 5 12 6.6zM12 6.6v13.6"/></svg>',
   open(id) {
-    let d = this.box; const en = t => `<bdi dir="ltr">${t}</bdi>`;
-    if (!d) { d = this.box = document.createElement('dialog'); d.className = 'timer refs'; d.lang = 'ar'; d.dir = 'rtl'; d.setAttribute('aria-label', 'المرجع'); document.body.append(d); d.addEventListener('click', e => { if (e.target === d || e.target.closest('[data-close]')) d.close(); }); }
-    d.innerHTML = `<h2>المرجع</h2><p>الموقع معمول من المحاضرات والسكاشن والشيتات وامتحانات الدكاترة القديمة.</p>` + SUBJECTS.filter(s => REFS[s.id]).map(s => {
-      const r = REFS[s.id];
-      return `<details${s.id === id ? ' open' : ''}><summary>${en(s.t)}</summary><h3>المحاضرات</h3><p>${en(r.lec)}${r.note ? `، و${r.note}` : ''}</p>${r.sec ? `<h3>السكاشن</h3><p>${en(r.sec)}</p>` : ''}<h3>الشيتات</h3><ul dir="ltr">${r.sheets.map(([a, b]) => `<li><b>${a}</b><span>${b}</span></li>`).join('')}</ul>${r.exams ? `<h3>امتحانات قديمة</h3><ul dir="ltr">${r.exams.map(([a, b, x]) => `<li><a href="${s.folder}/#real-${x}">${a}</a><span>${b}</span></li>`).join('')}</ul>` : ''}</details>`;
-    }).join('') + `<button type="button" class="wide go" data-close>إغلاق</button>`;
-    d.showModal(); d.scrollTop = 0; d.focus();
+    let d = this.box;
+    if (!d) {
+      d = this.box = document.createElement('dialog'); d.className = 'timer refs'; d.setAttribute('aria-label', 'Reference'); document.body.append(d);
+      d.addEventListener('click', e => { const b = e.target.closest('[data-ref]'); if (b) { this.show(b.dataset.ref); d.querySelector(`[data-ref="${b.dataset.ref}"]`).focus(); } else if (e.target === d || e.target.closest('[data-close]')) d.close(); });
+    }
+    this.show(id); d.showModal(); d.scrollTop = 0; d.focus();
+  },
+  show(id) {
+    const r = REFS[id], s = SUBJECTS.find(x => x.id === id), h = (en, ar) => `<h3>${en}<span lang="ar" dir="rtl">${ar}</span></h3>`;
+    this.box.innerHTML = `<header><i>${this.book}</i><h2>Reference<span lang="ar" dir="rtl">المرجع</span></h2></header>
+    <p class="ar" lang="ar" dir="rtl">كل حاجة هنا من محاضرات الدكتور والسكاشن والشيتات والامتحانات القديمة.</p>
+    <div class="pick">${SUBJECTS.filter(x => REFS[x.id]).map(x => `<button type="button" data-ref="${x.id}" aria-pressed="${x.id === id}">${x.t}</button>`).join('')}</div>
+    ${h('Lectures', 'المحاضرات')}<p>${r.lec}${r.note ? ', ' + r.note : ''}</p>
+    ${r.sec ? h('Sections', 'السكاشن') + `<p>${r.sec}</p>` : ''}
+    ${h('Sheets', 'الشيتات')}<ul class="sh">${r.sheets.map(([a, b]) => `<li><b>${a}</b>${b}</li>`).join('')}</ul>
+    ${r.exams ? h('Old exams', 'امتحانات قديمة') + `<ul class="ex">${r.exams.map(([a, b, x]) => `<li><a href="${s.folder}/#real-${x}"><span><b>${a}</b>${b}</span><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></li>`).join('')}</ul>` : ''}
+    <button type="button" class="wide go" data-close>Close</button>`;
   }
 };

@@ -52,5 +52,5 @@ The papers are in `exams/`. The questions are in `math3/exams.js` and `ai/exams.
 
 To add a paper: put the PDF in `exams/`, add its new questions to `XQ`, its fields to `ASK`, and one block to `EXAMS`.
 
-## The reference (المرجع)
-The home page button reads `refs.js`: the lectures, sections, sheets and old exams of each subject. A subject with `exams` there also gets the Real exams button on the home page.
+## Reference / المرجع
+The home page button reads `refs.js`: the lectures, sections, sheets and old exams of each subject. A subject with `exams` there also gets the Real exams card on the home page.
