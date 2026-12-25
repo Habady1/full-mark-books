@@ -16,6 +16,33 @@ const MIC = async () => {
   try { return await navigator.mediaDevices.getUserMedia({ audio: { echoCancellation: true, noiseSuppression: true, autoGainControl: true } }); }
   catch (e) { STUDY.toast(e.name === 'NotAllowedError' ? 'Allow the microphone for this site, then try again' : 'No microphone found'); return null; }
 };
+/* The microphone of a call: how loud it is (dB), and everything quieter than the line is cut. It runs on the sound thread, so it also works while the page is in the background */
+const GATE = `registerProcessor('gate', class extends AudioWorkletProcessor {
+  constructor() { super(); this.t = -100; this.e = 0; this.h = 0; this.g = 0; this.n = 0; this.p = -100; this.i = 0; this.B = new Float32Array(8192); this.port.onmessage = e => { this.t = e.data; }; }
+  process([a], [b]) {
+    const x = a[0], y = b[0]; if (!y) return true; if (!x) { y.fill(0); return true; }
+    let s = 0; for (const v of x) s += v * v; s /= x.length; this.e += (s - this.e) * (s > this.e ? .3 : .045); const db = 10 * Math.log10(this.e + 1e-10);
+    if (db >= this.t - (this.h > 0 ? 4 : 0)) this.h = sampleRate * .3; else this.h -= x.length;
+    const open = this.h > 0, D = Math.round(sampleRate * .02), up = 1 / (sampleRate * .008), down = 1 / (sampleRate * .08);
+    for (let k = 0; k < x.length; k++) { this.B[this.i & 8191] = x[k]; this.g = open ? Math.min(1, this.g + up) : Math.max(0, this.g - down); y[k] = this.B[(this.i - D) & 8191] * this.g; this.i++; }
+    this.p = Math.max(this.p, db); this.n += x.length; if (this.n > sampleRate * .045) { this.port.postMessage([this.p, open]); this.n = 0; this.p = -100; } return true;
+  }
+});`;
+const CUT = { get on() { return STUDY.get('cut') !== 'off'; }, get db() { const v = parseFloat(STUDY.get('cutdb')); return v >= -70 && v <= -10 ? v : -55; } };
+const RIG = async raw => {
+  if (!raw) return null; const mic = raw.getAudioTracks()[0], R = { raw, mic, out: mic, db: -100, open: true, ok: false, swap: null }; let A, node, clean; const wake = () => { if (A && A.state !== 'running' && A.state !== 'closed') A.resume().catch(() => {}); };
+  R.line = () => node?.port.postMessage(CUT.on ? CUT.db : -200); R.mute = m => { mic.enabled = !m; }; R.close = () => { removeEventListener('pointerup', wake, true); R.swap = null; raw.getTracks().forEach(t => t.stop()); clean?.stop(); if (A && A.state !== 'closed') A.close().catch(() => {}); A = null; };
+  try {
+    A = new AudioContext(); const u = URL.createObjectURL(new Blob([GATE], { type: 'text/javascript' })); try { await A.audioWorklet.addModule(u); } finally { URL.revokeObjectURL(u); }
+    const low = A.createBiquadFilter(), dest = A.createMediaStreamDestination(); low.type = 'highpass'; low.frequency.value = 100; node = new AudioWorkletNode(A, 'gate', { channelCount: 1, channelCountMode: 'explicit', outputChannelCount: [1] }); node.port.onmessage = e => { [R.db, R.open] = e.data; }; R.line();
+    A.createMediaStreamSource(raw).connect(low); low.connect(node); node.connect(dest); clean = dest.stream.getAudioTracks()[0];
+    const pick = () => { if (!A) return; const on = A.state === 'running', t = on ? clean : mic; R.ok = on; if (R.out !== t) { R.out = t; R.swap?.(t); } }; A.onstatechange = pick; addEventListener('pointerup', wake, true); await Promise.race([A.resume(), new Promise(r => setTimeout(r, 500))]); pick();     // no permission for sound yet: send the plain microphone until the first tap
+  } catch { R.ok = false; R.out = mic; }
+  return R;
+};
+const LOUD = db => Math.max(0, Math.min(1, (db + 70) / 60)), DB = v => `${v < 0 ? '−' : ''}${Math.abs(Math.round(v))} dB`;
+const ICON = (() => { const s = d => `<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${d}</svg>`, m = '<rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11.5a6.5 6.5 0 0 0 13 0M12 18v3"/>', p = 'M6.2 3.8 9 4.4l1.2 3.7-1.9 1.6a12 12 0 0 0 6 6l1.6-1.9 3.7 1.2.6 2.8c-.2 1.5-1.4 2.6-3 2.5C10 20 4 14 3.7 6.8c0-1.6 1-2.8 2.5-3Z', d = '<rect x="3" y="4.5" width="18" height="12" rx="2.5"/><path d="M9 20h6';
+  return { mic: s(m), off: s(m + '<path d="M4 4l16 16"/>'), call: s(`<path d="${p}"/>`), bye: s(`<path d="${p}" transform="rotate(135 12 12)"/>`), add: s('<circle cx="9.5" cy="8" r="3.5"/><path d="M3 20c0-3.6 2.9-6 6.5-6s6.5 2.4 6.5 6M18.5 7.5v6M15.5 10.5h6"/>'), done: s('<path d="M5 12.5l4.5 4.5L19 7.5"/>'), share: s(d + 'M12 13.5v-6M9.5 9.5 12 7l2.5 2.5"/>'), see: s(d + '"/><circle cx="12" cy="10.5" r="2.2"/>'), stop: s('<rect x="6" y="6" width="12" height="12" rx="2.5"/>') }; })();
 const MMSS = s => `${Math.floor(s / 60)}:${String(Math.floor(s % 60)).padStart(2, '0')}`;
 
 /* ---------- voice messages ---------- */
@@ -49,19 +76,19 @@ const CALLS = K => {
 
   /* going in and out */
   async function start(to) {                                                    // to = a person, or 'all'
-    if (opening || cur) return; opening = true; TIMER.unlock(); const s = await MIC(); if (s) try { enter(await rpc('call_start', { p_to: to === 'all' ? null : to, p_tab: tab }), s); if (to !== 'all') { cur.to = to; SOUND.tone(); } } catch (e) { s.getTracks().forEach(t => t.stop()); K.toast(/full/.test(e.message) ? 'This call is full' : /slow down/.test(e.message) ? 'Too many calls. Wait a minute' : 'Could not call. Try again'); } opening = false; draw();
+    if (opening || cur) return; opening = true; TIMER.unlock(); const s = await RIG(await MIC()); if (s) try { enter(await rpc('call_start', { p_to: to === 'all' ? null : to, p_tab: tab }), s); if (to !== 'all') { cur.to = to; SOUND.tone(); } } catch (e) { s.close(); K.toast(/full/.test(e.message) ? 'This call is full' : /slow down/.test(e.message) ? 'Too many calls. Wait a minute' : 'Could not call. Try again'); } opening = false; draw();
   }
   async function join(id, back) {
-    if (opening || cur?.id === id) return; opening = true; TIMER.unlock(); const s = await MIC(); if (s) try { if (cur) close(); const r = await rpc('call_join', { p_call: id, p_tab: tab }); if (r !== 'ok') { s.getTracks().forEach(t => t.stop()); if (!back) K.toast(r === 'full' ? 'This call is full' : 'This call is over'); } else { enter(id, s); if (back) { cur.t0 = back.t0; mute(back.mute); } } } catch { s.getTracks().forEach(t => t.stop()); K.toast('Could not join. Try again'); } opening = false; draw(); sync();
+    if (opening || cur?.id === id) return; opening = true; TIMER.unlock(); const s = await RIG(await MIC()); if (s) try { if (cur) close(); const r = await rpc('call_join', { p_call: id, p_tab: tab }); if (r !== 'ok') { s.close(); if (!back) K.toast(r === 'full' ? 'This call is full' : 'This call is over'); } else { enter(id, s); if (back) { cur.t0 = back.t0; mute(back.mute); } } } catch { s.close(); K.toast('Could not join. Try again'); } opening = false; draw(); sync();
   }
-  function enter(id, s) { SOUND.stop(); hush(); cur = { id, s, peers: new Map(), t0: 0, muted: false, met: false, gone: 0, adding: false }; cur.tick = setInterval(() => { sync(); K.poll(); }, 2000); cur.talk = setInterval(talk, 250); s.getAudioTracks()[0]?.addEventListener('ended', () => { if (cur?.s === s) K.toast('The microphone stopped. Leave and join again'); }); sync(); }
-  function close(t) { const c = cur; if (!c) return; cur = null; clearInterval(c.tick); clearInterval(c.talk); SOUND.stop(); for (const p of c.peers.values()) shut(p); c.s.getTracks().forEach(x => x.stop()); if (t) K.toast(t); draw(); }
-  const leave = t => { const id = cur?.id; close(t); if (id) quiet(rpc('call_leave', { p_call: id }).then(sync)); }, mute = m => { if (!cur) return; cur.muted = m; cur.s.getAudioTracks().forEach(t => { t.enabled = !m; }); draw(); };
+  function enter(id, s) { SOUND.stop(); hush(); cur = { id, s, peers: new Map(), t0: 0, muted: false, met: false, gone: 0, adding: false }; cur.tick = setInterval(() => { sync(); K.poll(); }, 2000); cur.talk = setInterval(talk, 80); s.swap = t => { for (const p of cur?.peers.values() || []) p.pc?.getSenders()[0]?.replaceTrack(t).catch(() => {}); }; panel.shut(); s.mic.addEventListener('ended', () => { if (cur?.s === s) K.toast('The microphone stopped. Leave and join again'); }); sync(); }
+  function close(t) { const c = cur; if (!c) return; cur = null; clearInterval(c.tick); clearInterval(c.talk); SOUND.stop(); for (const p of c.peers.values()) shut(p); c.s.close(); if (t) K.toast(t); draw(); }
+  const leave = t => { const id = cur?.id; close(t); if (id) quiet(rpc('call_leave', { p_call: id }).then(sync)); }, mute = m => { if (!cur) return; cur.muted = m; cur.s.mute(m); draw(); };
 
   /* one straight line to every other person. The smaller id makes the offer, the other one can ask for it */
   const shut = p => { p.pc?.close(); p.a?.remove(); }, live = p => p.pc?.connectionState === 'connected';
   function peer(id, key) {
-    const c = cur, old = c.peers.get(id); if (old) shut(old); const pc = new RTCPeerConnection(ICE), a = el('audio'), p = { pc, a, key, at: Date.now(), tries: (old?.tries || 0) + 1, was: old?.was }; a.autoplay = true; a.setAttribute('playsinline', ''); box.append(a); c.peers.set(id, p); c.s.getTracks().forEach(t => pc.addTrack(t, c.s));
+    const c = cur, old = c.peers.get(id); if (old) shut(old); const pc = new RTCPeerConnection(ICE), a = el('audio'), p = { pc, a, key, at: Date.now(), tries: (old?.tries || 0) + 1, was: old?.was }; a.autoplay = true; a.setAttribute('playsinline', ''); box.append(a); c.peers.set(id, p); pc.addTrack(c.s.out, new MediaStream([c.s.out]));
     pc.ontrack = e => { a.srcObject = e.streams[0]; const go = () => a.play().catch(() => { K.toast('Tap the page to hear the call'); addEventListener('pointerup', go, { once: true }); }); go(); };
     pc.onconnectionstatechange = () => { if (c !== cur || c.peers.get(id) !== p) return; if (live(p)) { p.tries = 0; p.up = p.was = true; p.down = 0; c.t0 ||= Date.now(); SOUND.stop(); } else if (pc.connectionState === 'failed') { p.at = 0; connect(id); } else if (pc.connectionState === 'disconnected') p.down = Date.now(); draw(); }; return p;
   }
@@ -109,17 +136,47 @@ const CALLS = K => {
     document.documentElement.toggleAttribute('data-call', !!cur); card.hidden = !cur; if (!cur) { was = ''; return; } clock(); const c = list.find(x => x.id === cur.id), O = c ? others(c) : cur.to ? [{ id: cur.to, state: 'ring' }] : [];
     const st = p => { if (p.state === 'ring') return 'Ringing'; const q = cur.peers.get(p.id); return q && live(q) ? '' : q?.was ? 'Reconnecting' : q?.tries > 3 ? 'Could not connect. Try another Wi-Fi' : 'Connecting'; }, free = cur.adding ? K.people().filter(p => p.id !== meId() && K.online(p) && !O.some(x => x.id === p.id)) : [];
     const n = JSON.stringify([O.map(p => [p.id, K.who(p.id), st(p)]), cur.muted, cur.adding, free.map(p => p.id), c?.open, STUDY.get('callsmall')]); if (n === was) return; was = n; const f = card.contains(document.activeElement) ? document.activeElement.textContent : '';
-    const h = el('div', 'top2'), P = el('div', 'ppl'), r = el('div', 'row2'); const small = STUDY.get('callsmall') === '1' && !cur.adding; h.append(el('b', '', small ? (O.length ? names(O) : 'Call') : c?.open ? 'Call for everyone' : O.length > 1 ? 'Group call' : 'Call'), time, but(small ? 'Bigger' : 'Smaller', () => { STUDY.set('callsmall', small ? '' : '1'); cur.adding = false; draw(); }, 'size')); card.classList.toggle('small', small); O.forEach(p => { const s = el('span', '', K.who(p.id)), t = st(p); s.dataset.id = p.id; if (t) s.append(el('small', '', t)); P.append(s); }); if (!O.length) P.append(el('p', '', 'Waiting for the others to join'));
-    const m = but(cur.muted ? 'Unmute' : 'Mute', () => mute(!cur.muted), cur.muted ? 'off' : ''), a = but(cur.adding ? 'Done' : 'Add', () => { cur.adding = !cur.adding; draw(); }); r.append(m, a, but('Leave', () => leave(), 'bye')); if (small) a.hidden = true; card.replaceChildren(h, ...(small ? [] : [P]));
-    if (cur.adding) { const A = el('div', 'ppl add'); if (free.length) card.append(el('p', '', 'Who do you want to call?')); if (!free.length) A.append(el('p', '', 'Nobody else is online')); free.forEach(p => A.append(but(p.name, async e => { const b = e.currentTarget; b.disabled = true; try { K.toast(await rpc('call_add', { p_call: cur.id, p_person: p.id }) ? `Calling ${p.name}` : 'Wait a moment, then try again'); } catch { K.toast('Could not call. Try again'); } b.disabled = false; sync(); }))); card.append(A); } card.append(r); if (f) [...card.querySelectorAll('button')].find(b => b.textContent === f || (/ute$/.test(f) && b === m) || (/^(Add|Done)$/.test(f) && b === a) || (/er$/.test(f) && b.className === 'size'))?.focus();
+    const h = el('div', 'top2'), P = el('div', 'ppl'), r = el('div', 'row2'), small = STUDY.get('callsmall') === '1' && !cur.adding, ic = (b, k) => { b.insertAdjacentHTML('afterbegin', ICON[k]); return b; };
+    const face = (tag, id, name, label, t) => { const s = el(tag, 'pp'), a = el('i', 'face', [...name][0]?.toUpperCase() || '?'); a.setAttribute('aria-hidden', 'true'); s.dataset.id = id; s.append(a, el('b', '', label)); if (t) s.append(el('small', '', t)); return s; };
+    h.append(el('b', '', small ? (O.length ? names(O) : 'Call') : c?.open ? 'Call for everyone' : O.length > 1 ? 'Group call' : 'Call'), time, but(small ? 'Bigger' : 'Smaller', () => { STUDY.set('callsmall', small ? '' : '1'); cur.adding = false; draw(); }, 'size')); card.classList.toggle('small', small);
+    const you = face('div', 'me', K.me().name || 'You', 'You'); you.classList.add('me'); you.classList.toggle('mut', cur.muted); you.append(el('em')); O.forEach(p => P.append(face('span', p.id, K.who(p.id), K.who(p.id), st(p)))); P.append(you);
+    const line = but('', () => panel.open(), 'mline'); line.setAttribute('aria-label', 'Microphone settings'); line.innerHTML = `${ICON[cur.muted ? 'off' : 'mic']}<span class="lv"><i></i><u></u></span><span class="n"></span>`;
+    const m = ic(but(cur.muted ? 'Unmute' : 'Mute', () => mute(!cur.muted), cur.muted ? 'off' : ''), cur.muted ? 'off' : 'mic'), a = ic(but(cur.adding ? 'Done' : 'Add', () => { cur.adding = !cur.adding; draw(); }), cur.adding ? 'done' : 'add'); r.append(m, a, ic(but('Leave', () => leave(), 'bye'), 'bye')); if (small) a.hidden = true; card.replaceChildren(h, ...(small ? [] : [P]), line); if (!O.length && !small) line.before(el('p', '', 'Waiting for the others to join'));
+    if (cur.adding) { const A = el('div', 'ppl add'); if (free.length) card.append(el('p', '', 'Who do you want to call?')); if (!free.length) A.append(el('p', '', 'Nobody else is online')); free.forEach(p => A.append(but(p.name, async e => { const b = e.currentTarget; b.disabled = true; try { K.toast(await rpc('call_add', { p_call: cur.id, p_person: p.id }) ? `Calling ${p.name}` : 'Wait a moment, then try again'); } catch { K.toast('Could not call. Try again'); } b.disabled = false; sync(); }))); card.append(A); } card.append(r); talk(); document.documentElement.style.setProperty('--callh', `${card.offsetHeight}px`);
+    if (f) [...card.querySelectorAll('button')].find(b => b.textContent === f || (/ute$/.test(f) && b === m) || (/^(Add|Done)$/.test(f) && b === a) || (/er$/.test(f) && b.className === 'size'))?.focus();
   }
-  function talk() { if (!cur) return; clock(); for (const [id, p] of cur.peers) { const v = p.pc?.getReceivers()[0]?.getSynchronizationSources?.()[0]?.audioLevel || 0; if (v > .015) p.heard = Date.now(); card.querySelector(`[data-id="${id}"]`)?.classList.toggle('talks', Date.now() - (p.heard || 0) < 500); } }
+  const level = (box, s, muted) => { const v = box?.querySelector('.lv'); if (!v) return; v.style.setProperty('--v', muted ? 0 : LOUD(s.db)); v.style.setProperty('--t', LOUD(CUT.db)); v.classList.toggle('cuts', CUT.on); v.classList.toggle('sent', !muted && s.open && s.db > -65); };
+  function talk() {
+    if (!cur) return; clock(); const s = cur.s, say = !cur.muted && s.ok && s.open && s.db > Math.max(-55, CUT.on ? CUT.db - 4 : -55), me = card.querySelector('.me'); if (say) cur.said = Date.now(); const on = !cur.muted && Date.now() - (cur.said || 0) < 400;
+    const face = (e, on, db) => { if (!e) return; e.classList.toggle('talks', on); e.style.setProperty('--v', on ? LOUD(db).toFixed(2) : 0); }; face(me, on, s.db); if (me) { const t = cur.muted ? 'Muted' : !s.ok ? 'Mic on' : on ? 'Talking' : 'Quiet', e = me.lastChild; if (e.textContent !== t) e.textContent = t; }
+    level(card, s, cur.muted); const n = card.querySelector('.mline .n'), t = cur.muted ? 'Muted' : s.ok ? DB(Math.max(-70, s.db)) : 'Mic'; if (n && Date.now() - (n.at || 0) > 240) { n.at = Date.now(); n.textContent = t; }
+    for (const [id, p] of cur.peers) { const v = p.pc?.getReceivers()[0]?.getSynchronizationSources?.()[0]?.audioLevel || 0; if (v > .015) p.heard = Date.now(); face(card.querySelector(`[data-id="${id}"]`), Date.now() - (p.heard || 0) < 500, 20 * Math.log10(v + 1e-5)); }
+  }
+
+  /* the microphone box: how loud you are in dB, and the line below which nothing is sent. It works before a call too */
+  const panel = (() => {
+    let d = null, own = null, T = 0, busy = false; const rig = () => cur?.s || own, shut = () => { clearInterval(T); own?.close(); own = null; if (d) { const x = d; d = null; if (x.open) x.close(); x.remove(); } };
+    async function open() {
+      if (d || busy) return; if (!cur) { busy = true; TIMER.unlock(); own = await RIG(await MIC()); busy = false; if (!own) return; if (cur) { own.close(); own = null; } }
+      d = el('dialog', 'timer micbox'); d.setAttribute('aria-label', 'Microphone'); const big = el('b', 'db'), say = el('p', 'st'), wrap = el('div', 'gauge'), lv = el('span', 'lv'), i = el('input'), lab = el('p', 'cutl'), auto = but('Set it for me', learn), tog = but('', () => { STUDY.set('cut', CUT.on ? 'off' : ''); set(); }), r = el('div', 'row'); let test = 0;
+      lv.append(el('i'), el('u')); i.type = 'range'; i.min = -70; i.max = -10; i.step = 1; i.value = CUT.db; i.setAttribute('aria-label', 'Cut every sound quieter than this'); wrap.append(lv, i);
+      const set = () => { rig()?.line(); i.disabled = !CUT.on; i.setAttribute('aria-valuetext', DB(CUT.db)); lab.textContent = CUT.on ? `Sounds quieter than ${DB(CUT.db)} are not sent. Drag the line to change it.` : 'Every sound is sent.'; tog.textContent = CUT.on ? 'Send every sound' : 'Cut quiet sounds'; };
+      i.oninput = () => { STUDY.set('cutdb', i.value); set(); };
+      async function learn() {                                                  // listens to the room for 3 seconds and puts the line just above it
+        const s = rig(); if (test || !s?.ok) return; if (cur?.muted) { K.toast('Unmute first'); return; } auto.disabled = true; const L = []; test = Date.now() + 3300; while (d && Date.now() < test) { await new Promise(r => setTimeout(r, 50)); if (test - Date.now() < 3000) L.push(s.db); } test = 0; if (!d) return; auto.disabled = false; L.sort((a, b) => a - b); const v = Math.max(-65, Math.min(-22, Math.round(L[Math.floor(L.length * .9)] + 7))); STUDY.set('cut', ''); STUDY.set('cutdb', v); i.value = v; set(); K.toast('Done. Now talk: the bar must pass the line');
+      }
+      const paint = () => { const s = rig(); if (!d) return; if (!s) { shut(); return; } const m = !!cur?.muted; level(d, s, m); if (Date.now() - (big.at || 0) > 200) { big.at = Date.now(); big.textContent = m ? 'Muted' : s.ok ? DB(Math.max(-70, s.db)) : '—'; const loud = s.db > -65, t = test ? `Stay quiet… ${Math.max(1, Math.ceil((test - Date.now()) / 1000))}` : m ? 'Nobody hears you' : !s.ok ? 'Tap here once to see the level' : s.open && loud ? (cur ? 'The others hear this' : 'The others would hear this') : 'Nothing is sent now'; if (say.textContent !== t) say.textContent = t; d.classList.toggle('hot', !test && !m && s.ok && s.open && loud); } };
+      const x = but('Done', shut, 'go'); r.append(auto, tog); d.append(el('h2', '', 'Microphone'), big, say, wrap, lab, r, x); d.oncancel = e => { e.preventDefault(); shut(); }; document.body.append(d); set(); d.showModal(); paint(); T = setInterval(paint, 50);
+    }
+    addEventListener('pagehide', shut); return { open, shut };
+  })();
 
   /* changing page keeps you in the call: the next page joins again by itself */
   addEventListener('pagehide', () => { SOUND.stop(); if (ask) STUDY.set('rang', ''); if (!cur) return; sessionStorage.setItem('call', JSON.stringify({ id: cur.id, at: Date.now(), t0: cur.t0, mute: cur.muted })); close(); });
   const resume = () => { let o; try { o = JSON.parse(sessionStorage.getItem('call')); } catch { /* none */ } sessionStorage.removeItem('call'); if (o && Date.now() - o.at < 3e4) join(o.id, o); }; addEventListener('pageshow', e => { if (e.persisted && ok) resume(); });
   return {
-    on, async begin() { await sync(); if (ok) { K.draw(); resume(); } }, sync, off() { if (cur) leave(); hush(); }, get ok() { return ok; }, get cur() { return cur; }, count: () => { const c = list.find(x => x.open); return c ? here(c).length : 0; },
+    on, async begin() { await sync(); if (ok) { K.draw(); resume(); } }, sync, off() { if (cur) leave(); panel.shut(); hush(); }, get ok() { return ok; }, get cur() { return cur; }, count: () => { const c = list.find(x => x.open); return c ? here(c).length : 0; },
+    mic: () => ok && !cur ? but('Check my mic', () => panel.open()) : null,
     button(r) { const c = r === 'all' && list.find(x => x.open); if (!ok || cur) return null; return c ? but(`Join the call (${here(c).length})`, () => join(c.id), 'go') : but(r === 'all' ? 'Call everyone' : 'Call', () => start(r)); }
   };
 };

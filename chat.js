@@ -19,7 +19,7 @@ const CHAT = (() => {
   const again = () => { if (box.hidden) return; if (view === 'room') { strip(); box.querySelector('.say textarea')?.oninput?.(); } else if (view === 'list' || (view === 'owner' && me.owner)) draw(); }, tools = { db: () => db, me: () => me, who, el, but, toast: t => STUDY.toast(t), draw: again };
   const note = async t => { if (!document.hidden || !('Notification' in window) || Notification.permission !== 'granted') return; const o = { body: 'Full mark books', tag: 'chat', renotify: true, icon: new URL('icon-192.png', ROOT).href, data: location.href }; try { const r = await navigator.serviceWorker?.getRegistration(); if (r) await r.showNotification(t, o); else new Notification(t, o); } catch { /* the sound is enough */ } };
   const cal = CALLS({ ...tools, people: () => people, online, note, poll: () => scr.check() }), scr = SCREENS({ ...tools, calls: () => cal }), voice = VOICE(tools);
-  const top = () => { const d = scr.strip(room), b = cal.button(room); if (b) d.prepend(b); return d; }, strip = () => { const o = box.querySelector('.strip'); if (o) o.replaceWith(top()); };
+  const top = () => { const d = scr.strip(room), b = cal.button(room), m = cal.mic(); if (b) d.prepend(b); if (m) d.append(m); d.querySelectorAll('button').forEach(b => { const t = b.textContent; b.insertAdjacentHTML('afterbegin', ICON[/call/i.test(t) ? 'call' : /mic$/.test(t) ? 'mic' : /^Stop/.test(t) ? 'stop' : /^Share/.test(t) ? 'share' : 'see']); }); return d; }, strip = () => { const o = box.querySelector('.strip'); if (o) o.replaceWith(top()); };
 
   /* ---------- coming in ---------- */
   function ask(note = '', change) {
