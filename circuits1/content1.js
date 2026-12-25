@@ -615,7 +615,7 @@ r`<p class="lead">KVL around every mesh. The unknowns are the mesh currents.</p>
 <tr><td>Source, you meet $-$ first</td><td>$-V$</td></tr>
 <tr><td>Source, you meet $+$ first</td><td>$+V$</td></tr></tbody></table></div>
 <div class="how"><h3>How to solve</h3><ol><li>Give every mesh a clockwise current $I_1,I_2,\dots$</li><li>Write KVL in each mesh. Your own current goes first.</li><li>A current source on the outer edge gives its mesh current directly.</li><li>Put the equations in order and solve with $\Delta$.</li></ol></div>
-<div class="rule"><h3>Direct method, all currents clockwise</h3>$$\begin{bmatrix}R_{11}&R_{12}\\R_{21}&R_{22}\end{bmatrix}\begin{bmatrix}I_1\\I_2\end{bmatrix}=\begin{bmatrix}V_1\\V_2\end{bmatrix}$$<p>$R_{11}$: all resistors in mesh 1, added.<br>$R_{12}=R_{21}$: the shared resistor with a <b>minus</b>.<br>$V_1$: sources that push clockwise $+$, the others $-$.</p></div>`,
+<div class="rule"><h3>Direct method, all currents clockwise</h3>$$\begin{bmatrix}R_{11}&R_{12}\\R_{21}&R_{22}\end{bmatrix}\begin{bmatrix}I_1\\I_2\end{bmatrix}=\begin{bmatrix}V_1\\V_2\end{bmatrix}$$<p>$R_{11}$: all resistors in mesh 1, added.<br>$R_{12}=R_{21}$: the shared resistor with a <b>minus</b>.<br>$V_1$: the sources of mesh 1. Go clockwise: you come out of its $+$, write $+$. You come out of its $-$, write $-$. This is the opposite of KVL, because here the sources are on the right of the $=$.</p></div>`,
 DELTA.replace(/V_/g, 'I_'),
 ex('m-1', 'Three meshes and a dependent source', 'Lecture 7 & 8', r`Use mesh analysis to find $I_o$.`, 'l78ex1', r`
 # Mesh 1:
@@ -702,10 +702,20 @@ R_{22}=10+30+10=50
 R_{33}=10+12+8=30
 R_{12}=R_{21}=-10,\quad R_{23}=R_{32}=-10,\quad R_{13}=R_{31}=0
 ? A shared resistor gets a minus, because the two currents go opposite ways.<br>Meshes 1 and 3 share nothing, so 0.
-V_1=20-10=10
-? A source that pushes clockwise is $+$, and one that pushes against it is $-$.
-V_2=10+15=25
+# Now the sources. Go clockwise and look at the sign where you <b>come out</b> of the source. Come out of $+$: write $+$. Come out of $-$: write $-$.
+? In KVL you write the sign you meet <b>first</b>, and the sources are on the left. Here they are moved to the right of the $=$, so every sign flips. That is why you look at the sign where you come out.
+# Mesh 1. Up through the 20 V, you come out of its $+$. Down through the 10 V, you come out of its $-$:
+@ s78q3 m:I_1
+V_1=+20-10=10
+? The same with KVL: $-20+20I_1+10(I_1-I_2)+10=0$, so $30I_1-10I_2=20-10$.
+# Mesh 2. Up through the 10 V, you come out of its $+$. Down through the 15 V, its $+$ is at the bottom, so you come out of $+$:
+@ s78q3 m:I_2
+V_2=+10+15=25
+? The same with KVL: $-10+10(I_2-I_1)+30I_2$ $-15+10(I_2-I_3)=0$, so<br>$-10I_1+50I_2-10I_3$ $=10+15$.
+# Mesh 3. Up through the 15 V, you come out of its $-$. Down through the 30 V, its $+$ is at the bottom, so you come out of $+$:
+@ s78q3 m:I_3
 V_3=-15+30=15
+? The same with KVL: $10(I_3-I_2)+15$ $+12I_3+8I_3-30=0$, so<br>$-10I_2+30I_3=-15+30$.
 ! \begin{bmatrix}30&-10&0\\-10&50&-10\\0&-10&30\end{bmatrix}\begin{bmatrix}I_1\\I_2\\I_3\end{bmatrix}=\begin{bmatrix}10\\25\\15\end{bmatrix}
 # If the currents are also needed:
 \Delta=\begin{vmatrix}30&-10&0\\-10&50&-10\\0&-10&30\end{vmatrix}=39000
