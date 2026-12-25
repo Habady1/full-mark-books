@@ -1,12 +1,23 @@
 /* Sharing a screen, straight from one browser to another. The browser always asks the person first. Used by chat.js */
 const ICE = { iceServers: [{ urls: ['stun:stun.l.google.com:19302', 'stun:stun.cloudflare.com:3478'] }] };       // how two browsers find each other, also used by calls.js
 const GATHERED = pc => new Promise(r => { if (pc.iceGatheringState === 'complete') return r(); const t = setTimeout(r, 2500); pc.addEventListener('icegatheringstatechange', () => { if (pc.iceGatheringState === 'complete') { clearTimeout(t); r(); } }); });
+/* Drag a floating thing (the call card, the sharing bar) anywhere. It stays there on every page. Used by calls.js too */
+function DRAG(e, key) {
+  const K = 'pos.' + key, fit = (v, size, all) => Math.max(8, Math.min(all - size - 8, v)); let o = null, from = null, on = false, end = 0; try { o = JSON.parse(localStorage.getItem(K)); } catch { /* none */ }
+  const set = (l, t, r, b) => { Object.assign(e.style, { left: l, top: t, right: r, bottom: b, transform: 'none' }); }, px = v => v + 'px';
+  const put = () => { if (!o || on || !e.offsetWidth) return; const x = px(fit(o.x, e.offsetWidth, innerWidth)), y = px(fit(o.y, e.offsetHeight, innerHeight)); set(o.r ? 'auto' : x, o.b ? 'auto' : y, o.r ? x : 'auto', o.b ? y : 'auto'); };   // kept from the nearest corner, so it never leaves the screen
+  const stop = () => { from = null; if (!on) return; on = false; end = Date.now(); e.classList.remove('drag'); const q = e.getBoundingClientRect(), r = q.left + q.width / 2 > innerWidth / 2, b = q.top + q.height / 2 > innerHeight / 2; o = { r, b, x: r ? innerWidth - q.right : q.left, y: b ? innerHeight - q.bottom : q.top }; put(); try { localStorage.setItem(K, JSON.stringify(o)); } catch { /* full */ } };
+  e.addEventListener('pointerdown', v => { const t = v.target; if (v.button || !v.isPrimary || (!t.closest('.mini') && (t.closest('button, input') || (v.pointerType !== 'mouse' && !t.closest('.top2, .sharing'))))) return; const q = e.getBoundingClientRect(); from = { x: v.clientX, y: v.clientY, l: q.left, t: q.top }; });
+  addEventListener('pointermove', v => { if (!from || !v.isPrimary) return; if (!v.buttons) { stop(); return; } const dx = v.clientX - from.x, dy = v.clientY - from.y; if (!on && Math.hypot(dx, dy) < 6) return; on = true; e.classList.add('drag'); set(px(fit(from.l + dx, e.offsetWidth, innerWidth)), px(fit(from.t + dy, e.offsetHeight, innerHeight)), 'auto', 'auto'); });
+  addEventListener('pointerup', stop); addEventListener('pointercancel', stop); addEventListener('resize', put); new ResizeObserver(put).observe(e);
+  e.addEventListener('click', v => { if (Date.now() - end < 80) { v.stopPropagation(); v.preventDefault(); } }, true);                   // letting go of the pill does not open it
+}
 const SCREENS = K => {
   const can = !!navigator.mediaDevices?.getDisplayMedia, { el, but } = K, MAXV = 8;
   let ok = false, live = [], mine = null, to = null, beat = 0, watch = null, busy = 0; const peers = new Map(), done = new Set();
   const send = (id, kind, data = '') => K.db().from('signals').insert({ to_id: id, kind, data }).then(r => { if (r.error) throw r.error; });
   const quiet = p => p.catch(() => {});
-  const bar = el('div', 'sharing'); bar.hidden = true; bar.setAttribute('role', 'status'); document.body.append(bar);
+  const bar = el('div', 'sharing'); bar.hidden = true; bar.setAttribute('role', 'status'); document.body.append(bar); DRAG(bar, 'share');
   const showBar = () => { bar.hidden = !mine; if (mine) bar.replaceChildren(el('span', '', `${to ? K.who(to) : 'Everyone'} can see your screen${to ? '' : `. ${peers.size} watching`}`), but('Stop', stop)); };
 
   /* ---------- showing my screen ---------- */
