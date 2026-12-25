@@ -27,15 +27,24 @@ const GATE = `registerProcessor('gate', class extends AudioWorkletProcessor {
     for (let k = 0; k < x.length; k++) { this.B[this.i & 8191] = x[k]; this.g = open ? Math.min(1, this.g + up) : Math.max(0, this.g - down); y[k] = this.B[(this.i - D) & 8191] * this.g; this.i++; }
     this.p = Math.max(this.p, db); this.n += x.length; if (this.n > sampleRate * .045) { this.port.postMessage([this.p, open]); this.n = 0; this.p = -100; } return true;
   }
+});
+registerProcessor('tap', class extends AudioWorkletProcessor {
+  constructor() { super(); this.o = new Uint8Array(2560); this.n = 0; this.a = 0; this.c = 0; this.f = 0; this.k = 0; }
+  process([[x]]) {
+    const r = 16000 / sampleRate; for (let i = 0; i < 128; i++) {
+      const v = x ? x[i] : 0; this.a += v; this.c++; this.f += r; if (this.f < 1) continue; this.f -= 1; const m = Math.max(-1, Math.min(1, this.a / this.c)), q = Math.abs(m); this.a = this.c = 0; this.k = Math.max(this.k, q);
+      this.o[this.n++] = Math.round(Math.log(1 + 255 * q) / Math.log(256) * 127) | (m < 0 ? 128 : 0); if (this.n === 2560) { this.port.postMessage([this.o.slice(), this.k]); this.n = 0; this.k = 0; }
+    } return true;
+  }
 });`;
 const CUT = { get on() { return STUDY.get('cut') !== 'off'; }, get db() { const v = parseFloat(STUDY.get('cutdb')); return v >= -70 && v <= -10 ? v : -55; } };
 const RIG = async raw => {
   if (!raw) return null; const mic = raw.getAudioTracks()[0], R = { raw, mic, out: mic, db: -100, open: true, ok: false, swap: null }; let A, node, clean; const wake = () => { if (A && A.state !== 'running' && A.state !== 'closed') A.resume().catch(() => {}); };
-  R.line = () => node?.port.postMessage(CUT.on ? CUT.db : -200); R.mute = m => { mic.enabled = !m; }; R.close = () => { removeEventListener('pointerup', wake, true); R.swap = null; raw.getTracks().forEach(t => t.stop()); clean?.stop(); if (A && A.state !== 'closed') A.close().catch(() => {}); A = null; };
+  R.line = () => node?.port.postMessage(CUT.on ? CUT.db : -200); R.mute = m => { mic.enabled = !m; }; R.taps = new Set(); R.ctx = () => A?.state === 'running' ? A : null; R.close = () => { removeEventListener('pointerup', wake, true); R.swap = null; raw.getTracks().forEach(t => t.stop()); clean?.stop(); if (A && A.state !== 'closed') A.close().catch(() => {}); A = null; };
   try {
     A = new AudioContext(); const u = URL.createObjectURL(new Blob([GATE], { type: 'text/javascript' })); try { await A.audioWorklet.addModule(u); } finally { URL.revokeObjectURL(u); }
     const low = A.createBiquadFilter(), dest = A.createMediaStreamDestination(); low.type = 'highpass'; low.frequency.value = 100; node = new AudioWorkletNode(A, 'gate', { channelCount: 1, channelCountMode: 'explicit', outputChannelCount: [1] }); node.port.onmessage = e => { [R.db, R.open] = e.data; }; R.line();
-    A.createMediaStreamSource(raw).connect(low); low.connect(node); node.connect(dest); clean = dest.stream.getAudioTracks()[0];
+    A.createMediaStreamSource(raw).connect(low); low.connect(node); node.connect(dest); clean = dest.stream.getAudioTracks()[0]; const soft = A.createBiquadFilter(), tap = new AudioWorkletNode(A, 'tap', { numberOfOutputs: 0, channelCount: 1, channelCountMode: 'explicit' }); soft.type = 'lowpass'; soft.frequency.value = 7000; node.connect(soft).connect(tap); tap.port.onmessage = e => { for (const f of R.taps) f(...e.data); };
     const pick = () => { if (!A) return; const on = A.state === 'running', t = on ? clean : mic; R.ok = on; if (R.out !== t) { R.out = t; R.swap?.(t); } }; A.onstatechange = pick; addEventListener('pointerup', wake, true); await Promise.race([A.resume(), new Promise(r => setTimeout(r, 500))]); pick();     // no permission for sound yet: send the plain microphone until the first tap
   } catch { R.ok = false; R.out = mic; }
   return R;
@@ -81,15 +90,15 @@ const CALLS = K => {
   async function join(id, back) {
     if (opening || cur?.id === id) return; opening = true; TIMER.unlock(); const s = await RIG(await MIC()); if (s) try { if (cur) close(); const r = await rpc('call_join', { p_call: id, p_tab: tab }); if (r !== 'ok') { s.close(); if (!back) K.toast(r === 'full' ? 'This call is full' : 'This call is over'); } else { enter(id, s); if (back) { cur.t0 = back.t0; mute(back.mute); if (back.deaf) { deafen(true); cur.was = back.was; } } } } catch { s.close(); K.toast('Could not join. Try again'); } opening = false; draw(); sync();
   }
-  function enter(id, s) { SOUND.stop(); hush(); cur = { id, s, peers: new Map(), t0: 0, muted: false, met: false, gone: 0, adding: false }; cur.tick = setInterval(() => { sync(); K.poll(); }, 2000); cur.talk = setInterval(talk, 80); s.swap = t => { for (const p of cur?.peers.values() || []) p.pc?.getSenders()[0]?.replaceTrack(t).catch(() => {}); }; panel.shut(); s.mic.addEventListener('ended', () => { if (cur?.s === s) K.toast('The microphone stopped. Leave and join again'); }); sync(); }
-  function close(t) { const c = cur; if (!c) return; cur = null; clearInterval(c.tick); clearInterval(c.talk); SOUND.stop(); for (const p of c.peers.values()) shut(p); c.s.close(); if (t) K.toast(t); draw(); }
+  function enter(id, s) { SOUND.stop(); hush(); cur = { id, s, via: new Map(), peers: new Map(), t0: 0, muted: false, met: false, gone: 0, adding: false }; cur.tick = setInterval(() => { sync(); K.poll(); }, 2000); cur.talk = setInterval(talk, 80); s.swap = t => { for (const p of cur?.peers.values() || []) p.pc?.getSenders()[0]?.replaceTrack(t).catch(() => {}); }; panel.shut(); s.mic.addEventListener('ended', () => { if (cur?.s === s) K.toast('The microphone stopped. Leave and join again'); }); sync(); }
+  function close(t) { const c = cur; if (!c) return; cur = null; clearInterval(c.tick); clearInterval(c.talk); SOUND.stop(); for (const p of c.peers.values()) shut(p); for (const w of c.via.values()) { w.link?.close(); w.link = null; } c.s.taps.clear(); c.s.close(); if (t) K.toast(t); draw(); }
   const leave = t => { const id = cur?.id; close(t); if (id) quiet(rpc('call_leave', { p_call: id }).then(sync)); }, mute = m => { if (!cur) return; cur.muted = m; cur.s.mute(m); for (const p of cur.peers.values()) tell(p); draw(); };
-  const tell = p => { if (cur && p.ch?.readyState === 'open') p.ch.send(JSON.stringify({ m: cur.muted, d: !!cur.deaf })); };              // the others see that you are muted or deafened
+  const tell = p => { for (const [id, w] of cur?.via || []) if (cur.peers.get(id) === p) w.state?.(); if (cur && p.ch?.readyState === 'open') p.ch.send(JSON.stringify({ m: cur.muted, d: !!cur.deaf })); };              // the others see that you are muted or deafened
   /* how loud each person is for you: 0 to 200, and off. Kept on this device. Over 100, and on an iPhone, the sound goes through a gain */
   const vol = id => { const v = STUDY.json('vol', {})[id] || {}; return { v: Number.isFinite(v.v) ? Math.max(0, Math.min(200, v.v)) : 100, off: !!v.off }; }, keep = (id, o) => { const L = STUDY.json('vol', {}); L[id] = { ...vol(id), ...o }; STUDY.set('vol', JSON.stringify(L)); hear(id); };
   const fixed = (() => { const a = el('audio'); a.volume = .5; return a.volume !== .5; })();
   function hear(id) {
-    const p = cur?.peers.get(id); if (!p?.a) return; const { v, off } = vol(id), no = off || !!cur.deaf || !v, A = TIMER.ac, up = v > 100 || (fixed && v < 100), gain = up && A?.state === 'running' && p.a.srcObject;
+    const p = cur?.peers.get(id), g = cur?.via.get(id)?.g, { v, off } = vol(id), no = off || !!cur?.deaf || !v; if (g) g.gain.value = no ? 0 : v / 100; if (!p?.a) return; const A = TIMER.ac, up = v > 100 || (fixed && v < 100), gain = up && A?.state === 'running' && p.a.srcObject;
     if (gain && !p.g) { p.g = A.createGain(); A.createMediaStreamSource(p.a.srcObject).connect(p.g).connect(A.destination); } if (p.g) p.g.gain.value = gain && !no ? v / 100 : 0; p.a.volume = Math.min(1, v / 100); p.a.muted = no || !!gain;
   }
   addEventListener('pointerup', () => { if (cur) { TIMER.unlock(); setTimeout(() => { for (const id of cur?.peers.keys() || []) hear(id); }, 200); } });
@@ -98,22 +107,38 @@ const CALLS = K => {
   /* one straight line to every other person. The smaller id makes the offer, the other one can ask for it */
   const shut = p => { p.pc?.close(); p.a?.remove(); p.g?.disconnect(); p.g = null; }, live = p => p.pc?.connectionState === 'connected';
   function peer(id, key) {
-    const c = cur, old = c.peers.get(id); if (old) shut(old); const pc = new RTCPeerConnection(ICE), a = el('audio'), p = { pc, a, key, at: Date.now(), tries: (old?.tries || 0) + 1, was: old?.was }; a.autoplay = true; a.setAttribute('playsinline', ''); box.append(a); c.peers.set(id, p); hear(id); p.ch = pc.createDataChannel('state', { negotiated: true, id: 0 }); p.ch.onopen = () => tell(p); p.ch.onmessage = e => { try { const o = JSON.parse(e.data); p.is = o.d === true ? 'Deafened' : o.m === true ? 'Muted' : ''; if (c === cur) draw(); } catch { /* not ours */ } }; pc.addTrack(c.s.out, new MediaStream([c.s.out]));
+    const c = cur, old = c.peers.get(id); if (old) shut(old); const pc = new RTCPeerConnection(ICE), a = el('audio'), p = { pc, a, key, at: Date.now(), tries: (old?.tries || 0) + 1, was: old?.was, is: old?.is }; a.autoplay = true; a.setAttribute('playsinline', ''); box.append(a); c.peers.set(id, p); hear(id); p.ch = pc.createDataChannel('state', { negotiated: true, id: 0 }); p.ch.onopen = () => tell(p); p.ch.onmessage = e => { try { const o = JSON.parse(e.data); p.is = o.d === true ? 'Deafened' : o.m === true ? 'Muted' : ''; if (c === cur) draw(); } catch { /* not ours */ } }; pc.addTrack(c.s.out, new MediaStream([c.s.out]));
     pc.ontrack = e => { a.srcObject = e.streams[0]; hear(id); const go = () => a.play().catch(() => { K.toast('Tap the page to hear the call'); addEventListener('pointerup', go, { once: true }); }); go(); };
-    pc.onconnectionstatechange = () => { if (c !== cur || c.peers.get(id) !== p) return; if (live(p)) { p.tries = 0; p.up = p.was = true; p.down = 0; c.t0 ||= Date.now(); SOUND.stop(); } else if (pc.connectionState === 'failed') { p.at = 0; connect(id); } else if (pc.connectionState === 'disconnected') p.down = Date.now(); draw(); }; return p;
+    pc.onconnectionstatechange = () => { if (c !== cur || c.peers.get(id) !== p) return; if (live(p)) { p.tries = 0; way(id).since = Date.now(); stopvia(way(id)); p.up = p.was = true; p.down = 0; c.t0 ||= Date.now(); SOUND.stop(); } else if (pc.connectionState === 'failed') { p.at = 0; connect(id); } else if (pc.connectionState === 'disconnected') p.down = Date.now(); draw(); }; return p;
+  }
+  /* the backup way: starts when the straight one is not there after 5 seconds, and stops when it comes */
+  const via = id => { const w = cur?.via.get(id); return !!w?.link && Date.now() - w.seen < 9000; }, stopvia = w => { if (!w?.link) return; w.link.close(); w.link = null; cur?.s.taps.delete(w.tap); clearTimeout(w.g?.end); w.g?.disconnect(); w.g = null; w.seen = 0; };
+  const TAB = Float32Array.from({ length: 256 }, (_, i) => (i & 128 ? -1 : 1) * (Math.pow(256, (i & 127) / 127) - 1) / 255);
+  const way = id => { let w = cur.via.get(id); if (!w) cur.via.set(id, w = { since: Date.now(), seen: 0 }); return w; };
+  function backup(id) {
+    const c = cur, p = c.peers.get(id); const w = way(id); if (live(p || {})) { w.since = Date.now(); stopvia(w); return; }
+    if (w.link || !w.r || Date.now() - w.since < 5000) return; if (!c.s.ctx()) { if (!c.tapme) { c.tapme = true; K.toast('Tap the page to hear the call'); } return; } let next = 0, told = 0; const state = () => { told = Date.now(); w.link?.say(0, new TextEncoder().encode(JSON.stringify({ m: c.muted, d: !!c.deaf }))); }; w.state = state;
+    w.link = LINK.open(K.db(), w.r, (kind, u) => {
+      if (c !== cur || !w.link) return; const first = !via(id); w.seen = Date.now(); if (first) { c.t0 ||= Date.now(); SOUND.stop(); state(); hear(id); draw(); }
+      if (kind === 0) { try { const o = JSON.parse(new TextDecoder().decode(u)), q = c.peers.get(id), is = o.d === true ? 'Deafened' : o.m === true ? 'Muted' : ''; if (q && q.is !== is) { q.is = is; draw(); } } catch { /* not ours */ } return; }
+      const A = c.s.ctx(); if (kind !== 1 || !A || u.length !== 2560 || live(c.peers.get(id) || {})) return; if (!w.g) { w.g = A.createGain(); w.g.connect(A.destination); hear(id); }
+      const b = A.createBuffer(1, 2560, 16000), f = b.getChannelData(0), n = A.createBufferSource(); let top = 0; for (let i = 0; i < 2560; i++) { f[i] = TAB[u[i]]; top = Math.max(top, Math.abs(f[i])); } if (top > .02) w.heard = Date.now();
+      if (next < A.currentTime + .02 || next > A.currentTime + .7) next = A.currentTime + .14; n.buffer = b; n.connect(w.g); n.start(next); next += .16;                 // a little waiting room, and never far behind
+    });
+    let quietly = 9; w.tap = (u, top) => { if (c !== cur || !w.link) return; if (Date.now() - told > 3000) state(); if (live(c.peers.get(id) || {})) return; quietly = top > .0015 && !c.muted ? 0 : quietly + 1; if (quietly < 3 && via(id)) w.link.say(1, u); }; c.s.taps.add(w.tap);   // silence is not sent
   }
   async function connect(id) {
-    const c = cur, p = c.peers.get(id); if (p && (live(p) || (p.at && Date.now() - p.at < 12000 && !(p.down && Date.now() - p.down > 6000)))) return;
+    const c = cur, p = c.peers.get(id); if (p && (live(p) || (p.at && Date.now() - p.at < (via(id) ? 60000 : 15000) && !(p.down && Date.now() - p.down > 6000)))) return;
     if (meId() > id) { if (!p) c.peers.set(id, { at: Date.now(), tries: 1 }); else { p.at = Date.now(); p.down = 0; p.tries++; } quiet(send(id, 'c-hi')); draw(); return; }
-    const key = rand(), n = peer(id, key); draw(); try { await n.pc.setLocalDescription(await n.pc.createOffer()); await GATHERED(n.pc); if (cur === c && c.peers.get(id) === n) await send(id, 'c-offer', { k: key, d: n.pc.localDescription }); } catch { n.at = Date.now() - 9000; }
+    const key = rand(), n = peer(id, key); way(id).r ||= LINK.make(); draw(); try { await n.pc.setLocalDescription(await n.pc.createOffer()); await GATHERED(n.pc); if (cur === c && c.peers.get(id) === n) await send(id, 'c-offer', { k: key, d: n.pc.localDescription, r: way(id).r }); } catch { n.at = Date.now() - 9000; }
   }
   async function on(s) {                                                        // notes from the other browsers
     if (done.has(s.id)) return; if (!first.has(s.id)) first.set(s.id, Date.now()); const drop = () => { done.add(s.id); first.delete(s.id); quiet(K.db().from('signals').delete().eq('id', s.id)); };
     if (s.kind === 'call') { drop(); sync(); return; } let o; try { o = JSON.parse(s.data); } catch { drop(); return; } if (!cur || o.c !== cur.id) { if (Date.now() - first.get(s.id) > 2e4) drop(); return; } drop();   // maybe it is for another tab: leave it there for a while
     const c = cur, id = s.sender, inside = () => list.find(x => x.id === c.id)?.people.some(p => p.id === id && p.state === 'in'); if (!inside()) { await sync(true); if (cur !== c || !inside()) return; }     // only people of this call
     try {
-      const p = c.peers.get(id); if (s.kind === 'c-hi') { if (meId() < id && !(p && !p.up && Date.now() - p.at < 5000)) { if (p) { p.pc?.close(); p.at = 0; } connect(id); } }
-      else if (s.kind === 'c-offer' && meId() > id) { const n = peer(id, o.k); await n.pc.setRemoteDescription(o.d); await n.pc.setLocalDescription(await n.pc.createAnswer()); await GATHERED(n.pc); if (cur === c && c.peers.get(id) === n) await send(id, 'c-answer', { k: o.k, d: n.pc.localDescription }); }
+      const p = c.peers.get(id); if (s.kind === 'c-hi') { if (meId() < id && !(p && !p.up && Date.now() - p.at < 9000)) { if (p) { p.pc?.close(); p.at = 0; } connect(id); } }
+      else if (s.kind === 'c-offer' && meId() > id) { const n = peer(id, o.k), w = way(id); if (LINK.ok(o.r) && o.r.t !== w.r?.t) { stopvia(w); w.r = { t: o.r.t, s: o.r.s }; } await n.pc.setRemoteDescription(o.d); await n.pc.setLocalDescription(await n.pc.createAnswer()); await GATHERED(n.pc); if (cur === c && c.peers.get(id) === n) await send(id, 'c-answer', { k: o.k, d: n.pc.localDescription }); }
       else if (s.kind === 'c-answer' && p?.key === o.k && p.pc.signalingState === 'have-local-offer') await p.pc.setRemoteDescription(o.d);
     } catch { /* tried again by sync */ }
   }
@@ -121,13 +146,13 @@ const CALLS = K => {
   /* what is going on, from the server */
   async function sync(wait) {
     if (busy) { again = true; if (wait) await busy; return; } let free; busy = new Promise(r => { free = r; });
-    try { const c = cur, L = await rpc('calls_now', { p_call: c?.id ?? null, p_tab: tab }); ok = can; list = L; if (cur === c) look(); } catch (e) { if (e.code === 'PGRST202') ok = false; } busy = false; free(); if (again) { again = false; sync(); }
+    try { const c = cur, L = await Promise.race([rpc('calls_now', { p_call: c?.id ?? null, p_tab: tab }), new Promise((_, j) => setTimeout(() => j(Error('slow')), 12000))]); ok = can; list = L; if (cur === c) look(); } catch (e) { if (e.code === 'PGRST202') ok = false; } busy = false; free(); if (again) { again = false; sync(); }
   }
   function look() {
     if (cur) {
       const c = list.find(x => x.id === cur.id);
       if (!c || c.mine !== 'in') { if (++cur.gone > 1) close('The call is over'); } else if (c.tab !== tab) close('The call moved to another tab');
-      else { cur.gone = 0; const O = others(c), I = O.filter(p => p.state === 'in'); if (I.length) { cur.met = true; if (!cur.to || I.length) SOUND.stop(); } for (const [id, p] of cur.peers) if (!I.some(x => x.id === id)) { shut(p); cur.peers.delete(id); } I.forEach(p => connect(p.id)); if (!O.length && !c.open) leave(cur.met ? 'The call is over' : `${cur.to ? K.who(cur.to) : 'They'} did not answer`); }
+      else { cur.gone = 0; const O = others(c), I = O.filter(p => p.state === 'in'); if (I.length) { cur.met = true; if (!cur.to || I.length) SOUND.stop(); } for (const [id, p] of cur.peers) if (!I.some(x => x.id === id)) { shut(p); cur.peers.delete(id); } for (const [id, w] of cur.via) if (!I.some(x => x.id === id)) { stopvia(w); cur.via.delete(id); } I.forEach(p => { connect(p.id); backup(p.id); }); if (!O.length && !c.open) leave(cur.met ? 'The call is over' : `${cur.to ? K.who(cur.to) : 'They'} did not answer`); }
     }
     const r = list.find(x => x.rings && x.id !== cur?.id && !no.has(x.id)); if (ask && ask.id !== r?.id && !ask.open) hush(); if (r && !ask) incoming(r);
     const g = list.find(x => x.open && x.id !== cur?.id); if (ask?.open && ask.id !== g?.id) hush(); if (g && !r && !told.has(g.id)) { told.add(g.id); sessionStorage.setItem('told', JSON.stringify([...told].slice(-20))); if (g.mine !== 'in' && g.age < 90 && g.starter !== meId() && !ask) incoming(g); }
@@ -144,7 +169,7 @@ const CALLS = K => {
   let was = ''; const time = el('span', 'time'), clock = () => { time.textContent = cur?.t0 ? MMSS((Date.now() - cur.t0) / 1000) : ''; };
   function draw() {
     document.documentElement.toggleAttribute('data-call', !!cur); card.hidden = !cur; if (!cur) { was = ''; return; } clock(); const c = list.find(x => x.id === cur.id), O = c ? others(c) : cur.to ? [{ id: cur.to, state: 'ring' }] : [];
-    const st = p => { if (p.state === 'ring') return 'Ringing'; const q = cur.peers.get(p.id); return q && live(q) ? '' : q?.was ? 'Reconnecting' : q?.tries > 3 ? 'Could not connect. Try another Wi-Fi' : 'Connecting'; }, free = cur.adding ? K.people().filter(p => p.id !== meId() && K.online(p) && !O.some(x => x.id === p.id)) : [];
+    const st = p => { if (p.state === 'ring') return 'Ringing'; const q = cur.peers.get(p.id); return (q && live(q)) || via(p.id) ? '' : q?.was ? 'Reconnecting' : q?.tries > 3 ? 'Could not connect. Try another Wi-Fi' : 'Connecting'; }, free = cur.adding ? K.people().filter(p => p.id !== meId() && K.online(p) && !O.some(x => x.id === p.id)) : [];
     const Sc = K.screens && K.screens(), n = JSON.stringify([O.map(p => [p.id, K.who(p.id), st(p), cur.peers.get(p.id)?.is, vol(p.id).off]), cur.who, cur.muted, cur.deaf, cur.adding, free.map(p => p.id), c?.open, STUDY.get('callsmall'), Sc ? Sc.shares().map(x => [x.sender, x.to_id]) : 0, Sc ? Sc.mine() : 0]); if (n === was || cur.hold) return; was = n; const wasin = document.activeElement?.type === 'range' && card.contains(document.activeElement), f = card.contains(document.activeElement) ? document.activeElement.textContent : '';
     const h = el('div', 'top2'), P = el('div', 'ppl'), r = el('div', 'row2'), small = STUDY.get('callsmall') === '1' && !cur.adding, ic = (b, k) => { b.insertAdjacentHTML('afterbegin', ICON[k]); return b; };
     const face = (tag, id, name, label, t) => { const s = el(tag, 'pp'), a = el('i', 'face', [...name][0]?.toUpperCase() || '?'); a.setAttribute('aria-hidden', 'true'); s.dataset.id = id; s.append(a, el('b', '', label)); if (t) s.append(el('small', '', t)); return s; };
@@ -173,7 +198,7 @@ const CALLS = K => {
     if (!cur) return; clock(); const s = cur.s, say = !cur.muted && s.ok && s.open && s.db > Math.max(-55, CUT.on ? CUT.db - 4 : -55), me = card.querySelector('.me'); if (say) cur.said = Date.now(); const on = !cur.muted && Date.now() - (cur.said || 0) < 400;
     const face = (e, on, db) => { if (!e) return; e.classList.toggle('talks', on); e.style.setProperty('--v', on ? LOUD(db).toFixed(2) : 0); }; face(me, on, s.db); const md = card.querySelector('.mini .dot'); if (md) md.classList.toggle('on', on && !cur.muted); if (me) { const t = cur.deaf ? 'Deafened' : cur.muted ? 'Muted' : !s.ok ? 'Mic on' : on ? 'Talking' : 'Quiet', e = me.lastChild; if (e.textContent !== t) e.textContent = t; }
     level(card, s, cur.muted); const n = card.querySelector('.mline .n'), t = cur.muted ? 'Muted' : s.ok ? DB(Math.max(-70, s.db)) : 'Mic'; if (n && Date.now() - (n.at || 0) > 240) { n.at = Date.now(); n.textContent = t; }
-    for (const [id, p] of cur.peers) { const v = p.pc?.getReceivers()[0]?.getSynchronizationSources?.()[0]?.audioLevel || 0; if (v > .015) p.heard = Date.now(); face(card.querySelector(`[data-id="${id}"]`), Date.now() - (p.heard || 0) < 500, 20 * Math.log10(v + 1e-5)); }
+    for (const [id, p] of cur.peers) { const v = p.pc?.getReceivers()[0]?.getSynchronizationSources?.()[0]?.audioLevel || 0; if (v > .015) p.heard = Date.now(); p.heard = Math.max(p.heard || 0, cur.via.get(id)?.heard || 0); face(card.querySelector(`[data-id="${id}"]`), Date.now() - (p.heard || 0) < 500, live(p) ? 20 * Math.log10(v + 1e-5) : -25); }
   }
 
   /* the microphone box: how loud you are in dB, and the line below which nothing is sent. It works before a call too */

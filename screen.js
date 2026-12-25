@@ -1,6 +1,18 @@
 /* Sharing a screen, straight from one browser to another. The browser always asks the person first. Used by chat.js */
 const ICE = { iceServers: [{ urls: ['stun:stun.l.google.com:19302', 'stun:stun.cloudflare.com:3478'] }] };       // how two browsers find each other, also used by calls.js
 const GATHERED = pc => new Promise(r => { if (pc.iceGatheringState === 'complete') return r(); const t = setTimeout(r, 2500); pc.addEventListener('icegatheringstatechange', () => { if (pc.iceGatheringState === 'complete') { clearTimeout(t); r(); } }); });
+/* The backup way between two people, for networks that block the straight one: through the realtime server, locked with a key that only these two have.
+   The room name and the key travel in the private notes. say(kind, bytes) sends, got(kind, bytes) receives. Used by calls.js */
+const B64 = { to: u => { let s = ''; for (let i = 0; i < u.length; i += 8192) s += String.fromCharCode(...u.subarray(i, i + 8192)); return btoa(s); }, of: s => Uint8Array.from(atob(s), c => c.charCodeAt(0)) };
+const LINK = {
+  make: () => ({ t: 'r-' + [...crypto.getRandomValues(new Uint8Array(16))].map(x => x.toString(16).padStart(2, '0')).join(''), s: B64.to(crypto.getRandomValues(new Uint8Array(32))) }),
+  ok: r => /^r-[0-9a-f]{32}$/.test(r?.t) && /^[\w+/]{43}=$/.test(r?.s),
+  open(db, r, got) {
+    const key = crypto.subtle.importKey('raw', B64.of(r.s), 'AES-GCM', false, ['encrypt', 'decrypt']), ch = db.channel(r.t, { config: { broadcast: { self: false } } }); let up = false, off = false, out = Promise.resolve(), inn = out;
+    ch.on('broadcast', { event: 'x' }, m => { inn = inn.then(async () => { if (off) return; const b = B64.of(m.payload.d), t = new Uint8Array(await crypto.subtle.decrypt({ name: 'AES-GCM', iv: b.subarray(0, 12) }, await key, b.subarray(12))); if (!off) got(t[0], t.subarray(1)); }).catch(() => { }); }).subscribe(s => { up = s === 'SUBSCRIBED'; });
+    return { say(kind, u) { if (!up || off) return; out = out.then(async () => { const t = new Uint8Array(u.length + 1), iv = crypto.getRandomValues(new Uint8Array(12)); t[0] = kind; t.set(u, 1); const c = new Uint8Array(await crypto.subtle.encrypt({ name: 'AES-GCM', iv }, await key, t)), b = new Uint8Array(12 + c.length); b.set(iv); b.set(c, 12); if (up && !off) ch.send({ type: 'broadcast', event: 'x', payload: { d: B64.to(b) } }); }).catch(() => { }); }, close() { off = true; db.removeChannel(ch); } };
+  }
+};
 /* Drag a floating thing (the call card, the sharing bar) anywhere. It stays there on every page. Used by calls.js too */
 function DRAG(e, key) {
   const K = 'pos.' + key, fit = (v, size, all) => Math.max(8, Math.min(all - size - 8, v)); let o = null, from = null, on = false, end = 0; try { o = JSON.parse(localStorage.getItem(K)); } catch { /* none */ }
