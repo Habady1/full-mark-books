@@ -7,6 +7,9 @@ const CHAT = (() => {
   let db = null, me = null, people = [], msgs = new Map(), room = null, view = 'list', urls = new Map(), sending = false, more = {}, wait = 0, on = false, ch = null;
   const read = STUDY.json('read', {}), box = el('section', 'chat'), gate = el('dialog', 'timer gate'); box.setAttribute('role', 'dialog'); box.setAttribute('aria-label', 'Chat'); box.hidden = true; document.body.append(box, gate);
   gate.addEventListener('cancel', e => { if (!gate.dataset.ok) e.preventDefault(); });
+  /* until you are let in, nothing of the page is shown and the box cannot be closed. study.js sets the same thing before the page is drawn */
+  const root = document.documentElement, hold = on => root.toggleAttribute('data-wait', on); gate.addEventListener('close', () => { if (root.hasAttribute('data-wait')) gate.showModal(); });
+  const lost = () => { if (!root.hasAttribute('data-wait')) return; gate.replaceChildren(el('h2', '', 'Could not connect'), el('p', '', 'Check your internet. This page tries again by itself.')); if (!gate.open) gate.showModal(); setTimeout(() => location.reload(), 15000); };
   const device = () => { const u = navigator.userAgent; return /iPhone/.test(u) ? 'iPhone' : /iPad/.test(u) || (/Macintosh/.test(u) && navigator.maxTouchPoints > 1) ? 'iPad' : /Android/.test(u) ? (/Mobile/.test(u) ? 'Android phone' : 'Android tablet') : /Windows/.test(u) ? 'Windows PC' : /Macintosh/.test(u) ? 'Mac' : /CrOS/.test(u) ? 'Chromebook' : 'Linux PC'; };
   const online = p => p.id === me?.id || Date.now() - new Date(p.seen_at) < 8e4;
   const ago = t => { const m = Math.round((Date.now() - new Date(t)) / 6e4); return m < 2 ? 'just now' : m < 60 ? `${m} minutes ago` : m < 120 ? '1 hour ago' : m < 1440 ? `${Math.round(m / 60)} hours ago` : m < 2880 ? 'yesterday' : `${Math.round(m / 1440)} days ago`; };
@@ -33,8 +36,8 @@ const CHAT = (() => {
 
   /* ---------- coming in ---------- */
   function ask(note = '', change) {
-    gate.replaceChildren(); if (change) gate.dataset.ok = 1; else delete gate.dataset.ok; const f = el('form'), i = el('input'), p = el('p', 'bad', note), go = el('button', 'go wide', change ? 'Save' : 'Continue'); go.type = 'submit'; i.maxLength = 24; i.required = true; i.autocomplete = 'nickname'; i.value = me?.name || ''; i.setAttribute('aria-label', 'Your name'); p.setAttribute('role', 'alert');
-    f.append(el('h2', '', 'What’s your name?'), i, p, go); if (change) f.append(but('Cancel', () => gate.close(), 'flat')); f.onsubmit = async e => { e.preventDefault(); const n = i.value.trim(); if (!n) return; go.disabled = true; p.textContent = ''; try { if (!await enter(n)) p.textContent = 'Someone has this name. Try another one.'; else if (!stop()) { gate.close(); draw(); if (!change) start(); } } catch { if (change) p.textContent = 'Could not connect. Try again.'; else { gate.dataset.ok = 1; gate.close(); STUDY.toast('The chat is not working right now. The books still are'); } } go.disabled = false; };
+    gate.replaceChildren(); if (change) gate.dataset.ok = 1; else { delete gate.dataset.ok; hold(true); } const f = el('form'), i = el('input'), p = el('p', 'bad', note), go = el('button', 'go wide', change ? 'Save' : 'Continue'); go.type = 'submit'; i.maxLength = 24; i.required = true; i.autocomplete = 'nickname'; i.value = me?.name || ''; i.setAttribute('aria-label', 'Your name'); p.setAttribute('role', 'alert');
+    f.append(el('h2', '', 'What’s your name?'), i, p, go); if (change) f.append(but('Cancel', () => gate.close(), 'flat')); f.onsubmit = async e => { e.preventDefault(); const n = i.value.trim(); if (!n) return; go.disabled = true; p.textContent = ''; try { if (!await enter(n)) p.textContent = 'Someone has this name. Try another one.'; else if (!stop()) { gate.close(); draw(); if (!change) start(); } } catch { p.textContent = 'Could not connect. Try again.'; } go.disabled = false; };
     gate.append(f); if (!gate.open) gate.showModal(); i.focus();
   }
   async function enter(n) {
@@ -42,7 +45,7 @@ const CHAT = (() => {
     let r = await call('enter', { p_name: n, p_device: device() }); if (r.taken) return false; if (r.locked) r = { ...me, locked: true }; me = r; STUDY.set('me', n); return true;
   }
   function stop() {                                                             // locked: every page is a 404. New and not let in yet: wait
-    const s = me?.locked ? 'locked' : me && !me.allowed ? 'wait' : ''; STUDY.set('out', s); if (!s) return false; if (on) { scr.off(); cal.off(); } box.hidden = true; clearTimeout(wait); wait = setTimeout(retry, 8000);
+    const s = me?.locked ? 'locked' : me && !me.allowed ? 'wait' : ''; STUDY.set('out', s); hold(s === 'wait'); if (!s) return false; if (on) { scr.off(); cal.off(); } box.hidden = true; clearTimeout(wait); wait = setTimeout(retry, 8000);
     if (s === 'locked') { if (gate.open) gate.close(); TIMER.stop(); document.documentElement.toggleAttribute('data-gone', true); document.title = '404 Not Found'; if (!document.querySelector('.gone')) { const g = el('div', 'gone'); g.append(el('h1', '', '404'), el('p', '', 'Page not found')); document.body.append(g); } return true; }
     delete gate.dataset.ok; gate.replaceChildren(el('h2', '', `Hi ${me.name || ''}`.trim()), el('p', '', 'You can come in once you are accepted. This page opens by itself.')); if (!gate.open) gate.showModal(); return true;
   }
@@ -118,8 +121,8 @@ const CHAT = (() => {
   const s = document.createElement('script'); s.src = LIB; s.onload = async () => {
     db = supabase.createClient(SERVER.url, SERVER.key, { auth: { storageKey: 'study.chat' } }); const n = STUDY.get('me');
     try { const { data } = await db.auth.getSession(); if (n && data.session) { me = await call('beat'); if (me) { if (!stop()) start(); return; } }
-      if (!data.session) { const { error } = await db.rpc('beat'); if (error && error.code !== '42501') return; }       // setup.sql is not in yet, or no connection: no chat
-      ask(); if (n) gate.querySelector('input').value = n; } catch { /* no connection: the books still open */ }
-  }; document.head.append(s);
+      if (!data.session) { const { error } = await db.rpc('beat'); if (error && error.code !== '42501') { lost(); return; } }       // setup.sql is not in yet, or no connection: no chat
+      ask(); if (n) gate.querySelector('input').value = n; } catch { lost(); /* no connection: the books still open for those who are in */ }
+  }; s.onerror = lost; document.head.append(s);
   return { open };
 })();

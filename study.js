@@ -41,6 +41,7 @@ const STUDY = {
 document.addEventListener('click', e => { const b = e.target.closest?.('.wq'); if (!b) return; const li = b.parentNode, on = li.classList.toggle('open'); b.nextElementSibling.hidden = !on; b.setAttribute('aria-expanded', on); });
 STUDY.look();
 if (STUDY.get('out') === 'locked') document.documentElement.toggleAttribute('data-gone', true);       // a locked visitor gets an empty 404 page, see chat.js
+else if ((STUDY.get('out') === 'wait' || !STUDY.get('me'))) document.documentElement.toggleAttribute('data-wait', true);   // new, or not let in yet: only the box is shown, see chat.js
 /* a tab that stays open while the site is updated: it notices when you come back to it, and loads the new version when you open the next page */
 {
   const v = +document.currentScript.src.match(/v=(\d+)/)?.[1]; let t = Date.now(), old = false;
