@@ -116,7 +116,8 @@ figcaption { color: var(--soft); font-size: 14.5px; padding-top: 8px; }
 :root { --n0: #1c5bc9; --n1: #d9600a; --n2: #16803c; --n3: #a42fb5; --n4: #b8860b; --n5: #0c8a94; }
 :root[data-dark] { --n0: #9cc0ff; --n1: #ffb27a; --n2: #8be0a8; --n3: #eaa2f5; --n4: #f0d070; --n5: #7fdde6; }
 :root:is([data-sky], [data-grey]) { --n0: #173f97; --n1: #a84300; --n2: #0a5c33; --n3: #86209a; --n4: #7a5600; --n5: #08626a; }
-.cw { overflow-x: auto; overflow-y: hidden; }
+.cw { position: relative; overflow-x: auto; overflow-y: hidden; }
+.tonote { position: absolute; z-index: 1; top: 0; right: 0; min-height: 36px; padding: 4px 14px; border: 1px solid var(--edge); border-radius: 99px; background: var(--paper); color: var(--blue); font: 600 14px/1 var(--font); cursor: pointer; opacity: 0; transition: opacity .15s; } .cw:hover > .tonote, .tonote:focus-visible, [data-pad] .tonote { opacity: 1; } .tonote:hover { background: var(--blue2); } @media print { .tonote { display: none; } }
 .ck { display: block; width: calc(var(--w) * 44px); min-width: calc(var(--w) * 22px); max-width: 100%; height: auto; margin: 0 auto; }
 li.cir { border: 1px solid var(--line); border-radius: 12px; background: var(--pale); margin: 6px 0; padding: 10px 8px !important; }
 li.cir .ck { width: calc(var(--w) * 36px); }

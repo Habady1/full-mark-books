@@ -23,7 +23,25 @@ const DT = (m, open = 1, name = '\\Delta') => {
 };
 const VM = t => { const m = t.match(/^(\\Delta(?:_\d)?)=\\begin\{vmatrix\}([-\d.&\\]+)\\end\{vmatrix\}/); return m ? DT(m[2].split('\\\\').map(q => q.split('&').map(Number)), m[1] === '\\Delta', m[1]) : ''; };
 const M = s => String(s).replace(/\[\[det ([^\]]+)\]\]/g, (m, a) => DT(a.split(';').map(q => q.split(',').map(Number)))).replace(/\$\$([\s\S]+?)\$\$|\$([^$]+)\$/g, (m, a, b) => a ? `<div class="eq"><div>${tex(a, 1)}</div></div>` : `<span class="im">${tex(b)}</span>`);
-const cir = (c, st = '', alt) => { const go = / flow$/.test(st); if (go) st = st.slice(0, -5); const S = typeof st === 'string' ? state(st) : st, C = ck(c, S.x); return `<div class="cw">${draw(C, S, { alt: go ? alt + ', with green arrows for the current' : alt, flow: go && solve(C, { off: S.off || [], keys: S.x || [] }) || undefined })}</div>`; };   // flow = green arrows show where the current really goes
+/* a circuit of the lesson as loose parts for the note pad: every part can be moved, changed or deleted there */
+const NOTE = [], toNote = (C, S) => typeof PAD === 'undefined' || !PAD ? '' : `<button type="button" class="tonote" data-note="${NOTE.push([C, S]) - 1}">Copy to notes</button>`;
+const loose = (C, S) => {
+  const u = 48, p = (x, y) => [x * u, y * u], keys = S.x || [], vis = e => (!e.key || keys.includes(e.key)) && !(S.hide || []).includes(e.n), out = [], add = (k, a, b, o) => out.push({ k, a: p(...a), ...(b ? { b: p(...b) } : {}), ...o });
+  C.w.filter(vis).forEach(w => w.p.slice(1).forEach((b, i) => add('W', w.p[i], b)));
+  for (const e of C.el.filter(vis)) {
+    if (e.k === 'O') { add('O', e.p, null, { u: +(e.up > 0) }); continue; } if (e.s) { add('D', e.a, null, { o: 1, s: 'l', v: `${e.lab ? e.lab + ' = ' : ''}${shv(e.v)}` }); continue; }
+    const [ax, ay] = e.a, [bx, by] = e.b, len = Math.hypot(bx - ax, by - ay), ux = (bx - ax) / len, uy = (by - ay) / len, vert = Math.abs(uy) > Math.abs(ux), c = +(e.at || .5) * len, h = e.k === 'R' ? .62 : .46, at = d => [ax + ux * d, ay + uy * d], [mx, my] = at(c), side = e.side || (vert ? 'r' : 't'), opp = { r: 'l', l: 'r', t: 'b', b: 't' };
+    if ((S.off || []).includes(e.n)) { if (e.k === 'V') add('W', e.a, e.b); else { add('W', e.a, at(c - h)); add('W', at(c + h), e.b); add('D', at(c - h), null, { o: 1 }); add('D', at(c + h), null, { o: 1 }); } continue; }
+    add(e.k, e.a, e.b, { v: e.lab ?? (e.k === 'B' ? '' : shv(e.v)), s: side, ...(c === len / 2 ? {} : { f: c / len }) });
+    if (e.pm) { const s = e.k === 'B' ? side : e.ps || opp[side], q = s === 'r' ? .55 : s === 'l' ? -.55 : 0, z = s === 't' ? -.5 : s === 'b' ? .5 : 0; add('P', [mx + q - ux * .75, my + z - uy * .75], [mx + q + ux * .75, my + z + uy * .75], { v: e.pm, c: 'blue' }); }
+    if (e.i) { const r = e.ir ? -.2 : .2, B = e.k === 'B', [x, y] = B ? [mx, my] : at(Math.max(.32, (c - h) * .55)), q = B ? side === 'r' ? .42 : side === 'l' ? -.42 : 0 : 0, z = B ? side === 't' ? -.42 : side === 'b' ? .42 : 0 : 0; add('A', [x + q - ux * r, y + z - uy * r], [x + q + ux * r, y + z + uy * r], { v: e.i, s: vert ? e.is || side : B ? side : 't', c: 'blue' }); }
+  }
+  C.n.filter(vis).forEach(n => { if (n.lab !== '') add('D', n.p, null, { v: n.lab ?? n.n, s: n.d, c: 'blue' }); }); C.t.filter(vis).forEach(n => add('D', n.p, null, { o: 1, v: n.lab ?? n.n, s: n.d, c: 'blue' }));
+  C.g.forEach(g => add('GND', g.p)); C.m.filter(vis).forEach(m => add('M', m.p, null, { v: m.n, c: 'blue' })); C.l.filter(vis).forEach(l => add('L', [l.p[0], l.p[1] - .12], null, { v: String(l.s) }));
+  C.a.filter(vis).forEach(a => { const [x, y] = { r: [1, 0], l: [-1, 0], d: [0, 1], u: [0, -1] }[a.d], [q, z] = a.p; add('A', [q - x * .25, z - y * .25], [q + x * .25, z + y * .25], { v: a.l, s: x ? 't' : 'r', c: 'blue' }); }); return out;
+};
+document.addEventListener('click', e => { const b = e.target.closest?.('.tonote'); if (b) PAD.put(loose(...NOTE[b.dataset.note])); });
+const cir = (c, st = '', alt) => { const go = / flow$/.test(st); if (go) st = st.slice(0, -5); const S = typeof st === 'string' ? state(st) : st, C = ck(c, S.x); return `<div class="cw">${toNote(C, S)}${draw(C, S, { alt: go ? alt + ', with green arrows for the current' : alt, flow: go && solve(C, { off: S.off || [], keys: S.x || [] }) || undefined })}</div>`; };   // flow = green arrows show where the current really goes
 const lines = s => (Array.isArray(s) ? s : s.trim().split('\n')).map(l => l.trim()).filter(Boolean).map(l => {
   if (l.startsWith('? ')) return STUDY.why(M(l.slice(2)));
   if (l.startsWith('# ')) return `<li class="say">${M(l.slice(2))}</li>`;
@@ -199,7 +217,7 @@ const labPage = () => `<h1>Circuit lab</h1><p>Any circuit of the course, solved 
 function labDraw() {
   const C = labC(), keys = keysOf(lab.c), R = solve(C, { off: lab.off, keys }), box = $('#lb'); lab.el = C.el.some(e => e.n === lab.el) ? lab.el : C.el[0].n;
   const e = C.el.find(x => x.n === lab.el), on = !lab.off.includes(e.n), src = e.k === 'V' || e.k === 'I', num = !isNaN(val(e.v));
-  let h = `<figure><div class="cw">${draw(C, { e: [e.n], bright: 1, off: lab.off, x: [...keys, 'n0'] }, { tap: 1, flow: R || undefined, alt: 'The circuit. Choose an element below or tap it.' })}</div><figcaption>Tap an element. Green arrows show the real direction of the current.</figcaption></figure>
+  let h = `<figure><div class="cw">${toNote(C, { off: lab.off, x: keys })}${draw(C, { e: [e.n], bright: 1, off: lab.off, x: [...keys, 'n0'] }, { tap: 1, flow: R || undefined, alt: 'The circuit. Choose an element below or tap it.' })}</div><figcaption>Tap an element. Green arrows show the real direction of the current.</figcaption></figure>
   <div class="fld"><label for="le">Element</label><select id="le">${C.el.map(x => `<option value="${x.n}"${x.n === e.n ? ' selected' : ''}>${elName(C, x)}</option>`).join('')}</select></div>`;
   if (num) h += `<div class="fld"><label for="lv">Value, in ${unit(e)}</label><input type="text" id="lv" inputmode="decimal" autocomplete="off" value="${esc(String(e.v).replace(unit(e), ''))}"></div>`;
   if (src) h += `<button type="button" class="alt" data-l="off">${on ? 'Turn this source off' : 'Turn this source on'}</button>`;
