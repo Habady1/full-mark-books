@@ -615,7 +615,7 @@ r`<p class="lead">KVL around every mesh. The unknowns are the mesh currents.</p>
 <tr><td>Source, you meet $-$ first</td><td>$-V$</td></tr>
 <tr><td>Source, you meet $+$ first</td><td>$+V$</td></tr></tbody></table></div>
 <div class="how"><h3>How to solve</h3><ol><li>Give every mesh a clockwise current $I_1,I_2,\dots$</li><li>Write KVL in each mesh. Your own current goes first.</li><li>A current source on the outer edge gives its mesh current directly.</li><li>Put the equations in order and solve with $\Delta$.</li></ol></div>
-<div class="rule"><h3>Direct method, all currents clockwise</h3>$$\begin{bmatrix}R_{11}&R_{12}\\R_{21}&R_{22}\end{bmatrix}\begin{bmatrix}I_1\\I_2\end{bmatrix}=\begin{bmatrix}V_1\\V_2\end{bmatrix}$$<p>$R_{11}$: all resistors in mesh 1, added.<br>$R_{12}=R_{21}$: the shared resistor with a <b>minus</b>.<br>$V_1$: the sources of mesh 1. Go clockwise: you come out of its $+$, write $+$. You come out of its $-$, write $-$. This is the opposite of KVL, because here the sources are on the right of the $=$.</p></div>`,
+<div class="rule"><h3>Direct method, all currents clockwise</h3>$$\begin{bmatrix}R_{11}&R_{12}\\R_{21}&R_{22}\end{bmatrix}\begin{bmatrix}I_1\\I_2\end{bmatrix}=\begin{bmatrix}V_1\\V_2\end{bmatrix}$$<p>$R_{11}$: all resistors in mesh 1, added.<br>$R_{12}=R_{21}$: the resistor between mesh 1 and mesh 2, with a <b>minus</b>. Nothing between them: $0$.<br>$V_1$: the sources of mesh 1. Go clockwise: you come out of its $+$, write $+$. You come out of its $-$, write $-$. This is the opposite of KVL, because here the sources are on the right of the $=$.</p></div>`,
 DELTA.replace(/V_/g, 'I_'),
 ex('m-1', 'Three meshes and a dependent source', 'Lecture 7 & 8', r`Use mesh analysis to find $I_o$.`, 'l78ex1', r`
 # Mesh 1:
@@ -697,11 +697,19 @@ pr('s78-2', 'Three meshes', 'Sheet 7 & 8, 2', r`Find the mesh currents.`, 's78q2
 \Delta_3=\begin{vmatrix}20&-4&30\\-4&18&-18\\-10&-11&20\end{vmatrix}=8920
 ! I_1=\frac{12910}{5220}=2.473\Am,\quad I_2=\frac{3100}{5220}=0.594\Am,\quad I_3=\frac{8920}{5220}=1.709\Am`),
 pr('s78-3', 'Direct method', 'Sheet 7 & 8, 3', r`Use the direct method to write the mesh equations.`, 's78q3', r`
+# The two small numbers are two mesh numbers. The same number twice, $R_{11}$: all the resistors that $I_1$ passes through, added.
 R_{11}=20+10=30
 R_{22}=10+30+10=50
 R_{33}=10+12+8=30
-R_{12}=R_{21}=-10,\quad R_{23}=R_{32}=-10,\quad R_{13}=R_{31}=0
-? A shared resistor gets a minus, because the two currents go opposite ways.<br>Meshes 1 and 3 share nothing, so 0.
+# Two different numbers, $R_{12}$: the resistor <b>between</b> mesh 1 and mesh 2, with a minus. Both $I_1$ and $I_2$ pass through this 10 Ω:
+@ s78q3 e:R2
+R_{12}=R_{21}=-10
+? $R_{21}$ is the same resistor seen from mesh 2, so it is always equal to $R_{12}$.<br>The minus: $I_1$ goes down in it and $I_2$ goes up. In KVL it is $10(I_1-I_2)=10I_1-10I_2$, and the number beside $I_2$ is $-10$.
+# Between mesh 2 and mesh 3 is the other 10 Ω:
+@ s78q3 e:R4
+R_{23}=R_{32}=-10
+# Mesh 1 and mesh 3 do not touch, so there is no resistor between them:
+R_{13}=R_{31}=0
 # Now the sources. Go clockwise and look at the sign where you <b>come out</b> of the source. Come out of $+$: write $+$. Come out of $-$: write $-$.
 ? In KVL you write the sign you meet <b>first</b>, and the sources are on the left. Here they are moved to the right of the $=$, so every sign flips. That is why you look at the sign where you come out.
 # Mesh 1. Up through the 20 V, you come out of its $+$. Down through the 10 V, you come out of its $-$:
@@ -716,6 +724,7 @@ V_2=+10+15=25
 @ s78q3 m:I_3
 V_3=-15+30=15
 ? The same with KVL: $10(I_3-I_2)+15$ $+12I_3+8I_3-30=0$, so<br>$-10I_2+30I_3=-15+30$.
+# Put them in the table. $R_{12}$ goes in row 1, column 2. $R_{21}$ goes in row 2, column 1:
 ! \begin{bmatrix}30&-10&0\\-10&50&-10\\0&-10&30\end{bmatrix}\begin{bmatrix}I_1\\I_2\\I_3\end{bmatrix}=\begin{bmatrix}10\\25\\15\end{bmatrix}
 # If the currents are also needed:
 \Delta=\begin{vmatrix}30&-10&0\\-10&50&-10\\0&-10&30\end{vmatrix}=39000
