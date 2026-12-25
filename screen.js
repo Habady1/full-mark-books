@@ -14,15 +14,16 @@ const LINK = {
   }
 };
 /* Drag a floating thing (the call card, the sharing bar) anywhere. It stays there on every page. Used by calls.js too */
-function DRAG(e, key) {
+function DRAG(e, key, by) {                                                  // by = the part to hold, or anywhere that is not a button
   const K = 'pos.' + key, fit = (v, size, all) => Math.max(8, Math.min(all - size - 8, v)); let o = null, from = null, on = false, end = 0; try { o = JSON.parse(localStorage.getItem(K)); } catch { /* none */ }
   const set = (l, t, r, b) => { Object.assign(e.style, { left: l, top: t, right: r, bottom: b, transform: 'none' }); }, px = v => v + 'px';
   const put = () => { if (!o || on || !e.offsetWidth) return; const x = px(fit(o.x, e.offsetWidth, innerWidth)), y = px(fit(o.y, e.offsetHeight, innerHeight)); set(o.r ? 'auto' : x, o.b ? 'auto' : y, o.r ? x : 'auto', o.b ? y : 'auto'); };   // kept from the nearest corner, so it never leaves the screen
-  const stop = () => { from = null; if (!on) return; on = false; end = Date.now(); e.classList.remove('drag'); const q = e.getBoundingClientRect(), r = q.left + q.width / 2 > innerWidth / 2, b = q.top + q.height / 2 > innerHeight / 2; o = { r, b, x: r ? innerWidth - q.right : q.left, y: b ? innerHeight - q.bottom : q.top }; put(); try { localStorage.setItem(K, JSON.stringify(o)); } catch { /* full */ } };
-  e.addEventListener('pointerdown', v => { const t = v.target; if (v.button || !v.isPrimary || (!t.closest('.mini') && (t.closest('button, input') || (v.pointerType !== 'mouse' && !t.closest('.top2, .sharing'))))) return; const q = e.getBoundingClientRect(); from = { x: v.clientX, y: v.clientY, l: q.left, t: q.top }; });
+  const keep = () => { const q = e.getBoundingClientRect(), r = q.left + q.width / 2 > innerWidth / 2, b = q.top + q.height / 2 > innerHeight / 2; o = { r, b, x: r ? innerWidth - q.right : q.left, y: b ? innerHeight - q.bottom : q.top }; put(); try { localStorage.setItem(K, JSON.stringify(o)); } catch { /* full */ } }, stop = () => { from = null; if (!on) return; on = false; end = Date.now(); e.classList.remove('drag'); keep(); };
+  e.addEventListener('pointerdown', v => { const t = v.target; if (v.button || !v.isPrimary || (by ? !t.closest(by) || (t.closest('button') && t.closest('button') !== e) : !t.closest('.mini') && (t.closest('button, input') || (v.pointerType !== 'mouse' && !t.closest('.top2, .sharing'))))) return; const q = e.getBoundingClientRect(); from = { x: v.clientX, y: v.clientY, l: q.left, t: q.top }; });
   addEventListener('pointermove', v => { if (!from || !v.isPrimary) return; if (!v.buttons) { stop(); return; } const dx = v.clientX - from.x, dy = v.clientY - from.y; if (!on && Math.hypot(dx, dy) < 6) return; on = true; e.classList.add('drag'); set(px(fit(from.l + dx, e.offsetWidth, innerWidth)), px(fit(from.t + dy, e.offsetHeight, innerHeight)), 'auto', 'auto'); });
   addEventListener('pointerup', stop); addEventListener('pointercancel', stop); addEventListener('resize', put); new ResizeObserver(put).observe(e);
   e.addEventListener('click', v => { if (Date.now() - end < 80) { v.stopPropagation(); v.preventDefault(); } }, true);                   // letting go of the pill does not open it
+  return { hold(v) { from = null; on = v; if (!v) keep(); } };
 }
 const SCREENS = K => {
   const can = !!navigator.mediaDevices?.getDisplayMedia, { el, but } = K, MAXV = 8;

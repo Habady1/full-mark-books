@@ -28,9 +28,5 @@ addEventListener('pageshow', e => { document.body.classList.remove('gone'); if (
 addEventListener('storage', show);
 addEventListener('timer', () => { if (step === 9 || (ticking() && step)) play(ticking() ? 1 : 0); });          // while the timer runs, the pins are the clock
 
-/* put it on the phone or computer like an app */
-let ask = null;
-addEventListener('beforeinstallprompt', e => { e.preventDefault(); ask = e; $('#app').hidden = false; });
-addEventListener('appinstalled', () => { $('#app').hidden = true; });
-$('#app').onclick = async () => { if (!ask) return; ask.prompt(); await ask.userChoice; ask = null; $('#app').hidden = true; };
+addEventListener('beforeinstallprompt', e => e.preventDefault());               // no install question, the site is used in the browser
 }
