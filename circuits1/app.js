@@ -23,7 +23,7 @@ const DT = (m, open = 1, name = '\\Delta') => {
 };
 const VM = t => { const m = t.match(/^(\\Delta(?:_\d)?)=\\begin\{vmatrix\}([-\d.&\\]+)\\end\{vmatrix\}/); return m ? DT(m[2].split('\\\\').map(q => q.split('&').map(Number)), m[1] === '\\Delta', m[1]) : ''; };
 const M = s => String(s).replace(/\[\[det ([^\]]+)\]\]/g, (m, a) => DT(a.split(';').map(q => q.split(',').map(Number)))).replace(/\$\$([\s\S]+?)\$\$|\$([^$]+)\$/g, (m, a, b) => a ? `<div class="eq"><div>${tex(a, 1)}</div></div>` : `<span class="im">${tex(b)}</span>`);
-const cir = (c, st = '', alt) => { const S = typeof st === 'string' ? state(st) : st; return `<div class="cw">${draw(ck(c, S.x), S, { alt })}</div>`; };
+const cir = (c, st = '', alt) => { const go = / flow$/.test(st); if (go) st = st.slice(0, -5); const S = typeof st === 'string' ? state(st) : st, C = ck(c, S.x); return `<div class="cw">${draw(C, S, { alt: go ? alt + ', with green arrows for the current' : alt, flow: go && solve(C, { off: S.off || [], keys: S.x || [] }) || undefined })}</div>`; };   // flow = green arrows show where the current really goes
 const lines = s => (Array.isArray(s) ? s : s.trim().split('\n')).map(l => l.trim()).filter(Boolean).map(l => {
   if (l.startsWith('? ')) return STUDY.why(M(l.slice(2)));
   if (l.startsWith('# ')) return `<li class="say">${M(l.slice(2))}</li>`;

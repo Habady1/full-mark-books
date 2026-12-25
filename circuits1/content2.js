@@ -128,7 +128,10 @@ v_{o1}=\frac{3}{3+3}(20)=10\Vo
 ? The 20 V is a wire, so node A is the ground. All three ways go from B to the ground, so they are in parallel.
 R=\frac{3}{2}=1.5\Om
 v_{o2}=-2(1.5)=-3\Vo
-? This source pulls current out of B, so its part is negative.
+? The arrow of the source points left, so it takes 2 A out of B. That 2 A must come back to B through the resistors.
+# Where the minus comes from: follow the green arrows. The current goes UP in the 3 Ω, so it enters the $-$ side of $v_o$ and leaves the $+$ side:
+@ s9q4 off:V1,I2 e:R4 flow
+? 1 A comes up through the 3 Ω, 0.5 A through the 6 Ω and 0.5 A through the 4 Ω and 2 Ω. Together 2 A. Check: $v_{o2}=-1(3)=-3$ V.
 # The 1 A source alone:
 @ s9q4 off:V1,I1
 6\pl 3=2\Om
@@ -138,6 +141,8 @@ i=\frac{4}{4+4}(1)=0.5\Am
 ? The two paths are equal, so the current splits in half.
 v_{o3}=0.5(2)=1\Vo
 ? The 0.5 A enters B and goes through the 2 Ω, which is $6\pl 3$. Ohm: $V=IR$.
+# Here the current goes DOWN in the 3 Ω. It enters the $+$ side of $v_o$, so this part is positive:
+@ s9q4 off:V1,I1 e:R4 flow
 # Total:
 v_o=v_{o1}+v_{o2}+v_{o3}=10-3+1
 ! v_o=8\Vo`),
