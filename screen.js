@@ -55,6 +55,7 @@ const SCREENS = K => {
 
   return {
     check, on, stop, off() { stop(); leave(); document.querySelector('.asked')?.close(); }, get ok() { return ok; }, sharing: id => live.some(x => x.sender === id),
+    watch: look, share, shares: () => live, mine: () => !!mine, can,
     strip(r) {                                                                  // the buttons at the top of a chat
       const d = el('div', 'strip'); if (!ok) return d; live.filter(x => (r === 'all' ? !x.to_id : x.sender === r)).forEach(x => d.append(but(`Watch ${r === 'all' ? K.who(x.sender) + '’s' : 'their'} screen`, () => look(x.sender), 'go')));
       if (mine && (to || 'all') === r) d.append(but('Stop sharing', stop)); else if (can) d.append(but('Share my screen', () => share(r))); if (r !== 'all' && K.me().owner && !live.some(x => x.sender === r)) d.append(ask(r)); return d;
