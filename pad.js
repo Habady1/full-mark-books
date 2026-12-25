@@ -10,6 +10,7 @@ const PAD = (() => {
   };
   /* the parts: name, what the label looks like, its unit, and the length when you only click */
   const KIT = { R: ['Resistor', '4 Ω', 'Ω', 96], V: ['Voltage source', '10 V', 'V', 96], I: ['Current source', '2 A', 'A', 96], E: ['Dependent voltage source', '2 i_x', '', 96], G: ['Dependent current source', '3 i_x', '', 96], W: ['Wire', '', '', 96], GND: ['Ground'], D: ['Node', 'A'], A: ['Current arrow', 'i_1', '', 48], P: ['Voltage + and −', 'v_o', '', 72], M: ['Mesh current', 'I_1'], O: ['Op amp'] };
+  const KEY = { sel: 'A', pen: 'P', line: 'L', text: 'T', rub: 'E', R: 'R', V: 'V', I: 'I', E: 'Shift V', G: 'Shift I', W: 'W', GND: 'G', D: 'N', A: 'C', P: 'U', M: 'M', O: 'O' }, BYKEY = Object.fromEntries(Object.entries(KEY).map(([t, q]) => [q.toLowerCase(), t]));
   const INK = { ink: 'var(--ink)', blue: 'var(--pad-b)', red: 'var(--pad-r)', green: 'var(--pad-g)' }, MAX = 1.5e6, GR = 24;
   let D = STUDY.json('pad', {}); if (!Array.isArray(D.p) || !D.p.length) D = { p: [[]], i: 0 }; D.i = Math.max(0, Math.min(D.p.length - 1, D.i | 0));
   let tool = 'pen', ink = 'ink', PS = { w: 2.5, s: 4, ...STUDY.json('padpen', {}) }, back = [], forth = [], size = 0, sel = [], clip = [], edit = null, now = null;
@@ -29,8 +30,9 @@ const PAD = (() => {
   const T = {}, C = {}, swap = d => { done(); D.i = d; back = []; forth = []; sel = []; save(); body.scrollTo(0, 0); draw(); }, pickTool = t => { done(); tool = t; if (t !== 'sel') sel = []; draw(); };
   const prev = but('‹', 'Page before', () => swap(D.i - 1)), next = but('›', 'Next page', () => { if (D.i === D.p.length - 1) { if (!page().length) return; D.p.push([]); } swap(D.i + 1); });
   const wipe = but('Clear', 'Clear this page', () => { done(); if (page().length) { change([]); STUDY.toast('Cleared. Undo brings it back'); } });
-  top.append(el('b', '', 'Notes'), wipe, prev, num, next, but('Close', 'Close the note pad', () => show(false), 'padx'));
-  for (const [t, n] of [['sel', 'Select and move'], ['pen', 'Draw'], ['line', 'Straight line'], ['text', 'Write'], ['rub', 'Rub out']]) bar.append(T[t] = but(t, n, () => pickTool(t)));
+  const keysB = but('Keys', 'Keyboard and mouse shortcuts', () => { list.hidden = !list.hidden; keysB.setAttribute('aria-expanded', !list.hidden); }), list = el('div', 'padkeys'), menu = el('div', 'padmenu'); list.hidden = menu.hidden = true;
+  top.append(el('b', '', 'Notes'), keysB, wipe, prev, num, next, but('Close', 'Close the note pad', () => show(false), 'padx'));
+  for (const [t, n] of [['sel', 'Select and move'], ['pen', 'Draw'], ['line', 'Straight line'], ['text', 'Write'], ['rub', 'Rub out']]) { bar.append(T[t] = but(t, n, () => pickTool(t))); T[t].title = `${n} (${KEY[t]})`; }
   const kitB = but('kit', 'Circuit parts', () => { kit.hidden = !kit.hidden; STUDY.set('padkit', kit.hidden ? '0' : '1'); if (kit.hidden && KIT[tool]) pickTool('pen'); paint(); }); bar.append(kitB); kit.hidden = (STUDY.get('padkit') || (/circuits1/.test(location.pathname) ? '1' : '0')) !== '1';
   for (const c in INK) { C[c] = but('', { ink: 'Dark', blue: 'Blue', red: 'Red', green: 'Green' }[c], () => { ink = c; if (tool === 'rub') tool = 'pen'; if (edit) edit.a.style.color = INK[c]; else if (sel.length) { const S = sel.map(o => ({ ...o, c })); change(page().map(o => sel.includes(o) ? S[sel.indexOf(o)] : o), S); } paint(); }, 'padc'); C[c].style.setProperty('--c', INK[c]); C[c].onpointerdown = e => { if (edit) e.preventDefault(); }; bar.append(C[c]); }
   const thick = but('', 'Size and smoothness', () => { const on = pens.hidden; STUDY.set('padpens', on ? '1' : '0'); paint(); }, 'padw'), undo = but('undo', 'Undo', () => step(back, forth)), redo = but('redo', 'Redo', () => step(forth, back)); thick.append(el('i')); bar.append(thick, undo, redo);
@@ -39,15 +41,18 @@ const PAD = (() => {
     const l = el('label', '', n), r = el('input'), o = el('output'); Object.assign(r, { type: 'range', min: lo, max: hi, step: st, value: PS[key] }); o.textContent = PS[key]; r.setAttribute('aria-label', key === 'w' ? 'Pen size' : 'Smoothness of the line');
     r.oninput = () => { PS[key] = +r.value; o.textContent = r.value; paint(); }; r.onchange = () => { STUDY.set('padpen', JSON.stringify(PS)); if (key === 'w' && sel.some(q => q.p)) { const S = sel.map(q => q.p ? { ...q, w: PS.w } : q); change(page().map(q => sel.includes(q) ? S[sel.indexOf(q)] : q), S); } }; l.append(r, o); pens.append(l);
   }
-  for (const p in KIT) kit.append(T[p] = but(p, KIT[p][0], () => pickTool(p)));
+  for (const p in KIT) { kit.append(T[p] = but(p, KIT[p][0], () => pickTool(p))); T[p].title = `${KIT[p][0]} (${KEY[p]})`; }
   const valB = but('Value', 'Write or change the value', () => { if (sel.length === 1) retype1(sel[0]); }); const trB = but('Transform', 'Source transformation', () => transform()), flB = but('Flip', 'Turn the + and − or the arrow around', () => flip()), chB = but('Change', 'Change into another part', () => { into.hidden = !into.hidden; chB.setAttribute('aria-expanded', !into.hidden); }), into = el('div', 'padinto'), said = el('div', 'padsay'); said.setAttribute('role', 'status'); for (const p of ['R', 'V', 'I', 'E', 'G', 'W']) into.append(but(p, 'Change into: ' + KIT[p][0].toLowerCase(), () => become(p)));
   acts.append(said, into, many, valB, trB, chB, flB, but('Copy', 'Copy the selected things', () => twice()), but('Turn', 'Turn a quarter', () => turn()), but('Delete', 'Delete the selected things', () => gone(), 'padx')); acts.hidden = true;
-  box.append(top, bar, pens, kit, body, acts); for (const g of ['n', 's', 'e', 'w', 'ne', 'nw', 'se', 'sw']) { const h = el('div', 'grip g-' + g); h.dataset.g = g; box.append(h); } host.append(tab, box); document.body.append(host); frame();
+  list.innerHTML = [['On the keyboard', [['A', 'Arrow: select and move'], ['P', 'Pen'], ['L', 'Straight line'], ['T', 'Write'], ['E', 'Rubber'], ['R', 'Resistor'], ['V', 'Voltage source'], ['I', 'Current source'], ['Shift V, Shift I', 'Dependent sources'], ['W', 'Wire'], ['G', 'Ground'], ['N', 'Node'], ['C', 'Current arrow'], ['U', '+ v −'], ['M', 'Mesh current'], ['O', 'Op amp']]],
+    ['On a selected part', [['0 to 9', 'Type its number'], ['Enter', 'Write its value'], ['Space', 'Turn'], ['F', 'Flip + and −, or the arrow'], ['Q', 'Source transformation'], ['B', 'Change into another part'], ['Arrows', 'Move a little. With Shift, more'], ['Delete', 'Remove'], ['Ctrl C, Ctrl V', 'Copy and paste'], ['Ctrl Z, Ctrl Y', 'Undo and redo'], ['Ctrl A', 'Select all'], ['Esc', 'Stop'], ['[ and ]', 'Thinner or thicker pen']]],
+    ['With the mouse', [['Drop on a branch', 'The part joins that branch, above or below the source'], ['Drag along a branch', 'The part slides, and can pass the others'], ['Alt and drag', 'Move without joining'], ['Ctrl and drag', 'Drag out a copy'], ['+ on a loose end', 'Click: choose what comes next. Drag: draw a line and choose what it is'], ['Right click on a part', 'Everything you can do with it'], ['Right click on the paper', 'Put a part right there'], ['Middle click', 'Remove'], ['Double click', 'Change the value']]]].map(([h, L]) => `<h4>${h}</h4><dl>${L.map(([a, b]) => `<dt>${a}</dt><dd>${b}</dd>`).join('')}</dl>`).join('');
+  box.append(top, bar, pens, kit, body, acts, list, menu); for (const g of ['n', 's', 'e', 'w', 'ne', 'nw', 'se', 'sw']) { const h = el('div', 'grip g-' + g); h.dataset.g = g; box.append(h); } host.append(tab, box); document.body.append(host); frame();
   const room4 = { w: HW, h: HH, rect, at: loc }, spot = DRAG(box, 'pad', '.padtop', room4), spot2 = DRAG(tab, 'padtab', '.padtab', room4);
 
   function paint() {
     for (const t in T) T[t].setAttribute('aria-pressed', t === tool); for (const c in C) C[c].setAttribute('aria-pressed', c === ink && tool !== 'rub'); thick.style.setProperty('--w', Math.min(20, PS.w * 1.3) + 'px'); pens.hidden = (STUDY.get('padpens') || (HW() > 620 ? '1' : '0')) !== '1'; thick.setAttribute('aria-expanded', !pens.hidden); undo.disabled = !back.length; redo.disabled = !forth.length; prev.disabled = !D.i; next.textContent = D.i === D.p.length - 1 ? '+' : '›'; next.title = D.i === D.p.length - 1 ? 'New page' : 'Next page'; next.setAttribute('aria-label', next.title); next.disabled = D.i === D.p.length - 1 && !page().length; num.textContent = `${D.i + 1} of ${D.p.length}`; sheet.dataset.tool = tool;
-    kitB.setAttribute('aria-expanded', !kit.hidden); acts.hidden = !sel.length || !!edit; said.hidden = true; valB.hidden = !(sel.length === 1 && can(sel[0])); many.textContent = sel.length > 1 ? `${sel.length} selected` : ''; trB.hidden = !(sel.length < 3 && sel.filter(o => SRC.test(o.k)).length === 1 && sel.every(o => SRC.test(o.k) || o.k === 'R')); flB.hidden = !sel.some(o => /^[VIEGAP]$/.test(o.k)); chB.hidden = !(sel.length && sel.every(o => /^[RVIEGW]$/.test(o.k))); if (chB.hidden || !sel.length) into.hidden = true; chB.setAttribute('aria-expanded', !into.hidden);
+    kitB.setAttribute('aria-expanded', !kit.hidden); acts.hidden = !sel.length || !!edit; said.hidden = true; valB.hidden = !(sel.length === 1 && can(sel[0])); many.textContent = sel.length > 1 ? `${sel.length} selected` : ''; trB.hidden = !(sel.length < 3 && sel.filter(o => SRC.test(o.k)).length === 1 && sel.every(o => SRC.test(o.k) || o.k === 'R')); flB.hidden = !sel.some(o => /^[VIEGAP]$/.test(o.k)); chB.hidden = !(sel.length && sel.every(o => /^[RVIEGW]$/.test(o.k) || o.p?.length === 4)); if (chB.hidden || !sel.length) into.hidden = true; chB.setAttribute('aria-expanded', !into.hidden);
   }
 
   const SRC = /^[VIEG]$/, can = o => o.t !== undefined || !!KIT[o.k]?.[1] || /^[LB]$/.test(o.k || ''), retype1 = (o, ch) => { if (o.t !== undefined) write(o.x, o.y, o); else value(o); if (ch && edit) { edit.a.value = ch; edit.a.oninput(); edit.a.setSelectionRange(9, 9); } };
@@ -65,7 +70,7 @@ const PAD = (() => {
   function part(o) {
     const e = svg('g', { class: 'pt' }); e.style.color = INK[o.c] || INK.ink; let h = '';
     if (o.b) {
-      const g = geo(o), rot = `transform="translate(${g.ax} ${g.ay}) rotate(${(Math.atan2(g.uy, g.ux) * 180 / Math.PI).toFixed(2)})"`, { c, len } = g, r = Math.min(/[RB]/.test(o.k) ? 28 : 21, Math.max(6, len / 2 - 3)); let d = '';
+      const g = geo(o), rot = `transform="translate(${g.ax} ${g.ay}) rotate(${(Math.atan2(g.uy, g.ux) * 180 / Math.PI).toFixed(2)})"`, { c, len } = g, r = Math.min(/[RB]/.test(o.k) ? 28 : 21, Math.max(6, Math.min(c, len - c) - 2)); let d = '';
       if (o.k === 'W') d = `M0 0H${len}`; else if (o.k === 'A') d = `M0 0H${len - 4}`; else if (o.k !== 'P') d = `M0 0H${c - r}M${c + r} 0H${len}`;
       if (o.k === 'R') { const q = r / 6; d += `M${c - r} 0`; for (let i = 0; i < 6; i++) d += `l${q / 2} ${i % 2 ? 9 : -9}l${q} ${i % 2 ? -18 : 18}l${q / 2} ${i % 2 ? 9 : -9}`; } if (o.k === 'B') d += `M${c - r} -10h${2 * r}v20h${-2 * r}Z`;
       if (o.k === 'V' || o.k === 'I') d += `M${c - r} 0a${r} ${r} 0 1 1 ${2 * r} 0a${r} ${r} 0 1 1 ${-2 * r} 0`; if (o.k === 'E' || o.k === 'G') d += `M${c - r - 3} 0L${c} ${-r - 3}L${c + r + 3} 0L${c} ${r + 3}Z`; if (o.k === 'I' || o.k === 'G') d += `M${c - 11} 0H${c + 6}`;
@@ -82,11 +87,13 @@ const PAD = (() => {
   const around = L => L.map(bounds).reduce((a, b) => [Math.min(a[0], b[0]), Math.min(a[1], b[1]), Math.max(a[2], b[2]), Math.max(a[3], b[3])], [1e9, 1e9, 0, 0]);
   const fit = () => { if (box.hidden) return; const [, , x, y] = around(page()); sheet.setAttribute('width', Math.max(body.clientWidth, x + 24)); sheet.setAttribute('height', Math.max(body.clientHeight, y + 220)); };   // there is always empty paper below
   /* dots where three or more wires meet, and the frame around what is selected */
-  function over() {
-    const g = svg('g', { class: 'over' }), n = {}, P = page().filter(o => o.k && o.b && o.k !== 'A' && o.k !== 'P'), key = p => p.map(Math.round).join(); let h = '';
+  const tips = o => o.b ? [o.a, o.b] : o.p?.length === 4 ? [[o.p[0], o.p[1]], [o.p[2], o.p[3]]] : [];
+  function over(L = page(), S = sel, quiet) {
+    const g = svg('g', { class: 'over' }), n = {}, P = L.filter(o => o.k && o.b && o.k !== 'A' && o.k !== 'P'), key = p => p.map(Math.round).join(); let h = '';
     for (const o of P) for (const p of [o.a, o.b]) (n[key(p)] ??= { p, d: 0 }).d++;
     for (const q in n) { const { p } = n[q]; let d = n[q].d; for (const o of P) if (o.k === 'W' && key(o.a) !== q && key(o.b) !== q && dist(p[0], p[1], ...o.a, ...o.b) < 1) d += 2; if (d > 2) h += `<circle class="dot" cx="${p[0]}" cy="${p[1]}" r="4"/>`; }
-    if (sel.length) { const [x, y, X, Y] = around(sel); h += `<rect x="${x - 6}" y="${y - 6}" width="${X - x + 12}" height="${Y - y + 12}" rx="10"/>`; if (sel.length === 1 && sel[0].b) for (const p of [sel[0].a, sel[0].b]) h += `<circle class="end" cx="${p[0]}" cy="${p[1]}" r="7"/>`; } g.innerHTML = h; return g;
+    if (tool === 'sel' && !quiet) for (const [x, y] of loose(L)) h += `<g class="plus"><circle cx="${x}" cy="${y}" r="8"/><path d="M${x - 4} ${y}h8M${x} ${y - 4}v8"/></g>`;
+    if (S.length) { const [x, y, X, Y] = around(S); h += `<rect x="${x - 6}" y="${y - 6}" width="${X - x + 12}" height="${Y - y + 12}" rx="10"/>`; if (S.length === 1) for (const p of tips(S[0])) if (S[0].p || quiet || !loose(L).some(q => same(p, q))) h += `<circle class="end" cx="${p[0]}" cy="${p[1]}" r="7"/>`; } g.innerHTML = h; return g;
   }
   function draw() { sel = sel.filter(o => page().includes(o)); sheet.replaceChildren(...page().map(shape), over()); fit(); paint(); }
   function change(L, S = []) { back.push(page()); if (back.length > 60) back.shift(); forth = []; D.p[D.i] = L; sel = S; save(); draw(); }
@@ -104,7 +111,7 @@ const PAD = (() => {
   const swapIn = (m, S) => change(page().map(o => m.has(o) ? m.get(o) : o), S || sel.map(o => m.get(o) || o)), other = o => ({ ...o, a: o.b, b: o.a, ...(o.f ? { f: 1 - o.f } : {}) });
   const flip = () => { const m = new Map(sel.filter(o => /^[VIEGAP]$/.test(o.k)).map(o => [o, other(o)])); if (m.size) swapIn(m); };
   function become(t) {
-    const m = new Map(sel.filter(o => o.k !== t).map(o => { const n = { ...(/[VE]/.test(o.k) && /[IG]/.test(t) || /[IG]/.test(o.k) && /[VE]/.test(t) ? other(o) : o), k: t }, q = String(o.v || '').match(/^([-−]?[\d.]+)\s*([kmMµ]?)(Ω|V|A)$/); if (t === 'W') { delete n.v; delete n.f; } else if (q) n.v = KIT[t][2] ? `${q[1]} ${q[2]}${KIT[t][2]}` : q[1]; return [o, n]; })); into.hidden = true; if (m.size) swapIn(m); else paint();   // the arrow of a current source points to where the + was
+    const m = new Map(sel.filter(o => o.k !== t).map(o => { if (o.p) return [o, { k: t, a: [o.p[0], o.p[1]], b: [o.p[2], o.p[3]], c: o.c }]; const n = { ...(/[VE]/.test(o.k) && /[IG]/.test(t) || /[IG]/.test(o.k) && /[VE]/.test(t) ? other(o) : o), k: t }, q = String(o.v || '').match(/^([-−]?[\d.]+)\s*([kmMµ]?)(Ω|V|A)$/); if (t === 'W') { delete n.v; delete n.f; } else if (q) n.v = KIT[t][2] ? `${q[1]} ${q[2]}${KIT[t][2]}` : q[1]; return [o, n]; })); into.hidden = true; if (m.size) swapIn(m); else paint();   // the arrow of a current source points to where the + was
   }
   const same = (p, q) => Math.hypot(p[0] - q[0], p[1] - q[1]) < 2, on = (w, p) => dist(p[0], p[1], ...w.a, ...w.b) < 1.5, pins = o => o.k === 'O' ? [[o.a[0], o.a[1] - 24], [o.a[0], o.a[1] + 24], [o.a[0] + 86, o.a[1]]] : o.b ? [o.a, o.b] : [o.a], wired = L => L.filter(o => o.k && !/^[APML]$/.test(o.k));
   /* which ends are joined: the same number means the same node */
@@ -138,6 +145,51 @@ const PAD = (() => {
     const e = around(M), dx = Math.max(0, 10 - e[0]), dy = Math.max(0, 10 - e[1]), K = new Map(M.map(o => [o, dx || dy ? move(o, dx, dy) : o])); change([...K.values()], [K.get(n), K.get(R)]); tell(say);   // nothing may end outside the paper
   }
 
+  /* ---------- a branch is a straight run of wires and parts. A part that is dropped on it joins it in series, where it was dropped, and can slide along it ---------- */
+  const COMP = /^[RVIEGB]$/, LINE = /^[RVIEGBW]$/, mid2 = o => { const g = geo(o); return [g.mx, g.my]; }, touchers = (L, q, not = []) => wired(L).filter(o => !not.includes(o) && (o.k === 'W' ? on(o, q) : pins(o).some(x => same(x, q)))), loose = L => { const W = wired(L); return W.flatMap(o => o.b || o.k === 'O' ? pins(o).filter(p => touchers(W, p, [o]).length === 0) : []); };
+  function lane(L, h, p) {
+    let u = [h.b[0] - h.a[0], h.b[1] - h.a[1]]; const len = Math.hypot(...u) || 1; u = u.map(v => v / len); if (u[0] + u[1] < -.01) u = u.map(v => -v); const t = q => (q[0] - h.a[0]) * u[0] + (q[1] - h.a[1]) * u[1], at = c => [h.a[0] + u[0] * c, h.a[1] + u[1] * c], use = new Map(), all = wired(L);
+    const span = (o, q) => { let lo = Math.min(t(o.a), t(o.b)), hi = Math.max(t(o.a), t(o.b)); const l0 = lo, h0 = hi; if (o.k === 'W') for (const x of all) if (x !== o) for (const y of pins(x)) if (on(o, y)) { const c = t(y); if (c > l0 + 2 && c < h0 - 2) { if (c <= q) lo = Math.max(lo, c); else hi = Math.min(hi, c); } } use.set(o, [l0, h0]); return [lo, hi, l0, h0]; };
+    let [lo, hi, l0, h0] = span(h, t(p)); const grow = s => { let cur = h, e = s > 0 ? hi : lo, whole = s > 0 ? hi === h0 : lo === l0; for (let i = 0; i < 40 && whole; i++) { const w = touchers(all, at(e), [cur]); if (w.length !== 1 || !LINE.test(w[0].k) || use.has(w[0])) break; const o = w[0], far = same(o.a, at(e)) ? o.b : same(o.b, at(e)) ? o.a : null; if (!far || (t(far) - e) * s < 2 || Math.hypot(at(t(far))[0] - far[0], at(t(far))[1] - far[1]) > 1.5) break; const r = span(o, e + s); whole = s > 0 ? r[1] === r[3] : r[0] === r[2]; e = s > 0 ? r[1] : r[0]; cur = o; } return e; };
+    hi = grow(1); lo = grow(-1); const own = [...use.keys()], ends = [lo, hi].map(e => touchers(all, at(e), own).length + own.filter(o => o.k === 'W' && t(o.a) !== e && t(o.b) !== e && Math.min(t(o.a), t(o.b)) < e - 2 && Math.max(t(o.a), t(o.b)) > e + 2).length); return { lo, hi, u, t, at, use, ends, comps: own.filter(o => COMP.test(o.k)).map(o => ({ o, c: t(mid2(o)) })) };
+  }
+  function build(L, N, items) {                                                            // the branch again, with these parts in this order. Parts that are too close make room
+    const M = L.filter(o => !N.use.has(o)), made = new Map(), n = items.length; let { lo, hi } = N; for (const [o, [l, h]] of N.use) if (o.k === 'W') { if (l < lo - 2) M.push({ ...o, a: N.at(l), b: N.at(lo) }); if (h > hi + 2) M.push({ ...o, a: N.at(hi), b: N.at(h) }); }
+    if (!n) { M.push({ k: 'W', a: N.at(lo), b: N.at(hi), c: 'ink' }); return { M, made }; } if (hi - lo < n * 76 && !N.ends[1]) hi = lo + n * 76; else if (hi - lo < n * 76 && !N.ends[0]) lo = hi - n * 76; if ((hi - lo) / n < 36) return null;
+    const S = [...items].sort((a, b) => a.c - b.c), g = Math.min(66, (hi - lo) / n); let at = lo - g / 2; for (const q of S) q.z = at = Math.max(q.c, at + g); at = hi + g / 2; for (const q of [...S].reverse()) q.z = at = Math.min(q.z, at - g);
+    S.forEach((q, i) => { const s0 = i ? (S[i - 1].z + q.z) / 2 : lo, s1 = i < n - 1 ? (q.z + S[i + 1].z) / 2 : hi, v = [q.o.b[0] - q.o.a[0], q.o.b[1] - q.o.a[1]], d = v[0] * N.u[0] + v[1] * N.u[1], side = Math.abs(d) < .4 * Math.hypot(...v), fwd = side ? v[0] + v[1] >= 0 : d > 0, f = fwd ? (q.z - s0) / (s1 - s0) : (s1 - q.z) / (s1 - s0), o = { ...q.o, a: N.at(fwd ? s0 : s1), b: N.at(fwd ? s1 : s0) }; delete o.f; if (Math.abs(f - .5) > .004) o.f = f; if (side) delete o.s; made.set(q.o, o); M.push(o); }); return { M, made };
+  }
+  function drop(L, o, c, reach2 = 18, edge = 4) {                                          // is there a branch under this place?
+    let h = null, m = reach2; for (const q of L) if (q !== o && LINE.test(q.k || '')) { const d = dist(c[0], c[1], ...q.a, ...q.b); if (d < m) { m = d; h = q; } } if (!h) return null; const N = lane(L, h, c), t = N.t(c); if (t < N.lo + edge || t > N.hi - edge) return null; const B = build(L, N, [...N.comps, { o, c: t }]); return B && [B.M, B.made.get(o)];
+  }
+  /* picking a part up: what stays behind when it leaves its branch */
+  function lift(o, L, fresh) {
+    const c = mid2(o), P = { o, c, L, stay: L, join: L }; if (fresh) return P; const bare = L.filter(q => q !== o); P.stay = P.join = bare; if (!COMP.test(o.k)) return { ...P, plain: true };
+    const N = lane(L, o, c), rest = N.comps.filter(q => q.o !== o), [p, q] = N.ends; if (rest.length) { const B = build(L, N, rest); if (B) P.stay = P.join = B.M; } else if (p && q) { const B = build(L, N, p === 1 || q === 1 ? [] : [{ o, c: N.t(c) }]); if (B) P.join = B.M.filter(x => x !== B.made.get(o)); }   // in series a wire takes its place, a whole parallel branch goes away
+    if (rest.length || (p && q)) P.N = N; P.rest = rest; return P;
+  }
+  function plan(P, dx, dy, free) {
+    const { o } = P, c = [P.c[0] + dx, P.c[1] + dy]; if (!free && !P.plain) { if (P.N) { const t = P.N.t(c), q = P.N.at(t); if (Math.hypot(q[0] - c[0], q[1] - c[1]) < 20 && t > P.N.lo - 12 && t < P.N.hi + 12) { const B = build(P.L, P.N, [...P.rest, { o, c: t }]); if (B) return [B.M, B.made.get(o)]; } } const D = drop(P.join, o, c); if (D) return D; }
+    const [u, v] = free ? [0, 0] : pullTo([o.a, o.b].map(([a, b]) => [a + dx, b + dy]), ends(P.stay), 10, 5), n = move(o, dx + u, dy + v); return [[...P.stay, n], n];
+  }
+  const shift0 = (L, S) => { const e = around(S), dx = Math.max(0, 4 - e[0]), dy = Math.max(0, 4 - e[1]); if (!dx && !dy) return [L, S]; const K = new Map(S.map(o => [o, move(o, dx, dy)])); return [L.map(o => K.get(o) || o), S.map(o => K.get(o))]; };
+
+  /* ---------- put a part at a place, or on a loose end ---------- */
+  function place(t, x, y) {
+    if (full()) return; done(); tool = 'sel'; const L = KIT[t][3], o = { k: t, a: [x, y], c: ink }; if (L) { if (t === 'P') { o.a = [x, y - L / 2]; o.b = [x, y + L / 2]; } else { o.a = [x - L / 2, y]; o.b = [x + L / 2, y]; } } if (t === 'O') o.u = 0; const D = COMP.test(t) && drop(page(), o, [x, y], 14, 14), [M, S] = D ? [D[0], [D[1]]] : shift0([...page(), o], [o]); change(M, S); name(S[0], true);
+  }
+  function extend(t, q) {
+    if (full()) return; done(); tool = 'sel'; const o = touchers(page(), q)[0] || page().find(z => tips(z).some(p => same(p, q))), T = o ? tips(o) : [], e = T.length ? same(T[0], q) ? T[1] : T[0] : [q[0] - 1, q[1]], len = Math.hypot(q[0] - e[0], q[1] - e[1]) || 1, L = KIT[t][3] || 0; let d = [(q[0] - e[0]) / len, (q[1] - e[1]) / len]; if (q[0] + d[0] * L < 12 || q[1] + d[1] * L < 12) d = Math.abs(d[0]) > Math.abs(d[1]) ? [0, 1] : [1, 0]; const n = { k: t, a: [...q], c: ink }; if (L) n.b = reach(q, q[0] + d[0] * L, q[1] + d[1] * L); if (t === 'O') n.u = 0; change([...page(), n], [n]); name(n, true);
+  }
+  let picks = null; const shut = () => { menu.hidden = true; picks = null; };
+  function open(x, y, title, L, grid) {                                                     // a small menu at the mouse. Its keys work too
+    menu.replaceChildren(el('b', '', title)); menu.classList.toggle('grid', !!grid); picks = {}; for (const [ic, n, key, f] of L) { const b = but(IC[ic] ? ic : n, n, () => { shut(); f(); }); if (!grid) b.append(el('kbd', '', key)); b.title = key ? `${n} (${key})` : n; menu.append(b); if (key) picks[key.toLowerCase()] = () => { shut(); f(); }; } menu.hidden = false; const [bx, by] = loc(x, y), r = rect(box); menu.style.left = Math.max(6, Math.min(r.width - menu.offsetWidth - 8, bx - r.left)) + 'px'; menu.style.top = Math.max(6, Math.min(r.height - menu.offsetHeight - 8, by - r.top)) + 'px';
+  }
+  const asPart = (L, f) => L.map(t => [t, KIT[t][0], KEY[t], () => f(t)]), deeds = () => [can(sel[0]) && sel.length === 1 && ['Value', 'Value', 'Enter', () => retype1(sel[0])], !trB.hidden && ['Transform', 'Transform', 'Q', transform], !chB.hidden && ['Change', 'Change', 'B', () => { into.hidden = false; chB.setAttribute('aria-expanded', true); }], !flB.hidden && ['Flip', 'Flip', 'F', flip], ['Turn', 'Turn', 'Space', turn], ['Copy', 'Copy', '', twice], ['Delete', 'Delete', 'Delete', gone]].filter(Boolean);
+  sheet.addEventListener('contextmenu', e => { e.preventDefault(); done(); shut(); const [x, y] = at(e), o = find(x, y); if (o) { if (!sel.includes(o)) sel = [o]; tool = 'sel'; draw(); open(e.clientX, e.clientY, sel.length > 1 ? `${sel.length} selected` : KIT[o.k]?.[0] || 'Selected', deeds()); } else open(e.clientX, e.clientY, 'Put here', asPart(Object.keys(KIT), t => place(t, x, y)), true); });
+  sheet.addEventListener('auxclick', e => { if (e.button !== 1) return; e.preventDefault(); const [x, y] = at(e), o = find(x, y); if (o) change(page().filter(q => q !== o)); });
+  sheet.addEventListener('mousedown', e => { if (e.button === 1) e.preventDefault(); }); box.addEventListener('pointerdown', e => { if (!menu.contains(e.target)) shut(); }, true); body.addEventListener('scroll', shut);
+
   /* ---------- writing: click a place and type. A label is written the same way, beside its part ---------- */
   function type(x, y, v, small, hint, end) {
     const a = el('textarea', 'padedit'); a.rows = 1; a.value = v; a.placeholder = hint; a.setAttribute('aria-label', small ? 'Label' : 'Your note'); Object.assign(a.style, { left: x + 'px', top: y + 'px', color: INK[ink] }); const grow = () => { a.style.width = '40px'; a.style.height = '26px'; a.style.width = Math.max(small ? 76 : 120, a.scrollWidth + 14) + 'px'; a.style.height = a.scrollHeight + 'px'; };
@@ -151,7 +203,7 @@ const PAD = (() => {
   }
   function name(o, fresh) {
     const K = KIT[o.k]; if (!K?.[1] && o.k !== 'L' && o.k !== 'B') return; ink = o.c; const [x, y, an] = lpos(o); type(Math.max(4, an === 'start' ? x : an === 'end' ? x - 80 : x - 38), Math.max(4, y - 19), o.v || '', true, K?.[1] || '', t => {
-      t = t.trim(); const m = t.replace(',', '.').match(/^([-−]?\d*\.?\d+)\s*([kKmMµu]?)$/); if (m && K?.[2]) t = `${m[1].replace('-', '−')} ${m[2].replace('K', 'k').replace('u', 'µ')}${K[2]}`; if (t === (o.v || '') && o.c === ink) { draw(); return; } const q = { ...o, v: t, c: ink }, L = page().map(z => z === o ? q : z); if (fresh) { D.p[D.i] = L; save(); draw(); } else change(L, [q]);   // 4 becomes 4 Ω
+      t = t.trim(); const m = t.replace(',', '.').match(/^([-−]?\d*\.?\d+)\s*([kKmMµu]?)$/); if (m && K?.[2]) t = `${m[1].replace('-', '−')} ${m[2].replace('K', 'k').replace('u', 'µ')}${K[2]}`; if (t === (o.v || '') && o.c === ink) { draw(); return; } const q = { ...o, v: t, c: ink }, L = page().map(z => z === o ? q : z); if (fresh) { D.p[D.i] = L; if (tool === 'sel') sel = [q]; save(); draw(); } else change(L, [q]);   // 4 becomes 4 Ω
     });
   }
   const full = () => { if (size < MAX) return false; STUDY.toast('The note pad is full. Clear a page first'); draw(); return true; };
@@ -176,7 +228,8 @@ const PAD = (() => {
     if (e.button) return; if (e.pointerType === 'pen') pen = true; P.set(e.pointerId, [e.clientX, e.clientY]); try { sheet.setPointerCapture(e.pointerId); } catch { /* gone already */ }
     if (P.size > 1 || (pen && e.pointerType === 'touch')) { if (now) draw(); now = { pan: true }; return; } e.preventDefault(); if (edit) { done(); if (tool === 'text') { now = null; return; } } const [x, y] = at(e);
     if (tool === 'sel') {
-      if (sel.length === 1 && sel[0].b) for (const h of ['a', 'b']) if (Math.hypot(sel[0][h][0] - x, sel[0][h][1] - y) < 12) { now = { h, o: sel[0] }; return; }
+      const tip = loose(page()).find(q => Math.hypot(q[0] - x, q[1] - y) < 11); if (sel.length === 1) for (const [i, q] of tips(sel[0]).entries()) if (Math.hypot(q[0] - x, q[1] - y) < 12) { now = { h: 'ab'[i], o: sel[0], x, y, q }; return; }
+      if (tip) { now = { tip, x, y }; return; }
       const o = find(x, y); if (o && e.shiftKey) sel = sel.includes(o) ? sel.filter(q => q !== o) : [...sel, o]; else if (o && !sel.includes(o)) sel = [o]; now = o || (sel.length > 1 && inside(around(sel), x, y, 4)) ? { mv: true, x, y, dx: 0, dy: 0, none: !o } : { ar: [x, y], old: e.shiftKey ? sel : [] }; if (now.ar) sel = now.old; draw(); return;
     }
     if (tool === 'text') { now = { o: page().findLast(o => o.t !== undefined && near(o, x, y, 6)), v: named(x, y), x, y, dx: 0, dy: 0 }; return; } if (tool === 'rub') { now = { L: page() }; rub(x, y); return; } if (full()) return;
@@ -193,24 +246,30 @@ const PAD = (() => {
   sheet.addEventListener('pointermove', e => {
     const was = P.get(e.pointerId); if (!was || !now) return; P.set(e.pointerId, [e.clientX, e.clientY]); if (now.pan) { body.scrollBy((was[0] - e.clientX) / P.size / k, (was[1] - e.clientY) / P.size / k); return; } const [x, y] = at(e);
     if (tool === 'sel') {
-      if (now.h) { const o = now.o, far = o[now.h === 'a' ? 'b' : 'a'], q = reach(far, x, y, o); if (Math.hypot(q[0] - far[0], q[1] - far[1]) < 24) return; now.n = { ...o, [now.h]: q }; const i = page().indexOf(o); sheet.children[i].replaceWith(shape(now.n)); return; }
-      if (now.mv) { let dx = x - now.x, dy = y - now.y; if (!now.go && Math.hypot(dx, dy) < 5) return; now.go = true; if (sel.some(o => o.k)) { const [u, v] = pullTo(ends(sel).map(([a, b]) => [a + dx, b + dy]), ends(page().filter(o => !sel.includes(o))), 10, 5); dx += u; dy += v; } now.dx = dx; now.dy = dy; const s = `translate(${dx} ${dy})`; for (const o of sel) sheet.children[page().indexOf(o)].setAttribute('transform', s); sheet.querySelectorAll('.over rect, .over .end').forEach(q => q.setAttribute('transform', s)); sheet.querySelectorAll('.over .dot').forEach(q => q.remove()); return; }
+      if ((now.h || now.tip) && !now.go) { if (Math.hypot(x - now.x, y - now.y) < 5) return; now.go = true; }
+      if (now.tip) { const b = reach(now.tip, x, y); if (Math.hypot(b[0] - now.tip[0], b[1] - now.tip[1]) < 14) return; now.n = { k: 'W', a: [...now.tip], b, c: ink }; const g = shape(now.n); if (now.e) now.e.replaceWith(g); else sheet.append(g); now.e = g; return; }
+      if (now.h) { const o = now.o, T = tips(o), far = T[now.h === 'a' ? 1 : 0], q = reach(far, x, y, o); if (Math.hypot(q[0] - far[0], q[1] - far[1]) < 24) return; now.n = o.p ? { ...o, p: now.h === 'a' ? [...q, ...far] : [...far, ...q] } : { ...o, [now.h]: q }; const i = page().indexOf(o); sheet.children[i].replaceWith(shape(now.n)); return; }
+      if (now.mv) { let dx = x - now.x, dy = y - now.y; if (!now.go) { if (Math.hypot(dx, dy) < 5) return; now.go = true; if (e.ctrlKey || e.metaKey) { const S = sel.map(o => move(o, 0, 0)); change([...page(), ...S], S); now.made = true; } if (sel.length === 1 && sel[0].b) now.P = lift(sel[0], now.made ? page().filter(o => o !== sel[0]) : page(), now.made); }
+        if (now.P) { const [M, n] = plan(now.P, dx, dy, e.altKey); now.M = M; now.n = n; sheet.replaceChildren(...M.map(shape), over(M, [n], true)); return; } if (sel.some(o => o.k)) { const [u, v] = pullTo(ends(sel).map(([a, b]) => [a + dx, b + dy]), ends(page().filter(o => !sel.includes(o))), 10, 5); dx += u; dy += v; } now.dx = dx; now.dy = dy; const s = `translate(${dx} ${dy})`; for (const o of sel) sheet.children[page().indexOf(o)].setAttribute('transform', s); sheet.querySelectorAll('.over rect, .over .end').forEach(q => q.setAttribute('transform', s)); sheet.querySelectorAll('.over .dot').forEach(q => q.remove()); return; }
       const [u, v] = now.ar, B = [Math.min(u, x), Math.min(v, y), Math.max(u, x), Math.max(v, y)]; now.e ||= sheet.appendChild(svg('rect', { class: 'area', rx: 6 })); for (const [n, w] of [['x', B[0]], ['y', B[1]], ['width', B[2] - B[0]], ['height', B[3] - B[1]]]) now.e.setAttribute(n, w); now.B = B; return;
     }
     if (tool === 'text') { now.dx = x - now.x; now.dy = y - now.y; if (now.o && Math.hypot(now.dx, now.dy) > 5) { now.go = true; sheet.children[page().indexOf(now.o)].setAttribute('transform', `translate(${now.dx} ${now.dy})`); } return; }
     if (tool === 'rub') { rub(x, y); return; }
-    if (KIT[tool]) { const o = now.o; if (!now.go && Math.hypot(x - now.x, y - now.y) < 5) return; now.go = true; if (o.b) o.b = pull2(tool, o.a, x, y); else o.a = tool === 'M' ? [x, y] : snap(x, y); const n = shape(o); now.e.replaceWith(n); now.e = n; return; }
+    if (KIT[tool]) { const o = now.o; if (!now.go && Math.hypot(x - now.x, y - now.y) < 5) return; if (!now.go && now.old?.b && now.old.k !== 'P' && Math.hypot(...mid2(now.old).map((v, i) => v - [now.x, now.y][i])) < 24) { tool = 'sel'; sel = [now.old]; now = { mv: true, x: now.x, y: now.y, dx: 0, dy: 0 }; draw(); return; } now.go = true; if (o.b) o.b = pull2(tool, o.a, x, y); else o.a = tool === 'M' ? [x, y] : snap(x, y); const n = shape(o); now.e.replaceWith(n); now.e = n; return; }
     const p = now.o.p; if (tool === 'line') { let [u, v] = [x, y]; if (Math.abs(u - p[0]) < 9) u = p[0]; else if (Math.abs(v - p[1]) < 9) v = p[1]; p.length = 2; p.push(u, v); } else { for (const q of e.getCoalescedEvents?.().length ? e.getCoalescedEvents() : [e]) walk(now.raw, ...at(q)); now.o.p = smooth(now.raw); } now.e.setAttribute('d', path(now.o.p));
   });
   let last = [0, 0, 0]; const end = e => {
     if (!P.delete(e.pointerId) || !now) return; const n = now; if (n.pan) { if (!P.size) now = null; return; } now = null; if (e.type === 'pointercancel') { draw(); return; }
     if (tool === 'sel') {
-      if (n.h) { if (n.n) change(page().map(o => o === n.o ? n.n : o), [n.n]); return; }
+      if (n.h && n.n) { change(page().map(o => o === n.o ? n.n : o), [n.n]); return; }
+      const two = ['W', 'R', 'V', 'I', 'E', 'G']; if ((n.tip || n.h) && !n.go) { const q = n.tip || n.q, r = [e.clientX + 14, e.clientY + 10]; if (touchers(page(), q).length < 2) open(...r, 'What comes next?', asPart([...two, 'GND', 'D', 'O'], t => extend(t, q)), true); return; }
+      if (n.tip) { if (!n.n) { draw(); return; } change([...page(), n.n], [n.n]); open(e.clientX + 14, e.clientY + 10, 'What is this line?', asPart(two, t => { const o = sel[0]; if (!o || t === 'W') return; become(t); name(sel[0], true); }), true); return; }
+      if (n.h) return; if (n.P) { if (n.go && n.M) { const [M, S] = shift0(n.M, [n.n]); change(M, S); } else draw(); return; }
       if (n.mv) { if (n.go && (n.dx || n.dy)) { const B = around(sel), dx = Math.max(-B[0], n.dx), dy = Math.max(-B[1], n.dy), S = sel.map(o => move(o, dx, dy)); change(page().map(o => sel.includes(o) ? S[sel.indexOf(o)] : o), S); } else { if (n.none && !n.go) sel = []; draw(); const t = Date.now(); if (!n.go && !n.none && t - last[0] < 450 && Math.hypot(n.x - last[1], n.y - last[2]) < 8) { last = [0, 0, 0]; retype(n.x, n.y); } else last = [t, n.x, n.y]; } return; }
       if (n.B) { const B = n.B, hit = page().filter(o => { const q = bounds(o.k ? { ...o, v: '' } : o), cx = (q[0] + q[2]) / 2, cy = (q[1] + q[3]) / 2; return cx > B[0] && cx < B[2] && cy > B[1] && cy < B[3]; }); sel = [...new Set([...n.old, ...hit])]; } draw(); return;
     }
     if (tool === 'text') { if (n.go) change(page().map(o => o === n.o ? { ...o, x: Math.max(0, o.x + n.dx), y: Math.max(0, o.y + n.dy) } : o)); else if (n.o) write(n.o.x, n.o.y, n.o); else if (n.v) value(n.v); else write(n.x, Math.max(0, n.y - 13)); return; }
-    if (tool === 'rub') { if (n.L !== page()) change(n.L); else draw(); return; } if (n.o.k && n.old && !n.go) { draw(); value(n.old); return; } change([...page(), n.o]); if (n.o.k) name(n.o, true);
+    if (tool === 'rub') { if (n.L !== page()) change(n.L); else draw(); return; } if (n.o.k && n.old && !n.go) { draw(); value(n.old); return; } if (COMP.test(n.o.k) && !n.go) { const D = drop(page(), n.o, [n.x, n.y], 11, 14); if (D) { change(D[0]); name(D[1], true); return; } } change([...page(), n.o]); if (n.o.k) name(n.o, true);
   };
   sheet.addEventListener('pointerup', end); sheet.addEventListener('pointercancel', end);
   const retype = (x, y) => { const o = find(x, y); if (!o) return; if (o.t !== undefined) write(o.x, o.y, o); else if (o.k) { value(o); if (!edit) draw(); } };   // two quick clicks change the words or the value
@@ -223,11 +282,19 @@ const PAD = (() => {
   box.addEventListener('pointermove', e => { if (!pull) return; const { g, r } = pull, [x, y] = loc(e.clientX, e.clientY), dx = x - pull.x, dy = y - pull.y; let l = r.left, t = r.top, R = r.right, b = r.bottom; if (g.includes('w')) l = Math.max(4, Math.min(R - LW, l + dx)); if (g.includes('e')) R = Math.min(HW() - 4, Math.max(l + LW, R + dx)); if (g.includes('n')) t = Math.max(4, Math.min(b - LH, t + dy)); if (g.includes('s')) b = Math.min(HH() - 4, Math.max(t + LH, b + dy)); Object.assign(box.style, { left: l + 'px', top: t + 'px', right: 'auto', bottom: 'auto', width: R - l + 'px', height: b - t + 'px' }); });
   const let_go = () => { if (!pull) return; pull = null; STUDY.set('padsize', JSON.stringify([box.offsetWidth, box.offsetHeight])); spot.hold(false); }; box.addEventListener('pointerup', let_go); box.addEventListener('pointercancel', let_go);
   tab.onclick = () => show(true); new ResizeObserver(fit).observe(body); box.tabIndex = -1; sheet.addEventListener('pointerup', () => { if (!edit) box.focus({ preventScroll: true }); });
-  box.addEventListener('keydown', e => {
-    const c = e.ctrlKey || e.metaKey, q = e.key.toLowerCase(), hit = () => e.preventDefault(); e.stopPropagation();
-    if (c && (q === 'z' || q === 'y')) { hit(); if (q === 'y' || e.shiftKey) step(forth, back); else step(back, forth); } else if (c && q === 'a') { hit(); tool = 'sel'; sel = [...page()]; draw(); } else if (c && (q === 'c' || q === 'x') && sel.length) { hit(); clip = sel; if (q === 'x') gone(); } else if (c && q === 'v' && clip.length) { hit(); clip = paste(clip, GR, GR) || clip; }
-    else if ((q === 'delete' || q === 'backspace') && sel.length) { hit(); gone(); } else if (!c && e.key.length === 1 && /[\w.\-−]/.test(e.key) && sel.length === 1 && sel[0].k && can(sel[0])) { hit(); retype1(sel[0], e.key); } else if (q === 'enter' && sel.length === 1 && can(sel[0]) && e.target === box) { hit(); retype1(sel[0]); } else if (q === 'escape' && (sel.length || KIT[tool])) { hit(); pickTool('sel'); sel = []; draw(); }
-  });
+  function key(e) {                                                                         // true when the pad used the key
+    const c = e.ctrlKey || e.metaKey, q = e.key.toLowerCase(), one = sel.length === 1 && can(sel[0]), M = { arrowleft: [-1, 0], arrowright: [1, 0], arrowup: [0, -1], arrowdown: [0, 1] }[q], slide = e.target.matches?.('input');
+    if (picks && !c && !e.altKey) { const f = picks[(e.shiftKey && q.length === 1 && q !== '?' ? 'shift ' : '') + (q === ' ' ? 'space' : q)]; if (f) { f(); return true; } if (q === 'escape') { shut(); return true; } }
+    if (c) { if (q === 'z' || q === 'y') { if (q === 'y' || e.shiftKey) step(forth, back); else step(back, forth); } else if (q === 'a') { tool = 'sel'; sel = [...page()]; draw(); } else if ((q === 'c' || q === 'x') && sel.length) { clip = sel; if (q === 'x') gone(); } else if (q === 'v' && clip.length) clip = paste(clip, GR, GR) || clip; else if (q === 'd' && sel.length) twice(); else return false; return true; }
+    if (e.altKey) return false; if (q === 'escape') { if (!list.hidden) keysB.click(); else if (sel.length || tool !== 'sel') { pickTool('sel'); sel = []; draw(); } else return false; return true; }
+    if (q === '?') { keysB.click(); return true; } if (q === '[' || q === ']') { PS.w = Math.max(1, Math.min(24, PS.w + (q === ']' ? 1 : -1))); const r = pens.querySelector('input'); r.value = PS.w; r.oninput(); r.onchange(); return true; }
+    if (sel.length && !slide) { if (q === 'delete' || q === 'backspace') { gone(); return true; } if (q === ' ') { turn(); return true; } if (M) { const g = e.shiftKey ? 24 : 4, dx = M[0] * g, dy = M[1] * g, B = around(sel); if (B[0] + dx >= 0 && B[1] + dy >= 0) { const m = new Map(sel.map(o => [o, move(o, dx, dy)])); swapIn(m); } return true; } }
+    if (sel.length) { if (q === 'f') { flip(); return true; } if (q === 'q' && !trB.hidden) { transform(); return true; } if (q === 'b' && !chB.hidden) { chB.click(); return true; } if (one && q === 'enter') { retype1(sel[0]); return true; } if (one && sel[0].k && /^[\d.\-−]$/.test(q)) { retype1(sel[0], e.key); return true; } }
+    const t = BYKEY[(e.shiftKey ? 'shift ' : '') + q]; if (!t) return false; if (KIT[t] && kit.hidden) { kit.hidden = false; STUDY.set('padkit', '1'); } pickTool(t); return true;
+  }
+  box.addEventListener('keydown', e => { e.stopPropagation(); if (key(e)) e.preventDefault(); }); box.addEventListener('click', e => { if (e.detail && !edit && e.target.closest('button')) box.focus({ preventScroll: true }); });   // so Space and Enter work on the drawing, not on the last button
+  let hover = false; box.addEventListener('pointerenter', () => { hover = true; }); box.addEventListener('pointerleave', () => { hover = false; });
+  addEventListener('keydown', e => { if (!hover || box.hidden || edit || box.contains(e.target) || document.querySelector('dialog[open]') || e.target.closest?.('input, textarea, select, [contenteditable]') || ((e.ctrlKey || e.metaKey) && !getSelection().isCollapsed)) return; if (key(e)) { e.preventDefault(); e.stopImmediatePropagation(); } }, true);   // with the mouse over the pad the keys work without clicking it first
   addEventListener('pagehide', done); addEventListener('storage', e => { if (e.key !== 'study.pad' || now || edit) return; try { const d = JSON.parse(e.newValue); if (Array.isArray(d?.p) && d.p.length) { D = d; back = []; forth = []; draw(); } } catch { /* not a pad */ } });
   size = JSON.stringify(D).length; paint(); if (STUDY.get('padon') === '1') show(true);
 
