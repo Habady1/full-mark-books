@@ -21,6 +21,16 @@ const CHAT = (() => {
   const cal = CALLS({ ...tools, people: () => people, online, note, poll: () => scr.check(), screens: () => scr }), scr = SCREENS({ ...tools, calls: () => cal }), voice = VOICE(tools);
   const top = () => { const d = scr.strip(room), b = cal.button(room), m = cal.mic(); if (b) d.prepend(b); if (m) d.append(m); d.querySelectorAll('button').forEach(b => { const t = b.textContent; b.insertAdjacentHTML('afterbegin', ICON[/call/i.test(t) ? 'call' : /mic$/.test(t) ? 'mic' : /^Stop/.test(t) ? 'stop' : /^Share/.test(t) ? 'share' : 'see']); }); return d; }, strip = () => { const o = box.querySelector('.strip'); if (o) o.replaceWith(top()); };
 
+  /* ---------- a new version of the site: the page refreshes by itself. In a call it joins again by itself, see resume in calls.js ---------- */
+  const V = +document.querySelector('script[src*="chat.js?v="]')?.src.split('v=')[1] || 0; let touched = Date.now(), newest = V; for (const t of ['pointerdown', 'keydown', 'wheel', 'touchmove']) addEventListener(t, () => { touched = Date.now(); }, { passive: true, capture: true });
+  const look = async () => { try { const r = await fetch(`${location.pathname}?r=${Date.now()}`, { cache: 'no-store' }); if (r.ok) newest = +/chat\.js\?v=(\d+)/.exec(await r.text())?.[1] || V; } catch { /* offline */ } };
+  const renew = () => {
+    if (!V || newest <= V || sessionStorage.getItem('renewed') === `${newest}`) return; if (scr.mine() || document.querySelector('dialog[open]') || box.querySelector('.rec') || [...document.querySelectorAll('textarea')].some(x => x.value)) return;   // never in the middle of something
+    if (!document.hidden && !(cal.cur && Date.now() - touched > 15000)) return; sessionStorage.setItem('renewed', newest); sessionStorage.setItem('at', JSON.stringify([location.href, scrollY])); location.reload();
+  };
+  if (V) { setInterval(() => { look().then(renew); }, 60000 + Math.random() * 15000); setInterval(renew, 4000); document.addEventListener('visibilitychange', () => { if (!document.hidden) look(); }); }
+  addEventListener('load', () => { let o; try { o = JSON.parse(sessionStorage.getItem('at')); } catch { /* none */ } sessionStorage.removeItem('at'); if (o?.[0] === location.href) setTimeout(() => scrollTo(0, o[1]), 350); });
+
   /* ---------- coming in ---------- */
   function ask(note = '', change) {
     gate.replaceChildren(); if (change) gate.dataset.ok = 1; else delete gate.dataset.ok; const f = el('form'), i = el('input'), p = el('p', 'bad', note), go = el('button', 'go wide', change ? 'Save' : 'Continue'); go.type = 'submit'; i.maxLength = 24; i.required = true; i.autocomplete = 'nickname'; i.value = me?.name || ''; i.setAttribute('aria-label', 'Your name'); p.setAttribute('role', 'alert');
