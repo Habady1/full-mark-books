@@ -363,14 +363,20 @@ r`<p class="lead">Use it when nothing is in series and nothing is in parallel, l
 { gen: 'delta', t: 'Star and delta conversion' },
 r`<h2>Solve these on paper</h2>`,
 pr('s34-10', 'The bridge', 'Sheet 3 & 4, 10', r`Get the value of $R_{AB}$.`, 's34q10', r`
-# A, C and D make a delta. Change it to a star:
+# A, C and D make a closed loop, so they are the delta. The other two resistors are not in it:
 @ s34q10 e:R1,R2,R4
+# Erase the three and put a new point M. Join M to A, to C and to D. The points A, C and D do not move:
+@ q10s
+# All three delta resistors are 10 Ω, so the three star resistors are equal:
 R_1=R_2=R_3=\frac{10\times 10}{10+10+10}=3.33\Om
 ? In a bridge nothing is in series or in parallel. Changing one triangle fixes that.
+# Now follow the paths. From A to M there is one way. From M to B there are two ways: through C and through D. Draw these two one above the other:
 @ q10y
-# Top path and bottom path:
+# Each way is in series:
 3.33+10=13.33\Om
+# The two ways are in parallel:
 13.33\pl 13.33=\frac{13.33}{2}=6.67\Om
+# In series with the 3.33 Ω between A and M:
 R_{AB}=3.33+6.67
 ! R_{AB}=10\Om`),
 pr('s34-11', 'Two deltas', 'Sheet 3 & 4, 11', r`Find $R_{eq}$ and $I$.`, 's34q11', r`
@@ -396,6 +402,16 @@ I=\frac{20}{12.21}
 ! R_{eq}=12.21\Om,\quad I=1.64\Am`),
 ] });
 
+/* How Δ works, shown in the nodal and mesh lessons. [[det …]] is drawn by app.js */
+const DELTA = r`<div class="rule"><h3>Solving with Δ, step by step</h3>
+<p><b>1.</b> Write the equations in the same order: $V_1$, $V_2$, $V_3$, and the plain number on the right.</p>$$\begin{aligned}3V_1-2V_2-V_3&=12\\-4V_1+7V_2-V_3&=0\\2V_1-3V_2+V_3&=0\end{aligned}$$
+<p><b>2.</b> $\Delta$ is only the numbers beside the unknowns. One row for each equation. $-V_3$ means $-1$. A missing unknown is $0$.</p>
+<p><b>3.</b> Go along the <b>first row</b>. For each number, cover its row and its column. Four numbers stay. Multiply them crosswise: <b>↘ minus ↙</b>.</p>
+<p><b>4.</b> The signs in front are always $+\;\;-\;\;+$. So the <b>second one gets a minus</b>, even if its number is already negative.</p>[[det 3,-2,-1;-4,7,-1;2,-3,1]]
+<p><b>5.</b> $\Delta_1$: copy $\Delta$, but put the right side ($12,0,0$) in column 1. For $\Delta_2$ in column 2, for $\Delta_3$ in column 3.</p>
+<p><b>6.</b> Divide.</p>$$V_1=\frac{\Delta_1}{\Delta}\qquad V_2=\frac{\Delta_2}{\Delta}\qquad V_3=\frac{\Delta_3}{\Delta}$$
+<p>Only two unknowns: multiply crosswise once, <b>↘ minus ↙</b>.</p>[[det 4,-1;-7,13]]</div>
+<div class="warn"><b>Faster with the calculator.</b> The equation mode gives $V_1,V_2,V_3$ directly. See <a href="#calculator">Calculator</a>.</div>`;
 LESSONS.push({ id: 'nodal', t: 'Nodal analysis', src: 'Lecture 5 & 6, Sheet 5 & 6', part: 'Writing equations', body: [
 r`<p class="lead">KCL at every node. The unknowns are the node voltages.</p>
 <div class="rule"><h3>Every branch leaving the node</h3><table class="tb"><tbody>
@@ -404,22 +420,30 @@ r`<p class="lead">KCL at every node. The unknowns are the node voltages.</p>
 <tr><td>Current source entering the node</td><td>$-I_s$</td></tr>
 <tr><td>Current source leaving the node</td><td>$+I_s$</td></tr></tbody></table><p>Add them and put $=0$. For $n$ nodes you need $n-1$ equations.</p></div>
 <div class="how"><h3>How to solve</h3><ol><li>Choose the reference node, $0$ V. It is the ground symbol.</li><li>Name the other nodes $V_1,V_2,\dots$</li><li>Write KCL at each node, all currents leaving.</li><li>A dependent source: write its current or voltage with the node voltages first.</li><li>Remove the fractions and solve.</li></ol></div>
-<div class="warn"><b>Your own node goes first.</b> At node 1 write $V_1-V_2$. At node 2 write $V_2-V_1$. The slide mixes this up once, see <a href="#slide-mistakes">slide mistakes</a>.</div>`,
+<div class="warn"><b>Your own node goes first.</b> At node 1 write $V_1-V_2$. At node 2 write $V_2-V_1$. The slide mixes this up once, see <a href="#slide-mistakes">slide mistakes</a>.</div>
+<div class="how"><h3>Which sign?</h3><ol><li>Stand at one node and look at each part that touches it.</li><li><b>Resistor</b>: say that the current leaves: your node minus the other node, over $R$. An arrow like $i_x$ on a resistor is only a name, do not follow it here.</li><li><b>Current source</b>, circle or diamond: follow its arrow. Out of the node $+$, into the node $-$.</li><li>If a current really goes the other way, it comes out negative. The answer is still right.</li></ol></div>`,
+DELTA,
 ex('n-1', 'Two nodes', 'Lecture 5 & 6', r`Calculate the node voltages.`, 'l56ex1', r`
 # KCL at node 1:
 @ l56ex1 n:V_1
 -1+\frac{V_1}{2}+\frac{V_1-V_2}{6}=0
 ? The 1 A enters the node, so it is $-1$. The other two are taken as leaving.
+# Multiply everything by 6 to remove the fractions:
+-6+3V_1+(V_1-V_2)=0
+? $6\times\frac{V_1}{2}=3V_1$ and $6\times\frac{V_1-V_2}{6}=V_1-V_2$.
 4V_1-V_2=6\qquad(1)
-? Multiply by 6 to remove the fractions.
 # KCL at node 2:
 @ l56ex1 n:V_2
 \frac{V_2-V_1}{6}+\frac{V_2}{7}+4=0
 ? The current leaves node 2, so $V_2$ goes first.
+# Multiply everything by 6 × 7 = 42:
+7(V_2-V_1)+6V_2+168=0
+? $\frac{42}{6}=7,\quad\frac{42}{7}=6,\quad 42\times 4=168$.
+7V_2-7V_1+6V_2=-168
 -7V_1+13V_2=-168\qquad(2)
-# Solve (1) and (2):
+# Solve (1) and (2). Δ is only the numbers beside $V_1$ and $V_2$:
 \Delta=\begin{vmatrix}4&-1\\-7&13\end{vmatrix}=52-7=45
-? $\Delta$: the numbers of $V_1$ and $V_2$.<br>$\Delta_1$: the right side replaces column 1.<br>$\Delta_2$: the right side replaces column 2.
+# Δ₁: put the right side, 6 and −168, in column 1. Δ₂: put it in column 2.
 \Delta_1=\begin{vmatrix}6&-1\\-168&13\end{vmatrix}=78-168=-90
 \Delta_2=\begin{vmatrix}4&6\\-7&-168\end{vmatrix}=-672+42=-630
 V_1=\frac{-90}{45}=-2\Vo,\qquad V_2=\frac{-630}{45}=-14\Vo
@@ -432,16 +456,23 @@ pr('s56-1', 'Two nodes', 'Sheet 5 & 6, 1', r`Calculate the node voltages.`, 's56
 @ s56q1 n:V_1
 -5+\frac{V_1}{2}+\frac{V_1-V_2}{4}=0
 ? The 5 A enters node 1, so it is $-5$.
+# Multiply by 4:
+-20+2V_1+(V_1-V_2)=0
 3V_1-V_2=20\qquad(1)
 # KCL at node 2:
 @ s56q1 n:V_2
 5-10+\frac{V_2-V_1}{4}+\frac{V_2}{6}=0
 ? The 5 A leaves node 2 and the 10 A enters it.
+# Multiply by 12:
+-60+3(V_2-V_1)+2V_2=0
+? $5-10=-5$, and $12\times(-5)=-60$.
 -3V_1+5V_2=60\qquad(2)
 # Add (1) and (2):
 4V_2=80
 V_2=20\Vo
-V_1=\frac{20+20}{3}=13.33\Vo
+# Put $V_2=20$ in (1):
+3V_1=20+20
+V_1=\frac{40}{3}=13.33\Vo
 ! V_1=13.33\Vo,\quad V_2=20\Vo`),
 pr('s56-2', 'Three nodes and a dependent source', 'Sheet 5 & 6, 2', r`Determine the voltages at the nodes.`, 's56q2', r`
 i_x=\frac{V_1-V_2}{2}
@@ -450,22 +481,36 @@ i_x=\frac{V_1-V_2}{2}
 @ s56q2 n:V_1
 -3+\frac{V_1-V_2}{2}+\frac{V_1-V_3}{4}=0
 ? The 3 A enters node 1, so it is $-3$.
+# Multiply by 4:
+-12+2(V_1-V_2)+(V_1-V_3)=0
+2V_1-2V_2+V_1-V_3=12
 3V_1-2V_2-V_3=12\qquad(1)
 # KCL at node 2:
 @ s56q2 n:V_2
 \frac{V_2-V_1}{2}+\frac{V_2}{4}+\frac{V_2-V_3}{8}=0
+? You stand at node 2, so $V_2$ goes first in every resistor, whatever the arrow of $i_x$ says.
+# Multiply by 8:
+4(V_2-V_1)+2V_2+(V_2-V_3)=0
+4V_2-4V_1+2V_2+V_2-V_3=0
 -4V_1+7V_2-V_3=0\qquad(2)
 # KCL at node 3:
 @ s56q2 n:V_3
 \frac{V_3-V_1}{4}+\frac{V_3-V_2}{8}+2i_x=0
 \frac{V_3-V_1}{4}+\frac{V_3-V_2}{8}+(V_1-V_2)=0
 ? $2i_x=2\cdot\frac{V_1-V_2}{2}=V_1-V_2$.
+# Multiply by 8:
+2(V_3-V_1)+(V_3-V_2)+8(V_1-V_2)=0
+2V_3-2V_1+V_3-V_2+8V_1-8V_2=0
+6V_1-9V_2+3V_3=0
+# Divide by 3:
 2V_1-3V_2+V_3=0\qquad(3)
-# Solve (1), (2) and (3):
+# Solve (1), (2) and (3). One row for each equation, one column for each unknown:
 \Delta=\begin{vmatrix}3&-2&-1\\-4&7&-1\\2&-3&1\end{vmatrix}=10
+# The right side is 12, 0, 0. Put it in column 1 for $\Delta_1$, column 2 for $\Delta_2$, column 3 for $\Delta_3$:
 \Delta_1=\begin{vmatrix}12&-2&-1\\0&7&-1\\0&-3&1\end{vmatrix}=48
 \Delta_2=\begin{vmatrix}3&12&-1\\-4&0&-1\\2&0&1\end{vmatrix}=24
 \Delta_3=\begin{vmatrix}3&-2&12\\-4&7&0\\2&-3&0\end{vmatrix}=-24
+# Divide each one by Δ:
 ! V_1=\frac{48}{10}=4.8\Vo,\quad V_2=\frac{24}{10}=2.4\Vo,\quad V_3=\frac{-24}{10}=-2.4\Vo`),
 { qz: 'fill', def: 1, id: 'def-nodal', t: 'Definitions', src: 'Lecture 5 & 6', list: [["What is nodal analysis?", "A systematic method for finding the unknown voltages at different nodes in an electrical circuit."], ["What is nodal analysis based on?", "Kirchhoff’s Current Law (KCL), Ohm’s Law, and a reference node whose voltage is defined as zero."], ["A circuit has $n$ essential nodes. How many unknown node voltages are there?", "$n-1$, because one node is the reference."]] },
 ] });
@@ -479,6 +524,8 @@ ex('s56-3', 'Supernode', 'Lecture 5 & 6, Sheet 5 & 6, 3', r`For the circuit show
 @ s56q3 e:I1,R2,R3,I2,V1
 -2+\frac{v_1-0}{2}+\frac{v_2-0}{4}+7=0
 ? You do not know the current of the 2 V source. Take both nodes as one, so it stays inside.
+# Multiply by 4:
+-8+2v_1+v_2+28=0
 2v_1+v_2=-20
 v_2=-20-2v_1\qquad(1)
 # KVL for the 2 V source:
@@ -488,6 +535,7 @@ v_2=v_1+2\qquad(2)
 ? One KCL is not enough for two unknowns. The source gives the second equation.
 # From (1) and (2):
 v_1+2=-20-2v_1
+v_1+2v_1=-20-2
 3v_1=-22
 v_1=-7.333\Vo
 v_2=-7.333+2=-5.333\Vo
@@ -504,10 +552,13 @@ v_2=v+6\qquad(1)
 @ s56q4 e:R1,R2,V2,R3,R4
 \frac{v-14}{4}+\frac{v}{3}+\frac{v_2}{2}+\frac{v_2}{6}=0
 ? The 4 Ω is between $v$ and the 14 V source, so its current is the difference over 4.
+# Multiply by 12 to remove the fractions:
+3(v-14)+4v+6v_2+2v_2=0
+3v-42+4v+8v_2=0
 7v+8v_2=42\qquad(2)
-? Multiply by 12 to remove the fractions.
 # Put (1) in (2):
 7v+8(v+6)=42
+7v+8v+48=42
 15v=-6
 v=-0.4\Vo
 v_2=-0.4+6=5.6\Vo
@@ -519,17 +570,24 @@ v_1-v_2=20
 v_2=v_1-20
 # KVL for the dependent source, with $v_x=v_1-v_4$:
 v_3-v_4=3v_x=3(v_1-v_4)
+v_3-v_4=3v_1-3v_4
 3v_1-v_3-2v_4=0\qquad(1)
 # KCL at the supernode of 1 and 2:
 @ s56q5 e:R3,R1,V1,I1,R2
 -10+\frac{v_1}{2}+\frac{v_1-v_4}{3}+\frac{v_2-v_3}{6}=0
+# Multiply by 6:
+-60+3v_1+2(v_1-v_4)+(v_2-v_3)=0
 5v_1+v_2-v_3-2v_4=60
 6v_1-v_3-2v_4=80\qquad(2)
 ? Put $v_2=v_1-20$, so one unknown goes away.
 # KCL at the supernode of 3 and 4:
 @ s56q5 e:R2,E1,R4,R5,R1
 \frac{v_3-v_2}{6}+\frac{v_3}{4}+\frac{v_4}{1}+\frac{v_4-v_1}{3}=0
+# Multiply by 12:
+2(v_3-v_2)+3v_3+12v_4+4(v_4-v_1)=0
 -4v_1-2v_2+5v_3+16v_4=0
+# Put $v_2=v_1-20$:
+-4v_1-2v_1+40+5v_3+16v_4=0
 -6v_1+5v_3+16v_4=-40\qquad(3)
 # Subtract (1) from (2):
 3v_1=80
@@ -541,6 +599,7 @@ v_3+2v_4=80
 5v_3+16v_4=120
 v_3=80-2v_4
 5(80-2v_4)+16v_4=120
+400-10v_4+16v_4=120
 6v_4=-280
 v_4=-46.67\Vo
 v_3=80-2(-46.67)=173.33\Vo
@@ -557,16 +616,22 @@ r`<p class="lead">KVL around every mesh. The unknowns are the mesh currents.</p>
 <tr><td>Source, you meet $+$ first</td><td>$+V$</td></tr></tbody></table></div>
 <div class="how"><h3>How to solve</h3><ol><li>Give every mesh a clockwise current $I_1,I_2,\dots$</li><li>Write KVL in each mesh. Your own current goes first.</li><li>A current source on the outer edge gives its mesh current directly.</li><li>Put the equations in order and solve with $\Delta$.</li></ol></div>
 <div class="rule"><h3>Direct method, all currents clockwise</h3>$$\begin{bmatrix}R_{11}&R_{12}\\R_{21}&R_{22}\end{bmatrix}\begin{bmatrix}I_1\\I_2\end{bmatrix}=\begin{bmatrix}V_1\\V_2\end{bmatrix}$$<p>$R_{11}$: all resistors in mesh 1, added.<br>$R_{12}=R_{21}$: the shared resistor with a <b>minus</b>.<br>$V_1$: sources that push clockwise $+$, the others $-$.</p></div>`,
+DELTA.replace(/V_/g, 'I_'),
 ex('m-1', 'Three meshes and a dependent source', 'Lecture 7 & 8', r`Use mesh analysis to find $I_o$.`, 'l78ex1', r`
 # Mesh 1:
 @ l78ex1 m:i_1
 -24+10(i_1-i_2)+12(i_1-i_3)=0
 ? The 10 Ω and the 12 Ω carry two mesh currents, so use the difference. Your own current goes first.
+-24+10i_1-10i_2+12i_1-12i_3=0
+22i_1-10i_2-12i_3=24
+# Divide by 2 to get smaller numbers:
 11i_1-5i_2-6i_3=12\qquad(1)
-? Divide by 2 to get smaller numbers.
 # Mesh 2:
 @ l78ex1 m:i_2
 24i_2+4(i_2-i_3)+10(i_2-i_1)=0
+24i_2+4i_2-4i_3+10i_2-10i_1=0
+-10i_1+38i_2-4i_3=0
+# Divide by 2:
 -5i_1+19i_2-2i_3=0\qquad(2)
 # Mesh 3:
 @ l78ex1 m:i_3
@@ -574,10 +639,13 @@ ex('m-1', 'Three meshes and a dependent source', 'Lecture 7 & 8', r`Use mesh ana
 # At node A, $I_o=i_1-i_2$:
 4(i_1-i_2)+12(i_3-i_1)+4(i_3-i_2)=0
 ? $I_o$ is not a mesh current, so change it to mesh currents.
+4i_1-4i_2+12i_3-12i_1+4i_3-4i_2=0
+-8i_1-8i_2+16i_3=0
+# Divide by 8:
 -i_1-i_2+2i_3=0\qquad(3)
-# Solve with determinants:
+# Solve with determinants. One row for each equation, one column for each unknown:
 \Delta=\begin{vmatrix}11&-5&-6\\-5&19&-2\\-1&-1&2\end{vmatrix}=192
-? $\Delta$: the numbers of $i_1$, $i_2$ and $i_3$.<br>$\Delta_1$: the right side replaces column 1, and so on.
+# The right side is 12, 0, 0. Put it in column 1 for $\Delta_1$, column 2 for $\Delta_2$, column 3 for $\Delta_3$:
 \Delta_1=\begin{vmatrix}12&-5&-6\\0&19&-2\\0&-1&2\end{vmatrix}=432
 \Delta_2=\begin{vmatrix}11&12&-6\\-5&0&-2\\-1&0&2\end{vmatrix}=144
 \Delta_3=\begin{vmatrix}11&-5&12\\-5&19&0\\-1&-1&0\end{vmatrix}=288
@@ -591,11 +659,13 @@ pr('s78-1', 'Two meshes', 'Sheet 7 & 8, 1', r`Write the mesh equations and solve
 @ s78q1 m:I_1
 -10+4I_1+6(I_1-I_2)+2=0
 ? You meet the 10 V at its $-$ side and the 2 V at its $+$ side.
+-10+4I_1+6I_1-6I_2+2=0
 10I_1-6I_2=8\qquad(1)
 # Mesh 2:
 @ s78q1 m:I_2
 -2+6(I_2-I_1)+2I_2+7I_2-20=0
 ? Mesh 2 goes through the same 2 V the other way, so its sign changes.
+-2+6I_2-6I_1+2I_2+7I_2-20=0
 -6I_1+15I_2=22\qquad(2)
 # Solve:
 \Delta=\begin{vmatrix}10&-6\\-6&15\end{vmatrix}=150-36=114
@@ -607,15 +677,18 @@ pr('s78-2', 'Three meshes', 'Sheet 7 & 8, 2', r`Find the mesh currents.`, 's78q2
 @ s78q2 m:I_1
 -20+6I_1+10(I_1-I_3)+4(I_1-I_2)-10=0
 ? You meet both the 20 V and the 10 V at their $-$ side, so both have a minus.
+-20+6I_1+10I_1-10I_3+4I_1-4I_2-10=0
 20I_1-4I_2-10I_3=30\qquad(1)
 # Mesh 2:
 @ s78q2 m:I_2
 10+4(I_2-I_1)+11(I_2-I_3)+8+3I_2=0
 ? Mesh 2 goes through the 10 V the other way, so here it is $+10$.
+10+4I_2-4I_1+11I_2-11I_3+8+3I_2=0
 -4I_1+18I_2-11I_3=-18\qquad(2)
 # Mesh 3:
 @ s78q2 m:I_3
 9I_3-12-8+11(I_3-I_2)+10(I_3-I_1)=0
+9I_3-12-8+11I_3-11I_2+10I_3-10I_1=0
 -10I_1-11I_2+30I_3=20\qquad(3)
 # Solve:
 \Delta=\begin{vmatrix}20&-4&-10\\-4&18&-11\\-10&-11&30\end{vmatrix}=5220
@@ -635,7 +708,10 @@ V_2=10+15=25
 V_3=-15+30=15
 ! \begin{bmatrix}30&-10&0\\-10&50&-10\\0&-10&30\end{bmatrix}\begin{bmatrix}I_1\\I_2\\I_3\end{bmatrix}=\begin{bmatrix}10\\25\\15\end{bmatrix}
 # If the currents are also needed:
-\Delta=39000,\quad\Delta_1=23000,\quad\Delta_2=30000,\quad\Delta_3=29500
+\Delta=\begin{vmatrix}30&-10&0\\-10&50&-10\\0&-10&30\end{vmatrix}=39000
+\Delta_1=\begin{vmatrix}10&-10&0\\25&50&-10\\15&-10&30\end{vmatrix}=23000
+\Delta_2=\begin{vmatrix}30&10&0\\-10&25&-10\\0&15&30\end{vmatrix}=30000
+\Delta_3=\begin{vmatrix}30&-10&10\\-10&50&25\\0&-10&15\end{vmatrix}=29500
 I_1=\frac{23000}{39000}=0.590\Am,\quad I_2=\frac{30000}{39000}=0.769\Am,\quad I_3=\frac{29500}{39000}=0.756\Am`),
 pr('s78-4', 'A current source on the edge', 'Sheet 7 & 8, 4', r`Find the three mesh currents.`, 's78q4', r`
 # The 4 A source is only in mesh 2 and points against $I_2$:
@@ -645,12 +721,16 @@ I_2=-4\Am
 # Mesh 1:
 @ s78q4 m:I_1
 -10+10I_1+5(I_1-I_2)=0
+10I_1+5I_1-5I_2=10
 15I_1-5(-4)=10
+15I_1=10-20=-10
 I_1=\frac{-10}{15}=-0.667\Am
 # Mesh 3:
 @ s78q4 m:I_3
 2I_3-20+20(I_3-I_2)=0
+2I_3+20I_3-20I_2=20
 22I_3-20(-4)=20
+22I_3=20-80=-60
 I_3=\frac{-60}{22}=-2.727\Am
 ! I_1=-0.667\Am,\quad I_2=-4\Am,\quad I_3=-2.727\Am`),
 { qz: 'fill', def: 1, id: 'def-mesh', t: 'Definitions', src: 'Lecture 7 & 8', list: [["What is mesh analysis?", "A systematic method for calculating unknown currents in a planar electrical circuit. It is based on Kirchhoff’s Voltage Law (KVL)."], ["What is the difference between a loop and a mesh?", "A loop is a closed path that starts and ends at the same node. A mesh is a loop that contains no other loop inside it."], ["What is a mesh current?", "An assumed current assigned to a mesh. We usually choose all mesh currents clockwise to simplify the equations."]] },
@@ -672,6 +752,7 @@ i_2=i_1+6\qquad(2)
 ? $i_2$ goes with the arrow of the source, so it comes first: $i_2-i_1=6$.
 # Put (2) in (1):
 6i_1+14(i_1+6)=20
+6i_1+14i_1+84=20
 20i_1=-64
 i_1=-3.2\Am
 i_2=-3.2+6=2.8\Am
@@ -686,11 +767,16 @@ I_2=I_1+1\qquad(1)
 # KVL around the supermesh of 1 and 2:
 @ s78q5 e:V1,R1,R2
 -25+10I_1+20(I_2-I_3)=0
+# Put $I_2=I_1+1$, so only $I_1$ and $I_3$ are left:
+-25+10I_1+20(I_1+1)-20I_3=0
+-25+10I_1+20I_1+20-20I_3=0
 30I_1-20I_3=5\qquad(2)
-? Put $I_2=I_1+1$, so only $I_1$ and $I_3$ are left.
 # Mesh 3:
 @ s78q5 m:I_3
 20(I_3-I_2)+20I_3+50=0
+20I_3-20(I_1+1)+20I_3+50=0
+? Again $I_2=I_1+1$.
+20I_3-20I_1-20+20I_3+50=0
 -20I_1+40I_3=-30\qquad(3)
 # Solve (2) and (3):
 \Delta=\begin{vmatrix}30&-20\\-20&40\end{vmatrix}=1200-400=800
@@ -704,13 +790,19 @@ I_3=I_2+3\qquad(1)
 # Mesh 1:
 @ s78q6 m:I_1
 2I_1+6+4(I_1-I_3)+1(I_1-I_2)=0
+2I_1+6+4I_1-4I_3+I_1-I_2=0
 7I_1-I_2-4I_3=-6
+# Put $I_3=I_2+3$ from (1):
+7I_1-I_2-4(I_2+3)=-6
+7I_1-I_2-4I_2-12=-6
 7I_1-5I_2=6\qquad(2)
-? Put $I_3=I_2+3$ from (1).
 # KVL around the supermesh of 2 and 3:
 @ s78q6 e:R4,R2,R3,V2
 5I_2+1(I_2-I_1)+4(I_3-I_1)+12=0
+5I_2+I_2-I_1+4I_3-4I_1+12=0
 -5I_1+6I_2+4I_3=-12
+# Put $I_3=I_2+3$ again:
+-5I_1+6I_2+4I_2+12=-12
 -5I_1+10I_2=-24\qquad(3)
 # Solve (2) and (3):
 \Delta=\begin{vmatrix}7&-5\\-5&10\end{vmatrix}=70-25=45

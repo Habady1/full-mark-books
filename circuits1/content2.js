@@ -33,13 +33,14 @@ ex('p-3', 'The dependent source stays', 'Lecture 9', r`Use superposition to find
 @ l9vx off:I1
 \frac{v_1-10}{20}+\frac{v_1}{4}-0.1v_1=0
 ? The dependent source stays on, because $v_1$ still controls it.
+# Multiply by 20 to remove the fractions:
 v_1-10+5v_1-2v_1=0
-? Multiply by 20 to remove the fractions.
 4v_1=10
 v_1=2.5\Vo
 # The 2 A source alone, the 10 V is a short:
 @ l9vx off:V1
 \frac{v_2}{20}-2+\frac{v_2}{4}-0.1v_2=0
+# Multiply by 20:
 v_2-40+5v_2-2v_2=0
 4v_2=40
 v_2=10\Vo
@@ -87,6 +88,7 @@ v_A=v_B+10i_o=110i_o
 ? $i_o$ goes from A to B, so A is higher by the voltage of the 10 Ω.
 # KCL at A:
 -6+\frac{110i_o}{40}+i_o=0
+2.75i_o+i_o=6
 3.75i_o=6
 i_o'=1.6\Am,\quad v_o'=10(1.6)=16\Vo
 # The 30 V source alone, the 6 A is open:
@@ -97,7 +99,9 @@ v_A=-40i_o
 v_B=v_A-10i_o=-50i_o
 # KCL at B:
 -i_o-4i_o+\frac{v_B+30}{20}=0
--100i_o-50i_o+30=0
+# Multiply by 20 and put $v_B=-50i_o$:
+-20i_o-80i_o-50i_o+30=0
+150i_o=30
 i_o''=0.2\Am,\quad v_o''=10(0.2)=2\Vo
 # Total:
 i_o=1.6+0.2=1.8\Am
@@ -187,6 +191,7 @@ I=\frac{15}{2}+3=10.5\Am
 @ s10q2b
 # KCL at the top node:
 \frac{v}{2}+\frac{v}{7}+\frac{v}{5}=10.5
+0.5v+0.143v+0.2v=10.5
 0.843v=10.5
 v=12.46\Vo
 i_o=\frac{12.46}{7}
@@ -220,7 +225,8 @@ R_{Th}=4\pl 12+1=\frac{4\times 12}{4+12}+1=4\Om
 -32+4i_1+12(i_1-i_2)=0
 i_2=-2\Am
 ? The 2 A source is on the edge of mesh 2 and points against $i_2$.
-16i_1=32+12(-2)=8
+-32+4i_1+12i_1-12i_2=0
+16i_1=32+12i_2=32+12(-2)=8
 i_1=0.5\Am
 V_{Th}=12(i_1-i_2)=12(0.5+2)=30\Vo
 ? a-b is open, so the 1 Ω has no current and no voltage. $V_{Th}$ is the voltage of the 12 Ω.
@@ -250,6 +256,7 @@ R_N=5\pl(8+4+8)=5\pl 20=\frac{20\times 5}{25}=4\Om
 # Find $I_N$. Short a-b, the 5 Ω is ignored:
 @ s1112q2 x:sc,m
 i_1=2\Am
+8i_2+4(i_2-i_1)+8i_2-12=0
 20i_2-4i_1-12=0
 ? The wire takes all the current, so the 5 Ω has none.
 20i_2=12+4(2)=20
@@ -279,6 +286,8 @@ R_N=8+10\pl 40=8+\frac{10\times 40}{10+40}=16\Om
 @ s1112q3 x:sc,v
 \frac{V-60}{10}+\frac{V}{40}+\frac{V}{8}=0
 ? The wire makes a the same as b, 0 V, so the 8 Ω has $\frac{V}{8}$.
+# Multiply by 40:
+4(V-60)+V+5V=0
 4V-240+V+5V=0
 10V=240
 V=24\Vo
@@ -314,6 +323,7 @@ R_{Th}=2+3+6\pl 12=5+\frac{6\times 12}{18}=9\Om
 ? Looking in from a, you pass the 2 Ω and the 3 Ω, then the 6 Ω and the 12 Ω in parallel.
 # Find $V_{Th}$ with a-b open:
 @ s1112q4 x:m
+-12+6i_1+12(i_1-i_2)=0
 -12+18i_1-12i_2=0
 i_2=-2\Am
 ? The 2 A source is on the edge of mesh 2 and points against $i_2$.
@@ -323,6 +333,7 @@ i_1=-\frac{2}{3}\Am
 @ s1112q4 e:V1,R1,R3,R4
 -12+6i_1+3i_2+2(0)+V_{Th}=0
 ? a-b is open, so the 2 Ω has no current.
+-12+6\left(-\frac{2}{3}\right)+3(-2)+V_{Th}=0
 V_{Th}=12+4+6=22\Vo
 # Maximum power:
 R_L=R_{Th}=9\Om
@@ -487,3 +498,15 @@ const MAIN = [
   { id: 'c7', g: 'R_{Th}', t: 'Thevenin, Norton, maximum power', src: 'Lecture 11 & 12, Sheet 11 & 12', in: { thevenin: 'Thevenin', norton: 'Norton', maxpower: 'Maximum power' } },
   { id: 'c8', g: '\\triangleright', t: 'Op-amps', src: 'Lecture 13 & 14, Sheet 13 & 14', in: { opamp: 'Inverting, summing, non-inverting', opamp2: 'Difference and cascaded' } },
 ];
+
+/* Calculator page. These tips are not in the lecture files. */
+const CALC = r`<h1>Calculator</h1><p class="lead">Write the equations and $\Delta$ on paper. Let the calculator do the multiplying.</p>
+<p class="src">These tips are not in your files. The keys are for Casio.</p>
+<div class="rule"><h3>Solve 2 or 3 equations at once</h3><p>This gives $V_1,V_2,V_3$ or $I_1,I_2,I_3$ with no determinants.</p>
+<table class="tb"><tbody><tr><td><b>fx-991ES PLUS<br>fx-570ES PLUS</b></td><td>MODE → 5 (EQN) → <b>1</b> for 2 unknowns, <b>2</b> for 3 unknowns</td></tr><tr><td><b>fx-991EX</b></td><td>MENU → Equation/Func → Simul Equation → <b>2</b> or <b>3</b></td></tr></tbody></table>
+<p>The names change a little between models. A small calculator such as the fx-82 does not have this mode.</p></div>
+<div class="how"><h3>Example, Sheet 5 & 6, question 2</h3><ol><li>Put the equations in order, with the plain number on the right:</li></ol>$$\begin{aligned}3V_1-2V_2-V_3&=12\\-4V_1+7V_2-V_3&=0\\2V_1-3V_2+V_3&=0\end{aligned}$$<ol style="counter-reset:h 1"><li>Type each row and press <b>=</b> after every number:</li></ol><p class="keys2">3 <b>=</b> −2 <b>=</b> −1 <b>=</b> 12 <b>=</b><br>−4 <b>=</b> 7 <b>=</b> −1 <b>=</b> 0 <b>=</b><br>2 <b>=</b> −3 <b>=</b> 1 <b>=</b> 0 <b>=</b></p><ol style="counter-reset:h 2"><li>Press <b>=</b> again. $X=4.8$ is $V_1$, then $Y=2.4$ is $V_2$, then $Z=-2.4$ is $V_3$.</li></ol></div>
+<div class="rule"><h3>You do not have to remove the fractions</h3><p>Collect the numbers beside each unknown and type them as fractions.</p>$$-1+\frac{V_1}{2}+\frac{V_1-V_2}{6}=0$$<p>Beside $V_1$: $\frac12+\frac16$. Beside $V_2$: $-\frac16$. On the right: $1$.</p><p class="keys2">1÷2+1÷6 <b>=</b> −1÷6 <b>=</b> 1 <b>=</b></p></div>
+<div class="rule"><h3>Parallel resistors in one line</h3><p>Use the $x^{-1}$ key. For 6, 12 and 4 Ω in parallel:</p><p class="keys2">(6 <b>x⁻¹</b> + 12 <b>x⁻¹</b> + 4 <b>x⁻¹</b>) <b>x⁻¹</b> <b>=</b> 2</p></div>
+<div class="rule"><h3>Fraction or decimal</h3><p>Press <b>S⇔D</b> to change $\frac{40}{3}$ to $13.33$.</p></div>
+<div class="warn"><b>For the marks:</b> still write the equations, $\Delta$, $\Delta_1,\Delta_2,\Delta_3$ and the division. Then check that $\frac{\Delta_1}{\Delta}$ gives the number on the calculator.</div>`;

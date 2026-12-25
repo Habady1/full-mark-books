@@ -702,8 +702,8 @@ v_x=0,\qquad v_y=1,\qquad v_z=2z
 w_x=2x,\qquad w_y=0,\qquad w_z=1
 \J{u,v,w}{x,y,z}=\begin{vmatrix}1&2y&0\\0&1&2z\\2x&0&1\end{vmatrix}
 ? $u,v,w$ are already written with $x,y,z$, so this one is easy. Flip it at the end.
+# Open along the first row, signs $+\;-\;+$. For each number cover its row and column, then multiply the four that stay crosswise, ↘ minus ↙:
 =1(1-0)-2y(0-4xz)+0
-? Open along the first row with signs $+\;-\;+$.
 =1+8xyz
 ! \frac{\partial(x,y,z)}{\partial(u,v,w)}=\frac{1}{1+8xyz}
 ? $J\,J'=1$, so the opposite one is $1$ over it.`),
@@ -717,8 +717,9 @@ x=u-(y+z)=u-uv=u(1-v)
 # R₂ + R₃ → R₂:
 =\begin{vmatrix}1-v&-u&0\\v&u&0\\vw&uw&uv\end{vmatrix}
 ? Adding a row to another does not change the determinant. Here it makes the second row simple.
+# Open along the first row, signs $+\;-\;+$. For each number cover its row and column, then multiply the four that stay crosswise, ↘ minus ↙:
 =(1-v)(u^2v)+u(uv^2)
-? Open along the first row. The $0$ removes the third part.
+? The $0$ removes the third part.
 =u^2v-u^2v^2+u^2v^2
 ! =u^2v`),
 ex('j4', 'Polar', 'Lecture 3 Jacobian 4, Section 3', r`$u=x^2-y^2,\quad v=2xy$ where $x=r\cos\theta,\quad y=r\sin\theta$. Show that $\frac{\partial(u,v)}{\partial(r,\theta)}=4r^3$`, r`

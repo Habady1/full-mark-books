@@ -9,14 +9,27 @@ let exam = null, lab = { c: '', ov: {}, off: [], el: '', eq: '' };
 const MACROS = { '\\pl': '\\mathbin{\\|}', '\\Am': '\\,\\text{A}', '\\Vo': '\\,\\text{V}', '\\Wa': '\\,\\text{W}', '\\Om': '\\,\\Omega', '\\kOm': '\\,\\text{k}\\Omega', '\\mAm': '\\,\\text{mA}', '\\mVo': '\\,\\text{mV}', '\\arraystretch': '1.2' };
 const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 const tex = (t, block) => { try { return katex.renderToString((block ? '' : '\\displaystyle ') + t, { displayMode: !!block, macros: { ...MACROS }, throwOnError: false, strict: 'ignore' }); } catch { return `<code>${esc(t)}</code>`; } };
-const M = s => String(s).replace(/\$\$([\s\S]+?)\$\$|\$([^$]+)\$/g, (m, a, b) => a ? `<div class="eq"><div>${tex(a, 1)}</div></div>` : `<span class="im">${tex(b)}</span>`);
+/* the steps of a determinant: which numbers are multiplied, with a small picture of the covered row and column */
+const DT = (m, open = 1, name = '\\Delta') => {
+  const p = v => v < 0 ? `(${nf(v, 6)})` : nf(v, 6), X = (a, b, c, d) => `${p(a)}\\times${p(d)}-${p(b)}\\times${p(c)}`, mini = (n, f) => `<span class="mx" style="--n:${n}" aria-hidden="true">${m.map((q, i) => q.map((v, j) => `<i class="${f(i, j)}">${nf(v, 6)}</i>`).join('')).join('')}</span>`, line = t => `<div class="eq"><div>${tex(t, 1)}</div></div>`;
+  let h;
+  if (m.length === 2) { const [[a, b], [c, d]] = m; h = `<div class="dt">${mini(2, (i, j) => i === j ? 'a' : 'b')}<div>${line(`${X(a, b, c, d)}`)}${line(`=${nf(a * d, 7)}${b * c < 0 ? '+' : '-'}${nf(Math.abs(b * c), 7)}=${nf(a * d - b * c, 7)}`)}</div></div>`; }
+  else {
+    const T = m[0].map((v, k) => { const [a, b] = [0, 1, 2].filter(j => j !== k), q = [m[1][a], m[1][b], m[2][a], m[2][b]], D = q[0] * q[3] - q[1] * q[2]; return { v, k, q, D, t: (k === 1 ? -1 : 1) * v * D }; });
+    h = T.map(({ v, k, q, D, t }) => `<div class="dt"><b>${'+−+'[k]}</b>${mini(3, (i, j) => i === 0 && j === k ? 'pk' : i === 0 || j === k ? 'x' : (i === 1) === (j === (k ? 0 : 1)) ? 'a' : 'b')}<div>${v === 0 ? line(`${'+-+'[k]}0\\times(\\dots)=0`) : line(`${'+-+'[k]}${p(v)}\\,[\\,${X(...q)}\\,]`) + line(`=${'+-+'[k]}${p(v)}\\,[${nf(D, 7)}]=${nf(t, 7)}`)}</div></div>`).join('')
+      + line(`${name}=${T.map(({ t }, k) => (k ? t < 0 ? '-' : '+' : t < 0 ? '-' : '') + nf(Math.abs(t), 7)).join('')}=${nf(T.reduce((s, x) => s + x.t, 0), 7)}`);
+  }
+  return open ? `<div class="det">${h}</div>` : `<details class="det"><summary>Show the steps</summary>${h}</details>`;
+};
+const VM = t => { const m = t.match(/^(\\Delta(?:_\d)?)=\\begin\{vmatrix\}([-\d.&\\]+)\\end\{vmatrix\}/); return m ? DT(m[2].split('\\\\').map(q => q.split('&').map(Number)), m[1] === '\\Delta', m[1]) : ''; };
+const M = s => String(s).replace(/\[\[det ([^\]]+)\]\]/g, (m, a) => DT(a.split(';').map(q => q.split(',').map(Number)))).replace(/\$\$([\s\S]+?)\$\$|\$([^$]+)\$/g, (m, a, b) => a ? `<div class="eq"><div>${tex(a, 1)}</div></div>` : `<span class="im">${tex(b)}</span>`);
 const cir = (c, st = '', alt) => { const S = typeof st === 'string' ? state(st) : st; return `<div class="cw">${draw(ck(c, S.x), S, { alt })}</div>`; };
 const lines = s => (Array.isArray(s) ? s : s.trim().split('\n')).map(l => l.trim()).filter(Boolean).map(l => {
   if (l.startsWith('? ')) return STUDY.why(M(l.slice(2)));
   if (l.startsWith('# ')) return `<li class="say">${M(l.slice(2))}</li>`;
   if (l.startsWith('@ ')) { const [c, ...q] = l.slice(2).split(' '); return `<li class="cir">${cir(c, q.join(' '), 'The circuit at this step')}</li>`; }
   const f = l.startsWith('! '); const t = f ? l.slice(2) : l, p = /\\begin/.test(t) ? [t] : t.split(/(?<=,)\\q?quad/), h = p.map(x => `<div class="eq"><div>${tex(x, 1)}</div></div>`).join('');
-  return `<li${f ? ' class="fin"' : ''}>${p.length > 1 ? `<div class="eqs">${h}</div>` : h}</li>`;
+  return `<li${f ? ' class="fin"' : ''}>${p.length > 1 ? `<div class="eqs">${h}</div>` : h}${VM(t)}</li>`;
 }).join('');
 
 const LES = Object.fromEntries(LESSONS.map(l => [l.id, l])), ITEMS = {};
@@ -35,7 +48,7 @@ function mark(id, v) {                                                          
   if (v !== 1 || was === 1) return;
   band.wave(0, 0, 1.3); if (b4 < 100 && score(g) === 100) STUDY.toast(`${g.t}: 100%`);
 }
-const TOP = [['quiz', 'Quizzes'], ['revision', 'Revision sheet'], ['lab', 'Circuit lab'], ['symbols', 'Symbols']];
+const TOP = [['quiz', 'Quizzes'], ['revision', 'Revision sheet'], ['lab', 'Circuit lab'], ['symbols', 'Symbols'], ['calculator', 'Calculator']];
 const MORE = [['which', 'Which method?'], ['slide-mistakes', 'Mistakes in the slides'], ['sheets', 'Find by sheet or lecture'], ['my-mistakes', 'My mistakes']];
 const plain = s => s.replace(/\$[^$]*\$/g, '').trim();
 
@@ -220,13 +233,14 @@ function curve(box) {
 
 /* ---------- show a page ---------- */
 /* Long formulas: first make them a little smaller, then let that line scroll by itself. */
+document.addEventListener('toggle', e => { if (e.target.matches?.('details.det') && e.target.open) fit(e.target); }, true);
 function fit(root = document) {
   $$('li.full', root).forEach(l => l.classList.remove('full'));
   $$('.eq', root).forEach(e => { const k = e.firstElementChild; if (!k || !e.clientWidth) return; k.style.fontSize = ''; const c = getComputedStyle(e), wide = () => e.clientWidth - parseFloat(c.paddingLeft) - parseFloat(c.paddingRight), li = e.closest('li'); let W = wide(); if (k.scrollWidth > W && li?.nextElementSibling?.matches('.why')) { li.classList.add('full'); W = wide(); }      // a long line keeps its full width, its Why button goes below
     const r = W / k.scrollWidth; if (r < 1) k.style.fontSize = Math.max(.68, r * .985) + 'em'; e.classList.toggle('long', k.scrollWidth > W + 1); });
   $$('.im', root).forEach(e => { e.style.fontSize = ''; e.classList.remove('long'); const w = e.parentElement.closest('p,li,td,h2,h3,button,label,legend,summary,span:not(.im),div')?.clientWidth || 0; const n = e.firstElementChild?.getBoundingClientRect().width || 0; if (w && n > w) { e.style.fontSize = Math.max(.68, w / n * .97) + 'em'; if (e.firstElementChild.getBoundingClientRect().width > w + 1) e.classList.add('long'); } });
 }
-const PAGES = { home, revision, symbols: () => `<h1>Symbols</h1>${M(SYM.page())}`, sheets, which, lab: labPage, 'slide-mistakes': slide, 'my-mistakes': mine, quiz: quizzes, random };
+const PAGES = { home, revision, calculator: () => M(CALC), symbols: () => `<h1>Symbols</h1>${M(SYM.page())}`, sheets, which, lab: labPage, 'slide-mistakes': slide, 'my-mistakes': mine, quiz: quizzes, random };
 /* the pins at the top of a page. They take the shape of the lesson, or your percentage */
 const deck = document.createElement('div'); deck.className = 'deck'; deck.innerHTML = '<canvas aria-hidden="true"></canvas>';
 $('#main').append(deck); const band = Pins(deck.firstChild, { band: 1, high: 1, pitch: 52, center: () => [0, .02, .96, .84] });
