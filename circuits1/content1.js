@@ -321,22 +321,23 @@ pr('s34-9a', 'Crossed resistors', 'Sheet 3 & 4, 9a', r`Get the value of $R_{ab}$
 # Name the two top nodes c and d. From d to b:
 @ s34q9a e:R3,R8,R7,R6
 1+5=6\Om
-\frac{1}{R_{db}}=\frac{1}{6}+\frac{1}{4}+\frac{1}{12}=\frac{1}{2}
+\frac{1}{R_{db}}=\frac{1}{6}+\frac{1}{4}+\frac{1}{12}=\frac{2+3+1}{12}=\frac{1}{2}
 ? All three go from d to b, so they are in parallel.
 R_{db}=2\Om
 # In series with the 1 Ω between c and d:
 1+2=3\Om
 # From c to b, the 3 Ω, the 6 Ω and this 3 Ω are in parallel:
 @ s34q9a e:R4,R5,R2
-\frac{1}{R_{cb}}=\frac{1}{3}+\frac{1}{6}+\frac{1}{3}=\frac{5}{6}
-R_{cb}=1.2\Om
+\frac{1}{R_{cb}}=\frac{1}{3}+\frac{1}{6}+\frac{1}{3}=\frac{2+1+2}{6}=\frac{5}{6}
+R_{cb}=\frac{6}{5}=1.2\Om
+? This was $\frac{1}{R}$, so flip it to get $R$.
 R_{ab}=10+1.2
 ? The 10 Ω is alone between a and c, so it is in series.
 ! R_{ab}=11.2\Om`),
 pr('s34-9b', 'Find the nodes first', 'Sheet 3 & 4, 9b', r`Get the value of $R_{ab}$.`, 's34q9b', r`
 # The top right corner is the same wire as c. Between c and d there are three resistors in parallel:
 @ s34q9b e:R2,R3,R4
-\frac{1}{R_{cd}}=\frac{1}{6}+\frac{1}{12}+\frac{1}{4}=\frac{1}{2}
+\frac{1}{R_{cd}}=\frac{1}{6}+\frac{1}{12}+\frac{1}{4}=\frac{2+1+3}{12}=\frac{1}{2}
 ? The drawing looks different, but all three have the same two ends, c and d.
 R_{cd}=2\Om
 # Between d and b there are two in parallel:
@@ -524,13 +525,15 @@ ex('s56-3', 'Supernode', 'Lecture 5 & 6, Sheet 5 & 6, 3', r`For the circuit show
 @ s56q3 e:I1,R2,R3,I2,V1
 -2+\frac{v_1-0}{2}+\frac{v_2-0}{4}+7=0
 ? You do not know the current of the 2 V source. Take both nodes as one, so it stays inside.
-# Multiply by 4:
+# Multiply by 4, because 2 and 4 both go into 4:
 -8+2v_1+v_2+28=0
 2v_1+v_2=-20
 v_2=-20-2v_1\qquad(1)
+? Only $2v_1$ moved to the other side, so its sign flipped.
 # KVL for the 2 V source:
 @ s56q3 e:R2,V1,R3
 -v_1-2+v_2=0
+? Go from the ground up to $v_1$, through the 2 V, then down from $v_2$. You meet the 2 V at its $-$ side, so $-2$.<br>Short way: the $+$ side minus the $-$ side is the source, $v_2-v_1=2$.
 v_2=v_1+2\qquad(2)
 ? One KCL is not enough for two unknowns. The source gives the second equation.
 # From (1) and (2):
@@ -546,13 +549,14 @@ r`<h2>Solve these on paper</h2>`,
 pr('s56-4', 'Find v and i', 'Sheet 5 & 6, 4', r`Find $v$ and $i$.`, 's56q4', r`
 # KVL for the 6 V source:
 -v-6+v_2=0
+? The $+$ of the 6 V is at $v_2$. So $v_2$ is higher than $v$ by 6: $v_2-v=6$.
 v_2=v+6\qquad(1)
 ? The 6 V source fixes the difference between the two nodes.
 # KCL at the supernode:
 @ s56q4 e:R1,R2,V2,R3,R4
 \frac{v-14}{4}+\frac{v}{3}+\frac{v_2}{2}+\frac{v_2}{6}=0
 ? The 4 Ω is between $v$ and the 14 V source, so its current is the difference over 4.
-# Multiply by 12 to remove the fractions:
+# Multiply by 12, because 4, 3, 2 and 6 all go into 12:
 3(v-14)+4v+6v_2+2v_2=0
 3v-42+4v+8v_2=0
 7v+8v_2=42\qquad(2)
@@ -560,22 +564,27 @@ v_2=v+6\qquad(1)
 7v+8(v+6)=42
 7v+8v+48=42
 15v=-6
+? $42-48=-6$.
 v=-0.4\Vo
 v_2=-0.4+6=5.6\Vo
 i=\frac{v_2}{2}=\frac{5.6}{2}=2.8\Am
+? $i$ is in the 2 Ω, which goes from $v_2$ to the ground. Ohm: its voltage over its resistance.
 ! v=-0.4\Vo,\quad i=2.8\Am`),
 pr('s56-5', 'Two supernodes', 'Sheet 5 & 6, 5', r`Find the node voltages.`, 's56q5', r`
 # KVL for the 20 V source:
 v_1-v_2=20
+? The $+$ of the 20 V is at $v_1$, so it is $v_1$ minus $v_2$.
 v_2=v_1-20
 # KVL for the dependent source, with $v_x=v_1-v_4$:
 v_3-v_4=3v_x=3(v_1-v_4)
+? The source gives $3v_x$ with its $+$ at $v_3$. $v_x$ is the voltage of the 3 Ω, from $v_1$ to $v_4$.
 v_3-v_4=3v_1-3v_4
 3v_1-v_3-2v_4=0\qquad(1)
 # KCL at the supernode of 1 and 2:
 @ s56q5 e:R3,R1,V1,I1,R2
 -10+\frac{v_1}{2}+\frac{v_1-v_4}{3}+\frac{v_2-v_3}{6}=0
-# Multiply by 6:
+? The 10 A enters, so $-10$. The 2 Ω goes to the ground. The 3 Ω goes from $v_1$ to $v_4$, and the 6 Ω from $v_2$ to $v_3$. Your node goes first.
+# Multiply by 6, because 2, 3 and 6 all go into 6:
 -60+3v_1+2(v_1-v_4)+(v_2-v_3)=0
 5v_1+v_2-v_3-2v_4=60
 6v_1-v_3-2v_4=80\qquad(2)
@@ -583,7 +592,8 @@ v_3-v_4=3v_1-3v_4
 # KCL at the supernode of 3 and 4:
 @ s56q5 e:R2,E1,R4,R5,R1
 \frac{v_3-v_2}{6}+\frac{v_3}{4}+\frac{v_4}{1}+\frac{v_4-v_1}{3}=0
-# Multiply by 12:
+? Now you stand at 3 and 4, so $v_3$ and $v_4$ go first. The same 6 Ω was $v_2-v_3$ before.
+# Multiply by 12, because 6, 4, 1 and 3 all go into 12:
 2(v_3-v_2)+3v_3+12v_4+4(v_4-v_1)=0
 -4v_1-2v_2+5v_3+16v_4=0
 # Put $v_2=v_1-20$:
@@ -688,6 +698,7 @@ pr('s78-2', 'Three meshes', 'Sheet 7 & 8, 2', r`Find the mesh currents.`, 's78q2
 # Mesh 3:
 @ s78q2 m:I_3
 9I_3-12-8+11(I_3-I_2)+10(I_3-I_1)=0
+? You meet the 12 V and the 8 V at their $-$ side, so both have a minus. The 9 Ω is only in mesh 3. The 11 Ω is shared with mesh 2 and the 10 Ω with mesh 1.
 9I_3-12-8+11I_3-11I_2+10I_3-10I_1=0
 -10I_1-11I_2+30I_3=20\qquad(3)
 # Solve:
@@ -740,13 +751,16 @@ I_2=-4\Am
 # Mesh 1:
 @ s78q4 m:I_1
 -10+10I_1+5(I_1-I_2)=0
+? You meet the 10 V at its $-$ side. The 10 Ω is only in mesh 1. The 5 Ω is shared with mesh 2.
 10I_1+5I_1-5I_2=10
 15I_1-5(-4)=10
+? Put $I_2=-4$. Minus times minus is plus: $-5(-4)=+20$, then 20 moves to the right.
 15I_1=10-20=-10
 I_1=\frac{-10}{15}=-0.667\Am
 # Mesh 3:
 @ s78q4 m:I_3
 2I_3-20+20(I_3-I_2)=0
+? You meet the 20 V at its $-$ side. The 2 Ω is only in mesh 3. The 20 Ω is shared with mesh 2.
 2I_3+20I_3-20I_2=20
 22I_3-20(-4)=20
 22I_3=20-80=-60
@@ -773,6 +787,7 @@ i_2=i_1+6\qquad(2)
 6i_1+14(i_1+6)=20
 6i_1+14i_1+84=20
 20i_1=-64
+? $6+14=20$, and $20-84=-64$.
 i_1=-3.2\Am
 i_2=-3.2+6=2.8\Am
 ! i_1=-3.2\Am,\quad i_2=2.8\Am`),
@@ -786,6 +801,7 @@ I_2=I_1+1\qquad(1)
 # KVL around the supermesh of 1 and 2:
 @ s78q5 e:V1,R1,R2
 -25+10I_1+20(I_2-I_3)=0
+? Go around the outside of 1 and 2. The 10 Ω has $I_1$. The 20 Ω is between meshes 2 and 3, so it has $I_2-I_3$.
 # Put $I_2=I_1+1$, so only $I_1$ and $I_3$ are left:
 -25+10I_1+20(I_1+1)-20I_3=0
 -25+10I_1+20I_1+20-20I_3=0
@@ -793,11 +809,12 @@ I_2=I_1+1\qquad(1)
 # Mesh 3:
 @ s78q5 m:I_3
 20(I_3-I_2)+20I_3+50=0
+? The first 20 Ω is shared with mesh 2, the second is only in mesh 3. You meet the 50 V at its $+$ side.
 20I_3-20(I_1+1)+20I_3+50=0
 ? Again $I_2=I_1+1$.
 20I_3-20I_1-20+20I_3+50=0
 -20I_1+40I_3=-30\qquad(3)
-# Solve (2) and (3):
+# Solve (2) and (3). The unknowns are $I_1$ and $I_3$, so column 1 is $I_1$ and column 2 is $I_3$. For $\Delta_3$ put the right side, 5 and −30, in column 2:
 \Delta=\begin{vmatrix}30&-20\\-20&40\end{vmatrix}=1200-400=800
 \Delta_3=\begin{vmatrix}30&5\\-20&-30\end{vmatrix}=-900+100=-800
 I_x=I_3=\frac{-800}{800}
@@ -806,9 +823,11 @@ pr('s78-6', 'Find a current between two meshes', 'Sheet 7 & 8, 6', r`Find the cu
 # KCL for the 3 A source:
 @ s78q6 e:I1
 I_3=I_2+3\qquad(1)
+? The 3 A arrow goes up. $I_3$ goes up in that branch and $I_2$ goes down, so $I_3$ comes first: $I_3-I_2=3$.
 # Mesh 1:
 @ s78q6 m:I_1
 2I_1+6+4(I_1-I_3)+1(I_1-I_2)=0
+? You meet the 6 V at its $+$ side. The 4 Ω is shared with mesh 3 and the 1 Ω with mesh 2.
 2I_1+6+4I_1-4I_3+I_1-I_2=0
 7I_1-I_2-4I_3=-6
 # Put $I_3=I_2+3$ from (1):
@@ -818,6 +837,7 @@ I_3=I_2+3\qquad(1)
 # KVL around the supermesh of 2 and 3:
 @ s78q6 e:R4,R2,R3,V2
 5I_2+1(I_2-I_1)+4(I_3-I_1)+12=0
+? Go around the outside of 2 and 3. In the 1 Ω your current is $I_2$, in the 4 Ω it is $I_3$. Both are shared with mesh 1, so minus $I_1$. You meet the 12 V at its $+$ side.
 5I_2+I_2-I_1+4I_3-4I_1+12=0
 -5I_1+6I_2+4I_3=-12
 # Put $I_3=I_2+3$ again:

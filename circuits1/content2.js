@@ -25,6 +25,7 @@ I_1=\frac{12}{2+4+6}=1\Am
 # The 6 V source alone, its current goes the other way:
 @ l9two off:V1
 I_2=\frac{6}{2+4+6}=0.5\Am
+? The 12 V is now a wire. The two sources push opposite ways, so this current is against $I_1$.
 # Take the direction of $I_1$ as positive:
 I=I_1-I_2=1-0.5
 ! I=0.5\Am`),
@@ -40,6 +41,7 @@ v_1=2.5\Vo
 # The 2 A source alone, the 10 V is a short:
 @ l9vx off:V1
 \frac{v_2}{20}-2+\frac{v_2}{4}-0.1v_2=0
+? The 10 V is a wire, so the 20 Ω goes to the ground: $\frac{v_2}{20}$. The 2 A enters the node, so $-2$. The dependent source enters too, so $-0.1v_2$.
 # Multiply by 20:
 v_2-40+5v_2-2v_2=0
 4v_2=40
@@ -57,6 +59,7 @@ v_{o1}=\frac{10}{6+10+4}(20)=10\Vo
 # The 10 V source alone, its current goes the other way:
 @ l9abc off:V1
 v_{o2}=-\frac{10}{6+10+4}(10)=-5\Vo
+? The 20 V is a wire now. The current goes through the 10 kΩ from the $-$ side of $v_o$ to its $+$ side, so this part is negative.
 # Total:
 v_o=v_{o1}+v_{o2}=10-5
 ! v_o=5\Vo`),
@@ -73,6 +76,7 @@ I_x'=\frac{10}{5+5}=1\Am
 10\pl 10=5\Om
 ? The 30 V is a wire now, so both 10 Ω go from A to the bottom.
 I_x''=\frac{5}{5+(5+5)}(6)=2\Am
+? The 6 A comes to B by two ways. One is the 5 Ω from the bottom. The other is the path of $I_x$: 5 Ω and the 5 Ω you just made, 10 Ω in all.<br>Current divider: the <b>other</b> way, 5, goes on top.
 # Total:
 I_x=I_x'+I_x''=1+2
 ! I_x=3\Am`),
@@ -88,6 +92,7 @@ v_A=v_B+10i_o=110i_o
 ? $i_o$ goes from A to B, so A is higher by the voltage of the 10 Ω.
 # KCL at A:
 -6+\frac{110i_o}{40}+i_o=0
+? The 6 A enters A, so $-6$. The 40 Ω goes to the ground, so $\frac{v_A}{40}$. $i_o$ leaves A.
 2.75i_o+i_o=6
 3.75i_o=6
 i_o'=1.6\Am,\quad v_o'=10(1.6)=16\Vo
@@ -95,10 +100,13 @@ i_o'=1.6\Am,\quad v_o'=10(1.6)=16\Vo
 @ s9q3 off:I1
 # KCL at A:
 \frac{v_A}{40}+i_o=0
+? The 6 A is open, so only the 40 Ω and $i_o$ are at A.
 v_A=-40i_o
 v_B=v_A-10i_o=-50i_o
+? $-40i_o-10i_o=-50i_o$.
 # KCL at B:
 -i_o-4i_o+\frac{v_B+30}{20}=0
+? The $+$ of the 30 V is at the ground, so its top is $-30$ V. Then $v_B-(-30)=v_B+30$.
 # Multiply by 20 and put $v_B=-50i_o$:
 -20i_o-80i_o-50i_o+30=0
 150i_o=30
@@ -116,17 +124,20 @@ v_{o1}=\frac{3}{3+3}(20)=10\Vo
 ? Voltage divider between this 3 Ω and the 3 Ω of the source.
 # The 2 A source alone. It takes 2 A out of node B:
 @ s9q4 off:V1,I2
-\frac{1}{R}=\frac{1}{3}+\frac{1}{6}+\frac{1}{4+2}=\frac{2}{3}
-R=1.5\Om
+\frac{1}{R}=\frac{1}{3}+\frac{1}{6}+\frac{1}{4+2}=\frac{2+1+1}{6}=\frac{2}{3}
+? The 20 V is a wire, so node A is the ground. All three ways go from B to the ground, so they are in parallel.
+R=\frac{3}{2}=1.5\Om
 v_{o2}=-2(1.5)=-3\Vo
 ? This source pulls current out of B, so its part is negative.
 # The 1 A source alone:
 @ s9q4 off:V1,I1
 6\pl 3=2\Om
+? The 20 V is a wire, so the 6 Ω also goes from B to the ground, like the 3 Ω.
 # The path to the right is 2 + 2 = 4 Ω and the path to the left is 4 Ω:
 i=\frac{4}{4+4}(1)=0.5\Am
 ? The two paths are equal, so the current splits in half.
 v_{o3}=0.5(2)=1\Vo
+? The 0.5 A enters B and goes through the 2 Ω, which is $6\pl 3$. Ohm: $V=IR$.
 # Total:
 v_o=v_{o1}+v_{o2}+v_{o3}=10-3+1
 ! v_o=8\Vo`),
@@ -173,7 +184,9 @@ I=\frac{22}{10}=2.2\Am
 @ s10q3d
 # KVL:
 -12+9i_o+11=0
-i_o=\frac{1}{9}
+? The 4 Ω and the 5 Ω are in series: $4+5=9$. Clockwise, you meet the 12 V at its $-$ side and the 11 V at its $+$ side.
+9i_o=12-11=1
+i_o=\frac{1}{9}=0.1111\Am
 ! i_o=111.11\mAm`),
 { gen: 'convert', t: 'Swap and simplify' },
 r`<h2>Solve these on paper</h2>`,
@@ -191,9 +204,10 @@ I=\frac{15}{2}+3=10.5\Am
 @ s10q2b
 # KCL at the top node:
 \frac{v}{2}+\frac{v}{7}+\frac{v}{5}=10.5
+? What leaves through the three resistors equals what enters from the source. All three have the same voltage $v$.
 0.5v+0.143v+0.2v=10.5
 0.843v=10.5
-v=12.46\Vo
+v=\frac{10.5}{0.843}=12.46\Vo
 i_o=\frac{12.46}{7}
 ! i_o=1.78\Am`),
 pr('l10-x', 'Exercise with 39 Ω', 'Lecture 10, exercise', r`Convert the current source to a voltage source, then find $I_1$ and $V_{ab}$.`, 'l10ex', r`
@@ -202,7 +216,9 @@ E=IR=2\times 6.8=13.6\Vo
 @ l10exa
 # KVL clockwise:
 -12+10I_1+6.8I_1-13.6+39I_1=0
+? One loop, so $I_1$ is in every resistor. You meet both sources at their $-$ side.
 55.8I_1=25.6
+? $10+6.8+39=55.8$ and $12+13.6=25.6$.
 I_1=0.45878\Am
 V_{ab}=39I_1=39(0.45878)
 ! I_1=458.78\mAm\text{ clockwise},\quad V_{ab}=17.89\Vo`),
@@ -223,12 +239,14 @@ R_{Th}=4\pl 12+1=\frac{4\times 12}{4+12}+1=4\Om
 # Find $V_{Th}$ with mesh analysis:
 @ s1112q1 x:m
 -32+4i_1+12(i_1-i_2)=0
+? You meet the 32 V at its $-$ side. The 4 Ω is only in mesh 1. The 12 Ω is shared with mesh 2.
 i_2=-2\Am
 ? The 2 A source is on the edge of mesh 2 and points against $i_2$.
 -32+4i_1+12i_1-12i_2=0
 16i_1=32+12i_2=32+12(-2)=8
 i_1=0.5\Am
-V_{Th}=12(i_1-i_2)=12(0.5+2)=30\Vo
+V_{Th}=12(i_1-i_2)
+V_{Th}=12(0.5-(-2))=12(2.5)=30\Vo
 ? a-b is open, so the 1 Ω has no current and no voltage. $V_{Th}$ is the voltage of the 12 Ω.
 # The equivalent circuit with the load:
 @ the
@@ -256,11 +274,14 @@ R_N=5\pl(8+4+8)=5\pl 20=\frac{20\times 5}{25}=4\Om
 # Find $I_N$. Short a-b, the 5 Ω is ignored:
 @ s1112q2 x:sc,m
 i_1=2\Am
+? The 2 A source is on the outer edge of mesh 1 and points the same way as $i_1$, so it gives $i_1$.
 8i_2+4(i_2-i_1)+8i_2-12=0
+? The two 8 Ω are only in mesh 2. The 4 Ω is shared with mesh 1. You go up through the 12 V, so you meet its $-$ first.
 20i_2-4i_1-12=0
 ? The wire takes all the current, so the 5 Ω has none.
 20i_2=12+4(2)=20
 i_2=1\Am=I_{SC}=I_N
+? $i_2$ is the only current in the wire from a to b, and the current in that wire is $I_N$.
 # The equivalent circuit:
 @ nor
 ! I_N=1\Am,\quad R_N=4\Om`),
@@ -282,16 +303,17 @@ pr('s11-3', 'A source across the top', 'Sheet 11 & 12, 3', r`Find the Norton equ
 @ s1112q3 off:V1,I1
 R_N=8+10\pl 40=8+\frac{10\times 40}{10+40}=16\Om
 ? Looking in from a, you pass the 8 Ω, then the 10 Ω and the 40 Ω in parallel.
-# Find $I_N$. Short a-b and use KCL at the middle node V:
+# Find $I_N$. Put a wire from a to b and use KCL at the middle node V. All three currents leave it:
 @ s1112q3 x:sc,v
 \frac{V-60}{10}+\frac{V}{40}+\frac{V}{8}=0
 ? The wire makes a the same as b, 0 V, so the 8 Ω has $\frac{V}{8}$.
-# Multiply by 40:
+# Multiply by 40, because 10, 40 and 8 all go into 40:
 4(V-60)+V+5V=0
 4V-240+V+5V=0
 10V=240
 V=24\Vo
 i_{8\Omega}=\frac{24}{8}=3\Am
+? The 8 Ω has V $=24$ on one side and a $=0$ on the other. Ohm: $\frac{24-0}{8}$.
 # KCL at a:
 I_N=i_{8\Omega}+4=3+4
 ? Both currents enter a, and the wire takes them both.
@@ -324,6 +346,7 @@ R_{Th}=2+3+6\pl 12=5+\frac{6\times 12}{18}=9\Om
 # Find $V_{Th}$ with a-b open:
 @ s1112q4 x:m
 -12+6i_1+12(i_1-i_2)=0
+? You meet the 12 V at its $-$ side. The 6 Ω is only in mesh 1. The 12 Ω is shared with mesh 2.
 -12+18i_1-12i_2=0
 i_2=-2\Am
 ? The 2 A source is on the edge of mesh 2 and points against $i_2$.
@@ -332,7 +355,7 @@ i_1=-\frac{2}{3}\Am
 # KVL around the outer loop to a-b:
 @ s1112q4 e:V1,R1,R3,R4
 -12+6i_1+3i_2+2(0)+V_{Th}=0
-? a-b is open, so the 2 Ω has no current.
+? The 6 Ω has $i_1$ and the 3 Ω has $i_2$. a-b is open, so the 2 Ω has no current. You go down from a to b, so you meet the $+$ of $V_{Th}$.
 -12+6\left(-\frac{2}{3}\right)+3(-2)+V_{Th}=0
 V_{Th}=12+4+6=22\Vo
 # Maximum power:
@@ -356,8 +379,8 @@ v_o=-\frac{R_f}{R_{in}}v_i=-\frac{25}{10}(0.5)
 ? $v_i$ goes to the $-$ input, so this is inverting.<br>$R_f=25$ kΩ joins the output to the input. $R_{in}=10$ kΩ is at $v_i$.
 v_o=-1.25\Vo
 # The − input is a virtual ground, 0 V:
-i=\frac{v_i-0}{10\times 10^3}=\frac{0.5}{10\times 10^3}
-? The $+$ input is on the ground and $V_-=V_+$, so all of the 0.5 V is across the 10 kΩ.
+i=\frac{v_i-0}{10\times 10^3}=\frac{0.5}{10\times 10^3}=0.00005\Am
+? The $+$ input is on the ground and $V_-=V_+$, so all of the 0.5 V is across the 10 kΩ.<br>Multiply by $10^6$ to get µA: $50\,\mu\text{A}$.
 ! v_o=-1.25\Vo,\quad i=50\,\mu\text{A}`),
 ex('o-3', 'Two sources, one at each input', 'Lecture 13 & 14, Example 3', r`Calculate the output voltage $v_o$.`, 'op3', r`
 # Superposition. The 6 V alone, the circuit is inverting:
@@ -376,7 +399,7 @@ pr('s13-1', 'Inverting', 'Sheet 13 & 14, 1', r`If $v_i=2$ V, calculate: (a) the 
 v_o=-\frac{R_f}{R_{in}}v_i=-\frac{25}{10}(2)=-5\Vo
 ? $v_i$ goes to the $-$ input, so use the inverting formula.
 i=\frac{v_i-0}{10\times 10^3}=\frac{2}{10\times 10^3}=0.2\mAm
-? $V_-=V_+=0$, so all of the 2 V is across the 10 kΩ.
+? $V_-=V_+=0$, so all of the 2 V is across the 10 kΩ. Volts over kΩ gives mA directly: $\frac{2}{10}=0.2$ mA.
 ! v_o=-5\Vo,\quad i=0.2\mAm`),
 pr('s13-2', 'Summing with a load', 'Lecture 13 & 14, Example 2, Sheet 13 & 14, 2', r`Calculate $v_o$ and $i_o$.`, 'op2', r`
 # Summing amplifier with two inputs:
@@ -386,8 +409,9 @@ v_o=-8\Vo
 # $i_o$ goes into the 10 kΩ and the 2 kΩ. Point a is at 0 V:
 @ op2 e:R3,R4
 i_o=\frac{v_o-0}{10}+\frac{v_o-0}{2}\quad\text{(mA)}
-? The op-amp feeds both resistors, so add the two currents.
+? The op-amp feeds both resistors, so add the two currents. Volts over kΩ gives mA.
 i_o=-0.8-4=-4.8\mAm
+? $\frac{-8}{10}=-0.8$ and $\frac{-8}{2}=-4$. The minus means the current really goes into the op-amp.
 ! v_o=-8\Vo,\quad i_o=-4.8\mAm
 # The slide prints −3.8 V and −1.425 mA. Those do not fit the values drawn in the circuit.`),
 pr('s13-6', 'Summing with three inputs', 'Sheet 13 & 14, 6', r`Calculate $v_o$ if $v_1=0$ V, $v_2=1$ V and $v_3=1$ V.`, 'op6', r`
@@ -409,21 +433,24 @@ pr('s13-4', 'Two non-inverting stages', 'Lecture 13 & 14, Example 5, Sheet 13 & 
 # First stage, non-inverting:
 @ op4 e:V1,O1,R1,R2
 v_a=\left(1+\frac{12}{3}\right)(20)=100\mVo
-? The signal goes to the $+$ input, so use $1+\frac{R_f}{R_1}$ and the sign stays.
+? The signal goes to the $+$ input, so use $1+\frac{R_f}{R_1}$ and the sign stays.<br>$R_f$ is the resistor from the output back to the $-$ input: 12 kΩ. $R_1$ goes from the $-$ input to the ground: 3 kΩ.
 # Second stage, non-inverting:
 @ op4 e:O2,R3,R4
 v_o=\left(1+\frac{10}{4}\right)v_a=(1+2.5)(100)=350\mVo
+? The output of the first stage, 100 mV, is the input of the second. Here $R_f=10$ kΩ and $R_1=4$ kΩ.
 # $i_o$ is the current in the 10 kΩ, and $v_b=v_a=100$ mV:
 i_o=\frac{v_o-v_b}{10\times 10^3}=\frac{(350-100)\times 10^{-3}}{10\times 10^3}
+? $v_b$ is the $-$ input of the second op-amp. $V_-=V_+$, so it equals $v_a$.<br>250 mV over 10 kΩ is 25 µA, because mV over kΩ gives µA.
 ! v_o=350\mVo,\quad i_o=25\,\mu\text{A}`),
 pr('s13-5', 'Two inverters and a summer', 'Sheet 13 & 14, 5', r`If $v_1=1$ V and $v_2=2$ V, find $v_o$.`, 'op5', r`
 # Stage A, inverting:
 @ op5 e:S1,R1,R2,O1
 v_a=-\frac{6}{2}v_1=-3(1)=-3\Vo
-? The signal goes to the $-$ input, so the sign flips.
+? The signal goes to the $-$ input, so the sign flips. $R_f=6$ kΩ goes back from the output, and 2 kΩ is at $v_1$.
 # Stage B, inverting:
 @ op5 e:S2,R4,R5,O2
 v_b=-\frac{8}{4}v_2=-2(2)=-4\Vo
+? The same as stage A: $R_f=8$ kΩ and 4 kΩ is at $v_2$.
 # Stage C, summing:
 @ op5 e:R3,R6,R7,O3
 v_o=-\left[\frac{10}{5}v_a+\frac{10}{15}v_b\right]
