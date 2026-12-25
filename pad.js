@@ -40,14 +40,17 @@ const PAD = (() => {
     r.oninput = () => { PS[key] = +r.value; o.textContent = r.value; paint(); }; r.onchange = () => { STUDY.set('padpen', JSON.stringify(PS)); if (key === 'w' && sel.some(q => q.p)) { const S = sel.map(q => q.p ? { ...q, w: PS.w } : q); change(page().map(q => sel.includes(q) ? S[sel.indexOf(q)] : q), S); } }; l.append(r, o); pens.append(l);
   }
   for (const p in KIT) kit.append(T[p] = but(p, KIT[p][0], () => pickTool(p)));
-  acts.append(many, but('Copy', 'Copy the selected things', () => twice()), but('Turn', 'Turn a quarter', () => turn()), but('Delete', 'Delete the selected things', () => gone(), 'padx')); acts.hidden = true;
+  const valB = but('Value', 'Write or change the value', () => { if (sel.length === 1) retype1(sel[0]); }); const trB = but('Transform', 'Source transformation', () => transform()), flB = but('Flip', 'Turn the + and − or the arrow around', () => flip()), chB = but('Change', 'Change into another part', () => { into.hidden = !into.hidden; chB.setAttribute('aria-expanded', !into.hidden); }), into = el('div', 'padinto'), said = el('div', 'padsay'); said.setAttribute('role', 'status'); for (const p of ['R', 'V', 'I', 'E', 'G', 'W']) into.append(but(p, 'Change into: ' + KIT[p][0].toLowerCase(), () => become(p)));
+  acts.append(said, into, many, valB, trB, chB, flB, but('Copy', 'Copy the selected things', () => twice()), but('Turn', 'Turn a quarter', () => turn()), but('Delete', 'Delete the selected things', () => gone(), 'padx')); acts.hidden = true;
   box.append(top, bar, pens, kit, body, acts); for (const g of ['n', 's', 'e', 'w', 'ne', 'nw', 'se', 'sw']) { const h = el('div', 'grip g-' + g); h.dataset.g = g; box.append(h); } host.append(tab, box); document.body.append(host); frame();
   const room4 = { w: HW, h: HH, rect, at: loc }, spot = DRAG(box, 'pad', '.padtop', room4), spot2 = DRAG(tab, 'padtab', '.padtab', room4);
 
   function paint() {
     for (const t in T) T[t].setAttribute('aria-pressed', t === tool); for (const c in C) C[c].setAttribute('aria-pressed', c === ink && tool !== 'rub'); thick.style.setProperty('--w', Math.min(20, PS.w * 1.3) + 'px'); pens.hidden = (STUDY.get('padpens') || (HW() > 620 ? '1' : '0')) !== '1'; thick.setAttribute('aria-expanded', !pens.hidden); undo.disabled = !back.length; redo.disabled = !forth.length; prev.disabled = !D.i; next.textContent = D.i === D.p.length - 1 ? '+' : '›'; next.title = D.i === D.p.length - 1 ? 'New page' : 'Next page'; next.setAttribute('aria-label', next.title); next.disabled = D.i === D.p.length - 1 && !page().length; num.textContent = `${D.i + 1} of ${D.p.length}`; sheet.dataset.tool = tool;
-    kitB.setAttribute('aria-expanded', !kit.hidden); acts.hidden = !sel.length || !!edit; many.textContent = sel.length > 1 ? `${sel.length} selected` : 'Selected';
+    kitB.setAttribute('aria-expanded', !kit.hidden); acts.hidden = !sel.length || !!edit; said.hidden = true; valB.hidden = !(sel.length === 1 && can(sel[0])); many.textContent = sel.length > 1 ? `${sel.length} selected` : ''; trB.hidden = !(sel.length < 3 && sel.filter(o => SRC.test(o.k)).length === 1 && sel.every(o => SRC.test(o.k) || o.k === 'R')); flB.hidden = !sel.some(o => /^[VIEGAP]$/.test(o.k)); chB.hidden = !(sel.length && sel.every(o => /^[RVIEGW]$/.test(o.k))); if (chB.hidden || !sel.length) into.hidden = true; chB.setAttribute('aria-expanded', !into.hidden);
   }
+
+  const SRC = /^[VIEG]$/, can = o => o.t !== undefined || !!KIT[o.k]?.[1] || /^[LB]$/.test(o.k || ''), retype1 = (o, ch) => { if (o.t !== undefined) write(o.x, o.y, o); else value(o); if (ch && edit) { edit.a.value = ch; edit.a.oninput(); edit.a.setSelectionRange(9, 9); } };
 
   /* ---------- how each thing looks ---------- */
   const path = p => { let d = `M${p[0]} ${p[1]}`; if (p.length === 2) return d + 'h.01'; if (p.length === 4) return d + `L${p[2]} ${p[3]}`; for (let i = 2; i < p.length - 2; i += 2) d += `Q${p[i]} ${p[i + 1]} ${(p[i] + p[i + 2]) / 2} ${(p[i + 1] + p[i + 3]) / 2}`; return d + `L${p.at(-2)} ${p.at(-1)}`; };
@@ -93,8 +96,46 @@ const PAD = (() => {
   const move = (o, dx, dy) => o.p ? { ...o, p: o.p.map((v, i) => v + (i % 2 ? dy : dx)) } : o.k ? { ...o, a: [o.a[0] + dx, o.a[1] + dy], ...(o.b ? { b: [o.b[0] + dx, o.b[1] + dy] } : {}) } : { ...o, x: o.x + dx, y: o.y + dy };
   const paste = (L, dx, dy) => { if (!L.length || full()) return; const S = L.map(o => move(o, dx, dy)); tool = 'sel'; change([...page(), ...S], S); return S; }, twice = () => paste(sel, GR, GR), gone = () => { if (sel.length) change(page().filter(o => !sel.includes(o))); };
   function turn() {
-    if (!sel.length) return; const B = around(sel.map(o => o.k ? { ...o, v: '' } : o)), r = v => Math.round(v / 12) * 12, cx = r((B[0] + B[2]) / 2), cy = r((B[1] + B[3]) / 2), q = (x, y) => [cx - (y - cy), cy + (x - cx)], SD = { t: 'r', r: 'b', b: 'l', l: 't', tl: 'tr', tr: 'br', br: 'bl', bl: 'tl' };
+    if (!sel.length) return; const B = around(sel.map(o => o.k ? { ...o, v: '' } : o)), cx = (B[0] + B[2]) / 2, cy = (B[1] + B[3]) / 2, q = (x, y) => [cx - (y - cy), cy + (x - cx)], SD = { t: 'r', r: 'b', b: 'l', l: 't', tl: 'tr', tr: 'br', br: 'bl', bl: 'tl' };
     let S = sel.map(o => o.p ? { ...o, p: o.p.map((_, i) => i % 2 ? 0 : q(o.p[i], o.p[i + 1])).filter(Boolean).flat() } : o.k ? { ...o, a: q(...o.a), ...(o.b ? { b: q(...o.b) } : {}), ...(o.s ? { s: SD[o.s] } : {}) } : { ...o, x: q(o.x, o.y)[0], y: q(o.x, o.y)[1] }); const N = S.map(o => o.k ? { ...o, v: '' } : o).map(bounds), up = v => Math.max(0, Math.ceil(-v / GR) * GR), dx = up(Math.min(...N.map(b => b[0]))), dy = up(Math.min(...N.map(b => b[1]))); if (dx || dy) S = S.map(o => move(o, dx, dy)); change(page().map(o => sel.includes(o) ? S[sel.indexOf(o)] : o), S);
+  }
+
+  /* ---------- change a part into another one, turn it around, and the source transformation ---------- */
+  const swapIn = (m, S) => change(page().map(o => m.has(o) ? m.get(o) : o), S || sel.map(o => m.get(o) || o)), other = o => ({ ...o, a: o.b, b: o.a, ...(o.f ? { f: 1 - o.f } : {}) });
+  const flip = () => { const m = new Map(sel.filter(o => /^[VIEGAP]$/.test(o.k)).map(o => [o, other(o)])); if (m.size) swapIn(m); };
+  function become(t) {
+    const m = new Map(sel.filter(o => o.k !== t).map(o => { const n = { ...(/[VE]/.test(o.k) && /[IG]/.test(t) || /[IG]/.test(o.k) && /[VE]/.test(t) ? other(o) : o), k: t }, q = String(o.v || '').match(/^([-−]?[\d.]+)\s*([kmMµ]?)(Ω|V|A)$/); if (t === 'W') { delete n.v; delete n.f; } else if (q) n.v = KIT[t][2] ? `${q[1]} ${q[2]}${KIT[t][2]}` : q[1]; return [o, n]; })); into.hidden = true; if (m.size) swapIn(m); else paint();   // the arrow of a current source points to where the + was
+  }
+  const same = (p, q) => Math.hypot(p[0] - q[0], p[1] - q[1]) < 2, on = (w, p) => dist(p[0], p[1], ...w.a, ...w.b) < 1.5, pins = o => o.k === 'O' ? [[o.a[0], o.a[1] - 24], [o.a[0], o.a[1] + 24], [o.a[0] + 86, o.a[1]]] : o.b ? [o.a, o.b] : [o.a], wired = L => L.filter(o => o.k && !/^[APML]$/.test(o.k));
+  /* which ends are joined: the same number means the same node */
+  function nodes(L) {
+    const P = wired(L).flatMap(o => pins(o).map(p => ({ o, p }))), up = P.map((_, i) => i), top = i => up[i] === i ? i : (up[i] = top(up[i])), G = P.findIndex(q => q.o.k === 'GND'); P.forEach((q, i) => { for (let j = 0; j < i; j++) if (same(q.p, P[j].p)) up[top(i)] = top(j); if (G >= 0 && q.o.k === 'GND') up[top(i)] = top(G); });
+    for (const w of L) if (w.k === 'W') { const a = P.findIndex(q => q.o === w); P.forEach((q, i) => { if (on(w, q.p)) up[top(i)] = top(a); }); } return { at: p => { const i = P.findIndex(q => same(q.p, p)); return i < 0 ? -1 : top(i); }, count: n => P.filter((q, i) => top(i) === n && q.o.k !== 'W' && !(q.o.k === 'D' && !q.o.o)).length };
+  }
+  const MU = { k: 1e3, m: 1e-3, M: 1e6, 'µ': 1e-6 }, read = v => { const m = String(v || '').replace('−', '-').match(/^(-?\d*\.?\d+)\s*([kmMµ]?)\s*(?:Ω|V|A)?$/); return m ? m[1] * (MU[m[2]] || 1) : NaN; }, nice = x => String(+x.toPrecision(4)).replace('-', '−'), unit = (x, u) => u === 'A' && x && Math.abs(x) < .1 ? nice(x * 1e3) + ' mA' : nice(x) + ' ' + u;
+  function result(v, r, toI, dep) {                                                       // I = V ÷ R or V = I × R, also for 2i_x and for letters
+    if (!v || !r) return ''; const R = read(r), S = read(v), f = x => toI ? x / R : x * R, u = toI ? 'A' : 'V'; if (R && !isNaN(S)) return dep ? nice(f(S)) : unit(f(S), u); const m = String(v).replace('−', '-').match(/^(-?\d*\.?\d*)\s*([A-Za-z].*)$/); if (dep && R && m) { const x = nice(f(m[1] === '' ? 1 : m[1] === '-' ? -1 : +m[1])); return (x === '1' ? '' : x === '−1' ? '−' : x + ' ') + m[2]; } return `${v} ${toI ? '÷' : '×'} ${r}`;
+  }
+  const tell = t => { said.textContent = t; said.hidden = false; };
+  function transform() {
+    const S = sel.find(o => SRC.test(o.k)), pickR = sel.find(o => o.k === 'R'), L = page(); if (!S) return; const toI = /[VE]/.test(S.k), dep = /[EG]/.test(S.k), N = nodes(L), A = N.at(S.a), B = N.at(S.b), mid = r => { const q = [N.at(r.a), N.at(r.b)]; return [A, B].find((n, i) => q.includes(n) && !q.includes(i ? A : B) && N.count(n) === 2); };
+    const c = o => [(o.a[0] + o.b[0]) / 2, (o.a[1] + o.b[1]) / 2], far = r => Math.hypot(c(r)[0] - c(S)[0], c(r)[1] - c(S)[1]), fits = L.filter(o => o.k === 'R' && (toI ? mid(o) !== undefined : (N.at(o.a) === A && N.at(o.b) === B) || (N.at(o.a) === B && N.at(o.b) === A))).sort((a, b) => far(a) - far(b)), r = pickR ? fits.find(o => o === pickR) : fits[0];
+    if (!r) { tell(toI ? 'It needs a resistor in series with this source, with nothing between them' : 'It needs a resistor in parallel with this source, joined at both ends'); return; }
+    const v = result(S.v, r.v, toI, dep), n = { ...other(S), k: toI ? dep ? 'G' : 'I' : dep ? 'E' : 'V', v }, say = v && !isNaN(read(S.v)) && !isNaN(read(r.v)) ? toI ? `I = V ÷ R = ${v}. R stays ${r.v}, now in parallel` : `V = I × R = ${v}. R stays ${r.v}, now in series` : toI ? 'I = V ÷ R. R is now in parallel' : 'V = I × R. R is now in series'; let R, M;
+    if (toI) {
+      /* the resistor becomes a wire, and stands beside the source */
+      const m = N.at(S.a) === mid(r) ? S.a : S.b, p = m === S.a ? S.b : S.a, len = Math.hypot(m[0] - p[0], m[1] - p[1]), end = N.at(r.a) === mid(r) ? r.b : r.a; let u = [-(m[1] - p[1]) / len, (m[0] - p[0]) / len], d = (end[0] - m[0]) * u[0] + (end[1] - m[1]) * u[1]; if (Math.abs(d) < 20) { d = 0; if (u[0] < -.1 || (Math.abs(u[0]) <= .1 && u[1] < 0)) u = u.map(x => -x); } else if (d < 0) { u = u.map(x => -x); d = -d; }
+      const off = !d || d >= 130 ? 84 : Math.max(48, d * .65), q = x => [x[0] + u[0] * off, x[1] + u[1] * off], hz = Math.abs(u[0]) > Math.abs(u[1]), side = hz ? u[0] > 0 ? 'r' : 'l' : u[1] > 0 ? 'b' : 't'; n.s = { r: 'l', l: 'r', b: 't', t: 'b' }[side]; R = { k: 'R', a: q(m), b: q(p), v: r.v, c: r.c, s: side }; const W = { k: 'W', a: r.a, b: r.b, c: r.c }; M = L.map(o => o === S ? n : o === r ? W : o);
+      for (const x of [m, p]) { let at = x; const to = q(x); for (let i = 0; i < 40 && !same(at, to); i++) { let best = at, D = Math.hypot(to[0] - at[0], to[1] - at[1]); for (const w of M) if (w.k === 'W' && on(w, at)) for (const e of [w.a, w.b, to]) if (on(w, e) && dist(e[0], e[1], ...at, ...to) < 1) { const g = Math.hypot(to[0] - e[0], to[1] - e[1]); if (g < D - .5) { D = g; best = e; } } if (best === at) break; at = best; } if (!same(at, to)) M.push({ k: 'W', a: [...at], b: to, c: S.c }); }   // only the piece of wire that is missing
+      M.push(R);
+    } else {
+      /* the resistor leaves its place, with the loose wires it had, and goes in line with the source */
+      M = L.filter(o => o !== r); const touch = (p, not) => wired(M).filter(o => o !== not && (o.k === 'W' ? on(o, p) : pins(o).some(x => same(x, p)))); for (let p of [r.a, r.b]) for (let i = 0; i < 20; i++) { const w = touch(p); if (w.length !== 1 || w[0].k !== 'W' || !(same(w[0].a, p) || same(w[0].b, p))) break; p = same(w[0].a, p) ? w[0].b : w[0].a; M = M.filter(o => o !== w[0]); }
+      let best = null; for (const s of [n.a, n.b]) { let at = s, was = S; for (let i = 0; i < 20; i++) { const w = touch(at, was); if (w.length !== 1 || w[0].k !== 'W' || !(same(w[0].a, at) || same(w[0].b, at))) break; const W = w[0], e = same(W.a, at) ? W.b : W.a, far = x => Math.hypot(x[0] - at[0], x[1] - at[1]); let T = e; for (const o of wired(M)) if (o !== W) for (const x of pins(o)) if (on(W, x) && far(x) > 3 && far(x) < far(T) - 2) T = x; if (far(T) >= 60 && far(T) > (best?.d || 0) * 1.3) best = { W, at, T, e, d: far(T) }; if (T !== e) break; at = e; was = W; } }
+      if (best) { R = { k: 'R', a: best.at, b: best.T, v: r.v, c: r.c }; M = M.flatMap(o => o === S ? [n] : o === best.W ? same(best.T, best.e) ? [R] : [R, { ...o, a: best.T, b: best.e }] : [o]); }
+      else { const len = Math.hypot(n.b[0] - n.a[0], n.b[1] - n.a[1]); if (len < 76) { tell('There is no room. Make the source longer first'); return; } const h = c(n); R = { k: 'R', a: h, b: n.b, v: r.v, c: r.c, ...(n.s ? { s: n.s } : {}) }; n.b = h; delete n.f; M = M.flatMap(o => o === S ? [n, R] : [o]); }
+    }
+    const e = around(M), dx = Math.max(0, 10 - e[0]), dy = Math.max(0, 10 - e[1]), K = new Map(M.map(o => [o, dx || dy ? move(o, dx, dy) : o])); change([...K.values()], [K.get(n), K.get(R)]); tell(say);   // nothing may end outside the paper
   }
 
   /* ---------- writing: click a place and type. A label is written the same way, beside its part ---------- */
@@ -124,9 +165,13 @@ const PAD = (() => {
     for (let i = 0; i < o.p.length; i += 2) if (dist(x, y, o.p[i], o.p[i + 1], o.p[i + 2] ?? o.p[i], o.p[i + 3] ?? o.p[i + 1]) < d + o.w / 2) return true; return false;
   };
   const find = (x, y, d = 8) => page().findLast(o => o.k !== 'W' && near(o, x, y, d)) || page().findLast(o => near(o, x, y, d));
-  const snap = (x, y, not) => { let b = null, m = 13; for (const o of page()) if (o.k && o !== not) for (const p of [o.a, o.b]) if (p) { const d = Math.hypot(p[0] - x, p[1] - y); if (d < m) { m = d; b = p; } } return b ? [...b] : [Math.round(x / GR) * GR, Math.round(y / GR) * GR]; };   // to the end of another part, or to the squares
-  const reach = (a, x, y, not) => { const q = snap(x, y, not); if (Math.abs(y - a[1]) < .4 * Math.abs(x - a[0])) return [q[0], a[1]]; if (Math.abs(x - a[0]) < .4 * Math.abs(y - a[1])) return [a[0], q[1]]; return q; };
-  const pull2 = (t, a, x, y) => { const L = KIT[t][3], far = Math.hypot(x - a[0], y - a[1]) > 15; if (!far) return t === 'P' ? [a[0], a[1] + L] : [a[0] + L, a[1]]; const b = reach(a, x, y), d = Math.hypot(b[0] - a[0], b[1] - a[1]), m = /[RVIEG]/.test(t) ? 48 : 24; return d >= m ? b : Math.abs(x - a[0]) > Math.abs(y - a[1]) ? [a[0] + Math.sign(x - a[0]) * m, a[1]] : [a[0], a[1] + Math.sign(y - a[1]) * m]; };
+  /* nothing jumps from square to square. A part follows the mouse, and it only clicks into place close to the end of another part, or in line with one */
+  const ends = L => L.flatMap(o => o.k ? o.b ? [o.a, o.b] : [o.a] : []), pullTo = (M, E, far, line) => { let b = null, m = far, dx = 0, dy = 0, u = line, v = line; for (const [x, y] of M) for (const [X, Y] of E) { const d = Math.hypot(X - x, Y - y); if (d < m) { m = d; b = [X - x, Y - y]; } if (Math.abs(X - x) < u) { u = Math.abs(X - x); dx = X - x; } if (Math.abs(Y - y) < v) { v = Math.abs(Y - y); dy = Y - y; } } return b || [dx, dy]; };
+  const snap = (x, y, not) => { const [dx, dy] = pullTo([[x, y]], ends(page().filter(o => o !== not)), 12, 6); return [x + dx, y + dy]; };
+  const reach = (a, x, y, not) => { const q = snap(x, y, not); if (Math.abs(y - a[1]) < .2 * Math.abs(x - a[0])) return [q[0], a[1]]; if (Math.abs(x - a[0]) < .2 * Math.abs(y - a[1])) return [a[0], q[1]]; return q; };   // nearly level or upright becomes exactly straight
+  const pull2 = (t, a, x, y) => { const b = reach(a, x, y), d = Math.hypot(b[0] - a[0], b[1] - a[1]) || 1, m = /[RVIEG]/.test(t) ? 48 : 20; return d >= m ? b : [a[0] + (b[0] - a[0]) * m / d, a[1] + (b[1] - a[1]) * m / d]; }, usual = (t, a) => t === 'P' ? [a[0], a[1] + KIT.P[3]] : [a[0] + KIT[t][3], a[1]];
+  /* a part that is already there and can have a value: its middle or its label is under the mouse */
+  const named = (x, y) => page().findLast(o => o.k && (KIT[o.k]?.[1] || /[LB]/.test(o.k)) && near(o, x, y, 0) && (!o.b || Math.hypot(x - geo(o).mx, y - geo(o).my) < 26 || dist(x, y, ...o.a, ...o.b) > 9)), value = o => { hide(o); name(o); };
   sheet.addEventListener('pointerdown', e => {
     if (e.button) return; if (e.pointerType === 'pen') pen = true; P.set(e.pointerId, [e.clientX, e.clientY]); try { sheet.setPointerCapture(e.pointerId); } catch { /* gone already */ }
     if (P.size > 1 || (pen && e.pointerType === 'touch')) { if (now) draw(); now = { pan: true }; return; } e.preventDefault(); if (edit) { done(); if (tool === 'text') { now = null; return; } } const [x, y] = at(e);
@@ -134,8 +179,8 @@ const PAD = (() => {
       if (sel.length === 1 && sel[0].b) for (const h of ['a', 'b']) if (Math.hypot(sel[0][h][0] - x, sel[0][h][1] - y) < 12) { now = { h, o: sel[0] }; return; }
       const o = find(x, y); if (o && e.shiftKey) sel = sel.includes(o) ? sel.filter(q => q !== o) : [...sel, o]; else if (o && !sel.includes(o)) sel = [o]; now = o || (sel.length > 1 && inside(around(sel), x, y, 4)) ? { mv: true, x, y, dx: 0, dy: 0, none: !o } : { ar: [x, y], old: e.shiftKey ? sel : [] }; if (now.ar) sel = now.old; draw(); return;
     }
-    if (tool === 'text') { now = { o: page().findLast(o => o.t !== undefined && near(o, x, y, 6)), x, y, dx: 0, dy: 0 }; return; } if (tool === 'rub') { now = { L: page() }; rub(x, y); return; } if (full()) return;
-    if (KIT[tool]) { const a = snap(x, y), o = { k: tool, a, c: ink }; if (KIT[tool][3]) o.b = pull2(tool, a, x, y); if (tool === 'M') o.a = [x, y]; if (tool === 'P') o.a = [Math.round(x / 6) * 6, Math.round(y / 6) * 6]; if (tool === 'O') o.u = 0; if (o.b && tool === 'P') o.b = pull2('P', o.a, x, y); now = { o, s: o.a, e: shape(o) }; sheet.append(now.e); return; }
+    if (tool === 'text') { now = { o: page().findLast(o => o.t !== undefined && near(o, x, y, 6)), v: named(x, y), x, y, dx: 0, dy: 0 }; return; } if (tool === 'rub') { now = { L: page() }; rub(x, y); return; } if (full()) return;
+    if (KIT[tool]) { const o = { k: tool, a: /[MP]/.test(tool) ? [x, y] : snap(x, y), c: ink }; if (KIT[tool][3]) o.b = usual(tool, o.a); if (tool === 'O') o.u = 0; now = { o, x, y, old: named(x, y), e: shape(o) }; now.e.style.opacity = 0; sheet.append(now.e); return; }
     const o = { p: [x, y], w: PS.w, c: ink }; now = { o, e: shape(o), raw: [[x, y]] }; sheet.append(now.e);
   });
   /* the mouse line in steps of 1.5, then every point becomes the middle of its neighbours. The two ends stay exactly where you put them */
@@ -149,26 +194,26 @@ const PAD = (() => {
     const was = P.get(e.pointerId); if (!was || !now) return; P.set(e.pointerId, [e.clientX, e.clientY]); if (now.pan) { body.scrollBy((was[0] - e.clientX) / P.size / k, (was[1] - e.clientY) / P.size / k); return; } const [x, y] = at(e);
     if (tool === 'sel') {
       if (now.h) { const o = now.o, far = o[now.h === 'a' ? 'b' : 'a'], q = reach(far, x, y, o); if (Math.hypot(q[0] - far[0], q[1] - far[1]) < 24) return; now.n = { ...o, [now.h]: q }; const i = page().indexOf(o); sheet.children[i].replaceWith(shape(now.n)); return; }
-      if (now.mv) { let dx = x - now.x, dy = y - now.y; if (!now.go && Math.hypot(dx, dy) < 5) return; now.go = true; if (sel.some(o => o.k)) { dx = Math.round(dx / 12) * 12; dy = Math.round(dy / 12) * 12; } now.dx = dx; now.dy = dy; const s = `translate(${dx} ${dy})`; for (const o of sel) sheet.children[page().indexOf(o)].setAttribute('transform', s); sheet.querySelectorAll('.over rect, .over .end').forEach(q => q.setAttribute('transform', s)); return; }
+      if (now.mv) { let dx = x - now.x, dy = y - now.y; if (!now.go && Math.hypot(dx, dy) < 5) return; now.go = true; if (sel.some(o => o.k)) { const [u, v] = pullTo(ends(sel).map(([a, b]) => [a + dx, b + dy]), ends(page().filter(o => !sel.includes(o))), 10, 5); dx += u; dy += v; } now.dx = dx; now.dy = dy; const s = `translate(${dx} ${dy})`; for (const o of sel) sheet.children[page().indexOf(o)].setAttribute('transform', s); sheet.querySelectorAll('.over rect, .over .end').forEach(q => q.setAttribute('transform', s)); sheet.querySelectorAll('.over .dot').forEach(q => q.remove()); return; }
       const [u, v] = now.ar, B = [Math.min(u, x), Math.min(v, y), Math.max(u, x), Math.max(v, y)]; now.e ||= sheet.appendChild(svg('rect', { class: 'area', rx: 6 })); for (const [n, w] of [['x', B[0]], ['y', B[1]], ['width', B[2] - B[0]], ['height', B[3] - B[1]]]) now.e.setAttribute(n, w); now.B = B; return;
     }
     if (tool === 'text') { now.dx = x - now.x; now.dy = y - now.y; if (now.o && Math.hypot(now.dx, now.dy) > 5) { now.go = true; sheet.children[page().indexOf(now.o)].setAttribute('transform', `translate(${now.dx} ${now.dy})`); } return; }
     if (tool === 'rub') { rub(x, y); return; }
-    if (KIT[tool]) { const o = now.o; if (o.b) o.b = pull2(tool, o.a, x, y); else o.a = tool === 'M' ? [x, y] : snap(x, y); const n = shape(o); now.e.replaceWith(n); now.e = n; return; }
+    if (KIT[tool]) { const o = now.o; if (!now.go && Math.hypot(x - now.x, y - now.y) < 5) return; now.go = true; if (o.b) o.b = pull2(tool, o.a, x, y); else o.a = tool === 'M' ? [x, y] : snap(x, y); const n = shape(o); now.e.replaceWith(n); now.e = n; return; }
     const p = now.o.p; if (tool === 'line') { let [u, v] = [x, y]; if (Math.abs(u - p[0]) < 9) u = p[0]; else if (Math.abs(v - p[1]) < 9) v = p[1]; p.length = 2; p.push(u, v); } else { for (const q of e.getCoalescedEvents?.().length ? e.getCoalescedEvents() : [e]) walk(now.raw, ...at(q)); now.o.p = smooth(now.raw); } now.e.setAttribute('d', path(now.o.p));
   });
   let last = [0, 0, 0]; const end = e => {
     if (!P.delete(e.pointerId) || !now) return; const n = now; if (n.pan) { if (!P.size) now = null; return; } now = null; if (e.type === 'pointercancel') { draw(); return; }
     if (tool === 'sel') {
       if (n.h) { if (n.n) change(page().map(o => o === n.o ? n.n : o), [n.n]); return; }
-      if (n.mv) { if (n.go && (n.dx || n.dy)) { const B = around(sel), dx = Math.max(-B[0], n.dx), dy = Math.max(-B[1], n.dy), g = sel.some(o => o.k) ? 12 : 1, S = sel.map(o => move(o, Math.ceil(dx / g) * g, Math.ceil(dy / g) * g)); change(page().map(o => sel.includes(o) ? S[sel.indexOf(o)] : o), S); } else { if (n.none && !n.go) sel = []; draw(); const t = Date.now(); if (!n.go && !n.none && t - last[0] < 450 && Math.hypot(n.x - last[1], n.y - last[2]) < 8) { last = [0, 0, 0]; retype(n.x, n.y); } else last = [t, n.x, n.y]; } return; }
+      if (n.mv) { if (n.go && (n.dx || n.dy)) { const B = around(sel), dx = Math.max(-B[0], n.dx), dy = Math.max(-B[1], n.dy), S = sel.map(o => move(o, dx, dy)); change(page().map(o => sel.includes(o) ? S[sel.indexOf(o)] : o), S); } else { if (n.none && !n.go) sel = []; draw(); const t = Date.now(); if (!n.go && !n.none && t - last[0] < 450 && Math.hypot(n.x - last[1], n.y - last[2]) < 8) { last = [0, 0, 0]; retype(n.x, n.y); } else last = [t, n.x, n.y]; } return; }
       if (n.B) { const B = n.B, hit = page().filter(o => { const q = bounds(o.k ? { ...o, v: '' } : o), cx = (q[0] + q[2]) / 2, cy = (q[1] + q[3]) / 2; return cx > B[0] && cx < B[2] && cy > B[1] && cy < B[3]; }); sel = [...new Set([...n.old, ...hit])]; } draw(); return;
     }
-    if (tool === 'text') { if (n.go) change(page().map(o => o === n.o ? { ...o, x: Math.max(0, o.x + n.dx), y: Math.max(0, o.y + n.dy) } : o)); else if (n.o) write(n.o.x, n.o.y, n.o); else write(n.x, Math.max(0, n.y - 13)); return; }
-    if (tool === 'rub') { if (n.L !== page()) change(n.L); else draw(); return; } change([...page(), n.o]); if (n.o.k) name(n.o, true);
+    if (tool === 'text') { if (n.go) change(page().map(o => o === n.o ? { ...o, x: Math.max(0, o.x + n.dx), y: Math.max(0, o.y + n.dy) } : o)); else if (n.o) write(n.o.x, n.o.y, n.o); else if (n.v) value(n.v); else write(n.x, Math.max(0, n.y - 13)); return; }
+    if (tool === 'rub') { if (n.L !== page()) change(n.L); else draw(); return; } if (n.o.k && n.old && !n.go) { draw(); value(n.old); return; } change([...page(), n.o]); if (n.o.k) name(n.o, true);
   };
   sheet.addEventListener('pointerup', end); sheet.addEventListener('pointercancel', end);
-  const retype = (x, y) => { const o = find(x, y); if (!o) return; if (o.t !== undefined) write(o.x, o.y, o); else if (o.k) { hide(o); name(o); if (!edit) draw(); } };   // two quick clicks change the words or the value
+  const retype = (x, y) => { const o = find(x, y); if (!o) return; if (o.t !== undefined) write(o.x, o.y, o); else if (o.k) { value(o); if (!edit) draw(); } };   // two quick clicks change the words or the value
 
   /* ---------- open, close, stretch ---------- */
   function show(on) { done(); box.hidden = !on; tab.hidden = on; host.style.zIndex = on ? 21 : 19; tab.setAttribute('aria-expanded', on); document.documentElement.toggleAttribute('data-pad', on); STUDY.set('padon', on ? '1' : ''); if (on) draw(); }
@@ -181,7 +226,7 @@ const PAD = (() => {
   box.addEventListener('keydown', e => {
     const c = e.ctrlKey || e.metaKey, q = e.key.toLowerCase(), hit = () => e.preventDefault(); e.stopPropagation();
     if (c && (q === 'z' || q === 'y')) { hit(); if (q === 'y' || e.shiftKey) step(forth, back); else step(back, forth); } else if (c && q === 'a') { hit(); tool = 'sel'; sel = [...page()]; draw(); } else if (c && (q === 'c' || q === 'x') && sel.length) { hit(); clip = sel; if (q === 'x') gone(); } else if (c && q === 'v' && clip.length) { hit(); clip = paste(clip, GR, GR) || clip; }
-    else if ((q === 'delete' || q === 'backspace') && sel.length) { hit(); gone(); } else if (q === 'escape' && (sel.length || KIT[tool])) { hit(); pickTool('sel'); sel = []; draw(); }
+    else if ((q === 'delete' || q === 'backspace') && sel.length) { hit(); gone(); } else if (!c && e.key.length === 1 && /[\w.\-−]/.test(e.key) && sel.length === 1 && sel[0].k && can(sel[0])) { hit(); retype1(sel[0], e.key); } else if (q === 'enter' && sel.length === 1 && can(sel[0]) && e.target === box) { hit(); retype1(sel[0]); } else if (q === 'escape' && (sel.length || KIT[tool])) { hit(); pickTool('sel'); sel = []; draw(); }
   });
   addEventListener('pagehide', done); addEventListener('storage', e => { if (e.key !== 'study.pad' || now || edit) return; try { const d = JSON.parse(e.newValue); if (Array.isArray(d?.p) && d.p.length) { D = d; back = []; forth = []; draw(); } } catch { /* not a pad */ } });
   size = JSON.stringify(D).length; paint(); if (STUDY.get('padon') === '1') show(true);
