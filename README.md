@@ -38,7 +38,7 @@ Drawings are made with `tree('name', 'A(4=B,C(D,E))', { goal: 'E' })` and `graph
 
 ## Chat
 
-`server/setup.sql`, then `server/part2.sql`, are run once in the Supabase SQL Editor. The project's address and publishable key are in `server.js`.
+`server/setup.sql`, then `server/part2.sql`, are run once in the Supabase SQL Editor. The project's address and publishable key are in `server.js`. For chat groups run `server/part3.sql` once as well. Without it the chat works and shows no groups.
 
 Voice messages, calls and the message sound are in `calls.js`. The sound of a call goes straight between the browsers. If two networks block that, a call needs a relay (TURN) server added to `ICE` in `screen.js`.
 

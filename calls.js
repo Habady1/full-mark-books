@@ -84,8 +84,8 @@ const CALLS = K => {
   const names = L => { const n = L.map(p => K.who(p.id)); return n.length < 3 ? n.join(' and ') : `${n.slice(0, 2).join(', ')} and ${n.length - 2} more`; };
 
   /* going in and out */
-  async function start(to) {                                                    // to = a person, or 'all'
-    if (opening || cur) return; opening = true; TIMER.unlock(); const s = await RIG(await MIC()); if (s) try { enter(await rpc('call_start', { p_to: to === 'all' ? null : to, p_tab: tab }), s); if (to !== 'all') { cur.to = to; SOUND.tone(); } } catch (e) { s.close(); K.toast(/full/.test(e.message) ? 'This call is full' : /slow down/.test(e.message) ? 'Too many calls. Wait a minute' : 'Could not call. Try again'); } opening = false; draw();
+  async function start(to, also = []) {                                         // to = a person, or 'all'. also = the other people of a group
+    if (opening || cur) return; opening = true; TIMER.unlock(); const s = await RIG(await MIC()); if (s) try { enter(await rpc('call_start', { p_to: to === 'all' ? null : to, p_tab: tab }), s); if (to !== 'all') { cur.to = to; SOUND.tone(); also.forEach(p => quiet(rpc('call_add', { p_call: cur.id, p_person: p }))); } } catch (e) { s.close(); K.toast(/full/.test(e.message) ? 'This call is full' : /slow down/.test(e.message) ? 'Too many calls. Wait a minute' : 'Could not call. Try again'); } opening = false; draw();
   }
   async function join(id, back) {
     if (opening || cur?.id === id) return; opening = true; TIMER.unlock(); const s = await RIG(await MIC()); if (s) try { if (cur) close(); const r = await rpc('call_join', { p_call: id, p_tab: tab }); if (r !== 'ok') { s.close(); if (!back) K.toast(r === 'full' ? 'This call is full' : 'This call is over'); } else { enter(id, s); if (back) { cur.t0 = back.t0; mute(back.mute); if (back.deaf) { deafen(true); cur.was = back.was; } } } } catch { s.close(); K.toast('Could not join. Try again'); } opening = false; draw(); sync();
@@ -225,6 +225,6 @@ const CALLS = K => {
   return {
     on, async begin() { await sync(); if (ok) { K.draw(); resume(); } }, sync, off() { if (cur) leave(); panel.shut(); hush(); }, get ok() { return ok; }, get cur() { return cur; }, count: () => { const c = list.find(x => x.open); return c ? here(c).length : 0; },
     mic: () => ok && !cur ? but('Check my mic', () => panel.open()) : null,
-    button(r) { const c = r === 'all' && list.find(x => x.open); if (!ok || cur) return null; return c ? but(`Join the call (${here(c).length})`, () => join(c.id), 'go') : but(r === 'all' ? 'Call everyone' : 'Call', () => start(r)); }
+    button(r, group) { const c = r === 'all' && list.find(x => x.open); if (!ok || cur) return null; if (group) return but('Call the group', () => { const L = group().slice(0, 7); if (L.length) start(L[0], L.slice(1)); else K.toast('Nobody else in this group is online'); }); return c ? but(`Join the call (${here(c).length})`, () => join(c.id), 'go') : but(r === 'all' ? 'Call everyone' : 'Call', () => start(r)); }
   };
 };
