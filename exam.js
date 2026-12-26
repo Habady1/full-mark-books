@@ -31,9 +31,18 @@ const EXAM = o => {
   };
   const page = x => {
     X = x; num = {}; const next = EXAMS[EXAMS.indexOf(x) + 1];
-    return `<h1>${x.t}</h1><p class="src">${x.by}<br>${x.d}<br><a href="../exams/${x.f}.pdf" target="_blank" rel="noopener">See the real paper (PDF)</a></p>${x.note ? `<p class="src">${x.note}</p>` : ''}<div class="pills"></div><div class="xs" role="status">${bar()}</div>`
+    return `<h1>${x.t}</h1><p class="src">${x.by}<br>${x.d}</p><div class="btns"><button type="button" class="alt" data-xv>See the real paper</button></div>${x.note ? `<p class="src">${x.note}</p>` : ''}<div class="pills"></div><div class="xs" role="status">${bar()}</div>`
       + x.q.map(([t, , ...L]) => `<h2 class="xq">${t}</h2>` + L.map(([n, id]) => { if (!o.ITEMS[id]) return o.qzHTML({ ...o.QZ[id], src: '' }); num[id] = n; return card(id); }).join('')).join('')
       + `<div class="btns"><button type="button" class="alt" data-xn>Clear my answers and start again</button></div><nav class="pn" aria-label="Next">${next ? `<a class="btn" href="#real-${next.id}">Next exam: ${next.t}</a>` : ''}<a class="btn alt" href="#real">All real exams</a></nav>`;
+  };
+
+  /* ---------- the real paper: photos drawn on the page, only to look at ---------- */
+  const view = x => {
+    const d = document.createElement('dialog'), no = e => e.preventDefault(); d.className = 'rpaper'; d.setAttribute('aria-label', `The real paper, ${x.t}`);
+    d.innerHTML = `<header><h2>${x.t}<small>${x.by}</small></h2><button type="button" class="alt" data-close>Close</button></header>${[...Array(x.n)].map((_, i) => `<canvas role="img" aria-label="Page ${i + 1} of ${x.n}" width="1062" height="1500"></canvas><p class="src">Page ${i + 1} of ${x.n}</p>`).join('')}`;
+    d.addEventListener('contextmenu', no); d.addEventListener('dragstart', no); d.addEventListener('click', e => { if (e.target === d || e.target.closest('[data-close]')) d.close(); }); d.addEventListener('close', () => d.remove());
+    document.body.append(d); d.showModal(); d.scrollTop = 0;
+    $$('canvas', d).forEach((c, i) => { const m = new Image(); m.onload = () => { c.width = m.naturalWidth; c.height = m.naturalHeight; c.getContext('2d').drawImage(m, 0, 0); }; m.onerror = () => { c.nextElementSibling.textContent = 'This page did not load. Check your internet and open it again.'; }; m.src = `../exams/${x.f}-${i + 1}.webp`; });
   };
 
   /* ---------- while you solve ---------- */
@@ -57,7 +66,7 @@ const EXAM = o => {
   document.addEventListener('input', e => { const c = e.target.closest?.('[data-x-card]'); if (!c || !X) return; e.target.closest('.fld').classList.remove('right', 'wrong'); at(X).a[c.dataset.pr] = typed(c); look(c); o.save(); });
   document.addEventListener('keydown', e => { if (e.key === 'Enter' && e.target.matches?.('[data-x-card] input')) { e.preventDefault(); check(e.target.closest('[data-x-card]')); } });
   document.addEventListener('click', e => {
-    const b = e.target.closest?.('button'); if (!b || !X) return; const c = b.closest('[data-x-card]'), D = b.dataset;
+    const b = e.target.closest?.('button'); if (!b || !X) return; const c = b.closest('[data-x-card]'), D = b.dataset; if ('xv' in D) { view(X); return; }
     if ('xk' in D) check(c);
     else if (D.xp) { $$('button', b.parentElement).forEach(x => x.setAttribute('aria-pressed', x === b)); b.closest('.fld').classList.remove('right', 'wrong'); at(X).a[c.dataset.pr] = typed(c); o.save(); }
     else if (D.o && b.closest('[data-qz]')) { at(X).q[b.closest('[data-qz]').dataset.qz + ':' + b.closest('li').dataset.i] = +D.o; o.save(); draw(); }

@@ -45,12 +45,12 @@ Voice messages, calls and the message sound are in `calls.js`. The sound of a ca
 ## Real exams
 The papers are in `exams/`. The questions are in `math3/exams.js` and `ai/exams.js`:
 - `XQ` holds the questions that are not already in a lesson. They use the same line format as the lessons. They do not count in the percentages.
-- `EXAMS` lists the papers: `f` is the PDF name, `q` is `[title, page, [label, question id], …]`. The same question in two papers has one id.
+- `EXAMS` lists the papers: `f` is the name of the photos (`exams/f-1.webp`, `exams/f-2.webp`, …) and `n` is how many pages, `q` is `[title, page, [label, question id], …]`. The same question in two papers has one id.
 - `ASK` says what the student types for each question and how it is checked (`math3/answers.js`, and at the end of `ai/exams.js`). A question without fields is solved on paper and marked by the student.
 - `exam.js` draws the list, the papers and the score for both subjects.
 - `METHODS` holds the methods that the lecture files do not explain. A question points to one with `need`.
 
-To add a paper: put the PDF in `exams/`, add its new questions to `XQ`, its fields to `ASK`, and one block to `EXAMS`.
+To add a paper: put a photo of each page in `exams/` (the site shows photos, not the PDF), add its new questions to `XQ`, its fields to `ASK`, and one block to `EXAMS`.
 
 ## Reference / المرجع
 The home page button reads `refs.js`: the lectures, sections, sheets and old exams of each subject. A subject with `exams` there also gets the Real exams card on the home page.

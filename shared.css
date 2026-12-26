@@ -157,3 +157,11 @@ body:has(.shell) .top #look { border-color: var(--edge); background: var(--pale)
 .grip { position: absolute; touch-action: none; } .g-n, .g-s { left: 18px; right: 18px; height: 11px; cursor: ns-resize; } .g-e, .g-w { top: 18px; bottom: 18px; width: 11px; cursor: ew-resize; } .g-n { top: -6px; } .g-s { bottom: -6px; } .g-e { right: -6px; } .g-w { left: -6px; } .g-ne, .g-nw, .g-se, .g-sw { width: 22px; height: 22px; } .g-ne { top: -6px; right: -6px; cursor: nesw-resize; } .g-nw { top: -6px; left: -6px; cursor: nwse-resize; } .g-se { bottom: -6px; right: -6px; width: 34px; height: 34px; cursor: nwse-resize; } .g-sw { bottom: -6px; left: -6px; cursor: nesw-resize; } .g-se::after { content: ""; position: absolute; right: 15px; bottom: 15px; width: 11px; height: 11px; border: solid var(--soft); border-width: 0 3px 3px 0; border-radius: 0 0 7px 0; }
 @media (max-width: 620px) { .pad { right: 8px; bottom: 8px; height: min(450px, 60%); } .padtab { right: 10px; bottom: 12px; min-height: 46px; padding: 8px 12px; } .padtab span { display: none; } }
 @media print { .pad, .padtab { display: none !important; } }
+
+/* the real exam papers: photos to look at, not to save or print */
+.rpaper { width: min(960px, 96vw); max-width: none; max-height: 94vh; overflow: auto; padding: 0 18px 18px; border: 1px solid rgb(120 150 210 / .35); border-radius: 20px; background: var(--card, var(--bg, #fff)); color: inherit; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; }
+.rpaper::backdrop { background: rgb(5 12 30 / .6); }
+.rpaper header { position: sticky; top: 0; z-index: 1; display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 12px 0; background: inherit; }
+.rpaper h2 { margin: 0; font-size: 1.15rem; } .rpaper h2 small { display: block; font-size: .85rem; font-weight: 400; }
+.rpaper canvas { display: block; width: 100%; height: auto; border-radius: 10px; background: #fff; } .rpaper .src { margin: 6px 0 18px; text-align: center; }
+@media print { .rpaper { display: none; } }
