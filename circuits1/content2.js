@@ -234,9 +234,13 @@ LESSONS.push({ id: 'thevenin', t: 'Thevenin’s theorem', src: 'Lecture 11 & 12,
 r`<p class="lead">Any linear circuit seen from two terminals is one voltage source $V_{Th}$ in series with one resistor $R_{Th}$.</p>
 <figure class="cf" data-c="the"><figcaption>The Thevenin equivalent with its load.</figcaption></figure>
 <div class="rule"><h3>The two values</h3><p>$V_{Th}$ = the open-circuit voltage at a-b.<br>$R_{Th}$ = the resistance seen from a-b with the independent sources off.</p><h3>The load</h3>$$I_L=\frac{V_{Th}}{R_{Th}+R_L}$$$$V_L=I_LR_L=\frac{R_L}{R_{Th}+R_L}V_{Th}$$$$P_L=I_L^2R_L$$</div>
-<div class="how"><h3>How to solve</h3><ol><li>Remove $R_L$ and mark a and b.</li><li>$R_{Th}$: voltage sources short, current sources open. Look in from a-b.</li><li>$V_{Th}$: put the sources back, a-b open. Use mesh or nodal.</li><li>Draw the equivalent, put $R_L$ back and find the load current.</li></ol></div>
+<div class="how"><h3>How to solve</h3><ol><li>Take $R_L$ out and mark a and b. It is the load, not a part of the equivalent.</li><li>$R_{Th}$: voltage sources short, current sources open. Look in from a-b.</li><li>$V_{Th}$: put the sources back, a-b open. Use mesh or nodal.</li><li>Draw the equivalent, put $R_L$ back and find the load current.</li></ol></div>
+<div class="rule"><h3>If it looks different in the exam</h3><p>$R_L$ drawn between a and b: take it out first.<br>a and b drawn with nothing between them: $R_L$ is already out, so start with $R_{Th}$.<br>No a and b, only a resistor to find the current in: that resistor is $R_L$. Take it out and call its two ends a and b.</p><p>The steps after that are the same.</p></div>
 <div class="warn"><b>With a-b open</b>, a resistor that only goes to terminal a has no current and no voltage drop. If there is a <b>dependent source</b>, leave it on and use a test source, see <a href="#norton">Norton</a>.</div>`,
-ex('s11-1', 'Thevenin equivalent and two loads', 'Lecture 11 & 12, Sheet 11 & 12, 1', r`Find the Thevenin equivalent circuit to the left of the terminals a-b. Then find the current through $R_L=6$ Ω and $16$ Ω.`, 's1112q1', r`
+ex('s11-1', 'Thevenin equivalent and two loads', 'Lecture 11 & 12, Sheet 11 & 12, 1', r`Find the Thevenin equivalent circuit to the left of the terminals a-b. Then find the current through $R_L=6$ Ω and $16$ Ω.`, 's1112q1 x:rl', r`
+# $R_L$ is only the load that you connect at a-b. First take it out and leave a-b open:
+@ s1112q1
+# Now solve only what is left. $R_L$ stays the same, so you put it back at the end.
 # Find $R_{Th}$. 32 V short, 2 A open:
 @ s1112q1 off:V1,I1
 R_{Th}=4\pl 12+1=\frac{4\times 12}{4+12}+1=4\Om
@@ -268,7 +272,10 @@ I_L=\frac{30}{4+6}=3\Am
 I_L=\frac{30}{4+16}=1.5\Am
 ! V_{Th}=30\Vo,\quad R_{Th}=4\Om
 ! I_L=3\Am\;(6\Om),\quad I_L=1.5\Am\;(16\Om)`),
-{ ...pr('own-1', 'The current source in the place of the resistor', 'Extra, not in your files', r`The same shape, but the current source took the place of the resistor in the middle. Find the Thevenin equivalent at a-b, then the current through $R_L=5$ Ω.`, 'own1', r`
+{ ...pr('own-1', 'The current source in the place of the resistor', 'Extra, not in your files', r`The same shape, but the current source took the place of the resistor in the middle. Find the Thevenin equivalent at a-b, then the current through $R_L=5$ Ω.`, 'own1 x:rl', r`
+# $R_L$ is only the load that you connect at a-b. First take it out and leave a-b open:
+@ own1
+# Now solve only what is left. $R_L$ stays the same, so you put it back at the end.
 # Find $R_{Th}$. 45 V short, 3 A open:
 @ own1 off:V1,I1
 R_{Th}=3\pl 6+2=\frac{3\times 6}{3+6}+2=4\Om
@@ -289,10 +296,14 @@ i_1=3\Am,\qquad i_2=3+3=6\Am
 @ own1 x:m e:R2,R3
 V_{Th}=6i_2+2(0)=6(6)=36\Vo
 ? The 6 Ω is now only in mesh 2, so its current is $i_2$ alone, not $i_1-i_2$. a is open, so the 2 Ω has no current.
-# Put the load back:
+# Put the load back on the equivalent circuit:
+@ own1e
 I_L=\frac{V_{Th}}{R_{Th}+R_L}=\frac{36}{4+5}=4\Am
 ! R_{Th}=4\Om,\quad V_{Th}=36\Vo,\quad I_L=4\Am`), own: 1 },
-{ ...pr('own-2', 'The current source along the top', 'Extra, not in your files', r`Now the current source took the place of the first resistor. Find the Thevenin equivalent at a-b, then the current through $R_L=6$ Ω.`, 'own2', r`
+{ ...pr('own-2', 'The current source along the top', 'Extra, not in your files', r`Now the current source took the place of the first resistor. Find the Thevenin equivalent at a-b, then the current through $R_L=6$ Ω.`, 'own2 x:rl', r`
+# $R_L$ is only the load that you connect at a-b. First take it out and leave a-b open:
+@ own2
+# Now solve only what is left. $R_L$ stays the same, so you put it back at the end.
 # Find $R_{Th}$. 12 V short, 3 A open:
 @ own2 off:V1,I1
 R_{Th}=6\pl 3+4=\frac{6\times 3}{6+3}+4=6\Om
@@ -310,7 +321,8 @@ i_2=2\Am
 @ own2 x:m e:R2,R3
 V_{Th}=3i_2+4(0)=3(2)=6\Vo
 ? a is open, so the 4 Ω has no current.
-# Put the load back:
+# Put the load back on the equivalent circuit:
+@ own2e
 I_L=\frac{V_{Th}}{R_{Th}+R_L}=\frac{6}{6+6}=0.5\Am
 ! R_{Th}=6\Om,\quad V_{Th}=6\Vo,\quad I_L=0.5\Am`), own: 1 },
 { gen: 'thev', t: 'Thevenin equivalent' },
@@ -394,7 +406,10 @@ R_L=R_{Th}
 P_{max}=\left(\frac{V_{Th}}{2R_{Th}}\right)^2R_{Th}
 ? Put $R_{Th}$ in place of $R_L$ in the first line. $R_{Th}+R_{Th}=2R_{Th}$.
 ! P_{max}=\frac{V_{Th}^2}{4R_{Th}}`),
-ex('s11-4', r`Find $R_L$ and the maximum power`, 'Lecture 11 & 12, Sheet 11 & 12, 4', r`Find the value of $R_L$ for maximum power transfer. Find the maximum power.`, 's1112q4', r`
+ex('s11-4', r`Find $R_L$ and the maximum power`, 'Lecture 11 & 12, Sheet 11 & 12, 4', r`Find the value of $R_L$ for maximum power transfer. Find the maximum power.`, 's1112q4 x:rl', r`
+# $R_L$ is only the load that you connect at a-b. First take it out and leave a-b open:
+@ s1112q4
+# Now solve only what is left. $R_L$ stays the same, and it comes back at the end.
 # Find $R_{Th}$. 12 V short, 2 A open:
 @ s1112q4 off:V1,I1
 R_{Th}=2+3+6\pl 12=5+\frac{6\times 12}{18}=9\Om

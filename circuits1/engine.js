@@ -161,7 +161,7 @@ function draw(C, st = {}, o = {}) {
   const line = (a, b, n, k = 'w') => L.push(`<path ${cl(k, litN.has(n))}${tint(n)} d="M${P(...a)}L${P(...b)}"/>`);
   const text = (x, y, s, an = 'middle', k = 'lb', on = true) => { X.push(`<text ${cl(k, on)} x="${f(x)}" y="${f(y)}" text-anchor="${an}">${txt(s)}</text>`); const w = String(s).replace(/[_{}]/g, '').length * .21; box(an === 'end' ? x - w : an === 'start' ? x : x - w / 2, y - .32); box(an === 'end' ? x : an === 'start' ? x + w : x + w / 2, y + .12); };
   const deg = {}, dg = p => { deg[pk(p)] = (deg[pk(p)] || 0) + 1; }, segs = [];
-  C.w.filter(vis).forEach(w => { w.p.forEach(p => box(...p)); const n = C.node(w.p[0]); L.push(`<path ${cl('w' + (w.key ? ' ex' : ''), litN.has(n) || w.key)} ${tint(n)} d="M${w.p.map(p => P(...p)).join('L')}"/>`); if (!w.key) { dg(w.p[0]); dg(w.p.at(-1)); w.p.slice(1).forEach((b, i) => segs.push([w.p[i], b])); } });
+  C.w.filter(vis).forEach(w => { w.p.forEach(p => box(...p)); const n = C.node(w.p[0]); L.push(`<path ${cl('w' + (w.key && w.key !== 'rl' ? ' ex' : ''), litN.has(n) || w.key)} ${tint(n)} d="M${w.p.map(p => P(...p)).join('L')}"/>`); if (!w.key) { dg(w.p[0]); dg(w.p.at(-1)); w.p.slice(1).forEach((b, i) => segs.push([w.p[i], b])); } });
   for (const e of C.el.filter(vis)) {
     if (e.k === 'O') {
       const [x, y] = e.p, on = litE.has(e.n); box(x, y - 1); box(x + 1.8, y + 1); L.push(`<path ${cl('op', on)} d="M${P(x, y - 1)}L${P(x + 1.8, y)}L${P(x, y + 1)}Z"/>`);

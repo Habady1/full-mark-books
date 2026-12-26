@@ -79,7 +79,7 @@ function side(cur) {
 }
 
 /* ---------- pieces ---------- */
-const fig = b => b.c ? `<figure>${cir(b.c, '', 'Circuit of this question')}</figure>` : '';
+const fig = b => b.c ? `<figure>${cir(b.c.split(' ')[0], b.c.split(' ')[1] || '', 'Circuit of this question')}</figure>` : '';
 const paper = s => `<div class="sbox"><div class="st">Solution<span></span></div><ol class="paper">${lines(s)}</ol></div>`;
 const card = (b, attr, right, body) => `<article class="item" ${attr}><div class="t"><h3>${M(b.t)}</h3><p class="src">${right}</p></div><div class="b"><p class="q">${M(b.q)}</p>${fig(b)}${body}</div></article>`;
 const got1 = b => S.pr[b.id] === 1;
@@ -92,7 +92,7 @@ function genHTML(id, t) {
 const inp = (id, l, k, i, hint) => `<div class="fld${k === 'e' ? ' eqf' : ''}" data-${k}="${i}"><label for="${id}">${M(l)}</label><input type="text" id="${id}" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="done"${hint ? ` placeholder="${hint}"` : ''}><span class="read" aria-live="polite"></span></div>`;
 function fillGen(box, id) {
   const p = GENS[id](); box._p = p; box._done = false; p.e ??= [];
-  $('.gb', box).innerHTML = `<p class="q">${M(p.q)}</p>${p.c ? `<figure>${cir(p.c)}</figure>` : ''}`
+  $('.gb', box).innerHTML = `<p class="q">${M(p.q)}</p>${p.c ? `<figure>${cir(p.c, p.st || '')}</figure>` : ''}`
     + (p.e.length ? `<p class="src">Type ${p.V.join(', ')} for the unknowns and / for fractions, like (${p.V[0]}-3)/2 + 4${p.V.at(-1)} = 0. Any correct form of the equation is accepted.</p>` : '') + p.e.map((e, i) => inp(`${id}-e${i}`, `${i + 1}. ${e.l}`, 'e', i)).join('')
     + p.f.map((f, i) => f.t === 'pick' ? `<div class="fld" data-f="${i}"><p style="margin:0 0 6px">${f.l}</p><div class="pick">${f.o.map((o, n) => `<button type="button" data-pick="${n}" aria-pressed="false">${o}</button>`).join('')}</div></div>` : inp(`${id}-${i}`, f.l + (f.u ? `, in ${f.u}` : ''), 'f', i)).join('')
     + `<p class="msg" role="status"></p><div class="btns"><button type="button" data-g="check">Check my answer</button><button type="button" data-g="sol" class="alt">Show the solution</button><button type="button" data-g="new" class="alt">Another question</button></div><div class="sol"></div>`;
@@ -205,7 +205,7 @@ const which = () => `<h1>Which method?</h1><p>Look at the sources first. They de
 
 /* ---------- circuit lab ---------- */
 const keysOf = id => /\?rl/.test(CK[id]) ? ['rl'] : [];
-const LAB = (() => { const o = {}; Object.values(ITEMS).forEach(b => { if (!b.c) return; const id = b.c.split(':')[0]; if (o[id]) return; const C = ck(id, keysOf(id)); if (!C.el.some(e => e.k === 'V' || e.k === 'I') || C.el.some(e => e.k === 'B') || !solve(C)) return; o[id] = `${b.src.split(/, (?=Sheet)/).pop()}: ${b.t}`; }); return o; })();
+const LAB = (() => { const o = {}; Object.values(ITEMS).forEach(b => { if (!b.c) return; const id = b.c.split(/[: ]/)[0]; if (o[id]) return; const C = ck(id, keysOf(id)); if (!C.el.some(e => e.k === 'V' || e.k === 'I') || C.el.some(e => e.k === 'B') || !solve(C)) return; o[id] = `${b.src.split(/, (?=Sheet)/).pop()}: ${b.t}`; }); return o; })();
 const unit = e => String(e.v).match(/([kMmµ]?)(Ω|V|A)$/)?.[0] || '';
 const NAME = { R: 'resistor', V: 'voltage source', I: 'current source', E: 'dependent voltage source', G: 'dependent current source', O: 'op-amp' };
 const eng = (x, u) => { const a = Math.abs(x); if (a < 1e-12) return `0 ${u}`; const [m, p] = a < 1e-4 ? [1e6, 'µ'] : a < .1 ? [1e3, 'm'] : a >= 1e4 ? [1e-3, 'k'] : [1, '']; return `${nf(x * m).replace('-', '−')} ${p}${u}`; };
