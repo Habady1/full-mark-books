@@ -2,7 +2,7 @@
 const NAME = 'full-mark-books';
 const FILES = ['./', 'home.css', 'shared.css', 'home.js', 'study.js', 'pins.js', 'timer.js', 'server.js', 'screen.js', 'pad.js', 'calls.js', 'chat.js', 'exam.js', 'subjects.js', 'refs.js', 'icon.svg', 'icon-192.png', 'manifest.webmanifest',
   ...['', 'style.css', 'gens.js', 'content1.js', 'content2.js', 'symbols.js', 'answers.js', 'exams.js', 'figs.js', 'app.js'].map(f => 'math3/' + f),
-  ...['', 'style.css', 'engine.js', 'circuits.js', 'content1.js', 'content2.js', 'symbols.js', 'gens.js', 'app.js'].map(f => 'circuits1/' + f),
+  ...['', 'style.css', 'engine.js', 'circuits.js', 'content1.js', 'content2.js', 'symbols.js', 'gens.js', 'gens2.js', 'app.js'].map(f => 'circuits1/' + f),
   ...['', 'style.css', 'core.js', 'l1.js', 'l2.js', 'l3.js', 'l4.js', 'l5.js', 'exams.js', 'gens.js', 'draw.js', 'app.js'].map(f => 'ai/' + f)];
 const K = 'https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/';
 const WEB = [K + 'katex.min.js', K + 'katex.min.css', ...['Main-Regular', 'Main-Bold', 'Main-Italic', 'Math-Italic', 'AMS-Regular', 'Size1-Regular', 'Size2-Regular', 'Size3-Regular', 'Size4-Regular'].map(f => `${K}fonts/KaTeX_${f}.woff2`), 'https://fonts.googleapis.com/css2?family=Lexend:wght@400;500;600;700&display=swap'];

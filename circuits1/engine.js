@@ -182,7 +182,7 @@ function draw(C, st = {}, o = {}) {
     if (!dead && (e.k === 'I' || e.k === 'G')) L.push(`<g ${cl('ar', on)} ${rot}><path d="M-12,0H5"/><path class="hd" d="M13,0L3,-5.5L3,5.5Z"/></g>`);
     /* labels */
     const vert = Math.abs(uy) > Math.abs(ux), diag = Math.abs(ux) > .1 && Math.abs(uy) > .1, side = e.side || (vert ? 'r' : 't'), w = h > .5 && e.k !== 'B' ? .34 : e.k === 'B' ? .34 : .6;
-    const put = (sd, s, k, z = 0) => sd === 'r' ? text(mx + w + z + (diag ? .12 : 0), my + .13, s, 'start', k, on) : sd === 'l' ? text(mx - w - z - (diag ? .12 : 0), my + .13, s, 'end', k, on) : sd === 't' ? text(mx, my - w - z + (k === 'pv' ? .05 : 0), s, 'middle', k, on) : text(mx, my + w + z + .26, s, 'middle', k, on);
+    const put = (sd, s, k, z = 0) => diag && (sd === 'r' || sd === 'l') ? (g => text(mx + g * Math.abs(uy) * .4, my + g * -ux * Math.sign(uy) * .5 + .13, s, sd === 'r' ? 'start' : 'end', k, on))(sd === 'r' ? 1 : -1) : sd === 'r' ? text(mx + w + z + (diag ? .12 : 0), my + .13, s, 'start', k, on) : sd === 'l' ? text(mx - w - z - (diag ? .12 : 0), my + .13, s, 'end', k, on) : sd === 't' ? text(mx, my - w - z + (k === 'pv' ? .05 : 0), s, 'middle', k, on) : text(mx, my + w + z + .26, s, 'middle', k, on);
     const label = dead ? e.k === 'V' ? 'short' : 'open' : o.val?.[e.n] !== undefined && e.unit ? shv(o.val[e.n] + e.unit) : e.lab ?? (e.k === 'B' ? '' : shv(e.v));
     if (label && !(e.k === 'B')) put(side, label, dead ? 'lb dd' : 'lb');
     const opp = { r: 'l', l: 'r', t: 'b', b: 't' };

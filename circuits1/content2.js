@@ -268,6 +268,51 @@ I_L=\frac{30}{4+6}=3\Am
 I_L=\frac{30}{4+16}=1.5\Am
 ! V_{Th}=30\Vo,\quad R_{Th}=4\Om
 ! I_L=3\Am\;(6\Om),\quad I_L=1.5\Am\;(16\Om)`),
+{ ...pr('own-1', 'The current source in the place of the resistor', 'Extra, not in your files', r`The same shape, but the current source took the place of the resistor in the middle. Find the Thevenin equivalent at a-b, then the current through $R_L=5$ Ω.`, 'own1', r`
+# Find $R_{Th}$. 45 V short, 3 A open:
+@ own1 off:V1,I1
+R_{Th}=3\pl 6+2=\frac{3\times 6}{3+6}+2=4\Om
+# Find $V_{Th}$. The 3 A is now between mesh 1 and mesh 2, so it is a supermesh:
+@ own1 x:m e:V1,R1,R2
+-45+3i_1+6i_2=0
+? You do not know the voltage of a current source, so go around it: 45 V, 3 Ω, then 6 Ω.
+# KCL for the 3 A source:
+@ own1 x:m e:I1
+i_2-i_1=3
+? The arrow goes up. In that branch $i_2$ goes up and $i_1$ goes down, so $i_2$ comes first.
+i_2=i_1+3
+# Put it in the first equation:
+-45+3i_1+6(i_1+3)=0
+9i_1=45-18=27
+i_1=3\Am,\qquad i_2=3+3=6\Am
+# Walk from b to a: up the 6 Ω, then through the 2 Ω:
+@ own1 x:m e:R2,R3
+V_{Th}=6i_2+2(0)=6(6)=36\Vo
+? The 6 Ω is now only in mesh 2, so its current is $i_2$ alone, not $i_1-i_2$. a is open, so the 2 Ω has no current.
+# Put the load back:
+I_L=\frac{V_{Th}}{R_{Th}+R_L}=\frac{36}{4+5}=4\Am
+! R_{Th}=4\Om,\quad V_{Th}=36\Vo,\quad I_L=4\Am`), own: 1 },
+{ ...pr('own-2', 'The current source along the top', 'Extra, not in your files', r`Now the current source took the place of the first resistor. Find the Thevenin equivalent at a-b, then the current through $R_L=6$ Ω.`, 'own2', r`
+# Find $R_{Th}$. 12 V short, 3 A open:
+@ own2 off:V1,I1
+R_{Th}=6\pl 3+4=\frac{6\times 3}{6+3}+4=6\Om
+? The open current source cuts the left side away.
+# Find $V_{Th}$. The 3 A is only in mesh 1:
+@ own2 x:m e:I1
+i_1=3\Am
+? It points the same way as $i_1$. It fixes the current, so the 12 V changes nothing here.
+# KVL in mesh 2:
+@ own2 x:m e:R1,R2
+6(i_2-i_1)+3i_2=0
+9i_2=6i_1=6(3)=18
+i_2=2\Am
+# Walk from b to a: up the 3 Ω, then through the 4 Ω:
+@ own2 x:m e:R2,R3
+V_{Th}=3i_2+4(0)=3(2)=6\Vo
+? a is open, so the 4 Ω has no current.
+# Put the load back:
+I_L=\frac{V_{Th}}{R_{Th}+R_L}=\frac{6}{6+6}=0.5\Am
+! R_{Th}=6\Om,\quad V_{Th}=6\Vo,\quad I_L=0.5\Am`), own: 1 },
 { gen: 'thev', t: 'Thevenin equivalent' },
 { qz: 'fill', def: 1, id: 'def-thevenin', t: 'Definitions', src: 'Lecture 11 & 12', list: [["State Thevenin’s theorem.", "Any linear, bilateral two-terminal network can be replaced, as viewed from its two terminals, by an equivalent ideal voltage source $V_{Th}$ connected in series with an equivalent resistance $R_{Th}$."], ["What is the Thevenin voltage?", "The open-circuit voltage measured between the two load terminals."], ["What is the Thevenin resistance?", "The equivalent resistance seen looking into the load terminals after deactivating all independent sources."]] },
 ] });

@@ -53,7 +53,7 @@ const lines = s => (Array.isArray(s) ? s : s.trim().split('\n')).map(l => l.trim
 const LES = Object.fromEntries(LESSONS.map(l => [l.id, l])), ITEMS = {};
 LESSONS.forEach(l => l.body.forEach(b => { if (b.k) ITEMS[b.id] = { ...b, les: l.id }; }));
 const GRP = id => MAIN.find(g => id in g.in);
-const prs = l => l.body.filter(b => b.k === 'pr' || b.k === 'ex');                // every example and question of your files
+const prs = l => l.body.filter(b => (b.k === 'pr' || b.k === 'ex') && !b.own);                // every example and question of your files
 const gitems = g => Object.keys(g.in).flatMap(id => prs(LES[id]));
 const count = p => ({ done: p.filter(b => S.pr[b.id] === 1).length, total: p.length });
 const score = g => STUDY.pct(count(gitems(g)));
@@ -87,7 +87,7 @@ const exHTML = b => card(b, `id="i-${b.id}"`, b.src, paper(b.sol) + `<div class=
 const prHTML = b => card(b, `id="i-${b.id}" data-pr="${b.id}"`, `${b.src}${S.pr[b.id] === 1 ? ' <b class="ok">Got it</b>' : S.pr[b.id] === 0 ? ' <b class="no">Not yet</b>' : ''}`,
   `<div class="sol"></div><div class="btns"><button type="button" data-a="next">Show next line</button><button type="button" data-a="all" class="alt">Show the solution</button></div>`);
 function genHTML(id, t) {
-  return `<section class="gen" data-gen="${id}"><div class="t"><h2>${t}</h2><p class="src">New numbers every time</p></div><div class="b gb"></div></section>`;
+  return `<section class="gen" data-gen="${id}"><div class="t"><h2>${t}</h2><p class="src">A different circuit and new numbers every time</p></div><div class="b gb"></div></section>`;
 }
 const inp = (id, l, k, i, hint) => `<div class="fld${k === 'e' ? ' eqf' : ''}" data-${k}="${i}"><label for="${id}">${M(l)}</label><input type="text" id="${id}" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="done"${hint ? ` placeholder="${hint}"` : ''}><span class="read" aria-live="polite"></span></div>`;
 function fillGen(box, id) {
@@ -117,7 +117,7 @@ const lesson = l => {
   return `<h1>${g.t}</h1><p class="src">${g.src}</p>`
     + (T.length > 1 ? `<nav class="tabs" aria-label="Parts of this lesson">${T.map(([id, t]) => `<a href="#${id}"${id === l.id ? ' aria-current="page"' : ''}>${t}</a>`).join('')}</nav>` : '') + `<div class="pills"></div>${M(SYM.box(l.id))}`
     + body.map(x => typeof x === 'string' ? M(x) : x.qz ? qzHTML(x) : x.k === 'ex' ? exHTML(x) : prHTML(x)).join('')
-    + (gens.length ? `<details class="xtra gens"><summary>Extra practice with new numbers</summary><p class="src">The same kinds of questions, but the numbers are not from your files. It does not count in your percentage.</p>${gens.map(x => genHTML(x.gen, x.t)).join('')}</details>` : '')
+    + (gens.length ? `<details class="xtra gens"><summary>Extra practice with different circuits</summary><p class="src">The same kinds of questions, but these circuits are not from your files. It does not count in your percentage.</p>${gens.map(x => genHTML(x.gen, x.t)).join('')}</details>` : '')
     + `<nav class="pn" aria-label="Next">${next ? `<a class="btn" href="#${next[0]}">Next: ${next[1]}</a>` : `<a class="btn" href="#quiz-${g.id}">Quiz on this lesson</a>${after ? `<a class="btn alt" href="#${Object.keys(after.in)[0]}">Next lesson: ${after.t}</a>` : ''}`}</nav>
     <p><button type="button" class="alt" data-reset="${l.id}">Clear my marks here</button></p>`;
 };

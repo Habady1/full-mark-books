@@ -8,7 +8,7 @@ const eqTex = E => texOf(join(E.terms) + '=0');
 const gcd = (a, b) => b ? gcd(b, a % b) : Math.abs(a);
 /* c·x + k = 0 as whole numbers, c·x = −k */
 function collect(v, lead) {
-  for (let m = 1; m <= 5000; m++) if (v.every(x => Math.abs(x * m - Math.round(x * m)) < 1e-7)) { const w = v.map(x => Math.round(x * m)), g = w.reduce(gcd, 0) || 1, s = w[lead] < 0 ? -1 : 1; return w.map(x => s * x / g); }
+  for (let m = 1; m <= 5000; m++) if (v.every(x => Math.abs(x * m - Math.round(x * m)) < 1e-7)) { const w = v.map(x => Math.round(x * m)), g = m === 1 ? 1 : w.reduce(gcd, 0) || 1, s = w[lead] < 0 ? -1 : 1; return w.map(x => s * x / g); }
   return v;
 }
 const vt = nameTex;
@@ -27,7 +27,7 @@ const system = (E, V, unit) => { const rows = E.map((e, i) => collect(vec(e, V),
 function checkEq(E, V, src) {
   if (!src.trim()) return { v: null, m: 'Write the equation first.' };
   let u; try { u = linear(src, V); } catch (e) { return { v: null, m: e.message }; }
-  const x = vec(E, V); if (sameEq(x, u)) return { v: true, m: 'Right.' };
+  const x = vec(E, V); if (sameEq(x, u) || E.put && sameEq(E.put(x), E.put(u))) return { v: true, m: 'Right.' };
   for (const [n, t] of E.terms) { const w = linear(t + '=0', V); if (sameEq(x.map((a, i) => a - 2 * w[i]), u)) return { v: false, m: `Check the sign of the ${n} term.` }; }
   for (const [n, t] of E.terms) { const w = linear(t + '=0', V); if (sameEq(x.map((a, i) => a - w[i]), u)) return { v: false, m: `The ${n} term is missing.` }; }
   const bad = V.filter((_, i) => Math.abs(x[i]) > 1e-9 && Math.abs(u[i]) < 1e-9);
