@@ -250,9 +250,15 @@ i_2=-2\Am
 -32+4i_1+12i_1-12i_2=0
 16i_1=32+12i_2=32+12(-2)=8
 i_1=0.5\Am
-V_{Th}=12(i_1-i_2)
-V_{Th}=12(0.5-(-2))=12(2.5)=30\Vo
-? a-b is open, so the 1 Ω has no current and no voltage. $V_{Th}$ is the voltage of the 12 Ω.
+# Now walk from b to a: along the bottom wire, up the 12 Ω, then through the 1 Ω to a:
+@ s1112q1 e:R2,R3
+V_{Th}=V_{12\Omega}+V_{1\Omega}
+? A wire has no voltage, so only the two resistors on the way count.
+V_{1\Omega}=1(0)=0
+? a is open, so the current has nowhere to go and the 1 Ω has no current. So a has the same voltage as the top of the 12 Ω, and b is its bottom.
+V_{12\Omega}=12(i_1-i_2)
+? $V=IR$. In the 12 Ω, $i_1$ goes down and $i_2$ goes up, so its current is $i_1-i_2$.
+V_{Th}=12(i_1-i_2)+0=12(0.5-(-2))=12(2.5)=30\Vo
 # The equivalent circuit with the load:
 @ the
 I_L=\frac{V_{Th}}{R_{Th}+R_L}=\frac{30}{4+R_L}
