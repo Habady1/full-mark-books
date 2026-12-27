@@ -180,6 +180,6 @@ body:has(.shell) .top #look { border-color: var(--edge); background: var(--pale)
 /* selecting with the mouse: only the parts of an equation the mouse went over, see pick.js */
 ::selection { background: var(--go); color: var(--gt); }
 .katex ::selection, .katex::selection { background: transparent; color: currentcolor; }
-.katex.picked { background: var(--go); color: var(--gt); box-shadow: 0 0 0 3px var(--go); } .katex-html { isolation: isolate; } .katex .pk { color: var(--gt); }
-.katex .pickbox { position: absolute; z-index: -1; border-radius: 4px; background: var(--go); pointer-events: none; }
+.katex .katex-html { position: relative; z-index: 0; } .katex-mathml { user-select: none; -webkit-user-select: none; } .katex .pk { color: var(--gt); }
+.katex .pickbox { position: absolute; z-index: -1; border-radius: 4px; background: var(--go); pointer-events: none; } .katex .pickbox.line { border-radius: 0; }
 button { user-select: none; -webkit-user-select: none; }

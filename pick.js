@@ -56,12 +56,19 @@
     edge(a, fwd); edge(b, !fwd); return out;
   }
   function paint() {
-    wait = 0; const now = choose(); on.forEach(n => n.remove()); on = []; document.querySelectorAll('.picked, .pk').forEach(n => n.classList.remove('picked', 'pk')); parts = now;
-    for (const [k, L] of now) {
-      if (!L) { k.classList.add('picked'); continue; }
-      const h = k.querySelector('.katex-html'), o = h.getBoundingClientRect(), z = o.width / h.offsetWidth || 1; let x1 = 1e9, y1 = 1e9, x2 = -1e9, y2 = -1e9;
-      for (const n of L) { n.classList.add('pk'); for (const g of [...leaves(n), ...$$(n, '.frac-line, svg')]) { const r = (g.localName === 'svg' ? g.parentElement : g).getBoundingClientRect(); if (!r.width) continue; x1 = Math.min(x1, r.left); y1 = Math.min(y1, r.top); x2 = Math.max(x2, r.right); y2 = Math.max(y2, r.bottom); } }
-      if (x2 < x1) continue; const i = document.createElement('i'); i.className = 'pickbox'; i.style.cssText = `left:${(x1 - o.left) / z - 1}px;top:${(y1 - o.top) / z}px;width:${(x2 - x1) / z + 2}px;height:${(y2 - y1) / z}px`; h.append(i); on.push(i);
+    wait = 0; const now = choose(); on.forEach(n => n.remove()); on = []; document.querySelectorAll('.pk').forEach(n => n.classList.remove('pk')); parts = now;
+    const B = [];
+    for (const [k, P] of now) {
+      const h = k.querySelector('.katex-html'); if (!h) continue; const L = P || kids(h), q = { k, h, x1: 1e9, y1: 1e9, x2: -1e9, y2: -1e9 };
+      for (const n of L) { n.classList.add('pk'); for (const g of [...leaves(n), ...$$(n, '.frac-line, svg')]) { const r = (g.localName === 'svg' ? g.parentElement : g).getBoundingClientRect(); if (!r.width) continue; q.x1 = Math.min(q.x1, r.left); q.y1 = Math.min(q.y1, r.top); q.x2 = Math.max(q.x2, r.right); q.y2 = Math.max(q.y2, r.bottom); } }
+      if (q.x2 < q.x1) continue; B.push(q);
+      const w = k.parentElement; if (P || !w.matches('.im')) continue;      // selected together with the words around it: as tall as the line of text
+      const r = w.getBoundingClientRect(), l = (parseFloat(getComputedStyle(w).lineHeight) || r.height) / 2, near = [w.previousSibling, w.nextSibling].flatMap(t => { if (t?.nodeType !== 3) return []; const g = document.createRange(); g.selectNodeContents(t); return [...g.getClientRects()]; }).find(t => t.height && t.top < r.bottom && t.bottom > r.top) || r, m = (near.top + near.bottom) / 2;
+      q.p = w.parentElement; q.x1 = r.left; q.x2 = r.right; q.y1 = Math.floor(Math.min(q.y1, r.top, m - l) + .1); q.y2 = Math.ceil(Math.max(q.y2, r.bottom, m + l) - .1);
+    }
+    const T = B.filter(q => q.p), H = T.map(q => { const S = T.filter(z => z.p === q.p && (z.y1 + z.y2) / 2 < q.y2 && (z.y1 + z.y2) / 2 > q.y1 || z === q || (z.p === q.p && (q.y1 + q.y2) / 2 < z.y2 && (q.y1 + q.y2) / 2 > z.y1)); return [Math.min(...S.map(z => z.y1)), Math.max(...S.map(z => z.y2))]; }); T.forEach((q, i) => { [q.y1, q.y2] = H[i]; });
+    for (const { h, p, x1, y1, x2, y2 } of B) {
+      const o = h.getBoundingClientRect(), z = o.width / h.offsetWidth || 1, i = document.createElement('i'), e = p ? 0 : 1; i.className = p ? 'pickbox line' : 'pickbox'; i.style.cssText = `left:${(x1 - o.left) / z - e}px;top:${(y1 - o.top) / z}px;width:${(x2 - x1) / z + 2 * e}px;height:${(y2 - y1) / z}px`; h.append(i); on.push(i);
     }
   }
 
