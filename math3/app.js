@@ -32,7 +32,7 @@ function mark(id, v) {                                                          
   band.wave(0, 0, 1.3); if (b4 < 100 && score(g) === 100) STUDY.toast(`${g.t}: 100%`);
 }
 const TOP = [['real', 'Real exams'], ['quiz', 'Quizzes'], ['revision', 'Revision sheet'], ['rules', 'Rules and symbols']];
-const MORE = [['slide-mistakes', 'Mistakes in the slides'], ['sheets', 'Find by sheet or section'], ['my-mistakes', 'My mistakes']];
+const MORE = [['slide-mistakes', 'Mistakes in the slides'], ['sheets', 'Find by section'], ['my-mistakes', 'My mistakes']];
 const plain = s => s.replace(/\$[^$]*\$/g, '').trim();
 
 /* ---------- side list ---------- */
@@ -75,7 +75,7 @@ const home = () => {
   return `<div class="in"><h1>Math 3</h1><p class="lead"><b>${STUDY.pct(c)}%</b> ${c.done} of ${c.total} questions</p>
   <div class="btns"><a class="btn" href="#${to}">${cur ? 'Continue' : 'Start'}</a><a class="btn alt" href="#real">Real exams</a><a class="btn alt" href="#quiz">Quizzes</a><a class="btn alt" href="#random">Random question</a></div>
   <ol class="rows">${MAIN.map(x => `<li><a href="#${Object.keys(x.in)[0]}" data-pin="${x.id}"><span>${x.t}</span><b>${score(x)}%</b></a></li>`).join('')}</ol>
-  <div class="warn" style="margin-top:34px"><b>Lecture 8 is missing.</b> This book is made from lectures 1 to 7 and 9. Lecture 7 ends at separation of variables and lecture 9 starts at exact equations, so lecture 8 may hold another type between them. Both exams of Dr Mahmoud Al Nahhass ask for homogeneous and linear equations, so it is most likely these two. The method of both is in <a href="#real">Real exams</a>. Still get the lecture from someone.</div></div>`;
+  <p class="src" style="margin-top:28px">Everything here is from Sections 1 to 8.</p></div>`;
 };
 const lesson = l => {
   const g = GRP(l.id), T = Object.entries(g.in), n = T.findIndex(([id]) => id === l.id), next = T[n + 1], after = MAIN[MAIN.indexOf(g) + 1];
@@ -89,14 +89,14 @@ const lesson = l => {
 };
 const srcKeys = () => {
   const g = {};
-  Object.values(ITEMS).forEach(b => { const t = b.src.match(/(Lecture|Section|Sheet) \d/g) || []; [...new Set(t)].forEach(k => (g[k] ||= []).push(b)); });
+  Object.values(ITEMS).forEach(b => { const t = b.src.match(/Section \d/g) || []; [...new Set(t)].forEach(k => (g[k] ||= []).push(b)); });
   return Object.entries(g).sort(([a], [b]) => { const o = ['Sheet', 'Section', 'Lecture'], f = s => o.findIndex(x => s.startsWith(x)) * 100 + +s.slice(-1); return f(a) - f(b); });
 };
 const ref = (b, k) => { const m = b.src.split(/, (?=Lecture|Section|Sheet|Dr|Exercise)/).find(s => s.startsWith(k)); return m && m !== k ? m.slice(k.length).replace(/^[,\s]+/, '') : ''; };
 const sheets = () => {
-  return `<h1>Find by sheet, section or lecture</h1><p>Tap a question to open its solution.</p>` + srcKeys().map(([k, v]) => {
+  return `<h1>Find by section</h1><p>Tap a question to open its solution.</p>` + srcKeys().map(([k, v]) => {
     if (k.startsWith('Sheet')) v = [...v].sort((a, b) => ref(a, k).localeCompare(ref(b, k), 'en', { numeric: true }));
-    return `<details class="xtra"${k === 'Sheet 1' ? ' open' : ''}><summary>${k}</summary>${v.map(b => `<a class="row" href="#go-${b.id}"><span>${ref(b, k) ? `<small>${ref(b, k)}</small>` : ''}${M(b.t.includes('$') ? b.t : b.q)}</span></a>`).join('')}</details>`;
+    return `<details class="xtra"${k === 'Section 1' ? ' open' : ''}><summary>${k}</summary>${v.map(b => `<a class="row" href="#go-${b.id}"><span>${ref(b, k) ? `<small>${ref(b, k)}</small>` : ''}${M(b.t.includes('$') ? b.t : b.q)}</span></a>`).join('')}</details>`;
   }).join('');
 };
 const slide = () => `<h1>Mistakes in the slides</h1><p>I worked every problem again. These lines in your files are wrong. Write the corrected one in the exam.</p>` + FIXES.map(f => `<article class="item"><div class="t"><h3>${f[1]}</h3><a href="#${f[0]}">Open the lesson</a></div><div class="b"><p><b class="no">Written:</b> ${M(f[2])}</p><p><b class="ok">Correct:</b> ${M(f[3])}</p></div></article>`).join('')
@@ -117,7 +117,7 @@ const QZ = {}, DEFQ = {};
 const proof = (...ls) => rnd(PROOFS.filter(id => ls.includes(ITEMS[id].les)));
 const other = (...ls) => rnd(ls.flatMap(l => prs(LES[l])).filter(b => !PROOFS.includes(b.id)).map(b => b.id));
 const QUIZ = [
-  { id: 'full', t: 'Full quiz', d: 'Three proofs and three to solve, from the whole course', ids: () => ({ wr: [proof('partial', 'second'), proof('chain'), proof('jacobian', 'depend'), other('maxmin', 'taylor'), other('double', 'triple'), other('separable', 'exact', 'linear')] }) },
+  { id: 'full', t: 'Full quiz', d: 'Three proofs and three to solve, from the whole course', ids: () => ({ wr: [proof('partial', 'second'), proof('chain'), proof('jacobian', 'depend'), other('maxmin', 'taylor'), other('double', 'triple'), other('separable', 'exact')] }) },
   { id: 'proof', t: 'Prove that quiz', d: 'Five “prove that” and “show that” questions', ids: () => ({ wr: shuf(PROOFS).slice(0, 5) }) },
   ...MAIN.map(g => ({ id: g.id, t: g.t, d: `${Math.min(5, gitems(g).length)} questions from ${g.src}`, ids: () => ({ wr: some(g, 5) }) })),
 ];
@@ -194,7 +194,7 @@ document.addEventListener('focusin', e => { const a = e.target.closest?.('[data-
 function show(keep) {
   let id = location.hash.slice(1) || 'home', jump = null;
   if (id.startsWith('go-') && ITEMS[id.slice(3)]) { jump = id.slice(3); id = ITEMS[jump].real ? 'real-' + EX.came(jump)[0].id : ITEMS[jump].les; }
-  let part = null; if (id === 'delta') { part = id; id = 'partial'; }                  // a box inside a lesson
+  let part = null; if (id === 'delta') id = 'partial';                  // a box inside a lesson
   if (id === 'mock-exam') id = 'quiz'; if (id === 'proofs') id = 'quiz-proof';   // old links
   if (id.startsWith('quiz-') || id.startsWith('vs~')) { const q = id.slice(5); if (id[0] === 'v') challenge(decodeURIComponent(id)); else if (QUIZ.some(x => x.id === q) && (exam?.q !== q || exam.done)) exam = newExam(q); id = 'quiz'; history.replaceState(null, '', '#quiz'); save(); }
   const X = EX.find(id); EX.close();

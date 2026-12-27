@@ -483,12 +483,12 @@ pr('o178-6', r`$\dd{y}{x}+\frac{x^2}{2}=3x$`, 'Section 7 Assignment, Exercise 17
 # The slide cuts the question here. If a point is given, put it in to find c.`),
 ]});
 
-LESSONS.push({ id: 'exact', t: 'Exact equations', src: 'Lecture 9', part: 'Differential equations', body: [
+LESSONS.push({ id: 'exact', t: 'Exact equations', src: 'Section 8', part: 'Differential equations', body: [
 r`<p class="lead">Write the equation as $M\,dx+N\,dy=0$, test it, then use one formula.</p>
 <div class="rule"><h3>The test</h3>$$\pd{M}{y}=\pd{N}{x}\;\Rightarrow\;\text{exact}$$
 <h3>The solution</h3>$$\underset{(y\text{ constant})}{\int M\,dx}\;+\;\underset{(\text{terms free from }x)}{\int N\,dy}=c$$</div>
 <div class="how"><h3>How to solve</h3><ol><li>Arrange as $M\,dx+N\,dy=0$. $M$ is everything with $dx$, $N$ everything with $dy$, signs included.</li><li>Find $\pd{M}{y}$ and $\pd{N}{x}$. If equal, write “the equation is exact”.</li><li>Integrate all of $M$ by $x$, with $y$ constant.</li><li>From $N$, take <b>only the terms that have no $x$</b> and integrate them by $y$. If there are none, use $0$.</li><li>Add them and write $=c$.</li></ol></div>`,
-ex('q1', r`Starting from $\dd{y}{x}$`, 'Lecture 9 Problem 1', r`Solve $\dd{y}{x}+\frac{y\cos x+\sin y+y}{\sin x+x\cos y+x}=0$`, r`
+ex('q1', r`Starting from $\dd{y}{x}$`, 'Section 8, Lecture 9 Problem 1', r`Solve $\dd{y}{x}+\frac{y\cos x+\sin y+y}{\sin x+x\cos y+x}=0$`, r`
 (y\cos x+\sin y+y)\,dx+(\sin x+x\cos y+x)\,dy=0
 ? Multiply by the denominator and by $dx$ to get the form $M\,dx+N\,dy=0$.
 M=y\cos x+\sin y+y
@@ -504,7 +504,7 @@ N=\sin x+x\cos y+x
 \int(y\cos x+\sin y+y)\,dx+\int0\,dy=c
 ! y\sin x+(\sin y+y)\,x=c
 ? The integral of $\cos x$ is $\sin x$. $\sin y+y$ has no $x$, so it is only multiplied by $x$.`),
-ex('q3', 'Watch the signs', 'Lecture 9 Problem 3', r`Solve $(x+y-1)\,dy-(x-y+2)\,dx=0$`, r`
+ex('q3', 'Watch the signs', 'Section 8, Lecture 9 Problem 3', r`Solve $(x+y-1)\,dy-(x-y+2)\,dx=0$`, r`
 M=-(x-y+2)
 ? $M$ multiplies $dx$ and $N$ multiplies $dy$. The minus belongs to $M$.
 N=x+y-1
@@ -517,7 +517,7 @@ N=x+y-1
 ? Multiply by $-2$ to remove the fractions. $-2c$ is still a constant, so call it $c_1$.`),
 { gen: 'exact', t: 'Solve the exact equation' },
 r`<h2>Solve these on paper</h2>`,
-pr('q2', r`$\left(1+e^{\frac xy}\right)dx+e^{\frac xy}\left(1-\frac xy\right)dy=0$`, 'Lecture 9 Problem 2', 'Solve.', r`
+pr('q2', r`$\left(1+e^{\frac xy}\right)dx+e^{\frac xy}\left(1-\frac xy\right)dy=0$`, 'Section 8, Lecture 9 Problem 2', 'Solve.', r`
 M=1+e^{\frac xy}
 N=e^{\frac xy}\left(1-\frac xy\right)
 \pd{M}{y}=e^{\frac xy}\left(\frac{-x}{y^2}\right)
@@ -532,7 +532,7 @@ N=e^{\frac xy}\left(1-\frac xy\right)
 x+\frac{e^{\frac xy}}{\frac1y}=c
 ? $y$ is a number here, so divide by $\frac1y$, the derivative of the power.
 ! x+y\,e^{\frac xy}=c`),
-pr('q4', r`$(e^y+1)\cos x\,dx+e^y\sin x\,dy=0$`, 'Lecture 9 Problem 4', 'Solve.', r`
+pr('q4', r`$(e^y+1)\cos x\,dx+e^y\sin x\,dy=0$`, 'Section 8, Lecture 9 Problem 4', 'Solve.', r`
 M=(e^y+1)\cos x
 N=e^y\sin x
 \pd{M}{y}=e^y\cos x
@@ -583,13 +583,13 @@ m=-1,\;-1,\;2,\;2
 
 /* The main lessons, one for each lecture of the doctor. g = the sign on its tile, in = its parts. */
 const MAIN = [
-  { id: 'm1', g: 'f', t: 'Functions of two variables', src: 'Lecture 1, Section 1, Sheets 1, 2 and 3', in: { domain: 'Domain and level curves', limits: 'Limits and continuity' } },
-  { id: 'm2', g: '\\partial', t: 'Partial derivatives', src: 'Lecture 2, Section 2, Sheet 4', in: { partial: 'First order', second: 'Second order and proofs' } },
-  { id: 'm3', g: 'J', t: 'Chain rule and Jacobian', src: 'Lecture 3, Section 3', in: { chain: 'Chain rule', jacobian: 'Jacobian', depend: 'Functional dependence' } },
-  { id: 'm4', g: '\\cap', t: 'Maxima and minima', src: 'Lecture 4, Section 4', in: { maxmin: '' } },
-  { id: 'm5', g: '\\Sigma', t: 'Taylor’s series', src: 'Lecture 5, Section 5', in: { taylor: '' } },
-  { id: 'm6', g: '{\\textstyle\\iint}', t: 'Double and triple integrals', src: 'Lecture 6, Section 6', in: { double: 'Double integrals', triple: 'Triple integrals' } },
-  { id: 'm7', g: 'dy', t: 'Differential equations', src: 'Lectures 7 and 9, Section 7', in: { separable: 'Separation of variables', exact: 'Exact', linear: 'Constant coefficients' } },
+  { id: 'm1', g: 'f', t: 'Functions of two variables', src: 'Section 1', in: { domain: 'Domain', limits: 'Limits and continuity' } },
+  { id: 'm2', g: '\\partial', t: 'Partial derivatives', src: 'Section 2', in: { partial: 'First order', second: 'Second order and proofs' } },
+  { id: 'm3', g: 'J', t: 'Chain rule and Jacobian', src: 'Section 3', in: { chain: 'Chain rule', jacobian: 'Jacobian', depend: 'Functional dependence' } },
+  { id: 'm4', g: '\\cap', t: 'Maxima and minima', src: 'Section 4', in: { maxmin: '' } },
+  { id: 'm5', g: '\\Sigma', t: 'Taylor’s series', src: 'Section 5', in: { taylor: '' } },
+  { id: 'm6', g: '{\\textstyle\\iint}', t: 'Double and triple integrals', src: 'Section 6', in: { double: 'Double integrals', triple: 'Triple integrals' } },
+  { id: 'm7', g: 'dy', t: 'Differential equations', src: 'Sections 7 and 8', in: { separable: 'Separation of variables', exact: 'Exact', linear: 'Constant coefficients' } },
 ];
 /* Every “prove that”, “show that” and “verify that” in the lectures, sections and sheets. */
 const PROOFS = ['p3', 'e139-8', 'x1', 'x2', 'x5', 's4-4-1', 's4-4-2', 'x4', 'x3', 'x14-3', 'x6', 'x14-4', 'x14-5', 'x14-6', 'x14-7', 'c3', 'c1', 'c2', 'j4', 'f1', 'j2', 'f2ii'];
@@ -631,7 +631,7 @@ const FORMULAS = [
 ['domain', 'Domain', r`$$\sqrt{\;\ge0\;}\qquad\ln(\;>0\;)\qquad\text{denominator}\ne0$$`],
 ['limits', 'Limits', r`<p>$\frac00$: factor, or conjugate. No limit: put $y=mx$ and $m$ stays.</p>`],
 ['partial', 'Partial derivatives', r`$$f_x:\;y\text{ constant}\qquad f_y:\;x\text{ constant}\qquad f_{xy}=f_{yx}$$`],
-['chain', 'Chain rule', r`$$\pd{z}{x}=\pd{z}{u}\pd{u}{x}+\pd{z}{v}\pd{v}{x}$$$$\dd{z}{t}=\pd{z}{x}\dd{x}{t}+\pd{z}{y}\dd{y}{t}$$`],
+['chain', 'Chain rule', r`$$\pd{z}{x}=\pd{z}{u}\pd{u}{x}+\pd{z}{v}\pd{v}{x}$$$$\pd{z}{y}=\pd{z}{u}\pd{u}{y}+\pd{z}{v}\pd{v}{y}$$`],
 ['jacobian', 'Jacobian', r`$$\J{u,v}{x,y}=\begin{vmatrix}u_x&u_y\\v_x&v_y\end{vmatrix}=u_xv_y-u_yv_x\qquad JJ'=1$$`],
 ['depend', 'Dependence', r`$$J=0\;\Rightarrow\;\text{dependent}\qquad J\ne0\;\Rightarrow\;\text{independent}$$$$\tan^{-1}x+\tan^{-1}y=\tan^{-1}\left(\frac{x+y}{1-xy}\right)$$`],
 ['maxmin', 'Max and min', r`$$f_x=0,\;f_y=0\qquad\D=f_{xx}f_{yy}-(f_{xy})^2$$<p>$\D>0,f_{xx}<0$: max. $\;\D>0,f_{xx}>0$: min. $\;\D<0$: saddle. $\;\D=0$: fails.</p>`],

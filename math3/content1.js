@@ -4,7 +4,7 @@ const ex = (id, t, src, q, sol, fig) => ({ k: 'ex', id, t, src, q, sol, fig }); 
 const pr = (id, t, src, q, sol, fig) => ({ k: 'pr', id, t, src, q, sol, fig });      // solve on paper, solution hidden
 const LESSONS = [];
 
-LESSONS.push({ id: 'domain', t: 'Domain and level curves', src: 'Lecture 1, Section 1, Sheet 1', part: 'Functions of two variables', body: [
+LESSONS.push({ id: 'domain', t: 'Domain', src: 'Section 1', part: 'Functions of two variables', body: [
 r`<p class="lead">$z=f(x,y)$ takes a point $(x,y)$ and gives one number $z$. The <b>domain</b> $D$ is every point $(x,y)$ you are allowed to put in.</p>
 <div class="rule"><h3>Rules for the domain</h3><table class="tb"><thead><tr><th>Function has</th><th>Write</th></tr></thead><tbody>
 <tr><td>Polynomial, $e^{(\;)}$, $\sin$, $\cos$, odd root</td><td>$D=\R^2$ (all points)</td></tr>
@@ -49,7 +49,7 @@ x^2+y^2\ne 0
 (x,y)\ne(0,0)
 ? $x^2+y^2$ is $0$ only when $x$ and $y$ are both $0$.
 ! D=\{(x,y):xy\ge 0,\;(x,y)\ne(0,0)\}`, { d: 'xy' }),
-r`<h2>Level curves</h2><p>A level curve is what you get when you fix $z$ to a number and draw the curve in the $xy$ plane. Put $z=0$, then $1$, then $2$, and so on.</p>`,
+r`<h2 data-not-in-sections>Level curves</h2><p>A level curve is what you get when you fix $z$ to a number and draw the curve in the $xy$ plane. Put $z=0$, then $1$, then $2$, and so on.</p>`,
 ex('d-lev', 'Level curves of a dome', 'Lecture 1', r`Sketch the level curves of $z=\sqrt{35-x^2-y^2}$`, r`
 # Let z = 0:
 0=\sqrt{35-x^2-y^2}
@@ -65,40 +65,40 @@ x^2+y^2=31\qquad\text{radius }\sqrt{31}\cong 5.57
 x^2+y^2=26,\qquad x^2+y^2=19,\qquad x^2+y^2=10
 ! \text{Circles centred at the origin: }x^2+y^2=35-z^2
 ? A bigger $z$ leaves a smaller number, so the circles get smaller as you go up.`, { d: 'lev' }),
-r`<div class="warn"><b>Slide mistake.</b> The lecture also lists $z=6$. That gives $x^2+y^2=35-36=-1$, which is impossible. The top of the dome is $z=\sqrt{35}\cong5.92$, so stop at $z=5$.</div>`,
+r`<div class="warn" data-not-in-sections><b>Slide mistake.</b> The lecture also lists $z=6$. That gives $x^2+y^2=35-36=-1$, which is impossible. The top of the dome is $z=\sqrt{35}\cong5.92$, so stop at $z=5$.</div>`,
 { gen: 'domain', t: 'Find the domain' },
 r`<h2>Solve these on paper</h2>`,
-pr('s1-1', r`$f(x,y)=\sqrt{y-x-2}$`, 'Sheet 1, 1', 'Find and sketch the domain.', r`
+pr('s1-1', r`$f(x,y)=\sqrt{y-x-2}$`, 'Section 1, Sheet 1, 1', 'Find and sketch the domain.', r`
 y-x-2\ge 0
 ? It is under the root, so it must be $0$ or positive.
 y-x\ge 2
 ! D=\{(x,y):y-x\ge 2\}`, { d: 's1' }),
-pr('s1-2', r`$f(x,y)=\ln(x^2+y^2-4)$`, 'Sheet 1, 2', 'Find and sketch the domain.', r`
+pr('s1-2', r`$f(x,y)=\ln(x^2+y^2-4)$`, 'Section 1, Sheet 1, 2', 'Find and sketch the domain.', r`
 x^2+y^2-4>0
 ? It is inside $\ln$, so it must be positive.
 x^2+y^2>4
 ! D=\{(x,y):x^2+y^2>4\}`, { d: 's2' }),
-pr('s1-3', r`$f(x,y)=4x-7y$`, 'Sheet 1, 3', 'Find and sketch the domain.', r`
+pr('s1-3', r`$f(x,y)=4x-7y$`, 'Section 1, Sheet 1, 3', 'Find and sketch the domain.', r`
 # Polynomial, so every point works.
 ? There is no root, no $\ln$ and no fraction, so nothing can go wrong.
 ! D=\R^2`, { d: 's3' }),
-pr('s1-4', r`$f(x,y)=\sqrt{9-x^2}$`, 'Sheet 1, 4', 'Find and sketch the domain.', r`
+pr('s1-4', r`$f(x,y)=\sqrt{9-x^2}$`, 'Section 1, Sheet 1, 4', 'Find and sketch the domain.', r`
 9-x^2\ge 0
 -x^2\ge -9
 x^2\le 9
 -3\le x\le 3
 ? There is no $y$ under the root, so $y$ can be any number.
 ! D=\{(x,y):-3\le x\le 3\}`, { d: 's4' }),
-pr('s1-5', r`$f(x,y)=\ln(y-2x)$`, 'Sheet 1, 5', 'Find and sketch the domain.', r`
+pr('s1-5', r`$f(x,y)=\ln(y-2x)$`, 'Section 1, Sheet 1, 5', 'Find and sketch the domain.', r`
 y-2x>0
 ? It is inside $\ln$, so it must be positive.
 ! D=\{(x,y):y-2x>0\}`, { d: 's5' }),
-pr('s1-6', r`$h(x,t)=\frac{1}{x+t}$`, 'Sheet 1, 6', 'Find and sketch the domain.', r`
+pr('s1-6', r`$h(x,t)=\frac{1}{x+t}$`, 'Section 1, Sheet 1, 6', 'Find and sketch the domain.', r`
 x+t\ne 0
 ? You can never divide by $0$.
 x\ne -t
 ! D=\{(x,t):x\ne -t\}`, { d: 's6' }),
-pr('s1-7', r`$f(x,y)=\frac{\sqrt{x+y+1}}{x-1}$`, 'Sheet 1, 7', 'Find and sketch the domain.', r`
+pr('s1-7', r`$f(x,y)=\frac{\sqrt{x+y+1}}{x-1}$`, 'Section 1, Sheet 1, 7', 'Find and sketch the domain.', r`
 # Root:
 x+y+1\ge 0
 ? It is under the root, so it must be $0$ or positive.
@@ -108,7 +108,7 @@ x-1\ne 0
 x\ne 1
 ! D=\{(x,y):x+y\ge -1,\;x\ne 1\}
 ? Both conditions must be true together.`, { d: 's7' }),
-pr('s1-8', r`$f(x,y)=x\ln(y^2-x)$`, 'Sheet 1, 8', 'Find and sketch the domain.', r`
+pr('s1-8', r`$f(x,y)=x\ln(y^2-x)$`, 'Section 1, Sheet 1, 8', 'Find and sketch the domain.', r`
 y^2-x>0
 ? It is inside $\ln$, so it must be positive. The $x$ in front can be any number.
 y^2>x
@@ -243,13 +243,10 @@ x^2-y\ne 0
 LESSONS.push({ id: 'partial', t: 'First partial derivatives', src: 'Lecture 2, Section 2, Sheet 4', part: 'Partial differentiation', body: [
 r`<p class="lead">Differentiate with respect to one letter and treat every other letter as a number.</p>
 <div class="rule"><h3>Symbols</h3><p>$f_x=\pd{f}{x}$ means $y$ is constant. $\qquad f_y=\pd{f}{y}$ means $x$ is constant.</p><p>Use $\partial$ when there are two or more variables, and $d$ when there is only one.</p>
-<h3>Definition</h3>
-$$\pd{z}{x}=\lim_{\Delta x\to0}\frac{f(x+\Delta x,y)-f(x,y)}{\Delta x}$$
-$$\pd{z}{y}=\lim_{\Delta y\to0}\frac{f(x,y+\Delta y)-f(x,y)}{\Delta y}$$
-<p>$\Delta x$ is how much $x$ moved. The printed slide writes it $\delta x$. <a href="#delta">See it with real numbers</a></p></div>
+</div>
 <div class="how"><h3>How to solve</h3><ol><li>Rewrite roots and fractions as powers: $\frac{1}{\sqrt{x^2+y^2}}=(x^2+y^2)^{-\frac12}$.</li><li>For $f_x$: a term with no $x$ becomes $0$. A number or a $y$ that multiplies $x$ stays.</li><li>Function inside a function: derivative of the outside, times the derivative of the inside.</li></ol></div>
 <p>The derivative rules you need are on the <a href="#rules">Rules page</a>.</p>`,
-r`<div class="rule" id="delta"><h3>What is $\Delta x$? See it with real numbers</h3>
+r`<div class="rule" id="delta" data-not-in-sections><h3>What is $\Delta x$? See it with real numbers</h3>
 <p>Take $f=3x-2y$. The question is: <b>if I move $x$ a little, how much does $f$ move?</b></p>
 <table class="tb"><thead><tr><th></th><th>$x$</th><th>$y$</th><th>$f=3x-2y$</th></tr></thead><tbody>
 <tr><td>Before</td><td>$2$</td><td>$1$</td><td>$6-2=4$</td></tr>
@@ -318,7 +315,7 @@ f_y=\lim_{\Delta y\to0}\frac{x^2(y+\Delta y)^2+x(y+\Delta y)-7-(x^2y^2+xy-7)}{\D
 =\lim_{\Delta y\to0}(2x^2y+x^2\,\Delta y+x)
 ! f_y=2x^2y+x`),
 { gen: 'partial', t: 'Find both partial derivatives' },
-r`<h2>Solve these on paper</h2><h3>Using the definition</h3>`,
+r`<h2>Solve these on paper</h2>`,
 pr('s4-1-1', r`$f(x,y)=3x-2y$`, 'Sheet 4 [1] 1', r`Find $f_x$ and $f_y$ using the definition.`, r`
 # Δx is how much x moved. Δy is how much y moved. Leave them as letters.
 f_x=\lim_{\Delta x\to0}\frac{3(x+\Delta x)-2y-(3x-2y)}{\Delta x}
@@ -347,7 +344,7 @@ f_y=\lim_{\Delta y\to0}\frac{-\sqrt{y+\Delta y}+\sqrt y}{\Delta y}
 =\lim_{\Delta y\to0}\frac{-\Delta y}{\Delta y\,(\sqrt{y+\Delta y}+\sqrt y)}
 ? The conjugate again, exactly like $f_x$.
 ! f_y=-\frac{1}{2\sqrt y}`),
-r`<h3>Using the rules</h3>`,
+
 pr('s4-2-1', r`$f(x,y)=xy^4-2x^2y^5+4x^6-3y^2$`, 'Sheet 4 [2] 1', r`Find $f_x$ and $f_y$.`, r`
 ! f_x=y^4-4xy^5+24x^5
 ? $y$ is a number here. $-3y^2$ has no $x$, so it becomes $0$.
@@ -387,14 +384,9 @@ pr('s4-2-8', r`$z=\cos3x\sin4y$`, 'Sheet 4 [2] 8, Section 2', r`Find $\pd{z}{x}$
 ? $\cos3x$ gives $-3\sin3x$. $\sin4y$ has no $x$, so it stays.
 ! \pd{z}{y}=4\cos3x\cos4y
 ? $\sin4y$ gives $4\cos4y$. $\cos3x$ has no $y$, so it stays.`),
-pr('e139-a', r`$z=2xy,\quad z=x^3-2xy+y^2,\quad z=\frac{x}{y}$`, 'Lecture 2 Exercise 139, 1 to 3', r`Find $\pd{z}{x}$ and $\pd{z}{y}$ for each.`, r`
-z=2xy
-! \pd{z}{x}=2y,\qquad\pd{z}{y}=2x
-z=x^3-2xy+y^2
-! \pd{z}{x}=3x^2-2y,\qquad\pd{z}{y}=-2x+2y
-z=x\,y^{-1}
-? This is $\frac xy$ written as a power, so the power rule works for $y$.
-! \pd{z}{x}=\frac1y,\qquad\pd{z}{y}=-\frac{x}{y^2}`),
+pr('e139-a', r`$z=x^3-2xy+y^2$`, 'Section 2, Lecture 2 Exercise 139, 2', r`Find $\pd{z}{x}$ and $\pd{z}{y}$.`, r`
+! \pd{z}{x}=3x^2-2y
+! \pd{z}{y}=-2x+2y`),
 pr('e139-4', r`$z=\sin(4x+3y)$`, 'Section 2, Lecture 2 Exercise 139, 4', r`Find $\pd{z}{x}$ and $\pd{z}{y}$.`, r`
 ! \pd{z}{x}=4\cos(4x+3y)
 ! \pd{z}{y}=3\cos(4x+3y)
@@ -626,10 +618,7 @@ r`<p class="lead">$z$ depends on $u,v$, and they depend on $x,y$. Draw the tree,
 <div class="rule"><h3>Chain rule</h3><div data-tree="z:u,v:x,y"></div>
 $$\pd{z}{x}=\pd{z}{u}\pd{u}{x}+\pd{z}{v}\pd{v}{x}$$
 $$\pd{z}{y}=\pd{z}{u}\pd{u}{y}+\pd{z}{v}\pd{v}{y}$$</div>
-<div class="rule"><h3>Total derivative</h3><p>$z=f(x,y)$, but $x$ and $y$ both depend on one letter $t$.</p><div data-tree="z:x,y:t"></div>
-$$\dd{z}{t}=\pd{z}{x}\dd{x}{t}+\pd{z}{y}\dd{y}{t}$$
-<p>Total differential:</p>$$du=\pd{u}{x}\,dx+\pd{u}{y}\,dy$$
-<p class="src">The slide writes $\pd{z}{t}$ here. It means the same thing.</p></div>
+
 <div class="how"><h3>How to solve</h3><ol><li>Give each bracket a name: $r,s,t$.</li><li>Draw the tree.</li><li>Find all the small derivatives first.</li><li>Write one chain rule line for each letter and put the numbers in.</li><li>Add them.</li></ol></div>`,
 ex('c3', 'Function of three brackets', 'Lecture 3 Problem 3, Section 3', r`$u=f(y-z,\;z-x,\;x-y)$. Prove that $\pd{u}{x}+\pd{u}{y}+\pd{u}{z}=0$`, r`
 # Let:

@@ -36,6 +36,10 @@ A puzzle answer is one tree of boards from top to bottom, never a table: `tree('
 
 Drawings are made with `tree('name', 'A(4=B,C(D,E))', { goal: 'E' })` and `graph('name', { n: { A: [0, 0] }, e: ['A-B 4'] })`.
 
+## What Math 3 shows
+
+Only what is in Sections 1 to 8. `math3/scope.js` switches the rest off. To bring something back, take it out of the lists in that file.
+
 ## Chat
 
 `server/setup.sql`, then `server/part2.sql`, are run once in the Supabase SQL Editor. The project's address and publishable key are in `server.js`. For chat groups run `server/part3.sql` once as well. Without it the chat works and shows no groups.
