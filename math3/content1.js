@@ -371,7 +371,7 @@ f_y=\frac12\cdot\frac{2y}{x^2+y^2}
 ! f_y=\frac{y}{x^2+y^2}`),
 pr('s4-2-4', r`$f(x,y)=xy\,e^{x^2+y^2}$`, 'Sheet 4 [2] 4', r`Find $f_x$ and $f_y$.`, r`
 f_x=y\,e^{x^2+y^2}+xy\,(2x)\,e^{x^2+y^2}
-? $x$ is in $xy$ and in $e^{x^2+y^2}$, so use the product rule. $2x$ is the derivative of the power.
+? $x$ is in $xy$ and in $e^{x^2+y^2}$, so use the product rule. $2x$ is the derivative of the power.<br><b>Product rule:</b> $(\text{der first})(\text{second})+(\text{der second})(\text{first})$
 ! f_x=y(1+2x^2)\,e^{x^2+y^2}
 f_y=x\,e^{x^2+y^2}+xy\,(2y)\,e^{x^2+y^2}
 ! f_y=x(1+2y^2)\,e^{x^2+y^2}`),
@@ -443,10 +443,11 @@ u=\ln(x^2+y^2)-\ln x-\ln y
 \pd{u}{x}=\frac{2x}{x^2+y^2}-\frac1x
 ? $\ln$: the derivative of the inside over the inside. $\ln y$ has no $x$, so it becomes $0$.
 \pdm{u}{y}{x}=\frac{(0)(x^2+y^2)-(2y)(2x)}{(x^2+y^2)^2}-0
-? Quotient rule by $y$. $2x$ and $\frac1x$ have no $y$, so their derivatives are $0$.
+? <b>Quotient rule:</b> $\frac{(\text{der first})(\text{second})-(\text{der second})(\text{first})}{(\text{second})^2}$<br>First (top) is $2x$. Its derivative by $y$ is $0$.<br>Second (bottom) is $x^2+y^2$. Its derivative by $y$ is $2y$.<br>$\frac1x$ has no $y$, so its derivative is $0$ too.
 \pdm{u}{y}{x}=-\frac{4xy}{(x^2+y^2)^2}\quad\to(1)
 \pd{u}{y}=\frac{2y}{x^2+y^2}-\frac1y
 \pdm{u}{x}{y}=\frac{(0)(x^2+y^2)-(2x)(2y)}{(x^2+y^2)^2}-0
+? <b>Quotient rule:</b> $\frac{(\text{der first})(\text{second})-(\text{der second})(\text{first})}{(\text{second})^2}$<br>First (top) is $2y$. Its derivative by $x$ is $0$.<br>Second (bottom) is $x^2+y^2$. Its derivative by $x$ is $2x$.<br>$\frac1y$ has no $x$, so its derivative is $0$ too.
 \pdm{u}{x}{y}=-\frac{4xy}{(x^2+y^2)^2}\quad\to(2)
 # From (1) and (2):
 ! \pdm{u}{x}{y}=\pdm{u}{y}{x}`),
@@ -464,7 +465,7 @@ ex('x6', 'Three variables', 'Section 2, Lecture 2 Example 6', r`$V=(x^2+y^2+z^2)
 ? Power rule: $-\frac12$ comes down and the power becomes $-\frac32$.<br>$2x$ is the derivative of the inside.
 \pd{V}{x}=-x(x^2+y^2+z^2)^{-\frac32}
 \pds{V}{x}=-(x^2+y^2+z^2)^{-\frac32}+3x^2(x^2+y^2+z^2)^{-\frac52}
-? $x$ is outside and inside the bracket, so use the product rule.
+? $x$ is outside and inside the bracket, so use the product rule.<br><b>Product rule:</b> $(\text{der first})(\text{second})+(\text{der second})(\text{first})$
 \pds{V}{x}=(x^2+y^2+z^2)^{-\frac52}\left[3x^2-(x^2+y^2+z^2)\right]\quad\to(1)
 ? Take out the smaller power. $(\;)^{-\frac32}$ is $(\;)^{-\frac52}$ times the bracket once.
 # In the same way:
@@ -477,8 +478,9 @@ ex('x6', 'Three variables', 'Section 2, Lecture 2 Example 6', r`$V=(x^2+y^2+z^2)
 ex('x14-3', 'Using a substitution', 'Section 2, Lecture 2 Exercise 1.4, 3', r`$u=\sin^{-1}\left(\frac{\sqrt x-\sqrt y}{\sqrt x+\sqrt y}\right)$. Show that $\pd{u}{x}=-\frac yx\pd{u}{y}$`, r`
 # Let:
 a=\sqrt x,\qquad b=\sqrt y,\qquad t=\frac{a-b}{a+b}
-? $a$ and $b$ hide the roots, so the quotient rule becomes short.
+? $a$ and $b$ hide the roots, so the next step is short.
 \pd{t}{a}=\frac{(a+b)-(a-b)}{(a+b)^2}=\frac{2b}{(a+b)^2}
+? <b>Quotient rule:</b> $\frac{(\text{der first})(\text{second})-(\text{der second})(\text{first})}{(\text{second})^2}$<br>First (top) is $a-b$. Its derivative by $a$ is $1$.<br>Second (bottom) is $a+b$. Its derivative by $a$ is $1$.
 \pd{a}{x}=\frac{1}{2\sqrt x}=\frac{1}{2a}
 \pd{t}{x}=\frac{2b}{(a+b)^2}\left(\frac{1}{2a}\right)=\frac{b}{a(a+b)^2}
 ? Chain rule: $t$ depends on $a$, and $a$ depends on $x$.
@@ -506,12 +508,12 @@ f_{yx}=\pd{}{x}(f_y)=-10xe^{5y}
 ! f_{xy}=f_{yx}=-10xe^{5y}`),
 pr('s4-4-2', r`$f(x,y)=x\,e^{-x^2y^2}$`, 'Sheet 4 [4] 2', r`Find the 2nd order derivatives and verify $f_{xy}=f_{yx}$.`, r`
 f_x=e^{-x^2y^2}+x(-2xy^2)e^{-x^2y^2}
-? Product rule. The derivative of the power $-x^2y^2$ by $x$ is $-2xy^2$.
+? Product rule. The derivative of the power $-x^2y^2$ by $x$ is $-2xy^2$.<br><b>Product rule:</b> $(\text{der first})(\text{second})+(\text{der second})(\text{first})$
 f_x=(1-2x^2y^2)e^{-x^2y^2}
 f_y=x(-2x^2y)e^{-x^2y^2}
 f_y=-2x^3y\,e^{-x^2y^2}
 f_{xx}=(-4xy^2)e^{-x^2y^2}+(1-2x^2y^2)(-2xy^2)e^{-x^2y^2}
-? Product rule again, on the $f_x$ you just found.
+? Product rule again, on the $f_x$ you just found.<br><b>Product rule:</b> $(\text{der first})(\text{second})+(\text{der second})(\text{first})$
 ! f_{xx}=(-6xy^2+4x^3y^4)\,e^{-x^2y^2}
 f_{yy}=(-2x^3)e^{-x^2y^2}+(-2x^3y)(-2x^2y)e^{-x^2y^2}
 ! f_{yy}=(-2x^3+4x^5y^2)\,e^{-x^2y^2}
@@ -525,14 +527,15 @@ pr('x2', r`$f=\tan^{-1}\left(\frac yx\right)$`, 'Lecture 2 Example 2', r`Verify 
 ? $\tan^{-1}(\;)$ gives $\frac{1}{1+(\;)^2}$ times the derivative of the inside.<br>Then multiply top and bottom by $x^2$.
 \pd{f}{y}=\frac{1}{1+\left(\frac yx\right)^2}\left(\frac1x\right)=\frac{x}{x^2+y^2}
 \pdm{f}{y}{x}=\frac{(x^2+y^2)(-1)-(-y)(2y)}{(x^2+y^2)^2}=\frac{y^2-x^2}{(x^2+y^2)^2}
-? Quotient rule by $y$, on the $\pd{f}{x}$ you just found.
+? <b>Quotient rule:</b> $\frac{(\text{der first})(\text{second})-(\text{der second})(\text{first})}{(\text{second})^2}$<br>First (top) is $-y$. Its derivative by $y$ is $-1$.<br>Second (bottom) is $x^2+y^2$. Its derivative by $y$ is $2y$.<br>Here the page writes the second before the derivative of the first. It is the same multiplication.
 \pdm{f}{x}{y}=\frac{(x^2+y^2)(1)-x(2x)}{(x^2+y^2)^2}=\frac{y^2-x^2}{(x^2+y^2)^2}
+? <b>Quotient rule:</b> $\frac{(\text{der first})(\text{second})-(\text{der second})(\text{first})}{(\text{second})^2}$<br>First (top) is $x$. Its derivative by $x$ is $1$.<br>Second (bottom) is $x^2+y^2$. Its derivative by $x$ is $2x$.
 ! \pdm{f}{y}{x}=\pdm{f}{x}{y}`),
 pr('x3', r`$u(x+y)=x^2+y^2$`, 'Lecture 2 Example 3', r`Prove that $\left(\pd{u}{x}-\pd{u}{y}\right)^2=4\left(1-\pd{u}{x}-\pd{u}{y}\right)$`, r`
 u=\frac{x^2+y^2}{x+y}
 ? Get $u$ alone first, so you can differentiate it.
 \pd{u}{x}=\frac{(x+y)(2x)-(x^2+y^2)(1)}{(x+y)^2}=\frac{x^2+2xy-y^2}{(x+y)^2}
-? Quotient rule: bottom times the derivative of the top, minus top times the derivative of the bottom.
+? <b>Quotient rule:</b> $\frac{(\text{der first})(\text{second})-(\text{der second})(\text{first})}{(\text{second})^2}$<br>First (top) is $x^2+y^2$. Its derivative by $x$ is $2x$.<br>Second (bottom) is $x+y$. Its derivative by $x$ is $1$.<br>Here the page writes the second before the derivative of the first. It is the same multiplication.
 \pd{u}{y}=\frac{(x+y)(2y)-(x^2+y^2)(1)}{(x+y)^2}=\frac{y^2+2xy-x^2}{(x+y)^2}
 # R.H.S:
 1-\pd{u}{x}-\pd{u}{y}=1-\frac{4xy}{(x+y)^2}=\frac{(x-y)^2}{(x+y)^2}
@@ -578,10 +581,10 @@ pr('x14-2ii', r`$u=\ln\left(x+\sqrt{x^2-y^2}\right)$`, 'Section 2, Lecture 2 Exe
 ! \pd{u}{y}=\frac{-y}{\sqrt{x^2-y^2}}\left(x+\sqrt{x^2-y^2}\right)^{-1}`),
 pr('x14-4', r`$u=e^x(x\cos y-y\sin y)$`, 'Lecture 2 Exercise 1.4, 4', r`Prove that $\pds{u}{x}+\pds{u}{y}=0$`, r`
 \pd{u}{x}=e^x(x\cos y-y\sin y)+e^x\cos y
-? Product rule. $e^x$ stays $e^x$, and the derivative of the bracket by $x$ is only $\cos y$.
+? Product rule. $e^x$ stays $e^x$, and the derivative of the bracket by $x$ is only $\cos y$.<br><b>Product rule:</b> $(\text{der first})(\text{second})+(\text{der second})(\text{first})$
 \pds{u}{x}=e^x(x\cos y-y\sin y+2\cos y)\quad\to(1)
 \pd{u}{y}=e^x(-x\sin y-\sin y-y\cos y)
-? $e^x$ is a number here.<br>$\cos y$ gives $-\sin y$.<br>$y\sin y$ needs the product rule: $\sin y+y\cos y$.
+? $e^x$ is a number here.<br>$\cos y$ gives $-\sin y$.<br>$y\sin y$ needs the product rule: $\sin y+y\cos y$.<br><b>Product rule:</b> $(\text{der first})(\text{second})+(\text{der second})(\text{first})$
 \pds{u}{y}=e^x(-x\cos y-2\cos y+y\sin y)\quad\to(2)
 # Add (1) and (2):
 ! \pds{u}{x}+\pds{u}{y}=0
@@ -590,7 +593,7 @@ pr('x14-5', r`$u=a\ln(x^2+y^2)+b\tan^{-1}\left(\frac yx\right)$`, 'Lecture 2 Exe
 \pd{u}{x}=\frac{2ax-by}{x^2+y^2}
 ? The $\ln$ part gives $\frac{2ax}{x^2+y^2}$ and the $\tan^{-1}$ part gives $\frac{-by}{x^2+y^2}$.
 \pds{u}{x}=\frac{2a(x^2+y^2)-2x(2ax-by)}{(x^2+y^2)^2}
-? Quotient rule.
+? <b>Quotient rule:</b> $\frac{(\text{der first})(\text{second})-(\text{der second})(\text{first})}{(\text{second})^2}$<br>First (top) is $2ax-by$. Its derivative by $x$ is $2a$.<br>Second (bottom) is $x^2+y^2$. Its derivative by $x$ is $2x$.
 \pds{u}{x}=\frac{2a(y^2-x^2)+2bxy}{(x^2+y^2)^2}\quad\to(1)
 \pd{u}{y}=\frac{2ay+bx}{x^2+y^2}
 \pds{u}{y}=\frac{2a(x^2+y^2)-2y(2ay+bx)}{(x^2+y^2)^2}
@@ -760,7 +763,7 @@ r`<p class="lead">$u$ and $v$ are <b>dependent</b> if one can be written using t
 <div class="rule"><h3>Remember</h3>$$\tan^{-1}x+\tan^{-1}y=\tan^{-1}\left(\frac{x+y}{1-xy}\right)$$</div>`,
 ex('f1', 'Dependent, with inverse tan', 'Lecture 3, Section 3', r`$u=\frac{x+y}{1-xy},\quad v=\tan^{-1}x+\tan^{-1}y$. Find $\frac{\partial(u,v)}{\partial(x,y)}$. Hence prove that $u$ and $v$ are functionally dependent and find the relation.`, r`
 u_x=\frac{1(1-xy)-(-y)(x+y)}{(1-xy)^2}=\frac{1+y^2}{(1-xy)^2}
-? Quotient rule. The top is $1-xy+xy+y^2$, and $xy$ cancels.
+? <b>Quotient rule:</b> $\frac{(\text{der first})(\text{second})-(\text{der second})(\text{first})}{(\text{second})^2}$<br>First (top) is $x+y$. Its derivative by $x$ is $1$.<br>Second (bottom) is $1-xy$. Its derivative by $x$ is $-y$.<br>The top becomes $1-xy+xy+y^2$, and $xy$ cancels.
 u_y=\frac{1(1-xy)-(-x)(x+y)}{(1-xy)^2}=\frac{1+x^2}{(1-xy)^2}
 v_x=\frac{1}{1+x^2},\qquad v_y=\frac{1}{1+y^2}
 ? The derivative of $\tan^{-1}x$ is $\frac{1}{1+x^2}$. $\tan^{-1}y$ has no $x$, so it becomes $0$.
@@ -788,7 +791,7 @@ r`<h2>Solve these on paper</h2>`,
 pr('f2ii', r`$u=\frac xy,\quad v=\frac{x+y}{x-y}$`, 'Lecture 3 2 (ii), Section 3 Assignment', 'Are they functionally dependent? If yes, find the relation.', r`
 u_x=\frac1y,\qquad u_y=-\frac{x}{y^2}
 v_x=\frac{(x-y)-(x+y)}{(x-y)^2}=\frac{-2y}{(x-y)^2}
-? Quotient rule. The derivative of $x+y$ and of $x-y$ by $x$ is $1$.
+? <b>Quotient rule:</b> $\frac{(\text{der first})(\text{second})-(\text{der second})(\text{first})}{(\text{second})^2}$<br>First (top) is $x+y$. Its derivative by $x$ is $1$.<br>Second (bottom) is $x-y$. Its derivative by $x$ is $1$.
 v_y=\frac{(x-y)+(x+y)}{(x-y)^2}=\frac{2x}{(x-y)^2}
 \J{u,v}{x,y}=\begin{vmatrix}\frac1y&-\frac{x}{y^2}\\[6pt]\frac{-2y}{(x-y)^2}&\frac{2x}{(x-y)^2}\end{vmatrix}
 =\frac{2x}{y(x-y)^2}-\frac{2x}{y(x-y)^2}=0

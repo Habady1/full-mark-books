@@ -255,7 +255,7 @@ f=e^{xy}\qquad\to\quad f(1,1)=e
 f_x=ye^{xy}\qquad\to\quad f_x(1,1)=e
 f_y=xe^{xy}\qquad\to\quad f_y(1,1)=e
 f_{xy}=(1+xy)e^{xy}\qquad\to\quad f_{xy}(1,1)=2e
-? $f_x=y\,e^{xy}$ has $y$ in both parts, so use the product rule.
+? $f_x=y\,e^{xy}$ has $y$ in both parts, so use the product rule.<br><b>Product rule:</b> $(\text{der first})(\text{second})+(\text{der second})(\text{first})$
 f_{xx}=y^2e^{xy}\qquad\to\quad f_{xx}(1,1)=e
 f_{yy}=x^2e^{xy}\qquad\to\quad f_{yy}(1,1)=e
 ! \begin{aligned}e^{xy}=e\Big[&1+(x-1)+(y-1)+2(x-1)(y-1)\\&+\tfrac12(x-1)^2+\tfrac12(y-1)^2+\cdots\Big]\end{aligned}`),
@@ -523,7 +523,7 @@ N=e^{\frac xy}\left(1-\frac xy\right)
 \pd{M}{y}=e^{\frac xy}\left(\frac{-x}{y^2}\right)
 ? $e$ to a power stays, times the derivative of the power. $\frac xy$ by $y$ gives $\frac{-x}{y^2}$.
 \pd{N}{x}=e^{\frac xy}\left(\frac{-1}{y}\right)+\left(1-\frac xy\right)e^{\frac xy}\left(\frac1y\right)
-? Product rule, because $x$ is in both parts of $N$.
+? Product rule, because $x$ is in both parts of $N$.<br><b>Product rule:</b> $(\text{der first})(\text{second})+(\text{der second})(\text{first})$
 \pd{N}{x}=e^{\frac xy}\left(\frac{-x}{y^2}\right)
 ? $\frac{-1}{y}$ and $\frac1y$ cancel.
 \pd{M}{y}=\pd{N}{x}\qquad\text{The equation is exact.}
