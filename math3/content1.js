@@ -246,7 +246,7 @@ r`<p class="lead">Differentiate with respect to one letter and treat every other
 <h3>Definition</h3>
 $$\pd{z}{x}=\lim_{\Delta x\to0}\frac{f(x+\Delta x,y)-f(x,y)}{\Delta x}$$
 $$\pd{z}{y}=\lim_{\Delta y\to0}\frac{f(x,y+\Delta y)-f(x,y)}{\Delta y}$$
-<p>$\Delta x$ is how much $x$ moved. The printed slide writes it $\delta x$. <a href="#delta">See it with real numbers</a></p></div>
+<p>$\Delta x$ is how much $x$ moved. The printed slide writes it $\delta x$. <a href="#delta">See it with real numbers</a>. <a href="#go-x-def1">Solved example from the January 2025 final</a></p></div>
 <div class="how"><h3>How to solve</h3><ol><li>Rewrite roots and fractions as powers: $\frac{1}{\sqrt{x^2+y^2}}=(x^2+y^2)^{-\frac12}$.</li><li>For $f_x$: a term with no $x$ becomes $0$. A number or a $y$ that multiplies $x$ stays.</li><li>Function inside a function: derivative of the outside, times the derivative of the inside.</li></ol></div>
 <p>The derivative rules you need are on the <a href="#rules">Rules page</a>.</p>`,
 r`<div class="rule" id="delta"><h3>What is $\Delta x$? See it with real numbers</h3>
@@ -320,7 +320,7 @@ f_y=\lim_{\Delta y\to0}\frac{x^2(y+\Delta y)^2+x(y+\Delta y)-7-(x^2y^2+xy-7)}{\D
 =\lim_{\Delta y\to0}(2x^2y+x^2\,\Delta y+x)
 ! f_y=2x^2y+x`),
 { gen: 'partial', t: 'Find both partial derivatives' },
-r`<h2>Solve these on paper</h2><h3>Using the definition</h3>`,
+r`<h2>Solve these on paper</h2>`,
 pr('s4-1-1', r`$f(x,y)=3x-2y$`, 'Sheet 4 [1] 1', r`Find $f_x$ and $f_y$ using the definition.`, r`
 # Δx is how much x moved. Δy is how much y moved. Leave them as letters.
 f_x=\lim_{\Delta x\to0}\frac{3(x+\Delta x)-2y-(3x-2y)}{\Delta x}
@@ -350,7 +350,6 @@ f_y=\lim_{\Delta y\to0}\frac{-\sqrt{y+\Delta y}+\sqrt y}{\Delta y}
 ? The conjugate again, exactly like $f_x$.
 ! f_y=-\frac{1}{2\sqrt y}`),
 
-r`<h3>Using the rules</h3>`,
 pr('s4-2-1', r`$f(x,y)=xy^4-2x^2y^5+4x^6-3y^2$`, 'Sheet 4 [2] 1', r`Find $f_x$ and $f_y$.`, r`
 ! f_x=y^4-4xy^5+24x^5
 ? $y$ is a number here. $-3y^2$ has no $x$, so it becomes $0$.

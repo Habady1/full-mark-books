@@ -15,7 +15,7 @@ const lines = s => (Array.isArray(s) ? s : s.trim().split('\n')).map(l => l.trim
   l.startsWith('? ') ? STUDY.why(M(l.slice(2))) : l.startsWith('# ') ? `<li class="say">${esc(l.slice(2))}</li>` : l.startsWith('! ') ? `<li class="fin"><div class="eq"><div>${tex(l.slice(2), 1)}</div></div></li>` : `<li><div class="eq"><div>${tex(l, 1)}</div></div></li>`).join('');
 
 const LES = Object.fromEntries(LESSONS.map(l => [l.id, l])), ITEMS = {};
-LESSONS.forEach(l => [...l.body, ...l.more].forEach(b => { if (b.id && b.k !== 'ref') ITEMS[b.id] = { ...b, les: l.id }; }));
+LESSONS.forEach(l => l.body.forEach(b => { if (b.id && b.k !== 'ref') ITEMS[b.id] = { ...b, les: l.id }; }));
 XQ.forEach(b => { if (b.k) ITEMS[b.id] = { ...b, real: 1, src: 'Final exam: ' + EXAMS.filter(x => x.q.some(g => g.slice(2).some(q => q[1] === b.id))).map(x => x.t).join(', ') }; });   // the real exams do not count in the percentages
 const GRP = id => MAIN.find(g => id in g.in);
 const prs = l => l.body.filter(b => b.k === 'pr' || b.k === 'ex');                // every example and question of your files
@@ -84,7 +84,6 @@ const lesson = l => {
     + (T.length > 1 ? `<nav class="tabs" aria-label="Parts of this lesson">${T.map(([id, t]) => `<a href="#${id}"${id === l.id ? ' aria-current="page"' : ''}>${t}</a>`).join('')}</nav>` : '') + `<div class="pills"></div>${M(SYM.box(l.id))}`
     + body.map(x => typeof x === 'string' ? M(x) : x.k === 'ex' ? exHTML(x) : prHTML(x)).join('')
     + (gens.length ? `<details class="xtra gens"><summary>Extra practice with new numbers</summary><p class="src">The same kinds of questions, but the numbers are not from your files. It does not count in your percentage.</p>${gens.map(x => genHTML(x.gen, x.t)).join('')}</details>` : '')
-    + (l.more.length ? `<details class="xtra gens more"><summary>Extra from the lecture</summary><p class="src">The doctor did not solve ${l.more.length > 1 ? 'these' : 'this one'} in the handwritten explanation, and no section did. Leave ${l.more.length > 1 ? 'them' : 'it'} for last. Not in the quizzes or your percentage.</p>${l.more.map(x => x.k === 'ex' ? exHTML(x) : prHTML(x)).join('')}</details>` : '')
     + `<nav class="pn" aria-label="Next">${next ? `<a class="btn" href="#${next[0]}">Next: ${next[1]}</a>` : `<a class="btn" href="#quiz-${g.id}">Quiz on this lesson</a>${after ? `<a class="btn alt" href="#${Object.keys(after.in)[0]}">Next lesson: ${after.t}</a>` : ''}`}</nav>
     <p><button type="button" class="alt" data-reset="${l.id}">Clear my marks here</button></p>`;
 };
@@ -157,7 +156,7 @@ const quizPage = () => {
 };
 let one = '';
 const random = () => {
-  const all = Object.values(ITEMS).filter(b => b.k === 'pr' && !b.real && !b.last), rest = all.filter(b => S.pr[b.id] !== 1 && b.id !== one), b = rnd(rest.length ? rest : all); one = b.id;
+  const all = Object.values(ITEMS).filter(b => b.k === 'pr' && !b.real), rest = all.filter(b => S.pr[b.id] !== 1 && b.id !== one), b = rnd(rest.length ? rest : all); one = b.id;
   return `<h1>Random question</h1><p class="src">${GRP(b.les).t}</p>${prHTML(b)}<div class="btns"><button type="button" data-x="rand">Another one</button><a class="btn alt" href="#${b.les}">Open the lesson</a></div>`;
 };
 const useful = () => `<h2 style="margin-top:34px">Also useful</h2><div class="btns">${MORE.map(([id, t]) => `<a class="btn alt" href="#${id}">${t}</a>`).join('')}</div>`;
@@ -207,10 +206,10 @@ function show(keep) {
   $$('[data-gen]', m).forEach(b => fillGen(b, b.dataset.gen));
   const P = $('.pills', m);                                        // jump buttons to the parts of this lesson
   if (P && X) { const T = $$('.xq', m); P.innerHTML = T.map((e, i) => `<button type="button" data-to="${i}">${e.textContent.split(',')[0]}</button>`).join(''); P._t = T; }
-  else if (P) { const T = [['.rule', 'Rules'], ['.how', 'How to solve'], ['.item[id]:not([data-pr])', 'Solved examples'], ['[data-pr]:not(.more *)', 'Questions']].filter(([q]) => $(q, m)); P.innerHTML = T.map(([q, t], i) => `<button type="button" data-to="${i}">${t}</button>`).join(''); P._t = T.map(([q]) => $(q, m)); }
+  else if (P) { const T = [['.rule', 'Rules'], ['.how', 'How to solve'], ['.item[id]:not([data-pr])', 'Solved examples'], ['[data-pr]', 'Questions']].filter(([q]) => $(q, m)); P.innerHTML = T.map(([q, t], i) => `<button type="button" data-to="${i}">${t}</button>`).join(''); P._t = T.map(([q]) => $(q, m)); }
   if (P && X) P.insertAdjacentHTML('afterend', M(SYM.box()));
   bandTo(id, m); side(id); closeMenu(); fit(m); paint(m);
-  if (jump) { const e = $('#i-' + jump); e.closest('details')?.setAttribute('open', ''); e.classList.add('hit'); e.scrollIntoView(); if (ITEMS[jump].k === 'pr') reveal(e, true); }
+  if (jump) { const e = $('#i-' + jump); e.classList.add('hit'); e.scrollIntoView(); if (ITEMS[jump].k === 'pr') reveal(e, true); }
   else if (part) $('#' + part).scrollIntoView();
   else if (!keep) { scrollTo(0, 0); }
   if (X) EX.ready(m);
