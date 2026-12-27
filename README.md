@@ -38,7 +38,7 @@ Drawings are made with `tree('name', 'A(4=B,C(D,E))', { goal: 'E' })` and `graph
 
 ## What Math 3 shows
 
-Only what is in Sections 1 to 8. `math3/scope.js` switches the rest off. To bring something back, take it out of the lists in that file.
+The topics that Sections 1 to 8 cover, with every question on them. `math3/scope.js` switches the other topics off. To bring something back, take it out of the lists in that file.
 
 ## Chat
 

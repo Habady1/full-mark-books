@@ -583,13 +583,13 @@ m=-1,\;-1,\;2,\;2
 
 /* The main lessons, one for each lecture of the doctor. g = the sign on its tile, in = its parts. */
 const MAIN = [
-  { id: 'm1', g: 'f', t: 'Functions of two variables', src: 'Section 1', in: { domain: 'Domain', limits: 'Limits and continuity' } },
-  { id: 'm2', g: '\\partial', t: 'Partial derivatives', src: 'Section 2', in: { partial: 'First order', second: 'Second order and proofs' } },
-  { id: 'm3', g: 'J', t: 'Chain rule and Jacobian', src: 'Section 3', in: { chain: 'Chain rule', jacobian: 'Jacobian', depend: 'Functional dependence' } },
-  { id: 'm4', g: '\\cap', t: 'Maxima and minima', src: 'Section 4', in: { maxmin: '' } },
-  { id: 'm5', g: '\\Sigma', t: 'Taylor’s series', src: 'Section 5', in: { taylor: '' } },
-  { id: 'm6', g: '{\\textstyle\\iint}', t: 'Double and triple integrals', src: 'Section 6', in: { double: 'Double integrals', triple: 'Triple integrals' } },
-  { id: 'm7', g: 'dy', t: 'Differential equations', src: 'Sections 7 and 8', in: { separable: 'Separation of variables', exact: 'Exact', linear: 'Constant coefficients' } },
+  { id: 'm1', g: 'f', t: 'Functions of two variables', src: 'Lecture 1, Section 1, Sheet 1', in: { domain: 'Domain', limits: 'Limits and continuity' } },
+  { id: 'm2', g: '\\partial', t: 'Partial derivatives', src: 'Lecture 2, Section 2, Sheet 4', in: { partial: 'First order', second: 'Second order and proofs' } },
+  { id: 'm3', g: 'J', t: 'Chain rule and Jacobian', src: 'Lecture 3, Section 3', in: { chain: 'Chain rule', jacobian: 'Jacobian', depend: 'Functional dependence' } },
+  { id: 'm4', g: '\\cap', t: 'Maxima and minima', src: 'Lecture 4, Section 4', in: { maxmin: '' } },
+  { id: 'm5', g: '\\Sigma', t: 'Taylor’s series', src: 'Lecture 5, Section 5', in: { taylor: '' } },
+  { id: 'm6', g: '{\\textstyle\\iint}', t: 'Double and triple integrals', src: 'Lecture 6, Section 6', in: { double: 'Double integrals', triple: 'Triple integrals' } },
+  { id: 'm7', g: 'dy', t: 'Differential equations', src: 'Lectures 7 and 9, Sections 7 and 8', in: { separable: 'Separation of variables', exact: 'Exact', linear: 'Constant coefficients' } },
 ];
 /* Every “prove that”, “show that” and “verify that” in the lectures, sections and sheets. */
 const PROOFS = ['p3', 'e139-8', 'x1', 'x2', 'x5', 's4-4-1', 's4-4-2', 'x4', 'x3', 'x14-3', 'x6', 'x14-4', 'x14-5', 'x14-6', 'x14-7', 'c3', 'c1', 'c2', 'j4', 'f1', 'j2', 'f2ii'];

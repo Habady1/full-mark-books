@@ -384,9 +384,14 @@ pr('s4-2-8', r`$z=\cos3x\sin4y$`, 'Sheet 4 [2] 8, Section 2', r`Find $\pd{z}{x}$
 ? $\cos3x$ gives $-3\sin3x$. $\sin4y$ has no $x$, so it stays.
 ! \pd{z}{y}=4\cos3x\cos4y
 ? $\sin4y$ gives $4\cos4y$. $\cos3x$ has no $y$, so it stays.`),
-pr('e139-a', r`$z=x^3-2xy+y^2$`, 'Section 2, Lecture 2 Exercise 139, 2', r`Find $\pd{z}{x}$ and $\pd{z}{y}$.`, r`
-! \pd{z}{x}=3x^2-2y
-! \pd{z}{y}=-2x+2y`),
+pr('e139-a', r`$z=2xy,\quad z=x^3-2xy+y^2,\quad z=\frac{x}{y}$`, 'Section 2, Lecture 2 Exercise 139, 1 to 3', r`Find $\pd{z}{x}$ and $\pd{z}{y}$ for each.`, r`
+z=2xy
+! \pd{z}{x}=2y,\qquad\pd{z}{y}=2x
+z=x^3-2xy+y^2
+! \pd{z}{x}=3x^2-2y,\qquad\pd{z}{y}=-2x+2y
+z=x\,y^{-1}
+? This is $\frac xy$ written as a power, so the power rule works for $y$.
+! \pd{z}{x}=\frac1y,\qquad\pd{z}{y}=-\frac{x}{y^2}`),
 pr('e139-4', r`$z=\sin(4x+3y)$`, 'Section 2, Lecture 2 Exercise 139, 4', r`Find $\pd{z}{x}$ and $\pd{z}{y}$.`, r`
 ! \pd{z}{x}=4\cos(4x+3y)
 ! \pd{z}{y}=3\cos(4x+3y)

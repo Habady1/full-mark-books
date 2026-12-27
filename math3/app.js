@@ -32,7 +32,7 @@ function mark(id, v) {                                                          
   band.wave(0, 0, 1.3); if (b4 < 100 && score(g) === 100) STUDY.toast(`${g.t}: 100%`);
 }
 const TOP = [['real', 'Real exams'], ['quiz', 'Quizzes'], ['revision', 'Revision sheet'], ['rules', 'Rules and symbols']];
-const MORE = [['slide-mistakes', 'Mistakes in the slides'], ['sheets', 'Find by section'], ['my-mistakes', 'My mistakes']];
+const MORE = [['slide-mistakes', 'Mistakes in the slides'], ['sheets', 'Find by sheet or section'], ['my-mistakes', 'My mistakes']];
 const plain = s => s.replace(/\$[^$]*\$/g, '').trim();
 
 /* ---------- side list ---------- */
@@ -75,7 +75,7 @@ const home = () => {
   return `<div class="in"><h1>Math 3</h1><p class="lead"><b>${STUDY.pct(c)}%</b> ${c.done} of ${c.total} questions</p>
   <div class="btns"><a class="btn" href="#${to}">${cur ? 'Continue' : 'Start'}</a><a class="btn alt" href="#real">Real exams</a><a class="btn alt" href="#quiz">Quizzes</a><a class="btn alt" href="#random">Random question</a></div>
   <ol class="rows">${MAIN.map(x => `<li><a href="#${Object.keys(x.in)[0]}" data-pin="${x.id}"><span>${x.t}</span><b>${score(x)}%</b></a></li>`).join('')}</ol>
-  <p class="src" style="margin-top:28px">Everything here is from Sections 1 to 8.</p></div>`;
+  <p class="src" style="margin-top:28px">The topics are the ones your Sections 1 to 8 cover, with the questions from the lectures too.</p></div>`;
 };
 const lesson = l => {
   const g = GRP(l.id), T = Object.entries(g.in), n = T.findIndex(([id]) => id === l.id), next = T[n + 1], after = MAIN[MAIN.indexOf(g) + 1];
@@ -89,14 +89,14 @@ const lesson = l => {
 };
 const srcKeys = () => {
   const g = {};
-  Object.values(ITEMS).forEach(b => { const t = b.src.match(/Section \d/g) || []; [...new Set(t)].forEach(k => (g[k] ||= []).push(b)); });
+  Object.values(ITEMS).forEach(b => { const t = b.src.match(/(Lecture|Section|Sheet) \d/g) || []; [...new Set(t)].forEach(k => (g[k] ||= []).push(b)); });
   return Object.entries(g).sort(([a], [b]) => { const o = ['Sheet', 'Section', 'Lecture'], f = s => o.findIndex(x => s.startsWith(x)) * 100 + +s.slice(-1); return f(a) - f(b); });
 };
 const ref = (b, k) => { const m = b.src.split(/, (?=Lecture|Section|Sheet|Dr|Exercise)/).find(s => s.startsWith(k)); return m && m !== k ? m.slice(k.length).replace(/^[,\s]+/, '') : ''; };
 const sheets = () => {
-  return `<h1>Find by section</h1><p>Tap a question to open its solution.</p>` + srcKeys().map(([k, v]) => {
+  return `<h1>Find by sheet, section or lecture</h1><p>Tap a question to open its solution.</p>` + srcKeys().map(([k, v]) => {
     if (k.startsWith('Sheet')) v = [...v].sort((a, b) => ref(a, k).localeCompare(ref(b, k), 'en', { numeric: true }));
-    return `<details class="xtra"${k === 'Section 1' ? ' open' : ''}><summary>${k}</summary>${v.map(b => `<a class="row" href="#go-${b.id}"><span>${ref(b, k) ? `<small>${ref(b, k)}</small>` : ''}${M(b.t.includes('$') ? b.t : b.q)}</span></a>`).join('')}</details>`;
+    return `<details class="xtra"${k === 'Sheet 1' ? ' open' : ''}><summary>${k}</summary>${v.map(b => `<a class="row" href="#go-${b.id}"><span>${ref(b, k) ? `<small>${ref(b, k)}</small>` : ''}${M(b.t.includes('$') ? b.t : b.q)}</span></a>`).join('')}</details>`;
   }).join('');
 };
 const slide = () => `<h1>Mistakes in the slides</h1><p>I worked every problem again. These lines in your files are wrong. Write the corrected one in the exam.</p>` + FIXES.map(f => `<article class="item"><div class="t"><h3>${f[1]}</h3><a href="#${f[0]}">Open the lesson</a></div><div class="b"><p><b class="no">Written:</b> ${M(f[2])}</p><p><b class="ok">Correct:</b> ${M(f[3])}</p></div></article>`).join('')
