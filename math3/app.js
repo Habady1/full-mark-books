@@ -15,7 +15,7 @@ const lines = s => (Array.isArray(s) ? s : s.trim().split('\n')).map(l => l.trim
   l.startsWith('? ') ? STUDY.why(M(l.slice(2))) : l.startsWith('# ') ? `<li class="say">${esc(l.slice(2))}</li>` : l.startsWith('! ') ? `<li class="fin"><div class="eq"><div>${tex(l.slice(2), 1)}</div></div></li>` : `<li><div class="eq"><div>${tex(l, 1)}</div></div></li>`).join('');
 
 const LES = Object.fromEntries(LESSONS.map(l => [l.id, l])), ITEMS = {};
-LESSONS.forEach(l => l.body.forEach(b => { if (b.id && b.k !== 'ref') ITEMS[b.id] = { ...b, les: l.id }; }));
+LESSONS.forEach(l => [...l.body, ...l.more].forEach(b => { if (b.id && b.k !== 'ref') ITEMS[b.id] = { ...b, les: l.id }; }));
 XQ.forEach(b => { if (b.k) ITEMS[b.id] = { ...b, real: 1, src: 'Final exam: ' + EXAMS.filter(x => x.q.some(g => g.slice(2).some(q => q[1] === b.id))).map(x => x.t).join(', ') }; });   // the real exams do not count in the percentages
 const GRP = id => MAIN.find(g => id in g.in);
 const prs = l => l.body.filter(b => b.k === 'pr' || b.k === 'ex');                // every example and question of your files
@@ -75,7 +75,7 @@ const home = () => {
   return `<div class="in"><h1>Math 3</h1><p class="lead"><b>${STUDY.pct(c)}%</b> ${c.done} of ${c.total} questions</p>
   <div class="btns"><a class="btn" href="#${to}">${cur ? 'Continue' : 'Start'}</a><a class="btn alt" href="#real">Real exams</a><a class="btn alt" href="#quiz">Quizzes</a><a class="btn alt" href="#random">Random question</a></div>
   <ol class="rows">${MAIN.map(x => `<li><a href="#${Object.keys(x.in)[0]}" data-pin="${x.id}"><span>${x.t}</span><b>${score(x)}%</b></a></li>`).join('')}</ol>
-  <p class="src" style="margin-top:28px">The topics are the ones your Sections 1 to 8 cover, with the questions from the lectures too.</p></div>`;
+  <p class="src" style="margin-top:28px">Short on time? Start with <a href="#sheets">the questions the doctor solved by hand</a>.</p></div>`;
 };
 const lesson = l => {
   const g = GRP(l.id), T = Object.entries(g.in), n = T.findIndex(([id]) => id === l.id), next = T[n + 1], after = MAIN[MAIN.indexOf(g) + 1];
@@ -84,19 +84,20 @@ const lesson = l => {
     + (T.length > 1 ? `<nav class="tabs" aria-label="Parts of this lesson">${T.map(([id, t]) => `<a href="#${id}"${id === l.id ? ' aria-current="page"' : ''}>${t}</a>`).join('')}</nav>` : '') + `<div class="pills"></div>${M(SYM.box(l.id))}`
     + body.map(x => typeof x === 'string' ? M(x) : x.k === 'ex' ? exHTML(x) : prHTML(x)).join('')
     + (gens.length ? `<details class="xtra gens"><summary>Extra practice with new numbers</summary><p class="src">The same kinds of questions, but the numbers are not from your files. It does not count in your percentage.</p>${gens.map(x => genHTML(x.gen, x.t)).join('')}</details>` : '')
+    + (l.more.length ? `<details class="xtra gens more"><summary>Extra from the lecture</summary><p class="src">The doctor did not solve ${l.more.length > 1 ? 'these' : 'this one'} in the handwritten explanation, and no section did. Leave ${l.more.length > 1 ? 'them' : 'it'} for last. Not in the quizzes or your percentage.</p>${l.more.map(x => x.k === 'ex' ? exHTML(x) : prHTML(x)).join('')}</details>` : '')
     + `<nav class="pn" aria-label="Next">${next ? `<a class="btn" href="#${next[0]}">Next: ${next[1]}</a>` : `<a class="btn" href="#quiz-${g.id}">Quiz on this lesson</a>${after ? `<a class="btn alt" href="#${Object.keys(after.in)[0]}">Next lesson: ${after.t}</a>` : ''}`}</nav>
     <p><button type="button" class="alt" data-reset="${l.id}">Clear my marks here</button></p>`;
 };
 const srcKeys = () => {
   const g = {};
-  Object.values(ITEMS).forEach(b => { const t = b.src.match(/(Lecture|Section|Sheet) \d/g) || []; [...new Set(t)].forEach(k => (g[k] ||= []).push(b)); });
-  return Object.entries(g).sort(([a], [b]) => { const o = ['Sheet', 'Section', 'Lecture'], f = s => o.findIndex(x => s.startsWith(x)) * 100 + +s.slice(-1); return f(a) - f(b); });
+  Object.values(ITEMS).forEach(b => { const t = b.src.match(/The doctor’s explanation|(Lecture|Section|Sheet) \d/g) || []; [...new Set(t)].forEach(k => (g[k] ||= []).push(b)); });
+  return Object.entries(g).sort(([a], [b]) => { const o = ['The', 'Sheet', 'Section', 'Lecture'], f = s => o.findIndex(x => s.startsWith(x)) * 100 + (+s.slice(-1) || 0); return f(a) - f(b); });
 };
 const ref = (b, k) => { const m = b.src.split(/, (?=Lecture|Section|Sheet|Dr|Exercise)/).find(s => s.startsWith(k)); return m && m !== k ? m.slice(k.length).replace(/^[,\s]+/, '') : ''; };
 const sheets = () => {
   return `<h1>Find by sheet, section or lecture</h1><p>Tap a question to open its solution.</p>` + srcKeys().map(([k, v]) => {
     if (k.startsWith('Sheet')) v = [...v].sort((a, b) => ref(a, k).localeCompare(ref(b, k), 'en', { numeric: true }));
-    return `<details class="xtra"${k === 'Sheet 1' ? ' open' : ''}><summary>${k}</summary>${v.map(b => `<a class="row" href="#go-${b.id}"><span>${ref(b, k) ? `<small>${ref(b, k)}</small>` : ''}${M(b.t.includes('$') ? b.t : b.q)}</span></a>`).join('')}</details>`;
+    return `<details class="xtra"${k.startsWith('The') ? ' open' : ''}><summary>${k.startsWith('The') ? `The ${v.length} questions the doctor solved by hand` : k}</summary>${v.map(b => `<a class="row" href="#go-${b.id}"><span>${ref(b, k) ? `<small>${ref(b, k)}</small>` : ''}${M(b.t.includes('$') ? b.t : b.q)}</span></a>`).join('')}</details>`;
   }).join('');
 };
 const slide = () => `<h1>Mistakes in the slides</h1><p>I worked every problem again. These lines in your files are wrong. Write the corrected one in the exam.</p>` + FIXES.map(f => `<article class="item"><div class="t"><h3>${f[1]}</h3><a href="#${f[0]}">Open the lesson</a></div><div class="b"><p><b class="no">Written:</b> ${M(f[2])}</p><p><b class="ok">Correct:</b> ${M(f[3])}</p></div></article>`).join('')
@@ -118,6 +119,7 @@ const proof = (...ls) => rnd(PROOFS.filter(id => ls.includes(ITEMS[id].les)));
 const other = (...ls) => rnd(ls.flatMap(l => prs(LES[l])).filter(b => !PROOFS.includes(b.id)).map(b => b.id));
 const QUIZ = [
   { id: 'full', t: 'Full quiz', d: 'Three proofs and three to solve, from the whole course', ids: () => ({ wr: [proof('partial', 'second'), proof('chain'), proof('jacobian', 'depend'), other('maxmin', 'taylor'), other('double', 'triple'), other('separable', 'exact')] }) },
+  { id: 'doctor', t: 'What the doctor solved', d: 'Five of the questions the doctor solved by hand', ids: () => ({ wr: shuf(Object.keys(ITEMS).filter(id => ITEMS[id].src.startsWith('The doctor'))).slice(0, 5) }) },
   { id: 'proof', t: 'Prove that quiz', d: 'Five “prove that” and “show that” questions', ids: () => ({ wr: shuf(PROOFS).slice(0, 5) }) },
   ...MAIN.map(g => ({ id: g.id, t: g.t, d: `${Math.min(5, gitems(g).length)} questions from ${g.src}`, ids: () => ({ wr: some(g, 5) }) })),
 ];
@@ -155,7 +157,7 @@ const quizPage = () => {
 };
 let one = '';
 const random = () => {
-  const all = Object.values(ITEMS).filter(b => b.k === 'pr' && !b.real), rest = all.filter(b => S.pr[b.id] !== 1 && b.id !== one), b = rnd(rest.length ? rest : all); one = b.id;
+  const all = Object.values(ITEMS).filter(b => b.k === 'pr' && !b.real && !b.last), rest = all.filter(b => S.pr[b.id] !== 1 && b.id !== one), b = rnd(rest.length ? rest : all); one = b.id;
   return `<h1>Random question</h1><p class="src">${GRP(b.les).t}</p>${prHTML(b)}<div class="btns"><button type="button" data-x="rand">Another one</button><a class="btn alt" href="#${b.les}">Open the lesson</a></div>`;
 };
 const useful = () => `<h2 style="margin-top:34px">Also useful</h2><div class="btns">${MORE.map(([id, t]) => `<a class="btn alt" href="#${id}">${t}</a>`).join('')}</div>`;
@@ -205,10 +207,10 @@ function show(keep) {
   $$('[data-gen]', m).forEach(b => fillGen(b, b.dataset.gen));
   const P = $('.pills', m);                                        // jump buttons to the parts of this lesson
   if (P && X) { const T = $$('.xq', m); P.innerHTML = T.map((e, i) => `<button type="button" data-to="${i}">${e.textContent.split(',')[0]}</button>`).join(''); P._t = T; }
-  else if (P) { const T = [['.rule', 'Rules'], ['.how', 'How to solve'], ['.item[id]:not([data-pr])', 'Solved examples'], ['[data-pr]', 'Questions']].filter(([q]) => $(q, m)); P.innerHTML = T.map(([q, t], i) => `<button type="button" data-to="${i}">${t}</button>`).join(''); P._t = T.map(([q]) => $(q, m)); }
+  else if (P) { const T = [['.rule', 'Rules'], ['.how', 'How to solve'], ['.item[id]:not([data-pr])', 'Solved examples'], ['[data-pr]:not(.more *)', 'Questions']].filter(([q]) => $(q, m)); P.innerHTML = T.map(([q, t], i) => `<button type="button" data-to="${i}">${t}</button>`).join(''); P._t = T.map(([q]) => $(q, m)); }
   if (P && X) P.insertAdjacentHTML('afterend', M(SYM.box()));
   bandTo(id, m); side(id); closeMenu(); fit(m); paint(m);
-  if (jump) { const e = $('#i-' + jump); e.classList.add('hit'); e.scrollIntoView(); if (ITEMS[jump].k === 'pr') reveal(e, true); }
+  if (jump) { const e = $('#i-' + jump); e.closest('details')?.setAttribute('open', ''); e.classList.add('hit'); e.scrollIntoView(); if (ITEMS[jump].k === 'pr') reveal(e, true); }
   else if (part) $('#' + part).scrollIntoView();
   else if (!keep) { scrollTo(0, 0); }
   if (X) EX.ready(m);

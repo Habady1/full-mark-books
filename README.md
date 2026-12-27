@@ -38,7 +38,7 @@ Drawings are made with `tree('name', 'A(4=B,C(D,E))', { goal: 'E' })` and `graph
 
 ## What Math 3 shows
 
-The topics that Sections 1 to 8 cover, with every question on them. `math3/scope.js` switches the other topics off. To bring something back, take it out of the lists in that file.
+The topics that Sections 1 to 8 cover, with every question on them. `math3/scope.js` switches the other topics off. The questions the doctor solved by hand have “The doctor’s explanation” in their source. Lecture questions that neither the doctor nor a section solved are in a closed box at the end of the lesson (`MORE` in the same file). To bring something back, take it out of the lists in that file.
 
 ## Chat
 

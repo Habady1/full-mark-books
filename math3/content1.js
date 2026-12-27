@@ -13,7 +13,7 @@ r`<p class="lead">$z=f(x,y)$ takes a point $(x,y)$ and gives one number $z$. The
 <tr><td>Fraction</td><td>denominator $\ne 0$</td></tr></tbody></table></div>
 <div class="how"><h3>How to solve</h3><ol><li>Find the root, the $\ln$ or the denominator.</li><li>Write its condition from the table and simplify it.</li><li>Write $D=\{(x,y):\text{condition}\}$.</li><li>Sketch: draw the boundary, <b>solid</b> for $\ge,\le$ and <b>dashed</b> for $>,<,\ne$.</li><li>Test one point, then shade the side that works.</li></ol></div>
 <div class="warn"><b>Careful.</b> When you multiply or divide by a negative number, flip the sign: $-x^2-y^2\ge-25$ becomes $x^2+y^2\le 25$.</div>`,
-ex('d-val', 'Function values', 'Lecture 1, Section 1', r`Find the value: (1) $f(x,y)=x\cos(y)$ at $\left(-3,\frac{3\pi}{2}\right)$ and $\left(2,\frac{\pi}{3}\right)$. (2) $f(x,y)=\frac{x^2+y}{y}$ at $(5,3)$ and $(-4,4)$.`, r`
+ex('d-val', 'Function values', 'The doctor’s explanation, Lecture 1, Section 1', r`Find the value: (1) $f(x,y)=x\cos(y)$ at $\left(-3,\frac{3\pi}{2}\right)$ and $\left(2,\frac{\pi}{3}\right)$. (2) $f(x,y)=\frac{x^2+y}{y}$ at $(5,3)$ and $(-4,4)$.`, r`
 f\left(-3,\frac{3\pi}{2}\right)=-3\cos\left(\frac{3\pi}{2}\right)=0
 ? Put $x=-3$ and $y=\frac{3\pi}{2}$ in $x\cos(y)$.<br>$\cos\frac{3\pi}{2}=0$, so the answer is $0$.
 f\left(2,\frac{\pi}{3}\right)=2\cos\left(\frac{\pi}{3}\right)=1
@@ -25,19 +25,19 @@ f(-4,4)=\frac{(-4)^2+4}{4}=5
 ? A point is $(x,y,z)$, and $z$ is the answer you just got.
 ! \left(-3,\frac{3\pi}{2},0\right),\quad\left(2,\frac{\pi}{3},1\right)
 ! \left(5,3,\frac{28}{3}\right),\quad(-4,4,5)`),
-ex('d-25', 'Square root', 'Lecture 1, Section 1', r`Find the domain of $f(x,y)=\sqrt{25-x^2-y^2}$`, r`
+ex('d-25', 'Square root', 'The doctor’s explanation, Lecture 1, Section 1', r`Find the domain of $f(x,y)=\sqrt{25-x^2-y^2}$`, r`
 25-x^2-y^2\ge 0
 ? A square root accepts only $0$ or a positive number.
 -x^2-y^2\ge -25
 x^2+y^2\le 25
 ? Multiply both sides by $-1$. This flips $\ge$ to $\le$.
 ! D=\{(x,y):x^2+y^2\le 25\}`, { d: 'c25' }),
-ex('d-ln', 'Logarithm', 'Lecture 1', r`Find the domain of $g(x,y)=\ln(x^2-y)$`, r`
+ex('d-ln', 'Logarithm', 'The doctor’s explanation, Lecture 1', r`Find the domain of $g(x,y)=\ln(x^2-y)$`, r`
 x^2-y>0
 ? $\ln$ accepts only positive numbers, not $0$. So write $>$, not $\ge$.
 x^2>y
 ! D=\{(x,y):y<x^2\}`, { d: 'par' }),
-ex('d-mix', 'Root and fraction together', 'Lecture 1', r`Find the domain of $g(x,y)=\sqrt{\frac{xy}{x^2+y^2}}$`, r`
+ex('d-mix', 'Root and fraction together', 'The doctor’s explanation, Lecture 1', r`Find the domain of $g(x,y)=\sqrt{\frac{xy}{x^2+y^2}}$`, r`
 # Root:
 \frac{xy}{x^2+y^2}\ge 0
 ? It is under the root, so it must be $0$ or positive.
@@ -113,22 +113,22 @@ y^2-x>0
 ? It is inside $\ln$, so it must be positive. The $x$ in front can be any number.
 y^2>x
 ! D=\{(x,y):y^2>x\}`, { d: 's8' }),
-pr('d-more1', r`$z=\sqrt{4-x^2-y^2}$`, 'Lecture 1', 'Find the domain.', r`
+pr('d-more1', r`$z=\sqrt{4-x^2-y^2}$`, 'The doctor’s explanation, Lecture 1', 'Find the domain.', r`
 4-x^2-y^2\ge 0
 ? It is under the root, so it must be $0$ or positive.
 4\ge x^2+y^2
 ! D=\{(x,y):x^2+y^2\le 4\}`, { d: 'c4' }),
-pr('d-more2', r`$z=\ln(1-x-y)$`, 'Lecture 1', 'Find the domain.', r`
+pr('d-more2', r`$z=\ln(1-x-y)$`, 'The doctor’s explanation, Lecture 1', 'Find the domain.', r`
 1-x-y>0
 ? It is inside $\ln$, so it must be positive.
 1>x+y
 ! D=\{(x,y):x+y<1\}`, { d: 'l1' }),
-pr('d-more3', r`$f(x,y)=\sin\left(\frac{x-1}{y-1}\right)$`, 'Lecture 1', 'Find the domain.', r`
+pr('d-more3', r`$f(x,y)=\sin\left(\frac{x-1}{y-1}\right)$`, 'The doctor’s explanation, Lecture 1', 'Find the domain.', r`
 # Sine accepts everything, but the fraction inside does not.
 y-1\ne 0
 y\ne 1
 ! D=\{(x,y):y\ne 1\}`),
-pr('d-more4', r`$f(x,y)=2xy-3x+4y$ and $z=\cos(x)\sin(y)$`, 'Lecture 1', 'Find the domain of each.', r`
+pr('d-more4', r`$f(x,y)=2xy-3x+4y$ and $z=\cos(x)\sin(y)$`, 'The doctor’s explanation, Lecture 1', 'Find the domain of each.', r`
 # Polynomial, and sine and cosine: every point works in both.
 ! D=\R^2`),
 ]});
@@ -243,10 +243,13 @@ x^2-y\ne 0
 LESSONS.push({ id: 'partial', t: 'First partial derivatives', src: 'Lecture 2, Section 2, Sheet 4', part: 'Partial differentiation', body: [
 r`<p class="lead">Differentiate with respect to one letter and treat every other letter as a number.</p>
 <div class="rule"><h3>Symbols</h3><p>$f_x=\pd{f}{x}$ means $y$ is constant. $\qquad f_y=\pd{f}{y}$ means $x$ is constant.</p><p>Use $\partial$ when there are two or more variables, and $d$ when there is only one.</p>
-</div>
+<h3>Definition</h3>
+$$\pd{z}{x}=\lim_{\Delta x\to0}\frac{f(x+\Delta x,y)-f(x,y)}{\Delta x}$$
+$$\pd{z}{y}=\lim_{\Delta y\to0}\frac{f(x,y+\Delta y)-f(x,y)}{\Delta y}$$
+<p>$\Delta x$ is how much $x$ moved. The printed slide writes it $\delta x$. <a href="#delta">See it with real numbers</a></p></div>
 <div class="how"><h3>How to solve</h3><ol><li>Rewrite roots and fractions as powers: $\frac{1}{\sqrt{x^2+y^2}}=(x^2+y^2)^{-\frac12}$.</li><li>For $f_x$: a term with no $x$ becomes $0$. A number or a $y$ that multiplies $x$ stays.</li><li>Function inside a function: derivative of the outside, times the derivative of the inside.</li></ol></div>
 <p>The derivative rules you need are on the <a href="#rules">Rules page</a>.</p>`,
-r`<div class="rule" id="delta" data-not-in-sections><h3>What is $\Delta x$? See it with real numbers</h3>
+r`<div class="rule" id="delta"><h3>What is $\Delta x$? See it with real numbers</h3>
 <p>Take $f=3x-2y$. The question is: <b>if I move $x$ a little, how much does $f$ move?</b></p>
 <table class="tb"><thead><tr><th></th><th>$x$</th><th>$y$</th><th>$f=3x-2y$</th></tr></thead><tbody>
 <tr><td>Before</td><td>$2$</td><td>$1$</td><td>$6-2=4$</td></tr>
@@ -261,21 +264,21 @@ r`<div class="rule" id="delta" data-not-in-sections><h3>What is $\Delta x$? See 
 <tr><td>$1$</td><td>$16$</td><td>$7$</td><td>$7$</td></tr><tr><td>$0.1$</td><td>$9.61$</td><td>$0.61$</td><td>$6.1$</td></tr><tr><td>$0.01$</td><td>$9.0601$</td><td>$0.0601$</td><td>$6.01$</td></tr></tbody></table>
 <p>The smaller the move, the closer you get to $6$. So $6$ is the derivative at $x=3$. The rule gives the same: $2x=2(3)=6$.</p>
 <h3>In the exam</h3><p>Do not choose a number for $\Delta x$. Leave it as a letter, cancel it from the top and the bottom, then put $\Delta x=0$ in what is left.</p></div>`,
-ex('p1', 'Polynomial', 'Lecture 2 Problem 1, Section 2, Sheet 4 [2] 5', r`$z=5x^4+2x^3y^2-3y$. Find $\pd{z}{x}$ and $\pd{z}{y}$`, r`
+ex('p1', 'Polynomial', 'The doctor’s explanation, Lecture 2 Problem 1, Section 2, Sheet 4 [2] 5', r`$z=5x^4+2x^3y^2-3y$. Find $\pd{z}{x}$ and $\pd{z}{y}$`, r`
 \pd{z}{x}=5(4x^3)+2(3x^2)y^2-0
 ? $y$ is a number here. $y^2$ multiplies $x^3$, so it stays. $-3y$ stands alone, so it becomes $0$.
 ! \pd{z}{x}=20x^3+6x^2y^2
 \pd{z}{y}=0+2x^3(2y)-3
 ? Now $x$ is the number, so $5x^4$ becomes $0$ and $2x^3$ stays.
 ! \pd{z}{y}=4x^3y-3`),
-ex('p2', 'Two functions multiplied', 'Lecture 2 Problem 2', r`$y=4\sin3x\cos2t$. Find $\pd{y}{x}$ and $\pd{y}{t}$`, r`
+ex('p2', 'Two functions multiplied', 'The doctor’s explanation, Lecture 2 Problem 2', r`$y=4\sin3x\cos2t$. Find $\pd{y}{x}$ and $\pd{y}{t}$`, r`
 \pd{y}{x}=4\cos2t\,(3\cos3x)
 ? $\sin3x$ gives $3\cos3x$. $\cos2t$ has no $x$, so it stays.
 ! \pd{y}{x}=12\cos3x\cos2t
 \pd{y}{t}=4\sin3x\,(-2\sin2t)
 ? $\cos2t$ gives $-2\sin2t$. $\sin3x$ has no $t$, so it stays.
 ! \pd{y}{t}=-8\sin3x\sin2t`),
-ex('p3', 'Prove that', 'Lecture 2 Problem 3, Sheet 4 [3]', r`$z=\sin xy$. Show that $\frac{1}{y}\pd{z}{x}=\frac{1}{x}\pd{z}{y}$`, r`
+ex('p3', 'Prove that', 'The doctor’s explanation, Lecture 2 Problem 3, Sheet 4 [3]', r`$z=\sin xy$. Show that $\frac{1}{y}\pd{z}{x}=\frac{1}{x}\pd{z}{y}$`, r`
 \pd{z}{x}=y\cos xy
 ? $\sin$ becomes $\cos$. Then multiply by the derivative of the inside: $xy$ by $x$ is $y$.
 \pd{z}{y}=x\cos xy
@@ -283,7 +286,7 @@ ex('p3', 'Prove that', 'Lecture 2 Problem 3, Sheet 4 [3]', r`$z=\sin xy$. Show t
 \text{L.H.S}=\frac{1}{y}\,(y\cos xy)=\cos xy
 \text{R.H.S}=\frac{1}{x}\,(x\cos xy)=\cos xy
 ! \text{L.H.S}=\text{R.H.S}`),
-ex('p4', 'Root in the denominator', 'Lecture 2 Problem 4, Section 2, Sheet 4 [2] 6', r`$z=\frac{1}{\sqrt{x^2+y^2}}$. Find $\pd{z}{x}$ and $\pd{z}{y}$`, r`
+ex('p4', 'Root in the denominator', 'The doctor’s explanation, Lecture 2 Problem 4, Section 2, Sheet 4 [2] 6', r`$z=\frac{1}{\sqrt{x^2+y^2}}$. Find $\pd{z}{x}$ and $\pd{z}{y}$`, r`
 z=(x^2+y^2)^{-\frac12}
 ? As a power, you can use the power rule directly.
 \pd{z}{x}=-\frac12(x^2+y^2)^{-\frac32}(2x)
@@ -291,15 +294,17 @@ z=(x^2+y^2)^{-\frac12}
 ! \pd{z}{x}=\frac{-x}{\sqrt{(x^2+y^2)^3}}
 \pd{z}{y}=-\frac12(x^2+y^2)^{-\frac32}(2y)
 ! \pd{z}{y}=\frac{-y}{\sqrt{(x^2+y^2)^3}}`),
-ex('p6', 'Pendulum', 'Lecture 2 Problem 6, Section 2', r`$t=2\pi\sqrt{\frac{l}{g}}$. Find $\pd{t}{l}$ and $\pd{t}{g}$`, r`
-t=\frac{2\pi}{\sqrt g}\;l^{\frac12}
-? $g$ is a number here, so take it out and leave only $l$ to differentiate.
-\pd{t}{l}=\frac{2\pi}{\sqrt g}\left(\frac12\,l^{-\frac12}\right)
+ex('p6', 'Pendulum', 'The doctor’s explanation, Lecture 2 Problem 6, Section 2', r`$t=2\pi\sqrt{\frac{l}{g}}$. Find $\pd{t}{l}$ and $\pd{t}{g}$`, r`
+t=2\pi\left(\frac lg\right)^{\frac12}
+? The root is the power $\frac12$.
+\pd{t}{l}=2\pi\left(\frac12\right)\left(\frac lg\right)^{-\frac12}\left(\frac1g\right)
+? Power rule, then times the derivative of the inside. $\frac lg$ by $l$ is $\frac1g$, because $g$ is a number here.
 ! \pd{t}{l}=\frac{\pi}{\sqrt{lg}}
-t=2\pi\sqrt l\;g^{-\frac12}
-\pd{t}{g}=2\pi\sqrt l\left(-\frac12\,g^{-\frac32}\right)
+? $\left(\frac lg\right)^{-\frac12}=\frac{\sqrt g}{\sqrt l}$, then $\frac{\sqrt g}{\sqrt l}\cdot\frac1g=\frac{1}{\sqrt l\sqrt g}$.
+\pd{t}{g}=2\pi\left(\frac12\right)\left(\frac lg\right)^{-\frac12}(l)(-g^{-2})
+? Now $l$ is the number. $\frac lg=l\,g^{-1}$, and by $g$ it gives $l\,(-g^{-2})$.
 ! \pd{t}{g}=-\pi\sqrt{\frac{l}{g^3}}
-? $g^{-\frac32}=\frac{1}{\sqrt{g^3}}$, so both roots join into one.`),
+? $\frac{\sqrt g}{\sqrt l}\cdot\frac{l}{g^2}=\frac{\sqrt l}{\sqrt{g^3}}$, so both roots join into one.`),
 ex('s4-1-2', 'Using the definition', 'Sheet 4 [1] 2', r`Use the definition to find $f_x$ and $f_y$ for $f(x,y)=x^2y^2+xy-7$`, r`
 # Δx is how much x moved. Δy is how much y moved. Leave them as letters.
 f_x=\lim_{\Delta x\to0}\frac{(x+\Delta x)^2y^2+(x+\Delta x)y-7-(x^2y^2+xy-7)}{\Delta x}
@@ -315,7 +320,7 @@ f_y=\lim_{\Delta y\to0}\frac{x^2(y+\Delta y)^2+x(y+\Delta y)-7-(x^2y^2+xy-7)}{\D
 =\lim_{\Delta y\to0}(2x^2y+x^2\,\Delta y+x)
 ! f_y=2x^2y+x`),
 { gen: 'partial', t: 'Find both partial derivatives' },
-r`<h2>Solve these on paper</h2>`,
+r`<h2>Solve these on paper</h2><h3>Using the definition</h3>`,
 pr('s4-1-1', r`$f(x,y)=3x-2y$`, 'Sheet 4 [1] 1', r`Find $f_x$ and $f_y$ using the definition.`, r`
 # Δx is how much x moved. Δy is how much y moved. Leave them as letters.
 f_x=\lim_{\Delta x\to0}\frac{3(x+\Delta x)-2y-(3x-2y)}{\Delta x}
@@ -345,6 +350,7 @@ f_y=\lim_{\Delta y\to0}\frac{-\sqrt{y+\Delta y}+\sqrt y}{\Delta y}
 ? The conjugate again, exactly like $f_x$.
 ! f_y=-\frac{1}{2\sqrt y}`),
 
+r`<h3>Using the rules</h3>`,
 pr('s4-2-1', r`$f(x,y)=xy^4-2x^2y^5+4x^6-3y^2$`, 'Sheet 4 [2] 1', r`Find $f_x$ and $f_y$.`, r`
 ! f_x=y^4-4xy^5+24x^5
 ? $y$ is a number here. $-3y^2$ has no $x$, so it becomes $0$.
@@ -396,7 +402,7 @@ pr('e139-4', r`$z=\sin(4x+3y)$`, 'Section 2, Lecture 2 Exercise 139, 4', r`Find 
 ! \pd{z}{x}=4\cos(4x+3y)
 ! \pd{z}{y}=3\cos(4x+3y)
 ? $\sin$ becomes $\cos$, times the derivative of the inside: $4$ by $x$ and $3$ by $y$.`),
-pr('p5', r`Gas: $pV=mRT$`, 'Lecture 2 Problem 5', r`$m$ and $R$ are constants. Find $\pd{p}{T}$ and $\pd{p}{V}$.`, r`
+pr('p5', r`Gas: $pV=mRT$`, 'The doctor’s explanation, Lecture 2 Problem 5', r`$m$ and $R$ are constants. Find $\pd{p}{T}$ and $\pd{p}{V}$.`, r`
 p=\frac{mRT}{V}
 ? Divide $pV=mRT$ by $V$ to get $p$ alone.
 ! \pd{p}{T}=\frac{mR}{V}
@@ -434,7 +440,7 @@ $$f_{xy}=f_{yx}$$</div>
 <div class="rule"><h3>Inverse functions</h3>
 $$\dd{}{x}\sin^{-1}x=\frac{1}{\sqrt{1-x^2}}$$$$\dd{}{x}\cos^{-1}x=\frac{-1}{\sqrt{1-x^2}}$$$$\dd{}{x}\tan^{-1}x=\frac{1}{1+x^2}$$</div>
 <p class="src">In your slides $\log$ always means $\ln$ (base $e$).</p>`,
-ex('x1', 'Verify the mixed derivatives', 'Lecture 2 Example 1, Dr’s written explanation', r`Verify that $\pdm{u}{x}{y}=\pdm{u}{y}{x}$ where $u=\ln\left(\frac{x^2+y^2}{xy}\right)$`, r`
+ex('x1', 'Verify the mixed derivatives', 'The doctor’s explanation, Lecture 2 Example 1', r`Verify that $\pdm{u}{x}{y}=\pdm{u}{y}{x}$ where $u=\ln\left(\frac{x^2+y^2}{xy}\right)$`, r`
 u=\ln(x^2+y^2)-\ln x-\ln y
 ? $\ln$ of a fraction splits into a subtraction. Short terms are easier.
 \pd{u}{x}=\frac{2x}{x^2+y^2}-\frac1x
@@ -618,14 +624,17 @@ u=x^2(y-z)-y^2(x-z)+z^2(x-y)
 ! \pd{u}{x}+\pd{u}{y}+\pd{u}{z}=0`),
 ]});
 
-LESSONS.push({ id: 'chain', t: 'Chain rule', src: 'Lecture 3, Section 3, Dr’s written explanation', part: 'Partial differentiation', body: [
+LESSONS.push({ id: 'chain', t: 'Chain rule', src: 'Lecture 3, Section 3, the doctor’s explanation', part: 'Partial differentiation', body: [
 r`<p class="lead">$z$ depends on $u,v$, and they depend on $x,y$. Draw the tree, multiply along each branch, add the branches.</p>
 <div class="rule"><h3>Chain rule</h3><div data-tree="z:u,v:x,y"></div>
 $$\pd{z}{x}=\pd{z}{u}\pd{u}{x}+\pd{z}{v}\pd{v}{x}$$
 $$\pd{z}{y}=\pd{z}{u}\pd{u}{y}+\pd{z}{v}\pd{v}{y}$$</div>
+<div class="rule"><h3>Total derivative</h3><p>$z=f(x,y)$, but $x$ and $y$ both depend on one letter $t$.</p><div data-tree="z:x,y:t"></div>
+$$\dd{z}{t}=\pd{z}{x}\dd{x}{t}+\pd{z}{y}\dd{y}{t}$$
+<p class="src">The doctor writes $\pd{z}{t}$ here. It means the same thing.</p></div>
 
 <div class="how"><h3>How to solve</h3><ol><li>Give each bracket a name: $r,s,t$.</li><li>Draw the tree.</li><li>Find all the small derivatives first.</li><li>Write one chain rule line for each letter and put the numbers in.</li><li>Add them.</li></ol></div>`,
-ex('c3', 'Function of three brackets', 'Lecture 3 Problem 3, Section 3', r`$u=f(y-z,\;z-x,\;x-y)$. Prove that $\pd{u}{x}+\pd{u}{y}+\pd{u}{z}=0$`, r`
+ex('c3', 'Function of three brackets', 'The doctor’s explanation, Lecture 3 Problem 3, Section 3', r`$u=f(y-z,\;z-x,\;x-y)$. Prove that $\pd{u}{x}+\pd{u}{y}+\pd{u}{z}=0$`, r`
 # Let:
 r=y-z,\qquad s=z-x,\qquad t=x-y
 u=f(r,s,t)
@@ -680,7 +689,7 @@ x\ln x+y\ln y+z\ln z=1
 ! \pdm{z}{x}{y}=-(x\ln ex)^{-1}`),
 ]});
 
-LESSONS.push({ id: 'jacobian', t: 'Jacobian', src: 'Lecture 3, Section 3, Dr’s written explanation', part: 'Partial differentiation', body: [
+LESSONS.push({ id: 'jacobian', t: 'Jacobian', src: 'Lecture 3, Section 3, the doctor’s explanation', part: 'Partial differentiation', body: [
 r`<p class="lead">The Jacobian is a determinant of partial derivatives. First row is $u$, second row is $v$. Columns are $x$ then $y$.</p>
 <div class="rule"><h3>Two variables</h3>
 $$J=\frac{\partial(u,v)}{\partial(x,y)}=\J{u,v}{x,y}=\begin{vmatrix}u_x&u_y\\v_x&v_y\end{vmatrix}=u_xv_y-u_yv_x$$
@@ -692,7 +701,7 @@ $$\begin{aligned}={}&u_x(v_yw_z-v_zw_y)-u_y(v_xw_z-v_zw_x)\\&+u_z(v_xw_y-v_yw_x)
 $$J\,J'=1\qquad\text{so}\qquad\J{x,y}{u,v}=\frac{1}{\J{u,v}{x,y}}$$
 $$\frac{\partial(u,v)}{\partial(x,y)}=\frac{\partial(u,v)}{\partial(r,s)}\cdot\frac{\partial(r,s)}{\partial(x,y)}$$</div>
 <div class="how"><h3>How to solve</h3><ol><li>Look at which letters are on top. Those are the functions, the rows.</li><li>If they give you $u=\dots$ but ask for $\frac{\partial(x,y,z)}{\partial(u,v,w)}$, find $J$ the easy way round, then flip it.</li><li>Write all the derivatives, then the determinant, then open it.</li></ol></div>`,
-ex('j1', 'Find it, then flip it', 'Lecture 3 Jacobian 1, Dr’s written explanation', r`$x+y^2=u,\quad y+z^2=v,\quad z+x^2=w$. Find $\frac{\partial(x,y,z)}{\partial(u,v,w)}$`, r`
+ex('j1', 'Find it, then flip it', 'The doctor’s explanation, Lecture 3 Jacobian 1', r`$x+y^2=u,\quad y+z^2=v,\quad z+x^2=w$. Find $\frac{\partial(x,y,z)}{\partial(u,v,w)}$`, r`
 u_x=1,\qquad u_y=2y,\qquad u_z=0
 ? $u=x+y^2$: by $x$ it is $1$, by $y$ it is $2y$, by $z$ it is $0$.<br>Do the same for $v$ and $w$.
 v_x=0,\qquad v_y=1,\qquad v_z=2z
@@ -750,12 +759,12 @@ J=\begin{vmatrix}-\frac{yz}{x^2}&\frac zx&\frac yx\\[4pt]\frac zy&-\frac{xz}{y^2
 ! =4`),
 ]});
 
-LESSONS.push({ id: 'depend', t: 'Functional dependence', src: 'Lecture 3, Section 3, Dr’s written explanation', part: 'Partial differentiation', body: [
+LESSONS.push({ id: 'depend', t: 'Functional dependence', src: 'Lecture 3, Section 3, the doctor’s explanation', part: 'Partial differentiation', body: [
 r`<p class="lead">$u$ and $v$ are <b>dependent</b> if one can be written using the other. The Jacobian tells you.</p>
 <div class="rule"><h3>The test</h3>$$J=0\;\Rightarrow\;\text{functionally dependent}$$$$J\ne0\;\Rightarrow\;\text{functionally independent}$$</div>
 <div class="how"><h3>How to solve</h3><ol><li>Find $J$.</li><li>If $J\ne0$, write “independent” and stop.</li><li>If $J=0$, write “dependent”, then find the relation: change $v$ until you see $u$ inside it.</li></ol></div>
 <div class="rule"><h3>Remember</h3>$$\tan^{-1}x+\tan^{-1}y=\tan^{-1}\left(\frac{x+y}{1-xy}\right)$$</div>`,
-ex('f1', 'Dependent, with inverse tan', 'Lecture 3, Section 3', r`$u=\frac{x+y}{1-xy},\quad v=\tan^{-1}x+\tan^{-1}y$. Find $\frac{\partial(u,v)}{\partial(x,y)}$. Hence prove that $u$ and $v$ are functionally dependent and find the relation.`, r`
+ex('f1', 'Dependent, with inverse tan', 'The doctor’s explanation, Lecture 3, Section 3', r`$u=\frac{x+y}{1-xy},\quad v=\tan^{-1}x+\tan^{-1}y$. Find $\frac{\partial(u,v)}{\partial(x,y)}$. Hence prove that $u$ and $v$ are functionally dependent and find the relation.`, r`
 u_x=\frac{1(1-xy)-(-y)(x+y)}{(1-xy)^2}=\frac{1+y^2}{(1-xy)^2}
 ? <b>Quotient rule:</b> $\frac{(\text{der first})(\text{second})-(\text{der second})(\text{first})}{(\text{second})^2}$<br>First (top) is $x+y$. Its derivative by $x$ is $1$.<br>Second (bottom) is $1-xy$. Its derivative by $x$ is $-y$.<br>The top becomes $1-xy+xy+y^2$, and $xy$ cancels.
 u_y=\frac{1(1-xy)-(-x)(x+y)}{(1-xy)^2}=\frac{1+x^2}{(1-xy)^2}
@@ -769,7 +778,7 @@ v=\tan^{-1}x+\tan^{-1}y=\tan^{-1}\left(\frac{x+y}{1-xy}\right)
 ? This is the rule for adding two $\tan^{-1}$.
 ! v=\tan^{-1}(u)
 ? The big bracket is exactly $u$.`),
-ex('f2i', 'Independent', 'Lecture 3 2 (i), Section 3 Assignment', r`$u=e^x\sin y,\quad v=e^x\cos y$. Dependent or not?`, r`
+ex('f2i', 'Independent', 'The doctor’s explanation, Lecture 3 2 (i), Section 3 Assignment', r`$u=e^x\sin y,\quad v=e^x\cos y$. Dependent or not?`, r`
 u_x=e^x\sin y,\qquad u_y=e^x\cos y
 v_x=e^x\cos y,\qquad v_y=-e^x\sin y
 ? $e^x$ stays $e^x$ by $x$. By $y$, $\sin y$ gives $\cos y$ and $\cos y$ gives $-\sin y$.
@@ -793,13 +802,18 @@ v_y=\frac{(x-y)+(x+y)}{(x-y)^2}=\frac{2x}{(x-y)^2}
 v=\frac{y\left(\frac xy+1\right)}{y\left(\frac xy-1\right)}
 ? The relation must have only $u$ and $v$. Taking $y$ out makes $\frac xy$ appear, and that is $u$.
 ! v=\frac{u+1}{u-1}`),
-pr('j2', r`$u=x+y+z$, $\;v=x^2+y^2+z^2-2xy-2yz-2xz$, $\;w=x^3+y^3+z^3-3xyz$`, 'Lecture 3 Jacobian 2, Section 3', 'Show that they are functionally related.', r`
+pr('j2', r`$u=x+y+z$, $\;v=x^2+y^2+z^2-2xy-2yz-2xz$, $\;w=x^3+y^3+z^3-3xyz$`, 'The doctor’s explanation, Lecture 3 Jacobian 2, Section 3', 'Show that they are functionally related.', r`
 J=\begin{vmatrix}1&1&1\\2x-2y-2z&2y-2x-2z&2z-2y-2x\\3x^2-3yz&3y^2-3xz&3z^2-3xy\end{vmatrix}
 ? Row 1: $u$ by $x$, $y$ and $z$.<br>Row 2: $v$. Row 3: $w$.
-# C₂ − C₁ → C₂ and C₃ − C₁ → C₃:
-=\begin{vmatrix}1&0&0\\2x-2y-2z&4(y-x)&4(z-x)\\3x^2-3yz&3(y-x)(x+y+z)&3(z-x)(x+y+z)\end{vmatrix}
-? With two zeros in the first row, only one small determinant is left to open.
-=4(y-x)\cdot3(z-x)(x+y+z)-4(z-x)\cdot3(y-x)(x+y+z)
+# C₁ − C₂ → C₁ and C₂ − C₃ → C₂:
+=\begin{vmatrix}0&0&1\\4x-4y&4y-4z&2z-2y-2x\\3(x^2-yz-y^2+xz)&3(y^2-xz-z^2+xy)&3z^2-3xy\end{vmatrix}
+? The first row was $1,1,1$. Subtracting makes two zeros, so only one small determinant is left to open.
+# Take 2 out of row 2 and 3 out of row 3:
+=6\begin{vmatrix}0&0&1\\2x-2y&2y-2z&z-y-x\\x^2-yz-y^2+xz&y^2-xz-z^2+xy&z^2-xy\end{vmatrix}
+# Cover the row and column of the 1:
+=6\left[(2x-2y)(y^2-xz-z^2+xy)-(2y-2z)(x^2-yz-y^2+xz)\right]
+? $y^2-z^2+xy-xz=(y-z)(x+y+z)$<br>$x^2-y^2+xz-yz=(x-y)(x+y+z)$
+=6\left[2(x-y)(y-z)(x+y+z)-2(y-z)(x-y)(x+y+z)\right]
 =0
 ! u,v,w\text{ are functionally related}
 ? $J=0$ means one of them can be written using the others.`),

@@ -1,12 +1,12 @@
 /* Lessons 8–14, the rules page and the list of slide mistakes. Same line format as content1.js. */
-LESSONS.push({ id: 'maxmin', t: 'Maxima and minima', src: 'Lecture 4, Section 4, Dr’s written explanation', part: 'Using partial derivatives', body: [
+LESSONS.push({ id: 'maxmin', t: 'Maxima and minima', src: 'Lecture 4, Section 4, the doctor’s explanation', part: 'Using partial derivatives', body: [
 r`<p class="lead">A maximum is a hilltop, a minimum is the bottom of a bowl, a saddle point is neither. At all three, $f_x=0$ and $f_y=0$.</p>
 <div class="rule"><h3>The test</h3>$$\D=f_{xx}\,f_{yy}-(f_{xy})^2$$
 <table class="tb"><thead><tr><th>$\D$</th><th>$f_{xx}$</th><th>The point is</th></tr></thead><tbody>
 <tr><td>$>0$</td><td>$<0$</td><td>Maximum</td></tr><tr><td>$>0$</td><td>$>0$</td><td>Minimum</td></tr><tr><td>$<0$</td><td>any</td><td>Saddle point</td></tr><tr><td>$=0$</td><td>any</td><td>The test fails, no conclusion</td></tr></tbody></table>
 <p>The printed slides use other letters for the same thing: $l=f_{xx},\;m=f_{xy},\;n=f_{yy}$ and $\D=ln-m^2$.</p></div>
 <div class="how"><h3>How to solve</h3><ol><li>Find $f_x$ and $f_y$, and put each one $=0$.</li><li>Solve the two equations to get the <b>stationary points</b>.</li><li>Find $f_{xx},f_{yy},f_{xy}$.</li><li>For every point, calculate $\D$ and look at $f_{xx}$.</li><li>For a max or a min, put the point in $f$ to get the value.</li></ol></div>`,
-ex('m1', 'The doctor’s example', 'Lecture 4 Problem 1, Section 4 Q1, Dr’s written explanation', r`Locate the stationary points and examine their nature: $u=x^4+y^4-2x^2+4xy-2y^2$`, r`
+ex('m1', 'The doctor’s example', 'The doctor’s explanation, Lecture 4 Problem 1, Section 4 Q1', r`Locate the stationary points and examine their nature: $u=x^4+y^4-2x^2+4xy-2y^2$`, r`
 u_x=4x^3-4x+4y=0\quad\to(1)
 ? At a stationary point the surface is flat, so both first derivatives are $0$.
 u_y=4y^3+4x-4y=0\quad\to(2)
@@ -34,7 +34,7 @@ u_{xx}=20>0
 u=4+4-4-8-4=-8
 ! (\sqrt2,-\sqrt2),\;(-\sqrt2,\sqrt2):\;\text{Minimum}=-8`, { surf: 1 }),
 r`<div class="warn"><b>Mistake in Section 4.</b> The section divides $u_x$ by $4$ but leaves $u_{xy}=4$, so it gets $\D=-15$ and calls $(0,0)$ a saddle point by the test. With the correct numbers $\D=0$, which is what the doctor writes by hand. The two minimum points are the same either way.<br>If you are asked what $(0,0)$ really is: $u(x,x)=2x^4>0$ but $u(x,0)=x^4-2x^2<0$ near it, so it is neither a maximum nor a minimum.</div>`,
-ex('m2', 'Product with a bracket', 'Lecture 4 Problem 2, Dr’s written explanation', r`Investigate the maxima and minima of $f(x,y)=x^3y^2(1-x-y)$`, r`
+ex('m2', 'Product with a bracket', 'The doctor’s explanation, Lecture 4 Problem 2', r`Investigate the maxima and minima of $f(x,y)=x^3y^2(1-x-y)$`, r`
 f=x^3y^2-x^4y^2-x^3y^3
 ? Open the bracket first, so you only need the power rule.
 f_x=3x^2y^2-4x^3y^2-3x^2y^3=0
@@ -61,7 +61,7 @@ f_{xx}<0
 ? $\D>0$ says maximum or minimum. $f_{xx}<0$ curves down like a hill, so it is a maximum.
 f\left(\frac12,\frac13\right)=\frac18\cdot\frac19\left(1-\frac12-\frac13\right)=\frac{1}{72}\cdot\frac16
 ! \text{Maximum at }\left(\frac12,\frac13\right),\text{ value }\frac{1}{432}`),
-ex('m3', 'Word problem', 'Lecture 4 Problem 3, Section 4', r`Find three positive numbers whose sum is $100$ and whose product is maximum.`, r`
+ex('m3', 'Word problem', 'The doctor’s explanation, Lecture 4 Problem 3, Section 4', r`Find three positive numbers whose sum is $100$ and whose product is maximum.`, r`
 x+y+z=100
 z=100-x-y
 ? The test works with two letters, so use the sum to remove $z$.
@@ -209,7 +209,7 @@ $$\begin{aligned}f(x,y)={}&f(a,b)\\&+f_x(a,b)(x-a)+f_y(a,b)(y-b)\\&+\tfrac12f_{x
 <h3>Third order part, only if needed</h3>
 $$\begin{aligned}\frac{1}{3!}\big[&f_{xxx}(x-a)^3+3f_{xxy}(x-a)^2(y-b)\\&+3f_{xyy}(x-a)(y-b)^2+f_{yyy}(y-b)^3\big]\end{aligned}$$</div>
 <div class="how"><h3>How to solve</h3><ol><li>Read $a$ and $b$ from the question. “In powers of $(x-1)$ and $(y+2)$” means $a=1,\;b=-2$.</li><li>Make a list of six lines: $f,\,f_x,\,f_y,\,f_{xy},\,f_{xx},\,f_{yy}$. Beside each one, its value at $(a,b)$.</li><li>Put the six numbers in the standard form.</li><li>Take the common factor out.</li></ol></div>`,
-ex('t1', 'The lecture example', 'Lecture 5 Problem 1, Section 5 Q1', r`Expand $e^x\cos y$ about the point $\left(1,\frac\pi4\right)$`, r`
+ex('t1', 'The lecture example', 'The doctor’s explanation, Lecture 5 Problem 1, Section 5 Q1', r`Expand $e^x\cos y$ about the point $\left(1,\frac\pi4\right)$`, r`
 f=e^x\cos y\qquad\to\quad f\left(1,\tfrac\pi4\right)=\frac{e}{\sqrt2}
 ? Put $x=1$ and $y=\frac\pi4$ in. $\cos\frac\pi4=\sin\frac\pi4=\frac{1}{\sqrt2}$ and $e^1=e$.<br>Do the same in every line below.
 f_x=e^x\cos y\qquad\to\quad f_x\left(1,\tfrac\pi4\right)=\frac{e}{\sqrt2}
@@ -221,7 +221,7 @@ f_{yy}=-e^x\cos y\qquad\to\quad f_{yy}\left(1,\tfrac\pi4\right)=-\frac{e}{\sqrt2
 ! \begin{aligned}e^x\cos y=\frac{e}{\sqrt2}\Big[&1+(x-1)-\left(y-\tfrac\pi4\right)\\&-(x-1)\left(y-\tfrac\pi4\right)+\tfrac12(x-1)^2\\&-\tfrac12\left(y-\tfrac\pi4\right)^2+\cdots\Big]\end{aligned}
 ? Put these six numbers in Taylor's formula. $\frac{e}{\sqrt2}$ is in all of them, so take it out.`),
 r`<div class="warn"><b>Slide mistake.</b> Lecture 5 writes $f_{xx}=-e^x\cos y$. It has no minus: differentiating $e^x\cos y$ by $x$ changes nothing. The section and the final answer are right.</div>`,
-ex('t2', 'Polynomial, third order', 'Lecture 5 Problem 2, Section 5', r`Expand $x^2y+3y-2$ in powers of $(x-1)$ and $(y+2)$`, r`
+ex('t2', 'Polynomial, third order', 'The doctor’s explanation, Lecture 5 Problem 2, Section 5', r`Expand $x^2y+3y-2$ in powers of $(x-1)$ and $(y+2)$`, r`
 a=1,\qquad b=-2
 ? $(y+2)=(y-(-2))$, so $b=-2$.
 f=x^2y+3y-2\qquad\to\quad f(1,-2)=-2-6-2=-10
@@ -268,7 +268,7 @@ $$\int_a^b\int_c^d f(x,y)\,dy\,dx$$$$=\int_a^b\left[\int_c^d f(x,y)\,dy\right]dx
 <p>The first $d$ goes with the inside limits. In $dy\,dx$ the inside limits are for $y$.</p>
 <p>If all limits are numbers, you may swap the order: $\int_a^b\int_c^d f\,dy\,dx=\int_c^d\int_a^b f\,dx\,dy$.</p></div>
 <div class="how"><h3>How to solve</h3><ol><li>Integrate the inside. Put its limits: top minus bottom.</li><li>Simplify until only one letter is left.</li><li>Integrate the outside and put its limits.</li><li>If the inside cannot be integrated, like $\int e^{x^2}dx$, <b>draw the region and reverse the order</b>.</li></ol></div>`,
-ex('i50', 'Limits with a letter', 'Lecture 6 Example 50, Section 6 Ex 2', r`Evaluate $\int_0^1\!\int_x^1(x^2+y^2)\,dy\,dx$`, r`
+ex('i50', 'Limits with a letter', 'The doctor’s explanation, Lecture 6 Example 50, Section 6 Ex 2', r`Evaluate $\int_0^1\!\int_x^1(x^2+y^2)\,dy\,dx$`, r`
 =\int_0^1\left[x^2y+\frac{y^3}{3}\right]_x^1dx
 ? The inside is $dy$, so $x^2$ is a number here.
 =\int_0^1\left[\left(x^2+\frac13\right)-\left(x^3+\frac{x^3}{3}\right)\right]dx
@@ -277,7 +277,7 @@ ex('i50', 'Limits with a letter', 'Lecture 6 Example 50, Section 6 Ex 2', r`Eval
 =\left[\frac{x^3}{3}+\frac x3-\frac{x^4}{3}\right]_0^1
 =\frac13+\frac13-\frac13
 ! =\frac13`),
-ex('i52', 'Reverse the order', 'Lecture 6 Example 52, Section 6 Ex 4', r`Evaluate $\iint_R e^{x^2}\,dx\,dy$ where $R:\;2y\le x\le2$ and $0\le y\le1$`, r`
+ex('i52', 'Reverse the order', 'The doctor’s explanation, Lecture 6 Example 52, Section 6 Ex 4', r`Evaluate $\iint_R e^{x^2}\,dx\,dy$ where $R:\;2y\le x\le2$ and $0\le y\le1$`, r`
 # This cannot be integrated by x, so integrate by y first.
 ? $\int e^{x^2}\,dx$ needs an $x$ beside it. Change the order, and the $x$ appears.
 # From the drawing: y goes from 0 up to the line, x goes from 0 to 2.
@@ -293,7 +293,7 @@ u=x^2,\qquad du=2x\,dx,\qquad x\,dx=\frac12du
 ? The limits change with the letter: $x=0$ gives $u=0$ and $x=2$ gives $u=4$.
 =\frac14\left[e^u\right]_0^4
 ! =\frac14\left(e^4-1\right)`, { reg: 'r52' }),
-ex('i53', 'Reverse the order, with a root', 'Lecture 6 Example 53, Section 6 Ex 5', r`Evaluate $\int_0^2\!\int_0^{\frac{y^2}{2}}\frac{y}{\sqrt{x^2+y^2+1}}\,dx\,dy$`, r`
+ex('i53', 'Reverse the order, with a root', 'The doctor’s explanation, Lecture 6 Example 53, Section 6 Ex 5', r`Evaluate $\int_0^2\!\int_0^{\frac{y^2}{2}}\frac{y}{\sqrt{x^2+y^2+1}}\,dx\,dy$`, r`
 # From the drawing: y goes from the curve up to 2, x goes from 0 to 2.
 x=\frac{y^2}{2}\;\Rightarrow\;y=\sqrt{2x}
 I=\int_0^2\int_{\sqrt{2x}}^2\frac{y}{\sqrt{x^2+y^2+1}}\,dy\,dx
@@ -314,14 +314,14 @@ I=3+\frac54\ln5-4
 r`<p class="src">Section 6 prints the inside limit of this one as $\frac{x^2}{2}$. It is $\frac{y^2}{2}$, as in the lecture. The slides write $\log$ for $\ln$.</p>`,
 { gen: 'double', t: 'Evaluate the double integral' },
 r`<h2>Solve these on paper</h2>`,
-pr('i49', r`$\int_0^1\!\int_0^2(x+2)\,dy\,dx$`, 'Lecture 6 Example 49, Section 6 Ex 1', 'Evaluate.', r`
+pr('i49', r`$\int_0^1\!\int_0^2(x+2)\,dy\,dx$`, 'The doctor’s explanation, Lecture 6 Example 49, Section 6 Ex 1', 'Evaluate.', r`
 =\int_0^1\left[xy+2y\right]_0^2dx
 ? The inside is $dy$, so $x+2$ is a number and its integral is $(x+2)y$.
 =\int_0^1(2x+4)\,dx
 =\left[x^2+4x\right]_0^1
 =1+4
 ! =5`),
-pr('i51', r`$\int_2^3\!\int_1^2\frac{dx\,dy}{xy}$`, 'Lecture 6 Example 51, Section 6 Ex 3', 'Evaluate.', r`
+pr('i51', r`$\int_2^3\!\int_1^2\frac{dx\,dy}{xy}$`, 'The doctor’s explanation, Lecture 6 Example 51, Section 6 Ex 3', 'Evaluate.', r`
 =\int_2^3\frac{1}{y}\left[\ln x\right]_1^2dy
 ? $\int\frac1x\,dx=\ln x$. The $\frac1y$ is a number here, so it waits outside.
 =(\ln2-\ln1)\int_2^3\frac{dy}{y}
@@ -330,7 +330,7 @@ pr('i51', r`$\int_2^3\!\int_1^2\frac{dx\,dy}{xy}$`, 'Lecture 6 Example 51, Secti
 =\ln2\,(\ln3-\ln2)
 ! =\ln2\,\ln\frac32
 ? Subtracting two $\ln$ divides their insides: $\ln3-\ln2=\ln\frac32$.`),
-pr('i54', 'Volume in the first octant', 'Lecture 6 Example 54', r`The cylinder $x^2+z^2=1$ is cut by the planes $y=0,\;z=0$ and $x=y$. Find the volume of the region in the first octant.`, r`
+pr('i54', 'Volume in the first octant', 'The doctor’s explanation, Lecture 6 Example 54', r`The cylinder $x^2+z^2=1$ is cut by the planes $y=0,\;z=0$ and $x=y$. Find the volume of the region in the first octant.`, r`
 z=\sqrt{1-x^2}
 ? $z$ is the height of the solid. In the first octant $z$ is positive, so take the positive root.
 # In the xy plane the region is bounded by x = 0, x = 1, y = 0 and y = x:
@@ -347,7 +347,7 @@ LESSONS.push({ id: 'triple', t: 'Triple integrals', src: 'Lecture 6, Section 6',
 r`<p class="lead">Same idea, three times: $z$ first, then $y$, then $x$.</p>
 <div class="rule"><h3>Order</h3>$$\int_{x_1}^{x_2}\!\int_{y_1(x)}^{y_2(x)}\!\int_{z_1(x,y)}^{z_2(x,y)}f\,dz\,dy\,dx$$$$=\int_{x_1}^{x_2}\left[\int_{y_1}^{y_2}\left[\int_{z_1}^{z_2}f\,dz\right]dy\right]dx$$</div>
 <div class="how"><h3>How to solve</h3><ol><li>Integrate by $z$, with $x$ and $y$ as numbers. Put the limits. Now there is no $z$.</li><li>Integrate by $y$, with $x$ as a number. Put the limits.</li><li>Integrate by $x$.</li></ol></div>`,
-ex('i63', 'Number limits', 'Lecture 6 Example 63, Section 6 Ex 6', r`Evaluate $\int_0^2\!\int_1^3\!\int_1^2xy^2z\,dz\,dy\,dx$`, r`
+ex('i63', 'Number limits', 'The doctor’s explanation, Lecture 6 Example 63, Section 6 Ex 6', r`Evaluate $\int_0^2\!\int_1^3\!\int_1^2xy^2z\,dz\,dy\,dx$`, r`
 =\int_0^2\int_1^3\left[\frac{xy^2z^2}{2}\right]_1^2dy\,dx
 ? $x$ and $y$ are numbers while you integrate by $z$.
 =\int_0^2\int_1^3\left(2xy^2-\frac{xy^2}{2}\right)dy\,dx
@@ -369,7 +369,7 @@ ex('i64', 'Letter limits', 'Lecture 6 Example 64', r`Evaluate $\int_0^a\!\int_0^
 ! =\frac{a^6}{48}`),
 { gen: 'triple', t: 'Evaluate the triple integral' },
 r`<h2>Solve this on paper</h2>`,
-pr('i65', r`$\int_0^\pi\!\int_0^{\frac\pi2}\!\int_0^1r^2\sin\theta\,dr\,d\theta\,d\phi$`, 'Lecture 6 Example 65', 'Evaluate.', r`
+pr('i65', r`$\int_0^\pi\!\int_0^{\frac\pi2}\!\int_0^1r^2\sin\theta\,dr\,d\theta\,d\phi$`, 'The doctor’s explanation, Lecture 6 Example 65', 'Evaluate.', r`
 =\int_0^\pi\int_0^{\frac\pi2}\sin\theta\left[\frac{r^3}{3}\right]_0^1d\theta\,d\phi
 =\frac13\int_0^\pi\int_0^{\frac\pi2}\sin\theta\,d\theta\,d\phi
 =\frac13\int_0^\pi\left[-\cos\theta\right]_0^{\frac\pi2}d\phi
@@ -630,8 +630,8 @@ $$y_c=e^{ax}\left(c_1\cos bx+c_2\sin bx\right)$$`;
 const FORMULAS = [
 ['domain', 'Domain', r`$$\sqrt{\;\ge0\;}\qquad\ln(\;>0\;)\qquad\text{denominator}\ne0$$`],
 ['limits', 'Limits', r`<p>$\frac00$: factor, or conjugate. No limit: put $y=mx$ and $m$ stays.</p>`],
-['partial', 'Partial derivatives', r`$$f_x:\;y\text{ constant}\qquad f_y:\;x\text{ constant}\qquad f_{xy}=f_{yx}$$`],
-['chain', 'Chain rule', r`$$\pd{z}{x}=\pd{z}{u}\pd{u}{x}+\pd{z}{v}\pd{v}{x}$$$$\pd{z}{y}=\pd{z}{u}\pd{u}{y}+\pd{z}{v}\pd{v}{y}$$`],
+['partial', 'Partial derivatives', r`$$f_x:\;y\text{ constant}\qquad f_y:\;x\text{ constant}\qquad f_{xy}=f_{yx}$$$$f_x=\lim_{\Delta x\to0}\frac{f(x+\Delta x,y)-f(x,y)}{\Delta x}$$`],
+['chain', 'Chain rule', r`$$\pd{z}{x}=\pd{z}{u}\pd{u}{x}+\pd{z}{v}\pd{v}{x}$$$$\pd{z}{y}=\pd{z}{u}\pd{u}{y}+\pd{z}{v}\pd{v}{y}$$$$\dd{z}{t}=\pd{z}{x}\dd{x}{t}+\pd{z}{y}\dd{y}{t}$$`],
 ['jacobian', 'Jacobian', r`$$\J{u,v}{x,y}=\begin{vmatrix}u_x&u_y\\v_x&v_y\end{vmatrix}=u_xv_y-u_yv_x\qquad JJ'=1$$`],
 ['depend', 'Dependence', r`$$J=0\;\Rightarrow\;\text{dependent}\qquad J\ne0\;\Rightarrow\;\text{independent}$$$$\tan^{-1}x+\tan^{-1}y=\tan^{-1}\left(\frac{x+y}{1-xy}\right)$$`],
 ['maxmin', 'Max and min', r`$$f_x=0,\;f_y=0\qquad\D=f_{xx}f_{yy}-(f_{xy})^2$$<p>$\D>0,f_{xx}<0$: max. $\;\D>0,f_{xx}>0$: min. $\;\D<0$: saddle. $\;\D=0$: fails.</p>`],
@@ -648,6 +648,7 @@ const FIXES = [
 ['maxmin', 'Section 4, Q2', r`$\D=48$ at $(2,1)$`, r`$\D=2304$, still a maximum`],
 ['taylor', 'Lecture 5, problem 1', r`$f_{xx}=-e^x\cos y$`, r`$f_{xx}=e^x\cos y$`],
 ['taylor', 'Lecture 5, problem 2', r`$f_x=-10,\;f_{xy}=4$, answer starts $+10$`, r`$f_x=-4,\;f_{xy}=2$, answer starts $-10$`],
+['double', 'The doctor’s explanation, Lecture 6 example 53', r`$\int\sqrt{x^2+5}\,dx$ has $\frac{25}{2}\log$`, r`$\frac52\log$, because $a^2=(\sqrt5)^2=5$`],
 ['double', 'Section 6, example 5', r`Inside limit $\frac{x^2}{2}$`, r`Inside limit $\frac{y^2}{2}$`],
 ['exact', 'Lecture 9, exact problem 4', r`$e^y\sin x=c$`, r`$(e^y+1)\sin x=c$`],
 ['linear', 'Lecture 9, table and problem 1', r`$(c_1+c_2)e^{m_1x}$`, r`$(c_1+c_2x)e^{m_1x}$`]];
