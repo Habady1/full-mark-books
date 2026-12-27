@@ -160,7 +160,10 @@ xq('x-ch2', 'chain', 'Chain rule with $u$ and $v$', r`If $z=u^2-v^2$, $\;u=x\cos
 =-2x^2\sin y\cos y-2x^2\sin y\cos y
 =-4x^2\sin y\cos y
 ! \pd{z}{y}=-2x^2\sin2y
-? $2\sin y\cos y=\sin2y$.`, { fig: { tree: 'z:u,v:x,y' } });
+? $2\sin y\cos y=\sin2y$.
+# Shorter way, when the question does not say “use the chain rule”: put u and v in first.
+z=x^2\cos^2y-x^2\sin^2y=x^2\cos2y
+? $\cos^2y-\sin^2y=\cos2y$. Now differentiate once by $x$ and once by $y$ and you get the same two answers.`, { fig: { tree: 'z:u,v:x,y' } });
 xq('x-tank', 'chain', 'Water tank', r`A water tank has the shape of a circular cone with base radius $2$ m and height $4$ m. The radius of the cone is always half the height. If water is being pumped into the tank at a rate of $2$ m³ per min, find the rate at which the water level is rising when the water is $3$ m deep. (The paper prints “circular half”. It means a cone.)`, r`
 # Given and asked:
 \dd{V}{t}=2,\qquad\text{find }\dd{h}{t}\text{ when }h=3

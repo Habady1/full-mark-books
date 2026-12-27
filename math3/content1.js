@@ -295,16 +295,18 @@ z=(x^2+y^2)^{-\frac12}
 \pd{z}{y}=-\frac12(x^2+y^2)^{-\frac32}(2y)
 ! \pd{z}{y}=\frac{-y}{\sqrt{(x^2+y^2)^3}}`),
 ex('p6', 'Pendulum', 'The doctor’s explanation, Lecture 2 Problem 6, Section 2', r`$t=2\pi\sqrt{\frac{l}{g}}$. Find $\pd{t}{l}$ and $\pd{t}{g}$`, r`
-t=2\pi\left(\frac lg\right)^{\frac12}
-? The root is the power $\frac12$.
-\pd{t}{l}=2\pi\left(\frac12\right)\left(\frac lg\right)^{-\frac12}\left(\frac1g\right)
-? Power rule, then times the derivative of the inside. $\frac lg$ by $l$ is $\frac1g$, because $g$ is a number here.
+t=\frac{2\pi}{\sqrt g}\,\sqrt l
+? Split the root: $\sqrt{\frac lg}=\frac{\sqrt l}{\sqrt g}$. By $l$, everything with $g$ is just a number in front.
+\pd{t}{l}=\frac{2\pi}{\sqrt g}\left(\frac12\,l^{-\frac12}\right)
+? $\sqrt l=l^{\frac12}$. Bring the power down, then subtract $1$ from it: $\frac12\,l^{-\frac12}$.
 ! \pd{t}{l}=\frac{\pi}{\sqrt{lg}}
-? $\left(\frac lg\right)^{-\frac12}=\frac{\sqrt g}{\sqrt l}$, then $\frac{\sqrt g}{\sqrt l}\cdot\frac1g=\frac{1}{\sqrt l\sqrt g}$.
-\pd{t}{g}=2\pi\left(\frac12\right)\left(\frac lg\right)^{-\frac12}(l)(-g^{-2})
-? Now $l$ is the number. $\frac lg=l\,g^{-1}$, and by $g$ it gives $l\,(-g^{-2})$.
+? The $2$ cancels the $\frac12$, and $l^{-\frac12}=\frac{1}{\sqrt l}$. Then $\sqrt g\,\sqrt l=\sqrt{lg}$.
+t=2\pi\sqrt l\;g^{-\frac12}
+? Now by $g$, so everything with $l$ is the number in front. $\frac{1}{\sqrt g}=g^{-\frac12}$.
+\pd{t}{g}=2\pi\sqrt l\left(-\frac12\,g^{-\frac32}\right)
+? Bring the power down, then subtract $1$ from it: $-\frac12-1=-\frac32$.
 ! \pd{t}{g}=-\pi\sqrt{\frac{l}{g^3}}
-? $\frac{\sqrt g}{\sqrt l}\cdot\frac{l}{g^2}=\frac{\sqrt l}{\sqrt{g^3}}$, so both roots join into one.`),
+? The $2$ cancels the $\frac12$, and $g^{-\frac32}=\frac{1}{\sqrt{g^3}}$. Then $\frac{\sqrt l}{\sqrt{g^3}}=\sqrt{\frac{l}{g^3}}$.`),
 ex('s4-1-2', 'Using the definition', 'Sheet 4 [1] 2', r`Use the definition to find $f_x$ and $f_y$ for $f(x,y)=x^2y^2+xy-7$`, r`
 # Δx is how much x moved. Δy is how much y moved. Leave them as letters.
 f_x=\lim_{\Delta x\to0}\frac{(x+\Delta x)^2y^2+(x+\Delta x)y-7-(x^2y^2+xy-7)}{\Delta x}
@@ -804,15 +806,13 @@ v=\frac{y\left(\frac xy+1\right)}{y\left(\frac xy-1\right)}
 pr('j2', r`$u=x+y+z$, $\;v=x^2+y^2+z^2-2xy-2yz-2xz$, $\;w=x^3+y^3+z^3-3xyz$`, 'The doctor’s explanation, Lecture 3 Jacobian 2, Section 3', 'Show that they are functionally related.', r`
 J=\begin{vmatrix}1&1&1\\2x-2y-2z&2y-2x-2z&2z-2y-2x\\3x^2-3yz&3y^2-3xz&3z^2-3xy\end{vmatrix}
 ? Row 1: $u$ by $x$, $y$ and $z$.<br>Row 2: $v$. Row 3: $w$.
-# C₁ − C₂ → C₁ and C₂ − C₃ → C₂:
-=\begin{vmatrix}0&0&1\\4x-4y&4y-4z&2z-2y-2x\\3(x^2-yz-y^2+xz)&3(y^2-xz-z^2+xy)&3z^2-3xy\end{vmatrix}
-? The first row was $1,1,1$. Subtracting makes two zeros, so only one small determinant is left to open.
-# Take 2 out of row 2 and 3 out of row 3:
-=6\begin{vmatrix}0&0&1\\2x-2y&2y-2z&z-y-x\\x^2-yz-y^2+xz&y^2-xz-z^2+xy&z^2-xy\end{vmatrix}
+# C₂ − C₁ → C₂ and C₃ − C₁ → C₃:
+=\begin{vmatrix}1&0&0\\2x-2y-2z&4(y-x)&4(z-x)\\3x^2-3yz&3(y-x)u&3(z-x)u\end{vmatrix}
+? The first row was $1,1,1$. Subtracting makes two zeros, so only one small determinant is left.<br>Row 2: $(2y-2x-2z)-(2x-2y-2z)=4y-4x=4(y-x)$<br>Row 3: $3y^2-3xz-(3x^2-3yz)$<br>$=3(y-x)(y+x)+3z(y-x)$<br>$=3(y-x)(x+y+z)$<br>$=3(y-x)u$, because $x+y+z=u$.
 # Cover the row and column of the 1:
-=6\left[(2x-2y)(y^2-xz-z^2+xy)-(2y-2z)(x^2-yz-y^2+xz)\right]
-? $y^2-z^2+xy-xz=(y-z)(x+y+z)$<br>$x^2-y^2+xz-yz=(x-y)(x+y+z)$
-=6\left[2(x-y)(y-z)(x+y+z)-2(y-z)(x-y)(x+y+z)\right]
+=4(y-x)\cdot3(z-x)u-3(y-x)u\cdot4(z-x)
+? Multiply the four that stay crosswise, ↘ minus ↙.
+=12u\left[(y-x)(z-x)-(y-x)(z-x)\right]
 =0
 ! u,v,w\text{ are functionally related}
 ? $J=0$ means one of them can be written using the others.`),
