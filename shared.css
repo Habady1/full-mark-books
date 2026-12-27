@@ -177,8 +177,9 @@ body:has(.shell) .top #look { border-color: var(--edge); background: var(--pale)
 .timer.opts h3 { margin: 20px 0 8px; font-size: 15px; font-weight: 500; color: var(--soft); } .timer.opts .row { margin-top: 0; } .timer.opts button { min-height: 44px; padding: 6px 16px; } .timer.opts > .row:last-child { margin-top: 20px; } .chat.pickers { position: static; width: auto; height: auto; max-height: 260px; margin: 12px 0 0; padding: 0; border: 0; border-radius: 0; box-shadow: none; overflow-y: auto; display: block; background: none; } .timer .pickers .who { display: flex; justify-content: flex-start; background: none; color: var(--ink); font-size: 17px; font-weight: 400; } .timer .pickers .who:hover { background: var(--pale); }
 .gate2 input { width: 100%; min-height: 50px; margin-top: 14px; padding: 6px 20px; border: 2px solid var(--blue3); border-radius: 99px; background: var(--paper); color: var(--ink); font: 500 17px var(--font); }
 
-/* selecting with the mouse: an equation is highlighted whole, see pick.js */
+/* selecting with the mouse: only the parts of an equation the mouse went over, see pick.js */
 ::selection { background: var(--go); color: var(--gt); }
-.katex.picked { background: var(--go); color: var(--gt); box-shadow: 0 0 0 3px var(--go); }
-.katex.picked ::selection, .katex.picked::selection { background: transparent; color: inherit; }
+.katex ::selection, .katex::selection { background: transparent; color: currentcolor; }
+.katex.picked { background: var(--go); color: var(--gt); box-shadow: 0 0 0 3px var(--go); } .katex-html { isolation: isolate; } .katex .pk { color: var(--gt); }
+.katex .pickbox { position: absolute; z-index: -1; border-radius: 4px; background: var(--go); pointer-events: none; }
 button { user-select: none; -webkit-user-select: none; }
