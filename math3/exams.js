@@ -273,7 +273,7 @@ f_{xx}=6x,\qquad f_{yy}=2,\qquad f_{xy}=-2
 ? It is a minimum because $\D>0$ and $f_{xx}>0$. The $-15$ comes from putting $x=1$ and $y=5$ in $f$: $1+25-10+7-40+2$.`);
 xq('x-tay', 'taylor', 'Second order Taylor polynomial', r`Find the second order Taylor polynomial for $f(x,y)=e^{x+y}-\sin(xy)$ at $(0,0)$`, r`
 # 1. Write the formula:
-\begin{aligned}f(x,y)={}&f+f_x(x-a)+f_y(y-b)+\tfrac12f_{xx}(x-a)^2\\&+f_{xy}(x-a)(y-b)+\tfrac12f_{yy}(y-b)^2+\cdots\end{aligned}
+\begin{aligned}f(x,y)={}&f(a,b)+f_x(a,b)(x-a)+f_y(a,b)(y-b)\\&+\tfrac12f_{xx}(a,b)(x-a)^2+f_{xy}(a,b)(x-a)(y-b)\\&+\tfrac12f_{yy}(a,b)(y-b)^2+\cdots\end{aligned}
 ? This is Taylor's formula, you memorize it. It needs six numbers: $f,\;f_x,\;f_y,\;f_{xx},\;f_{xy},\;f_{yy}$. That is why we find them next. The point is $(0,0)$, so $a=0$ and $b=0$.
 # 2. Find the six numbers. Put x = 0 and y = 0 in each one:
 f=e^{x+y}-\sin(xy)\;\to\;1

@@ -333,7 +333,7 @@ const R = String.raw, WHYS = {
 /* The formula each one uses, written as its own step before the first line that fits. */
 const FORM = {
   maxmin: [/^# At|^\\D=/, '# The test:', '\\D=f_{xx}f_{yy}-(f_{xy})^2'],
-  taylor: [/^f=/, '# 1. Write the formula:', '\\begin{aligned}f(x,y)={}&f+f_x(x-a)+f_y(y-b)+\\tfrac12f_{xx}(x-a)^2\\\\&+f_{xy}(x-a)(y-b)+\\tfrac12f_{yy}(y-b)^2+\\cdots\\end{aligned}', "? This is Taylor's formula, you memorize it. It needs six numbers, so we find them next. $a$ and $b$ are the two numbers of the point.", '# 2. Find the six numbers at the point:'],
+  taylor: [/^f=/, '# 1. Write the formula:', '\\begin{aligned}f(x,y)={}&f(a,b)+f_x(a,b)(x-a)+f_y(a,b)(y-b)\\\\&+\\tfrac12f_{xx}(a,b)(x-a)^2+f_{xy}(a,b)(x-a)(y-b)\\\\&+\\tfrac12f_{yy}(a,b)(y-b)^2+\\cdots\\end{aligned}', "? This is Taylor's formula, you memorize it. It needs six numbers, so we find them next. $a$ and $b$ are the two numbers of the point.", '# 2. Find the six numbers at the point:'],
   exact: [/^\\int/, '# The formula:', '\\int M\\,dx+\\int(N\\text{ without the terms that have }x)\\,dy=c', '? You memorize this formula, and it works only when the equation is exact. The first integral already gives every term that has $x$, so from $N$ we take only what has no $x$.'],
 };
 for (const k in FORM) { const make = GENS[k], [at, ...add] = FORM[k]; GENS[k] = () => { const g = make(), i = g.s.findIndex(x => at.test(x)); if (i >= 0) g.s.splice(i, 0, ...add); if (k === 'taylor') g.s.splice(g.s.length - 1, 0, '# 3. Put them in the formula:'); return g; }; }

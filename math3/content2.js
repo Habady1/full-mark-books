@@ -231,7 +231,7 @@ $$\begin{aligned}\frac{1}{3!}\big[&f_{xxx}(x-a)^3+3f_{xxy}(x-a)^2(y-b)\\&+3f_{xy
 <div class="how"><h3>How to solve</h3><ol><li>Read $a$ and $b$ from the question. “In powers of $(x-1)$ and $(y+2)$” means $a=1,\;b=-2$.</li><li>Make a list of six lines: $f,\,f_x,\,f_y,\,f_{xy},\,f_{xx},\,f_{yy}$. Beside each one, its value at $(a,b)$.</li><li>Put the six numbers in the standard form.</li><li>Take the common factor out.</li></ol></div>`,
 ex('t1', 'The lecture example', 'The doctor’s explanation, Lecture 5 Problem 1, Section 5 Q1', r`Expand $e^x\cos y$ about the point $\left(1,\frac\pi4\right)$`, r`
 # 1. Write the formula:
-\begin{aligned}f(x,y)={}&f+f_x(x-a)+f_y(y-b)+\tfrac12f_{xx}(x-a)^2\\&+f_{xy}(x-a)(y-b)+\tfrac12f_{yy}(y-b)^2+\cdots\end{aligned}
+\begin{aligned}f(x,y)={}&f(a,b)+f_x(a,b)(x-a)+f_y(a,b)(y-b)\\&+\tfrac12f_{xx}(a,b)(x-a)^2+f_{xy}(a,b)(x-a)(y-b)\\&+\tfrac12f_{yy}(a,b)(y-b)^2+\cdots\end{aligned}
 ? This is Taylor's formula, you memorize it. It needs six numbers: $f,\;f_x,\;f_y,\;f_{xx},\;f_{xy},\;f_{yy}$. That is why we find them next. The point is $\left(1,\frac\pi4\right)$, so $a=1$ and $b=\frac\pi4$.
 # 2. Find the six numbers. Put x = 1 and y = π/4 in each one:
 f=e^x\cos y\;\to\;\frac{e}{\sqrt2}
@@ -255,8 +255,10 @@ f_{yy}=-e^x\cos y\;\to\;-\frac{e}{\sqrt2}
 r`<div class="warn"><b>Slide mistake.</b> Lecture 5 writes $f_{xx}=-e^x\cos y$. It has no minus: differentiating $e^x\cos y$ by $x$ changes nothing. The section and the final answer are right.</div>`,
 ex('t2', 'Polynomial, third order', 'The doctor’s explanation, Lecture 5 Problem 2, Section 5', r`Expand $x^2y+3y-2$ in powers of $(x-1)$ and $(y+2)$`, r`
 # 1. Write the formula, up to the third order:
-\begin{aligned}f(x,y)={}&f+f_x(x-a)+f_y(y-b)+\tfrac12f_{xx}(x-a)^2\\&+f_{xy}(x-a)(y-b)+\tfrac12f_{yy}(y-b)^2\\&+\tfrac16\left[f_{xxx}(x-a)^3+3f_{xxy}(x-a)^2(y-b)+\cdots\right]\end{aligned}
-? This is Taylor's formula, you memorize it. It needs the numbers $f,\;f_x,\;f_y$ and so on. That is why we find them next.<br>$(x-1)$ gives $a=1$. $(y+2)=(y-(-2))$ gives $b=-2$. The third order is there because $x^2y$ has power $3$.
+\begin{aligned}f(x,y)={}&f(a,b)+f_x(a,b)(x-a)+f_y(a,b)(y-b)\\&+\tfrac12f_{xx}(a,b)(x-a)^2+f_{xy}(a,b)(x-a)(y-b)\\&+\tfrac12f_{yy}(a,b)(y-b)^2\end{aligned}
+? This is Taylor's formula, you memorize it. It needs the numbers at the point $(a,b)$, and that is why we find them next.<br>$(x-1)$ gives $a=1$. $(y+2)=(y-(-2))$ gives $b=-2$.
+\begin{aligned}+\tfrac{1}{3!}\big[&f_{xxx}(a,b)(x-a)^3+3f_{xxy}(a,b)(x-a)^2(y-b)\\&+3f_{xyy}(a,b)(x-a)(y-b)^2+f_{yyy}(a,b)(y-b)^3\big]\end{aligned}
+? This is the third order part of the same formula. We need it here because $x^2y$ has power $2+1=3$, so $f_{xxy}$ is not $0$. The $3!$ is $3\cdot2\cdot1=6$.
 # 2. Find the numbers. Put x = 1 and y = −2 in each one:
 f=x^2y+3y-2\;\to\;-10
 ? $1(-2)+3(-2)-2=-2-6-2$.
@@ -278,7 +280,7 @@ r`<div class="warn"><b>Slide mistakes.</b> In this problem Lecture 5 writes $f_x
 r`<h2>Solve these on paper</h2>`,
 pr('t3', r`$f(x,y)=x\,e^y$ near $(1,0)$`, 'Section 5 Q2', 'Expand.', r`
 # 1. Write the formula:
-\begin{aligned}f(x,y)={}&f+f_x(x-a)+f_y(y-b)+\tfrac12f_{xx}(x-a)^2\\&+f_{xy}(x-a)(y-b)+\tfrac12f_{yy}(y-b)^2+\cdots\end{aligned}
+\begin{aligned}f(x,y)={}&f(a,b)+f_x(a,b)(x-a)+f_y(a,b)(y-b)\\&+\tfrac12f_{xx}(a,b)(x-a)^2+f_{xy}(a,b)(x-a)(y-b)\\&+\tfrac12f_{yy}(a,b)(y-b)^2+\cdots\end{aligned}
 ? This is Taylor's formula, you memorize it. It needs six numbers: $f,\;f_x,\;f_y,\;f_{xx},\;f_{xy},\;f_{yy}$. That is why we find them next. The point is $(1,0)$, so $a=1$ and $b=0$.
 # 2. Find the six numbers. Put x = 1 and y = 0 in each one:
 f=xe^y\;\to\;1
@@ -296,7 +298,7 @@ f_{xx}=0,\qquad f_{xy}=e^y\;\to\;1,\qquad f_{yy}=xe^y\;\to\;1
 ? $(y-0)$ is just $y$. The term with $0$ disappears.`),
 pr('t4', r`$f(x,y)=e^{xy}$ near $(1,1)$`, 'Section 5 Q3', 'Expand.', r`
 # 1. Write the formula:
-\begin{aligned}f(x,y)={}&f+f_x(x-a)+f_y(y-b)+\tfrac12f_{xx}(x-a)^2\\&+f_{xy}(x-a)(y-b)+\tfrac12f_{yy}(y-b)^2+\cdots\end{aligned}
+\begin{aligned}f(x,y)={}&f(a,b)+f_x(a,b)(x-a)+f_y(a,b)(y-b)\\&+\tfrac12f_{xx}(a,b)(x-a)^2+f_{xy}(a,b)(x-a)(y-b)\\&+\tfrac12f_{yy}(a,b)(y-b)^2+\cdots\end{aligned}
 ? This is Taylor's formula, you memorize it. It needs six numbers: $f,\;f_x,\;f_y,\;f_{xx},\;f_{xy},\;f_{yy}$. That is why we find them next. The point is $(1,1)$, so $a=1$ and $b=1$.
 # 2. Find the six numbers. Put x = 1 and y = 1 in each one:
 f=e^{xy}\;\to\;e
@@ -768,7 +770,7 @@ const FORMULAS = [
 ['jacobian', 'Jacobian', r`$$\J{u,v}{x,y}=\begin{vmatrix}u_x&u_y\\v_x&v_y\end{vmatrix}=u_xv_y-u_yv_x\qquad JJ'=1$$`],
 ['depend', 'Dependence', r`$$J=0\;\Rightarrow\;\text{dependent}\qquad J\ne0\;\Rightarrow\;\text{independent}$$$$\tan^{-1}x+\tan^{-1}y=\tan^{-1}\left(\frac{x+y}{1-xy}\right)$$`],
 ['maxmin', 'Max and min', r`$$f_x=0,\;f_y=0\qquad\D=f_{xx}f_{yy}-(f_{xy})^2$$<p>$\D>0,f_{xx}<0$: max. $\;\D>0,f_{xx}>0$: min. $\;\D<0$: saddle. $\;\D=0$: fails.</p>`],
-['taylor', 'Taylor', r`$$\begin{aligned}f(x,y)={}&f+f_x(x-a)+f_y(y-b)+\tfrac12f_{xx}(x-a)^2\\&+f_{xy}(x-a)(y-b)+\tfrac12f_{yy}(y-b)^2+\cdots\end{aligned}$$`],
+['taylor', 'Taylor', r`$$\begin{aligned}f(x,y)={}&f(a,b)+f_x(a,b)(x-a)+f_y(a,b)(y-b)\\&+\tfrac12f_{xx}(a,b)(x-a)^2+f_{xy}(a,b)(x-a)(y-b)\\&+\tfrac12f_{yy}(a,b)(y-b)^2+\cdots\end{aligned}$$ Third order part, only when the question needs it: $$\begin{aligned}+\tfrac{1}{3!}\big[&f_{xxx}(a,b)(x-a)^3+3f_{xxy}(a,b)(x-a)^2(y-b)\\&+3f_{xyy}(a,b)(x-a)(y-b)^2+f_{yyy}(a,b)(y-b)^3\big]\end{aligned}$$`],
 ['double', 'Double and triple integrals', r`<p>Inside first, other letters constant. If stuck, draw the region and reverse the order.</p>`],
 ['separable', 'Separation of variables', r`$$\int\frac{dy}{f(y)}=\int f(x)\,dx+c$$`],
 ['exact', 'Exact', r`$$\pd{M}{y}=\pd{N}{x}\qquad\underset{(y\text{ constant})}{\int M\,dx}+\underset{(\text{free from }x)}{\int N\,dy}=c$$`],
