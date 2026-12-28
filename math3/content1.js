@@ -21,22 +21,29 @@ f\left(2,\frac{\pi}{3}\right)=2\cos\left(\frac{\pi}{3}\right)=1
 f(5,3)=\frac{(5)^2+3}{3}=\frac{28}{3}
 ? This is the second function. Put $x=5$ and $y=3$ in.
 f(-4,4)=\frac{(-4)^2+4}{4}=5
+? The same second function. Put $x=-4$ and $y=4$ in. $(-4)^2=16$, so $\frac{16+4}{4}=\frac{20}{4}=5$.
 # The points on the surface are:
 ? A point is $(x,y,z)$, and $z$ is the answer you just got.
 ! \left(-3,\frac{3\pi}{2},0\right),\quad\left(2,\frac{\pi}{3},1\right)
-! \left(5,3,\frac{28}{3}\right),\quad(-4,4,5)`),
+? These are the two points of the first function: $x$ and $y$ from the question, then the answers $0$ and $1$.
+! \left(5,3,\frac{28}{3}\right),\quad(-4,4,5)
+? These are the two points of the second function, with the answers $\frac{28}{3}$ and $5$.`),
 ex('d-25', 'Square root', 'The doctor’s explanation, Lecture 1, Section 1', r`Find the domain of $f(x,y)=\sqrt{25-x^2-y^2}$`, r`
 25-x^2-y^2\ge 0
 ? A square root accepts only $0$ or a positive number.
 -x^2-y^2\ge -25
+? Move $25$ to the other side, so its sign changes. We want $x$ and $y$ alone on one side.
 x^2+y^2\le 25
 ? Multiply both sides by $-1$. This flips $\ge$ to $\le$.
-! D=\{(x,y):x^2+y^2\le 25\}`, { d: 'c25' }),
+! D=\{(x,y):x^2+y^2\le 25\}
+? This is how to write the domain: all the points $(x,y)$ that make the condition true. It is a circle with radius $5$ and everything inside it.`, { d: 'c25' }),
 ex('d-ln', 'Logarithm', 'The doctor’s explanation, Lecture 1', r`Find the domain of $g(x,y)=\ln(x^2-y)$`, r`
 x^2-y>0
 ? $\ln$ accepts only positive numbers, not $0$. So write $>$, not $\ge$.
 x^2>y
-! D=\{(x,y):y<x^2\}`, { d: 'par' }),
+? Move $y$ to the other side, so its sign changes.
+! D=\{(x,y):y<x^2\}
+? Write the condition as a set. $y<x^2$ is the same as $x^2>y$, only read from the other side.`, { d: 'par' }),
 ex('d-mix', 'Root and fraction together', 'The doctor’s explanation, Lecture 1', r`Find the domain of $g(x,y)=\sqrt{\frac{xy}{x^2+y^2}}$`, r`
 # Root:
 \frac{xy}{x^2+y^2}\ge 0
@@ -48,7 +55,8 @@ x^2+y^2\ne 0
 ? It is the denominator, and you can never divide by $0$.
 (x,y)\ne(0,0)
 ? $x^2+y^2$ is $0$ only when $x$ and $y$ are both $0$.
-! D=\{(x,y):xy\ge 0,\;(x,y)\ne(0,0)\}`, { d: 'xy' }),
+! D=\{(x,y):xy\ge 0,\;(x,y)\ne(0,0)\}
+? Both conditions must be true together, so write them with a comma between them.`, { d: 'xy' }),
 r`<h2 data-not-in-sections>Level curves</h2><p>A level curve is what you get when you fix $z$ to a number and draw the curve in the $xy$ plane. Put $z=0$, then $1$, then $2$, and so on.</p>`,
 ex('d-lev', 'Level curves of a dome', 'Lecture 1', r`Sketch the level curves of $z=\sqrt{35-x^2-y^2}$`, r`
 # Let z = 0:
@@ -72,65 +80,90 @@ pr('s1-1', r`$f(x,y)=\sqrt{y-x-2}$`, 'Section 1, Sheet 1, 1', 'Find and sketch t
 y-x-2\ge 0
 ? It is under the root, so it must be $0$ or positive.
 y-x\ge 2
-! D=\{(x,y):y-x\ge 2\}`, { d: 's1' }),
+? Move $-2$ to the other side, so it becomes $+2$.
+! D=\{(x,y):y-x\ge 2\}
+? Write the condition as a set: all the points that make it true.`, { d: 's1' }),
 pr('s1-2', r`$f(x,y)=\ln(x^2+y^2-4)$`, 'Section 1, Sheet 1, 2', 'Find and sketch the domain.', r`
 x^2+y^2-4>0
 ? It is inside $\ln$, so it must be positive.
 x^2+y^2>4
-! D=\{(x,y):x^2+y^2>4\}`, { d: 's2' }),
+? Move $-4$ to the other side, so it becomes $+4$.
+! D=\{(x,y):x^2+y^2>4\}
+? Write the condition as a set. It is everything outside a circle with radius $2$. The circle itself is not included, because of $>$.`, { d: 's2' }),
 pr('s1-3', r`$f(x,y)=4x-7y$`, 'Section 1, Sheet 1, 3', 'Find and sketch the domain.', r`
 # Polynomial, so every point works.
 ? There is no root, no $\ln$ and no fraction, so nothing can go wrong.
-! D=\R^2`, { d: 's3' }),
+! D=\R^2
+? There is no root, no $\ln$ and no letter in a denominator, so nothing can go wrong. $\R^2$ means every point in the plane.`, { d: 's3' }),
 pr('s1-4', r`$f(x,y)=\sqrt{9-x^2}$`, 'Section 1, Sheet 1, 4', 'Find and sketch the domain.', r`
 9-x^2\ge 0
+? It is under the root, so it must be $0$ or positive.
 -x^2\ge -9
+? Move $9$ to the other side, so its sign changes.
 x^2\le 9
+? Multiply both sides by $-1$. This flips $\ge$ to $\le$.
 -3\le x\le 3
 ? There is no $y$ under the root, so $y$ can be any number.
-! D=\{(x,y):-3\le x\le 3\}`, { d: 's4' }),
+! D=\{(x,y):-3\le x\le 3\}
+? Write the condition as a set. $y$ is not in the function, so $y$ can be anything.`, { d: 's4' }),
 pr('s1-5', r`$f(x,y)=\ln(y-2x)$`, 'Section 1, Sheet 1, 5', 'Find and sketch the domain.', r`
 y-2x>0
 ? It is inside $\ln$, so it must be positive.
-! D=\{(x,y):y-2x>0\}`, { d: 's5' }),
+! D=\{(x,y):y-2x>0\}
+? Write the condition as a set: all the points that make it true.`, { d: 's5' }),
 pr('s1-6', r`$h(x,t)=\frac{1}{x+t}$`, 'Section 1, Sheet 1, 6', 'Find and sketch the domain.', r`
 x+t\ne 0
 ? You can never divide by $0$.
 x\ne -t
-! D=\{(x,t):x\ne -t\}`, { d: 's6' }),
+? Move $t$ to the other side, so its sign changes.
+! D=\{(x,t):x\ne -t\}
+? Write the condition as a set: every point except the ones on the line $x=-t$.`, { d: 's6' }),
 pr('s1-7', r`$f(x,y)=\frac{\sqrt{x+y+1}}{x-1}$`, 'Section 1, Sheet 1, 7', 'Find and sketch the domain.', r`
 # Root:
 x+y+1\ge 0
 ? It is under the root, so it must be $0$ or positive.
 x+y\ge -1
+? Move $1$ to the other side, so it becomes $-1$.
 # Denominator:
 x-1\ne 0
+? It is the denominator, and you can never divide by $0$.
 x\ne 1
+? Move $-1$ to the other side, so it becomes $+1$.
 ! D=\{(x,y):x+y\ge -1,\;x\ne 1\}
 ? Both conditions must be true together.`, { d: 's7' }),
 pr('s1-8', r`$f(x,y)=x\ln(y^2-x)$`, 'Section 1, Sheet 1, 8', 'Find and sketch the domain.', r`
 y^2-x>0
 ? It is inside $\ln$, so it must be positive. The $x$ in front can be any number.
 y^2>x
-! D=\{(x,y):y^2>x\}`, { d: 's8' }),
+? Move $-x$ to the other side, so it becomes $+x$.
+! D=\{(x,y):y^2>x\}
+? Write the condition as a set: all the points that make it true.`, { d: 's8' }),
 pr('d-more1', r`$z=\sqrt{4-x^2-y^2}$`, 'The doctor’s explanation, Lecture 1', 'Find the domain.', r`
 4-x^2-y^2\ge 0
 ? It is under the root, so it must be $0$ or positive.
 4\ge x^2+y^2
-! D=\{(x,y):x^2+y^2\le 4\}`, { d: 'c4' }),
+? Move $-x^2-y^2$ to the other side, so both become positive.
+! D=\{(x,y):x^2+y^2\le 4\}
+? Write the condition as a set, read from the other side. It is a circle with radius $2$ and everything inside it.`, { d: 'c4' }),
 pr('d-more2', r`$z=\ln(1-x-y)$`, 'The doctor’s explanation, Lecture 1', 'Find the domain.', r`
 1-x-y>0
 ? It is inside $\ln$, so it must be positive.
 1>x+y
-! D=\{(x,y):x+y<1\}`, { d: 'l1' }),
+? Move $-x-y$ to the other side, so both become positive.
+! D=\{(x,y):x+y<1\}
+? Write the condition as a set, read from the other side.`, { d: 'l1' }),
 pr('d-more3', r`$f(x,y)=\sin\left(\frac{x-1}{y-1}\right)$`, 'The doctor’s explanation, Lecture 1', 'Find the domain.', r`
 # Sine accepts everything, but the fraction inside does not.
 y-1\ne 0
+? It is the denominator, and you can never divide by $0$.
 y\ne 1
-! D=\{(x,y):y\ne 1\}`),
+? Move $-1$ to the other side, so it becomes $+1$.
+! D=\{(x,y):y\ne 1\}
+? Write the condition as a set: every point except the ones on the line $y=1$.`),
 pr('d-more4', r`$f(x,y)=2xy-3x+4y$ and $z=\cos(x)\sin(y)$`, 'The doctor’s explanation, Lecture 1', 'Find the domain of each.', r`
 # Polynomial, and sine and cosine: every point works in both.
-! D=\R^2`),
+! D=\R^2
+? There is no root, no $\ln$ and no letter in a denominator, so nothing can go wrong. $\R^2$ means every point in the plane.`),
 ]});
 
 LESSONS.push({ id: 'limits', t: 'Limits and continuity', src: 'Sheet 2, Sheet 3', part: 'Functions of two variables', body: [
@@ -268,32 +301,42 @@ ex('p1', 'Polynomial', 'The doctor’s explanation, Lecture 2 Problem 1, Section
 \pd{z}{x}=5(4x^3)+2(3x^2)y^2-0
 ? $y$ is a number here. $y^2$ multiplies $x^3$, so it stays. $-3y$ stands alone, so it becomes $0$.
 ! \pd{z}{x}=20x^3+6x^2y^2
+? Multiply the numbers: $5\times4=20$ and $2\times3=6$.
 \pd{z}{y}=0+2x^3(2y)-3
 ? Now $x$ is the number, so $5x^4$ becomes $0$ and $2x^3$ stays.
-! \pd{z}{y}=4x^3y-3`),
+! \pd{z}{y}=4x^3y-3
+? Multiply the numbers: $2\times2=4$. The $0$ disappears.`),
 ex('p2', 'Two functions multiplied', 'The doctor’s explanation, Lecture 2 Problem 2', r`$y=4\sin3x\cos2t$. Find $\pd{y}{x}$ and $\pd{y}{t}$`, r`
 \pd{y}{x}=4\cos2t\,(3\cos3x)
 ? $\sin3x$ gives $3\cos3x$. $\cos2t$ has no $x$, so it stays.
 ! \pd{y}{x}=12\cos3x\cos2t
+? Multiply the numbers: $4\times3=12$.
 \pd{y}{t}=4\sin3x\,(-2\sin2t)
 ? $\cos2t$ gives $-2\sin2t$. $\sin3x$ has no $t$, so it stays.
-! \pd{y}{t}=-8\sin3x\sin2t`),
+! \pd{y}{t}=-8\sin3x\sin2t
+? Multiply the numbers: $4\times(-2)=-8$.`),
 ex('p3', 'Prove that', 'The doctor’s explanation, Lecture 2 Problem 3, Sheet 4 [3]', r`$z=\sin xy$. Show that $\frac{1}{y}\pd{z}{x}=\frac{1}{x}\pd{z}{y}$`, r`
 \pd{z}{x}=y\cos xy
 ? $\sin$ becomes $\cos$. Then multiply by the derivative of the inside: $xy$ by $x$ is $y$.
 \pd{z}{y}=x\cos xy
 ? The same, but the inside $xy$ by $y$ is $x$.
 \text{L.H.S}=\frac{1}{y}\,(y\cos xy)=\cos xy
+? Put $\pd{z}{x}$ in the left side. The $y$ on the top and the bottom cancels.
 \text{R.H.S}=\frac{1}{x}\,(x\cos xy)=\cos xy
-! \text{L.H.S}=\text{R.H.S}`),
+? Put $\pd{z}{y}$ in the right side. The $x$ on the top and the bottom cancels.
+! \text{L.H.S}=\text{R.H.S}
+? Both sides gave $\cos xy$, so they are equal. That is what the question asked for.`),
 ex('p4', 'Root in the denominator', 'The doctor’s explanation, Lecture 2 Problem 4, Section 2, Sheet 4 [2] 6', r`$z=\frac{1}{\sqrt{x^2+y^2}}$. Find $\pd{z}{x}$ and $\pd{z}{y}$`, r`
 z=(x^2+y^2)^{-\frac12}
 ? As a power, you can use the power rule directly.
 \pd{z}{x}=-\frac12(x^2+y^2)^{-\frac32}(2x)
 ? $2x$ is the derivative of the inside. Its $2$ cancels the $\frac12$.
 ! \pd{z}{x}=\frac{-x}{\sqrt{(x^2+y^2)^3}}
+? $-\frac12\times2x=-x$. The negative power goes to the bottom, and the power $\frac32$ is the root of the cube.
 \pd{z}{y}=-\frac12(x^2+y^2)^{-\frac32}(2y)
-! \pd{z}{y}=\frac{-y}{\sqrt{(x^2+y^2)^3}}`),
+? The same steps, but by $y$. Bring the power down, subtract $1$ from it, then multiply by the derivative of the inside. $x^2$ is a number now, and $y^2$ gives $2y$.
+! \pd{z}{y}=\frac{-y}{\sqrt{(x^2+y^2)^3}}
+? $-\frac12\times2y=-y$. The rest is the same as before.`),
 ex('p6', 'Pendulum', 'The doctor’s explanation, Lecture 2 Problem 6, Section 2', r`$t=2\pi\sqrt{\frac{l}{g}}$. Find $\pd{t}{l}$ and $\pd{t}{g}$`, r`
 t=\frac{2\pi}{\sqrt g}\,\sqrt l
 ? Split the root: $\sqrt{\frac lg}=\frac{\sqrt l}{\sqrt g}$. By $l$, everything with $g$ is just a number in front.
@@ -393,24 +436,33 @@ pr('s4-2-8', r`$z=\cos3x\sin4y$`, 'Sheet 4 [2] 8, Section 2', r`Find $\pd{z}{x}$
 ? $\sin4y$ gives $4\cos4y$. $\cos3x$ has no $y$, so it stays.`),
 pr('e139-a', r`$z=2xy,\quad z=x^3-2xy+y^2,\quad z=\frac{x}{y}$`, 'Section 2, Lecture 2 Exercise 139, 1 to 3', r`Find $\pd{z}{x}$ and $\pd{z}{y}$ for each.`, r`
 z=2xy
+? This is the first function.
 ! \pd{z}{x}=2y,\qquad\pd{z}{y}=2x
+? By $x$, $2y$ is the number in front, so $x$ gives $2y$. By $y$, $2x$ is the number in front.
 z=x^3-2xy+y^2
+? This is the second function.
 ! \pd{z}{x}=3x^2-2y,\qquad\pd{z}{y}=-2x+2y
+? By $x$: $x^3$ gives $3x^2$, $-2xy$ gives $-2y$, and $y^2$ gives $0$.<br>By $y$: $x^3$ gives $0$, $-2xy$ gives $-2x$, and $y^2$ gives $2y$.
 z=x\,y^{-1}
 ? This is $\frac xy$ written as a power, so the power rule works for $y$.
-! \pd{z}{x}=\frac1y,\qquad\pd{z}{y}=-\frac{x}{y^2}`),
+! \pd{z}{x}=\frac1y,\qquad\pd{z}{y}=-\frac{x}{y^2}
+? By $x$, $y^{-1}$ is the number in front, and it is $\frac1y$.<br>By $y$, $x$ is the number in front, and $y^{-1}$ gives $-y^{-2}=-\frac{1}{y^2}$.`),
 pr('e139-4', r`$z=\sin(4x+3y)$`, 'Section 2, Lecture 2 Exercise 139, 4', r`Find $\pd{z}{x}$ and $\pd{z}{y}$.`, r`
 ! \pd{z}{x}=4\cos(4x+3y)
+? $\sin$ gives $\cos$ and the inside stays. Then multiply by the derivative of the inside: $4x+3y$ by $x$ is $4$.
 ! \pd{z}{y}=3\cos(4x+3y)
 ? $\sin$ becomes $\cos$, times the derivative of the inside: $4$ by $x$ and $3$ by $y$.`),
 pr('p5', r`Gas: $pV=mRT$`, 'The doctor’s explanation, Lecture 2 Problem 5', r`$m$ and $R$ are constants. Find $\pd{p}{T}$ and $\pd{p}{V}$.`, r`
 p=\frac{mRT}{V}
 ? Divide $pV=mRT$ by $V$ to get $p$ alone.
 ! \pd{p}{T}=\frac{mR}{V}
+? $T$ has no power, so it gives $1$. Everything else is a number and stays.
 p=mRT\,V^{-1}
 ? $\frac1V=V^{-1}$, so the power rule works.
 \pd{p}{V}=mRT\,(-V^{-2})
-! \pd{p}{V}=-\frac{mRT}{V^2}`),
+? By $V$, $mRT$ is the number in front. Bring the power $-1$ down, then subtract $1$ from it: $-V^{-2}$.
+! \pd{p}{V}=-\frac{mRT}{V^2}
+? $V^{-2}=\frac{1}{V^2}$, so it goes to the bottom.`),
 pr('e139-7', r`Cone: $V=\frac13\pi r^2h$`, 'Lecture 2 Exercise 139, 7', r`Find $\pd{V}{h}$ and $\pd{V}{r}$.`, r`
 ! \pd{V}{h}=\frac13\pi r^2
 ? $\frac13\pi r^2$ is only a number here, and the derivative of $h$ is $1$.
@@ -420,7 +472,9 @@ pr('e139-8', r`Resonance: $f_r=\frac{1}{2\pi\sqrt{LC}}$`, 'Section 2, Lecture 2 
 f_r=\frac{1}{2\pi\sqrt C}\;L^{-\frac12}
 ? $\sqrt{LC}=\sqrt L\sqrt C$, and $\frac{1}{\sqrt L}=L^{-\frac12}$. Now only $L$ is left to differentiate.
 \pd{f_r}{L}=\frac{1}{2\pi\sqrt C}\left(-\frac12\,L^{-\frac32}\right)
+? Everything without $L$ is a number in front. Bring the power down, then subtract $1$ from it: $-\frac12-1=-\frac32$.
 =\frac{-1}{4\pi\sqrt C}\;L^{-\frac32}
+? Multiply the numbers: $\frac12\cdot\frac12=\frac14$, and the minus stays.
 ! \pd{f_r}{L}=\frac{-1}{4\pi\sqrt{CL^3}}
 ? $L^{-\frac32}=\frac{1}{\sqrt{L^3}}$, so both roots join into one.`),
 pr('e139-9', r`Plucked string`, 'Lecture 2 Exercise 139, 9', r`$y=\sin\left(\frac{n\pi}{L}\right)x\left\{k\cos\left(\frac{n\pi b}{L}\right)t+c\sin\left(\frac{n\pi b}{L}\right)t\right\}$. Find $\pd{y}{t}$ and $\pd{y}{x}$.`, r`
@@ -449,36 +503,47 @@ u=\ln(x^2+y^2)-\ln x-\ln y
 \pdm{u}{y}{x}=\frac{(0)(x^2+y^2)-(2y)(2x)}{(x^2+y^2)^2}-0
 ? <b>Quotient rule:</b> $\frac{(\text{der first})(\text{second})-(\text{der second})(\text{first})}{(\text{second})^2}$<br>First (top) is $2x$. Its derivative by $y$ is $0$.<br>Second (bottom) is $x^2+y^2$. Its derivative by $y$ is $2y$.<br>$\frac1x$ has no $y$, so its derivative is $0$ too.
 \pdm{u}{y}{x}=-\frac{4xy}{(x^2+y^2)^2}\quad\to(1)
+? The top is $0-4xy=-4xy$. We call it (1), to compare it with the other one at the end.
 \pd{u}{y}=\frac{2y}{x^2+y^2}-\frac1y
+? Go back to $u$ and differentiate by $y$. $\ln$ gives the derivative of the inside over the inside: $y^2$ gives $2y$. $-\ln x$ gives $0$, and $-\ln y$ gives $-\frac1y$.
 \pdm{u}{x}{y}=\frac{(0)(x^2+y^2)-(2x)(2y)}{(x^2+y^2)^2}-0
 ? <b>Quotient rule:</b> $\frac{(\text{der first})(\text{second})-(\text{der second})(\text{first})}{(\text{second})^2}$<br>First (top) is $2y$. Its derivative by $x$ is $0$.<br>Second (bottom) is $x^2+y^2$. Its derivative by $x$ is $2x$.<br>$\frac1y$ has no $x$, so its derivative is $0$ too.
 \pdm{u}{x}{y}=-\frac{4xy}{(x^2+y^2)^2}\quad\to(2)
+? The top is $0-4xy=-4xy$. We call it (2).
 # From (1) and (2):
-! \pdm{u}{x}{y}=\pdm{u}{y}{x}`),
+! \pdm{u}{x}{y}=\pdm{u}{y}{x}
+? (1) and (2) are the same answer, so the order of differentiating does not matter. That is what the question asked for.`),
 ex('x4', 'Show that the sum is zero', 'Section 2, Lecture 2 Example 4', r`$u=\sin^{-1}\left(\frac xy\right)+\tan^{-1}\left(\frac yx\right)$. Show that $x\pd{u}{x}+y\pd{u}{y}=0$`, r`
 \pd{u}{x}=\frac{1}{\sqrt{1-\left(\frac xy\right)^2}}\left(\frac1y\right)+\frac{1}{1+\left(\frac yx\right)^2}\left(\frac{-y}{x^2}\right)
 ? $\sin^{-1}(\;)$ gives $\frac{1}{\sqrt{1-(\;)^2}}$ and $\tan^{-1}(\;)$ gives $\frac{1}{1+(\;)^2}$.<br>Multiply each one by the derivative of its inside: $\frac1y$ and $\frac{-y}{x^2}$.
 x\pd{u}{x}=\frac{x}{\sqrt{y^2-x^2}}-\frac{xy}{x^2+y^2}\quad\to(1)
 ? The $y$ went inside the root: $y\sqrt{1-\frac{x^2}{y^2}}=\sqrt{y^2-x^2}$.
 \pd{u}{y}=\frac{1}{\sqrt{1-\left(\frac xy\right)^2}}\left(\frac{-x}{y^2}\right)+\frac{1}{1+\left(\frac yx\right)^2}\left(\frac1x\right)
+? The same two rules, $\sin^{-1}$ and $\tan^{-1}$, but the inside is differentiated by $y$: $\frac xy$ gives $\frac{-x}{y^2}$, and $\frac yx$ gives $\frac1x$.
 y\pd{u}{y}=\frac{-x}{\sqrt{y^2-x^2}}+\frac{xy}{x^2+y^2}\quad\to(2)
+? Multiply by $y$, because the question has $y\pd{u}{y}$.<br>$y\cdot\frac{-x}{y^2}=\frac{-x}{y}$, and $y\sqrt{1-\frac{x^2}{y^2}}=\sqrt{y^2-x^2}$<br>$\frac yx\cdot\frac{x^2}{x^2+y^2}=\frac{xy}{x^2+y^2}$
 # Add (1) and (2):
-! x\pd{u}{x}+y\pd{u}{y}=0`),
+! x\pd{u}{x}+y\pd{u}{y}=0
+? The first parts are the same with opposite signs, and so are the second parts. Everything gives $0$.`),
 ex('x6', 'Three variables', 'Section 2, Lecture 2 Example 6', r`$V=(x^2+y^2+z^2)^{-\frac12}$. Show that $\pds{V}{x}+\pds{V}{y}+\pds{V}{z}=0$`, r`
 \pd{V}{x}=-\frac12(x^2+y^2+z^2)^{-\frac32}(2x)
 ? Power rule: $-\frac12$ comes down and the power becomes $-\frac32$.<br>$2x$ is the derivative of the inside.
 \pd{V}{x}=-x(x^2+y^2+z^2)^{-\frac32}
+? $-\frac12\times2x=-x$.
 \pds{V}{x}=-(x^2+y^2+z^2)^{-\frac32}+3x^2(x^2+y^2+z^2)^{-\frac52}
 ? $x$ is outside and inside the bracket, so use the product rule.<br><b>Product rule:</b> $(\text{der first})(\text{second})+(\text{der second})(\text{first})$
 \pds{V}{x}=(x^2+y^2+z^2)^{-\frac52}\left[3x^2-(x^2+y^2+z^2)\right]\quad\to(1)
 ? Take out the smaller power. $(\;)^{-\frac32}$ is $(\;)^{-\frac52}$ times the bracket once.
 # In the same way:
 \pds{V}{y}=(x^2+y^2+z^2)^{-\frac52}\left[3y^2-(x^2+y^2+z^2)\right]\quad\to(2)
+? The function looks the same in $x$, $y$ and $z$. So you do not solve again, just put $y$ in place of the $x$ in $3x^2$.
 \pds{V}{z}=(x^2+y^2+z^2)^{-\frac52}\left[3z^2-(x^2+y^2+z^2)\right]\quad\to(3)
 ? $x$, $y$ and $z$ do the same job in $V$, so only the letter changes.
 # Add (1), (2) and (3):
 =(x^2+y^2+z^2)^{-\frac52}\left[3(x^2+y^2+z^2)-3(x^2+y^2+z^2)\right]
-! \pds{V}{x}+\pds{V}{y}+\pds{V}{z}=0`),
+? Take the same bracket with power $-\frac52$ out. Then $3x^2+3y^2+3z^2=3(x^2+y^2+z^2)$, and we subtract $(x^2+y^2+z^2)$ three times.
+! \pds{V}{x}+\pds{V}{y}+\pds{V}{z}=0
+? The two parts in the bracket are the same, so one minus the other is $0$.`),
 ex('x14-3', 'Using a substitution', 'Section 2, Lecture 2 Exercise 1.4, 3', r`$u=\sin^{-1}\left(\frac{\sqrt x-\sqrt y}{\sqrt x+\sqrt y}\right)$. Show that $\pd{u}{x}=-\frac yx\pd{u}{y}$`, r`
 # Let:
 a=\sqrt x,\qquad b=\sqrt y,\qquad t=\frac{a-b}{a+b}
@@ -486,17 +551,23 @@ a=\sqrt x,\qquad b=\sqrt y,\qquad t=\frac{a-b}{a+b}
 \pd{t}{a}=\frac{(a+b)-(a-b)}{(a+b)^2}=\frac{2b}{(a+b)^2}
 ? <b>Quotient rule:</b> $\frac{(\text{der first})(\text{second})-(\text{der second})(\text{first})}{(\text{second})^2}$<br>First (top) is $a-b$. Its derivative by $a$ is $1$.<br>Second (bottom) is $a+b$. Its derivative by $a$ is $1$.
 \pd{a}{x}=\frac{1}{2\sqrt x}=\frac{1}{2a}
+? $\sqrt x=x^{\frac12}$. Bring the power down and subtract $1$ from it: $\frac12x^{-\frac12}=\frac{1}{2\sqrt x}$. And $\sqrt x=a$.
 \pd{t}{x}=\frac{2b}{(a+b)^2}\left(\frac{1}{2a}\right)=\frac{b}{a(a+b)^2}
 ? Chain rule: $t$ depends on $a$, and $a$ depends on $x$.
 \pd{t}{b}=\frac{-(a+b)-(a-b)}{(a+b)^2}=\frac{-2a}{(a+b)^2}
+? The same quotient rule, but by $b$.<br>First (top) is $a-b$. Its derivative by $b$ is $-1$.<br>Second (bottom) is $a+b$. Its derivative by $b$ is $1$.<br>Open the top: $-a-b-a+b=-2a$
 \pd{t}{y}=\frac{-2a}{(a+b)^2}\left(\frac{1}{2b}\right)=\frac{-a}{b(a+b)^2}
+? $t$ depends on $b$, and $b$ depends on $y$, so multiply them. $b=\sqrt y$ gives $\frac{1}{2b}$. The $2$ cancels.
 # Divide them:
 \pd{t}{x}\div\pd{t}{y}=\frac{b}{a}\cdot\frac{-b}{a}=-\frac{b^2}{a^2}=-\frac yx
+? To divide, flip the second one and multiply. $(a+b)^2$ cancels. Then $a^2=x$ and $b^2=y$, because $a$ and $b$ were the roots.
 \pd{t}{x}=-\frac yx\pd{t}{y}
+? Multiply both sides by $\pd{t}{y}$ to get $\pd{t}{x}$ alone.
 # Multiply both sides by
 \frac{1}{\sqrt{1-t^2}}
 ? $u=\sin^{-1}t$, so this factor turns $\pd{t}{x}$ into $\pd{u}{x}$ and $\pd{t}{y}$ into $\pd{u}{y}$.
-! \pd{u}{x}=-\frac yx\pd{u}{y}`),
+! \pd{u}{x}=-\frac yx\pd{u}{y}
+? This is what the question asked for.`),
 { gen: 'second', t: 'Find the second derivatives' },
 r`<h2>Solve these on paper</h2>`,
 pr('s4-4-1', r`$f(x,y)=\cos2x-x^2e^{5y}+3y^2$`, 'Sheet 4 [4] 1', r`Find the 2nd order derivatives and verify $f_{xy}=f_{yx}$.`, r`
@@ -565,7 +636,9 @@ pr('x14-1', r`$u=e^{x^2+y^2+z^2}$`, 'Section 2, Lecture 2 Exercise 1.4, 1', r`Fi
 \pd{u}{z}=2z\,e^{x^2+y^2+z^2}
 ? $e$ to a power stays the same, times the derivative of the power. By $z$ that is $2z$.
 \pdm{u}{y}{z}=4yz\,e^{x^2+y^2+z^2}
-! \frac{\partial^3u}{\partial x\,\partial y\,\partial z}=8xyz\,e^{x^2+y^2+z^2}`),
+? $2z$ is a number now. $e$ to a power stays, times the derivative of the power by $y$, which is $2y$. $2z\cdot2y=4yz$.
+! \frac{\partial^3u}{\partial x\,\partial y\,\partial z}=8xyz\,e^{x^2+y^2+z^2}
+? $4yz$ is a number now. The derivative of the power by $x$ is $2x$. $4yz\cdot2x=8xyz$.`),
 pr('x14-2i', r`$u=x^{xy}$`, 'Lecture 2 Exercise 1.4, 2 (i)', 'Find the first order derivatives.', r`
 \ln u=xy\ln x
 ? $x$ is in the base and in the power. Take $\ln$, and the power comes down.
@@ -581,8 +654,11 @@ pr('x14-2ii', r`$u=\ln\left(x+\sqrt{x^2-y^2}\right)$`, 'Section 2, Lecture 2 Exe
 \pd{u}{x}=\frac{1}{x+\sqrt{x^2-y^2}}\cdot\frac{x+\sqrt{x^2-y^2}}{\sqrt{x^2-y^2}}
 ? The derivative of $\ln$ is $1$ over the inside, times the derivative of the inside that you just found.
 ! \pd{u}{x}=\frac{1}{\sqrt{x^2-y^2}}
+? $x+\sqrt{x^2-y^2}$ is on the top and on the bottom, so it cancels.
 \pd{}{y}\left(x+\sqrt{x^2-y^2}\right)=\frac{-y}{\sqrt{x^2-y^2}}
-! \pd{u}{y}=\frac{-y}{\sqrt{x^2-y^2}}\left(x+\sqrt{x^2-y^2}\right)^{-1}`),
+? Now the inside by $y$. $x$ gives $0$. The root gives $\frac12(x^2-y^2)^{-\frac12}(-2y)$, and the $2$ cancels the $\frac12$.
+! \pd{u}{y}=\frac{-y}{\sqrt{x^2-y^2}}\left(x+\sqrt{x^2-y^2}\right)^{-1}
+? $\ln$ gives $\frac{1}{\text{inside}}$ times the derivative of the inside. The power $-1$ is only another way to write $\frac{1}{\text{inside}}$.`),
 pr('x14-4', r`$u=e^x(x\cos y-y\sin y)$`, 'Lecture 2 Exercise 1.4, 4', r`Prove that $\pds{u}{x}+\pds{u}{y}=0$`, r`
 \pd{u}{x}=e^x(x\cos y-y\sin y)+e^x\cos y
 ? Product rule. $e^x$ stays $e^x$, and the derivative of the bracket by $x$ is only $\cos y$.<br><b>Product rule:</b> $(\text{der first})(\text{second})+(\text{der second})(\text{first})$
