@@ -60,9 +60,9 @@ function drawDomain(cv, D) {
   for (const [t, x, y] of D.l) label(g, t, Math.max(4, Math.min(w - g.measureText(t).width - 14, X(x))), Y(y));
 }
 const REGS = {
-  r52: { x: [-.25, 2.5], y: [-.25, 1.4], p: [[0, 0], [2, 0], [2, 1]], c: [[0, 0], [2, 1]], l: [['y = ½x', .62, .62], ['x = 2', 2.04, .55], ['y = 0', .9, -.16]], s: [1.35, 0, .675], n: 'The arrow is the inside integral: y from 0 to ½x. Then x goes from 0 to 2.' },
-  r53: { x: [-.3, 2.7], y: [-.3, 2.5], p: [...curve(t => [t * t / 2, t], 0, 2), [0, 2]], c: curve(t => [t * t / 2, t], 0, 2), l: [['y = √(2x)', 1.0, .95], ['y = 2', .8, 2.12], ['x = 0', -.28, 1.1]], s: [.6, Math.sqrt(1.2), 2], n: 'The arrow is the inside integral: y from √(2x) up to 2. Then x goes from 0 to 2.' },
-  x1: { x: [-.25, 1.5], y: [-.2, 1.2], p: [[0, 0], [1, 0], [1, 1]], c: [[0, 0], [1, 1]], l: [['y = x', .25, .62], ['x = 1', 1.05, .5], ['y = 0', .4, -.13]], s: [.7, 0, .7], n: 'The base of the solid. The arrow is y from 0 to x. Then x goes from 0 to 1.' },
+  r52: { x: [-.25, 2.5], y: [-.25, 1.4], p: [[0, 0], [2, 0], [2, 1]], c: [[0, 0], [2, 1]], l: [['y = ½x', .62, .62], ['x = 2', 2.04, .55], ['y = 0', .9, -.16]], s: [1.35, 0, .675], d: [['(0, 0)', 0, 0, .04, -.16], ['(2, 1)', 2, 1, 2.04, 1.06]], n: 'The arrow is the inside integral: y from 0 to ½x. Then x goes from 0 to 2.' },
+  r53: { x: [-.3, 2.7], y: [-.3, 2.5], p: [...curve(t => [t * t / 2, t], 0, 2), [0, 2]], c: curve(t => [t * t / 2, t], 0, 2), l: [['y = √(2x)', 1.0, .95], ['y = 2', .8, 2.12], ['x = 0', -.28, 1.1]], s: [.6, Math.sqrt(1.2), 2], d: [['(0, 0)', 0, 0, .06, -.22], ['(2, 2)', 2, 2, 2.07, 2.1]], n: 'The arrow is the inside integral: y from √(2x) up to 2. Then x goes from 0 to 2.' },
+  x1: { x: [-.25, 1.5], y: [-.2, 1.2], p: [[0, 0], [1, 0], [1, 1]], c: [[0, 0], [1, 1]], l: [['y = x', .25, .62], ['x = 1', 1.05, .5], ['y = 0', .4, -.13]], s: [.7, 0, .7], d: [['(0, 0)', 0, 0, .03, -.13], ['(1, 1)', 1, 1, 1.04, 1.04]], n: 'The base of the solid. The arrow is y from 0 to x. Then x goes from 0 to 1.' },
 };
 function drawRegion(cv, R) {
   const [g, w, h] = setup(cv, Math.min(260, cv.clientWidth * .7)), k = Math.min(w / (R.x[1] - R.x[0]), h / (R.y[1] - R.y[0])), ox = (w - k * (R.x[1] - R.x[0])) / 2, X = x => ox + (x - R.x[0]) * k, Y = y => h - (y - R.y[0]) * k;
@@ -72,6 +72,7 @@ function drawRegion(cv, R) {
   const [sx, y0, y1] = R.s; g.strokeStyle = g.fillStyle = cssv('--ink'); g.lineWidth = 2.2; g.beginPath(); g.moveTo(X(sx), Y(y0)); g.lineTo(X(sx), Y(y1) + 3); g.stroke();
   g.beginPath(); g.moveTo(X(sx), Y(y1)); g.lineTo(X(sx) - 5, Y(y1) + 10); g.lineTo(X(sx) + 5, Y(y1) + 10); g.fill();
   R.l.forEach(([t, x, y]) => label(g, t, X(x), Y(y)));
+  (R.d || []).forEach(([t, px, py, x, y]) => { label(g, t, X(x), Y(y)); g.beginPath(); g.arc(X(px), Y(py), 5, 0, 7); g.fillStyle = cssv('--ink'); g.fill(); });
 }
 function drawLevels(cv, z) {
   const [g, w, h] = setup(cv, Math.min(330, cv.clientWidth * .9)), k = h / 13.2, X = x => w / 2 + x * k, Y = y => h / 2 - y * k;

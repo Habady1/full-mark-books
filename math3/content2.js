@@ -242,24 +242,44 @@ ex('i50', 'Limits with a letter', 'The doctor’s explanation, Lecture 6 Example
 ! =\frac13
 ? $\frac13-\frac13=0$, so only one $\frac13$ is left.`),
 ex('i52', 'Reverse the order', 'The doctor’s explanation, Lecture 6 Example 52, Section 6 Ex 4', r`Evaluate $\iint_R e^{x^2}\,dx\,dy$ where $R:\;2y\le x\le2$ and $0\le y\le1$`, r`
-# From the drawing: y goes from 0 up to the line, x goes from 0 to 2.
+# 1. Get the points of the line x = 2y:
+y=0\;\to\;x=0,\qquad y=1\;\to\;x=2
+? The question says $0\le y\le1$, so put $y=0$ and $y=1$ in $x=2y$.
+\text{Points: }(0,0),\quad(2,1)
+? Join them, then draw $x=2$ and $y=0$. The region is the triangle between them.
+# 2. Read the new limits from the drawing, because by x it cannot be solved:
+0\le y\le\frac x2,\qquad0\le x\le2
+? The arrow starts at $y=0$ and stops at the line. $x=2y$ gives $y=\frac x2$.<br>Then $x$ goes from the first point $0$ to the last one $2$.
+# 3. Solve:
 I=\int_0^2\int_0^{\frac x2}e^{x^2}\,dy\,dx
-? $e^{x^2}$ cannot be integrated by $x$, so change the order. $x=2y$ gives $y=\frac x2$.
-=\frac12\int_0^2x\,e^{x^2}\,dx
-? By $y$, $e^{x^2}$ is a number, so you get $y\,e^{x^2}$. Then put $y=\frac x2$ and $y=0$.
-=\frac12\left[\frac12e^{x^2}\right]_0^2
-? The derivative of $e^{x^2}$ is $2x\,e^{x^2}$. We have only $x$, so put $\frac12$.
+? The same region, but now $dy$ is inside.
+=\int_0^2\left[y\,e^{x^2}\right]_0^{\frac x2}dx=\frac12\int_0^2x\,e^{x^2}\,dx
+? By $y$, $e^{x^2}$ is a number, so you get $y$ times it. Then put $y=\frac x2$ and $y=0$.
+u=x^2,\qquad du=2x\,dx,\qquad x\,dx=\frac12du
+? Now there is an $x$ beside $e^{x^2}$, so this substitution works.<br>$x=0$ gives $u=0$ and $x=2$ gives $u=4$.
+=\frac12\cdot\frac12\int_0^4e^u\,du=\frac14\left[e^u\right]_0^4
+? Put $u$ and its new limits.
 ! =\frac14\left(e^4-1\right)
-? Put $x=2$, then $x=0$. $e^0=1$.`, { reg: 'r52' }),
+? Put $u=4$, then $u=0$. $e^0=1$.`, { reg: 'r52' }),
 ex('i53', 'Reverse the order, with a root', 'The doctor’s explanation, Lecture 6 Example 53, Section 6 Ex 5', r`Evaluate $\int_0^2\!\int_0^{\frac{y^2}{2}}\frac{y}{\sqrt{x^2+y^2+1}}\,dx\,dy$`, r`
-# From the drawing: y goes from the curve up to 2, x goes from 0 to 2.
+# 1. Get the points of the curve x = ½y²:
+y=0\;\to\;x=0,\qquad y=2\;\to\;x=2
+? $y$ goes from $0$ to $2$, so put $y=0$ and $y=2$ in $x=\frac{y^2}{2}$.
+\text{Points: }(0,0),\quad(2,2)
+? Join them with a curve, then draw $x=0$ and $y=2$. The region is between them.
+# 2. Read the new limits from the drawing, because by x it is hard:
+\sqrt{2x}\le y\le2,\qquad0\le x\le2
+? The arrow starts at the curve and stops at $y=2$. $x=\frac{y^2}{2}$ gives $y=\sqrt{2x}$.
+# 3. Solve:
 I=\int_0^2\int_{\sqrt{2x}}^2\frac{y}{\sqrt{x^2+y^2+1}}\,dy\,dx
-? By $x$ it is hard, so change the order. $x=\frac{y^2}{2}$ gives $y=\sqrt{2x}$.
+? The same region, but now $dy$ is inside.
 =\int_0^2\left[\sqrt{x^2+y^2+1}\right]_{\sqrt{2x}}^2dx
 ? The $y$ on top is half the derivative of the inside, so the integral is the root itself.
+=\int_0^2\left[\sqrt{x^2+5}-\sqrt{x^2+2x+1}\right]dx
+? Put $y=2$, so $y^2=4$. Then put $y=\sqrt{2x}$, so $y^2=2x$.
 =\int_0^2\sqrt{x^2+5}\,dx-\int_0^2(x+1)\,dx
-? At $y=2$: $x^2+5$. At $y^2=2x$: $x^2+2x+1=(x+1)^2$, so its root is $x+1$.
-# Use this rule:
+? $x^2+2x+1=(x+1)^2$, so its root is $x+1$.
+# Use this rule for the first one:
 \int\sqrt{x^2+a^2}\,dx=\frac x2\sqrt{x^2+a^2}+\frac{a^2}{2}\ln\left(x+\sqrt{x^2+a^2}\right)
 ? This is a ready rule. Here $a^2=5$.
 \int_0^2\sqrt{x^2+5}\,dx=3+\frac52\ln5-\frac52\ln\sqrt5=3+\frac54\ln5
@@ -316,14 +336,14 @@ r`<p class="lead">Same idea, three times: $z$ first, then $y$, then $x$.</p>
 ex('i63', 'Number limits', 'The doctor’s explanation, Lecture 6 Example 63, Section 6 Ex 6', r`Evaluate $\int_0^2\!\int_1^3\!\int_1^2xy^2z\,dz\,dy\,dx$`, r`
 =\int_0^2\int_1^3\left[\frac{xy^2z^2}{2}\right]_1^2dy\,dx
 ? $x$ and $y$ are numbers while you integrate by $z$.
-=\frac32\int_0^2\int_1^3xy^2\,dy\,dx
-? $z=2$ gives $2$ and $z=1$ gives $\frac12$, so $2-\frac12=\frac32$.
+=\int_0^2\int_1^3\left(2xy^2-\frac{xy^2}{2}\right)dy\,dx=\frac32\int_0^2\int_1^3xy^2\,dy\,dx
+? Put $z=2$, then $z=1$, and subtract. $2-\frac12=\frac32$.
 =\frac32\int_0^2\left[\frac{xy^3}{3}\right]_1^3dx
 ? Integrate by $y$. $x$ is a number.
-=13\int_0^2x\,dx
-? $\frac{27x}{3}-\frac x3=\frac{26x}{3}$, and $\frac32\cdot\frac{26}{3}=13$.
+=\frac12\int_0^2(27x-x)\,dx=13\int_0^2x\,dx
+? Put $y=3$, then $y=1$, and subtract. $\frac32\cdot\frac13=\frac12$, and half of $26x$ is $13x$.
 ! =13\left[\frac{x^2}{2}\right]_0^2=26
-? $13\times2=26$.`),
+? Put $x=2$: $13\times2=26$.`),
 ex('i64', 'Letter limits', 'Lecture 6 Example 64', r`Evaluate $\int_0^a\!\int_0^x\!\int_0^yxyz\,dz\,dy\,dx$`, r`
 =\int_0^a\int_0^x\left[\frac{xyz^2}{2}\right]_0^ydy\,dx
 =\frac12\int_0^a\int_0^xxy^3\,dy\,dx
@@ -373,8 +393,10 @@ dy=\left(\frac2x-4x^2\right)dx
 ex('o4', 'Particular solution', 'Lecture 7 Problem 4, Section 7', r`Solve $2t\left(t-\dd{\theta}{t}\right)=5$, given $\theta=2$ when $t=1$`, r`
 \dd{\theta}{t}=t-\frac{5}{2t}
 ? Divide by $2t$, then move the letters to get $\dd{\theta}{t}$ alone.
+\int d\theta=\int\left(t-\frac{5}{2t}\right)dt
+? Multiply by $dt$. Now each side has only its own letter, so integrate both sides.
 \theta=\frac{t^2}{2}-\frac52\ln t+c\qquad\text{general solution}
-? Multiply by $dt$ and integrate both sides.
+? $t$ gives $\frac{t^2}{2}$ and $\frac1t$ gives $\ln t$.
 # Since θ = 2 when t = 1:
 2=\frac12-\frac52\ln1+c\;\Rightarrow\;c=\frac32
 ? $\ln1=0$, so $c=2-\frac12$.
