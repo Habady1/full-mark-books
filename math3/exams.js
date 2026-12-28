@@ -85,18 +85,18 @@ xq('x-def1', 'partial', 'Partial derivatives from the definition', r`Using the b
 =\lim_{\Delta x\to0}\frac{(x+\Delta x)y^2+y(x+\Delta x)^2+5-(xy^2+yx^2+5)}{\Delta x}
 ? The first part is $f$ with $x+\Delta x$ in place of every $x$. The bracket after the minus is $f$ itself from the question.
 =\lim_{\Delta x\to0}\frac{y^2\,\Delta x+2xy\,\Delta x+y(\Delta x)^2}{\Delta x}
-? Open the brackets. Every term without $\Delta x$ cancels.
+? $y^2\Delta x$ comes from the first bracket. $2xy\,\Delta x$ and $y(\Delta x)^2$ come from the square. Every term without $\Delta x$ cancels with $f$.
 ! \pd{f}{x}=\lim_{\Delta x\to0}(y^2+2xy+y\,\Delta x)=y^2+2xy
-? Divide by $\Delta x$, then put $\Delta x=0$.
+? $\Delta x$ is in every term, so one cancels from each. Then $\Delta x$ goes to $0$, so $y\,\Delta x$ disappears.
 # Part 2, by y:
 \pd{f}{y}=\lim_{\Delta y\to0}\frac{f(x,y+\Delta y)-f(x,y)}{\Delta y}
 ? The same definition, but now $y$ moves and $x$ stays.
 =\lim_{\Delta y\to0}\frac{x(y+\Delta y)^2+(y+\Delta y)x^2+5-(xy^2+yx^2+5)}{\Delta y}
 ? The first part is $f$ with $y+\Delta y$ in place of every $y$. The bracket after the minus is $f$ itself.
 =\lim_{\Delta y\to0}\frac{2xy\,\Delta y+x(\Delta y)^2+x^2\,\Delta y}{\Delta y}
-? Open the brackets. Every term without $\Delta y$ cancels.
+? $2xy\,\Delta y$ and $x(\Delta y)^2$ come from the square. $x^2\Delta y$ comes from the second bracket. Every term without $\Delta y$ cancels with $f$.
 ! \pd{f}{y}=\lim_{\Delta y\to0}(2xy+x\,\Delta y+x^2)=2xy+x^2
-? Divide by $\Delta y$, then put $\Delta y=0$.`);
+? $\Delta y$ is in every term, so one cancels from each. Then $\Delta y$ goes to $0$, so $x\,\Delta y$ disappears.`);
 xq('x-def2', 'partial', 'Partial derivative from the definition', r`Using the definition of partial derivative, find $f_x$ for $f(x,y)=xy^2+x^2y+4$`, r`
 # Δx is how much x moved. Leave it as a letter.
 f_x=\lim_{\Delta x\to0}\frac{f(x+\Delta x,y)-f(x,y)}{\Delta x}
@@ -157,7 +157,7 @@ xq('x-sinxy2', 'second', 'Prove that, with $\\sin xy$', r`If $z=\sin xy$, prove 
 z_{xy}=\cos xy-xy\sin xy
 ? Differentiate $z_x=y\cos xy$ by $y$. It has $y$ twice, so use the product rule.
 z_{yx}=\cos xy-xy\sin xy
-? Differentiate $z_y=x\cos xy$ by $x$, also with the product rule.
+? $z_y=x\cos xy$ has $x$ twice, so it gives two parts: $\cos xy$ and $-xy\sin xy$.
 ! z_{xy}-z_{yx}=0
 ? $z_{xy}$ and $z_{yx}$ are both $\cos xy-xy\sin xy$, so one minus the other is $0$.`);
 
@@ -182,7 +182,7 @@ x+y=(s+t)+(s-t)=2s\;\Rightarrow\;(x+y)^2=4s^2
 ? The $2$ is from adding the same thing twice. The $4s^2$ is $(x+y)^2$. We write it with $s$ because the answer must have $s$ and $t$.`, { fig: { tree: 'z:x,y:s,t' } });
 xq('x-ch2', 'chain', 'Chain rule with $u$ and $v$', r`If $z=u^2-v^2$, $\;u=x\cos y$ and $v=x\sin y$, find $\pd{z}{x}$ and $\pd{z}{y}$`, r`
 \pd{z}{u}=2u,\qquad\pd{z}{v}=-2v
-? Differentiate $z=u^2-v^2$ by each letter.
+? $u^2$ gives $2u$ and $-v^2$ gives $-2v$. $z$ is made of $u$ and $v$, so we start with them.
 \pd{u}{x}=\cos y,\qquad\pd{v}{x}=\sin y
 ? $x\cos y$ by $x$ gives $\cos y$, and $x\sin y$ by $x$ gives $\sin y$. The $y$ part is a number here.
 \pd{u}{y}=-x\sin y,\qquad\pd{v}{y}=x\cos y
@@ -191,12 +191,12 @@ xq('x-ch2', 'chain', 'Chain rule with $u$ and $v$', r`If $z=u^2-v^2$, $\;u=x\cos
 \pd{z}{x}=\pd{z}{u}\pd{u}{x}+\pd{z}{v}\pd{v}{x}=2u\cos y-2v\sin y
 ? Two roads to $x$: through $u$ and through $v$. $2u$ and $-2v$ are from the first line. $\cos y$ and $\sin y$ are from the second.
 ! \pd{z}{x}=2x(\cos^2y-\sin^2y)=2x\cos2y
-? Put $u=x\cos y$ and $v=x\sin y$ back. $\cos^2y-\sin^2y=\cos2y$.
+? The question wants the answer in $x$ and $y$, so $u$ becomes $x\cos y$ and $v$ becomes $x\sin y$. Then $\cos^2y-\sin^2y=\cos2y$.
 # Part 2, by y:
 \pd{z}{y}=\pd{z}{u}\pd{u}{y}+\pd{z}{v}\pd{v}{y}=-2ux\sin y-2vx\cos y
 ? Two roads to $y$: $2u$ times $-x\sin y$, and $-2v$ times $x\cos y$. They come from the first and the third lines.
 ! \pd{z}{y}=-4x^2\sin y\cos y=-2x^2\sin2y
-? Put $u$ and $v$ back: $-2x^2\sin y\cos y$ twice. $2\sin y\cos y=\sin2y$.
+? $u$ and $v$ become $x\cos y$ and $x\sin y$ again. Both terms are $-2x^2\sin y\cos y$, so together $-4$. And $2\sin y\cos y=\sin2y$.
 # Shorter way, when the question does not say “use the chain rule”: put u and v in first.
 z=x^2\cos^2y-x^2\sin^2y=x^2\cos2y
 ? Now differentiate this by $x$ and by $y$. You get the same two answers.`, { fig: { tree: 'z:u,v:x,y' } });
@@ -217,38 +217,42 @@ V=\frac13\pi\left(\frac h2\right)^2h=\frac{\pi h^3}{12}
 
 /* ---------- max and min, Taylor ---------- */
 xq('x-max1', 'maxmin', 'Max, min and saddle points', r`Find the local maximum and minimum values and saddle points for $f(x,y)=x^3-12xy+8y^3$`, r`
-f_x=3x^2-12y=0\;\Rightarrow\;y=\frac{x^2}{4}
+f_x=3x^2-12y=0\;\Rightarrow\;y=\frac{x^2}{4}\quad\to(1)
 ? $x^3$ gives $3x^2$ and $-12xy$ gives $-12y$. It is $0$ because the surface is flat there. Then $12y=3x^2$, and $\frac{3}{12}=\frac14$.
-f_y=-12x+24y^2=0\;\Rightarrow\;x=2y^2
+f_y=-12x+24y^2=0\;\Rightarrow\;x=2y^2\quad\to(2)
 ? $-12xy$ gives $-12x$ and $8y^3$ gives $24y^2$. Then $12x=24y^2$, and $\frac{24}{12}=2$.
-x=\frac{x^4}{8}\;\Rightarrow\;x(x^3-8)=0\;\Rightarrow\;x=0,\;2
-? Put the first in the second: $2\left(\frac{x^2}{4}\right)^2=\frac{x^4}{8}$. Do not divide by $x$, or you lose $x=0$.
+# Put (1) in (2):
+x=2\left(\frac{x^2}{4}\right)^2=\frac{x^4}{8}\;\Rightarrow\;x(x^3-8)=0\;\Rightarrow\;x=0,\;2
+? Each equation has $x$ and $y$ together, and you can't solve one equation with two unknowns. Now only $x$ is left.<br>$2\left(\frac{x^2}{4}\right)^2=\frac{2x^4}{16}=\frac{x^4}{8}$<br>Multiply by $8$ and move $8x$: $x^4-8x=0$. Then take $x$ out: $x=0$, or $x^3=8$ and that gives $2$.
+# Put each x in (1) to get y:
 \text{Points: }(0,0),\quad(2,1)
-? Put each $x$ in $y=\frac{x^2}{4}$.
+? A point needs $x$ and $y$. Each $y$ comes from (1): $x=0$ gives $\frac04=0$, and $x=2$ gives $\frac44=1$.
 f_{xx}=6x,\qquad f_{yy}=48y,\qquad f_{xy}=-12
 ? $3x^2$ by $x$ gives $6x$. $24y^2$ by $y$ gives $48y$. $-12y$ by $y$ gives $-12$. We need them for the test.
 ! (0,0):\;\D=(0)(0)-(-12)^2=-144<0,\;\text{Saddle point}
-? $\D=f_{xx}f_{yy}-(f_{xy})^2$. Negative always means saddle.
+? The numbers come from the second derivatives at $x=0$ and $y=0$: $6(0)=0$, $48(0)=0$ and $-12$. $\D=f_{xx}f_{yy}-(f_{xy})^2$, and negative always means saddle.
 (2,1):\quad\D=(12)(48)-(-12)^2=432>0,\qquad f_{xx}=12>0
-? Put $x=2$ and $y=1$ in the three.
+? The numbers come from the second derivatives at $x=2$ and $y=1$: $6(2)=12$, $48(1)=48$ and $-12$.
 ! (2,1):\;\text{Minimum}=8-24+8=-8
 ? It is a minimum because $\D>0$ and $f_{xx}>0$. The numbers come from putting $x=2$ and $y=1$ in $f$: $x^3=8$, $-12xy=-24$ and $8y^3=8$.
 # There is no local maximum.`);
 xq('x-crit', 'maxmin', 'Critical points', r`Find the critical points of the function $f(x,y)=x^3+y^2-2xy+7x-8y+2$, then determine whether they are local minima, local maxima or saddle points`, r`
-f_x=3x^2-2y+7=0
+f_x=3x^2-2y+7=0\quad\to(1)
 ? $x^3$ gives $3x^2$, $-2xy$ gives $-2y$ and $7x$ gives $7$. It is $0$ because the surface is flat there.
-f_y=2y-2x-8=0\;\Rightarrow\;y=x+4
+f_y=2y-2x-8=0\;\Rightarrow\;y=x+4\quad\to(2)
 ? $y^2$ gives $2y$, $-2xy$ gives $-2x$ and $-8y$ gives $-8$. Then divide by $2$ and move $x$ and $4$ to the other side.
-3x^2-2x-1=0\;\Rightarrow\;x=-\frac13,\quad x=1
-? Put $y=x+4$ in the first one: $3x^2-2x-8+7=0$.<br>Calculator, EQN mode gives the two roots.
+# Put (2) in (1):
+3x^2-2(x+4)+7=3x^2-2x-1=0\;\Rightarrow\;x=-\frac13,\quad x=1
+? (1) has $x$ and $y$ together, and you can't solve one equation with two unknowns. Now only $x$ is left.<br>$-2(x+4)=-2x-8$, and $-8+7=-1$.<br>Calculator, EQN mode gives the two roots.
+# Put each x in (2) to get y:
 \text{Points: }\left(-\frac13,\frac{11}{3}\right),\quad(1,5)
-? Put each $x$ in $y=x+4$.
+? A point needs $x$ and $y$. Each $y$ comes from (2): $-\frac13+4=\frac{11}{3}$ and $1+4=5$.
 f_{xx}=6x,\qquad f_{yy}=2,\qquad f_{xy}=-2
 ? $3x^2$ by $x$ gives $6x$. $2y$ by $y$ gives $2$. $-2y$ by $y$ gives $-2$. We need them for the test.
 ! \left(-\frac13,\frac{11}{3}\right):\;\D=(-2)(2)-(-2)^2=-8<0,\;\text{Saddle point}
-? $\D=f_{xx}f_{yy}-(f_{xy})^2$. Negative always means saddle.
+? The numbers come from the second derivatives at $x=-\frac13$: $6\left(-\frac13\right)=-2$, $2$ and $-2$. $\D=f_{xx}f_{yy}-(f_{xy})^2$, and negative always means saddle.
 (1,5):\quad\D=(6)(2)-(-2)^2=8>0,\qquad f_{xx}=6>0
-? Put $x=1$ in the three.
+? The numbers come from the second derivatives at $x=1$: $6(1)=6$, $2$ and $-2$.
 ! (1,5):\;\text{Local minimum}=-15
 ? It is a minimum because $\D>0$ and $f_{xx}>0$. The $-15$ comes from putting $x=1$ and $y=5$ in $f$: $1+25-10+7-40+2$.`);
 xq('x-tay', 'taylor', 'Second order Taylor polynomial', r`Find the second order Taylor polynomial for $f(x,y)=e^{x+y}-\sin(xy)$ at $(0,0)$`, r`
@@ -272,17 +276,17 @@ xq('x-dbl1', 'double', 'Double integral', r`Evaluate the double integral $\int_1
 =\int_1^2\left[-\frac{2x^2}{y}+y^2\right]_1^xdx
 ? $y^{-2}$ gives $-\frac1y$. $x$ is a number here.
 =\int_1^2\left[(-2x+x^2)-(-2x^2+1)\right]dx
-? Put $y=x$: $-\frac{2x^2}{x}+x^2=-2x+x^2$<br>Put $y=1$: $-\frac{2x^2}{1}+1=-2x^2+1$<br>Then top minus bottom.
+? The first bracket is the top limit $y=x$: $-\frac{2x^2}{x}+x^2=-2x+x^2$<br>The second is the bottom limit $y=1$: $-\frac{2x^2}{1}+1=-2x^2+1$<br>It is always top minus bottom.
 =\int_1^2(3x^2-2x-1)\,dx
 ? The minus changes both signs in the second bracket. $x^2+2x^2=3x^2$.
 =\left[x^3-x^2-x\right]_1^2
 ? $3x^2$ gives $x^3$, $-2x$ gives $-x^2$ and $-1$ gives $-x$.
 ! =(8-4-2)-(1-1-1)=3
-? Put $x=2$, then $x=1$, and subtract: $2-(-1)=3$.`);
+? The first bracket is the top limit $x=2$ and it gives $2$. The second is the bottom limit $x=1$ and it gives $-1$. Then $2-(-1)=3$.`);
 xq('x-vol', 'double', 'Volume of a solid', r`Find the volume of the solid region bounded by the surface $f(x,y)=e^{-x^2}$ and the planes $z=0,\;y=0,\;y=x$ and $x=1$`, r`
 # Points of the line y = x, from x = 0 to x = 1:
 x=0\;\to\;y=0,\qquad x=1\;\to\;y=1
-? Put the first and the last $x$ in $y=x$. The points are $(0,0)$ and $(1,1)$. Then draw $x=1$ and $y=0$.
+? We need two points to draw the line $y=x$. They are $(0,0)$ and $(1,1)$. Then draw $x=1$ and $y=0$.
 # From the drawing: y goes from 0 to x, and x goes from 0 to 1.
 V=\int_0^1\int_0^xe^{-x^2}\,dy\,dx
 ? The height is $z=e^{-x^2}$, added over the base. Use $dy$ first, because $e^{-x^2}$ cannot be integrated by $x$ alone.
@@ -291,16 +295,16 @@ V=\int_0^1\int_0^xe^{-x^2}\,dy\,dx
 =-\frac12\left[e^{-x^2}\right]_0^1
 ? The derivative of $-x^2$ is $-2x$. We have only $x$, so $-\frac12$ comes out.
 ! V=-\frac12\left(e^{-1}-1\right)=\frac12\left(1-\frac1e\right)\cong0.316\text{ cubic units}
-? Put $x=1$, then $x=0$. $e^0=1$. Then take the minus into the bracket.`, { fig: { reg: 'x1' } });
+? $e^{-1}$ is the top limit $x=1$ and $1$ is the bottom limit $x=0$. The minus in front changes both signs, and $e^{-1}=\frac1e$.`, { fig: { reg: 'x1' } });
 xq('x-dbl2', 'double', 'Double integral, letter limits', r`Evaluate $\int_1^2\!\int_y^{y^2}dx\,dy$`, r`
 =\int_1^2\left[x\right]_y^{y^2}dy
 ? The $x$ comes from $dx$: there is only $1$ inside, and $1$ gives $x$.
 =\int_1^2(y^2-y)\,dy
-? Put $x=y^2$, then $x=y$, and subtract.
+? $y^2$ is the top limit and $y$ is the bottom one.
 =\left[\frac{y^3}{3}-\frac{y^2}{2}\right]_1^2
 ? $y^2$ gives $\frac{y^3}{3}$ and $y$ gives $\frac{y^2}{2}$.
 =\left(\frac83-2\right)-\left(\frac13-\frac12\right)
-? Put $y=2$, then $y=1$, and subtract.
+? The first bracket is the top limit $y=2$. The second is the bottom limit $y=1$.
 =\frac23+\frac16
 ? $\frac83-\frac63=\frac23$. And $\frac13-\frac12=-\frac16$, with a minus in front it becomes plus.
 ! =\frac56
@@ -309,7 +313,7 @@ xq('x-tri1', 'triple', 'Triple integral', r`Evaluate $\int_0^1\!\int_0^{x^2}\!\i
 =\int_0^1\int_0^{x^2}\left[xyz+z^2\right]_0^{xy}dy\,dx
 ? $xy$ gives $xyz$, because it is a number here. $2z$ gives $z^2$.
 =\int_0^1\int_0^{x^2}2x^2y^2\,dy\,dx
-? Put $z=xy$: $xy\cdot xy+(xy)^2=2x^2y^2$.
+? $z=xy$ is the top limit: $xy\cdot xy=x^2y^2$ and $(xy)^2=x^2y^2$, so together $2x^2y^2$. The bottom limit gives $0$.
 =\int_0^1\left[\frac{2x^2y^3}{3}\right]_0^{x^2}dx
 ? Integrate by $y$: $y^2$ gives $\frac{y^3}{3}$, and $2x^2$ is a number.
 =\frac23\int_0^1x^8\,dx
@@ -317,7 +321,7 @@ xq('x-tri1', 'triple', 'Triple integral', r`Evaluate $\int_0^1\!\int_0^{x^2}\!\i
 =\frac23\left[\frac{x^9}{9}\right]_0^1
 ? Integrate by $x$: $x^8$ gives $\frac{x^9}{9}$.
 ! =\frac{2}{27}
-? Put $x=1$: $\frac23\cdot\frac19=\frac{2}{27}$. Put $x=0$: $0$.`);
+? At the top limit $x=1$: $\frac23\cdot\frac19=\frac{2}{27}$. At $x=0$: $0$.`);
 
 /* ---------- separation of variables ---------- */
 xq('x-sep1', 'separable', 'Separable, initial value problem', r`Solve the initial value problem $\cos x\,(e^{2y}-y)\dd{y}{x}=e^y\sin2x$, $\;y(0)=0$`, r`
@@ -333,7 +337,7 @@ e^y+ye^{-y}+e^{-y}=-2\cos x+c
 1+0+1=-2+c\;\Rightarrow\;c=4
 ? $e^0=1$ and $\cos0=1$.
 ! e^y+ye^{-y}+e^{-y}=4-2\cos x
-? Put $c=4$ back.`);
+? $4$ is the $c$ you just found.`);
 xq('x-sep2', 'separable', 'Separable', r`Solve $2y\,dy=(x^2+1)\,dx$`, r`
 \int2y\,dy=\int(x^2+1)\,dx
 ? The letters are already separated, so integrate both sides.

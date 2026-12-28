@@ -34,7 +34,7 @@ ex('d-25', 'Square root', 'The doctor’s explanation, Lecture 1, Section 1', r`
 -x^2-y^2\ge -25
 ? Move $25$ to the other side, so its sign changes. We want $x$ and $y$ alone on one side.
 x^2+y^2\le 25
-? Multiply both sides by $-1$. This flips $\ge$ to $\le$.
+? We don't want the minus signs, so multiply by $-1$. That always turns $\ge$ into $\le$.
 ! D=\{(x,y):x^2+y^2\le 25\}
 ? This is how to write the domain: all the points $(x,y)$ that make the condition true. It is a circle with radius $5$ and everything inside it.`, { d: 'c25' }),
 ex('d-ln', 'Logarithm', 'The doctor’s explanation, Lecture 1', r`Find the domain of $g(x,y)=\ln(x^2-y)$`, r`
@@ -101,7 +101,7 @@ pr('s1-4', r`$f(x,y)=\sqrt{9-x^2}$`, 'Section 1, Sheet 1, 4', 'Find and sketch t
 -x^2\ge -9
 ? Move $9$ to the other side, so its sign changes.
 x^2\le 9
-? Multiply both sides by $-1$. This flips $\ge$ to $\le$.
+? We don't want the minus sign, so multiply by $-1$. That always turns $\ge$ into $\le$.
 -3\le x\le 3
 ? There is no $y$ under the root, so $y$ can be any number.
 ! D=\{(x,y):-3\le x\le 3\}
@@ -301,29 +301,29 @@ ex('p1', 'Polynomial', 'The doctor’s explanation, Lecture 2 Problem 1, Section
 \pd{z}{x}=5(4x^3)+2(3x^2)y^2-0
 ? $y$ is a number here. $y^2$ multiplies $x^3$, so it stays. $-3y$ stands alone, so it becomes $0$.
 ! \pd{z}{x}=20x^3+6x^2y^2
-? Multiply the numbers: $5\times4=20$ and $2\times3=6$.
+? $20$ is $5\times4$ and $6$ is $2\times3$.
 \pd{z}{y}=0+2x^3(2y)-3
 ? Now $x$ is the number, so $5x^4$ becomes $0$ and $2x^3$ stays.
 ! \pd{z}{y}=4x^3y-3
-? Multiply the numbers: $2\times2=4$. The $0$ disappears.`),
+? $4$ is $2\times2$. The $0$ comes from the term with no $y$, so it disappears.`),
 ex('p2', 'Two functions multiplied', 'The doctor’s explanation, Lecture 2 Problem 2', r`$y=4\sin3x\cos2t$. Find $\pd{y}{x}$ and $\pd{y}{t}$`, r`
 \pd{y}{x}=4\cos2t\,(3\cos3x)
 ? $\sin3x$ gives $3\cos3x$. $\cos2t$ has no $x$, so it stays.
 ! \pd{y}{x}=12\cos3x\cos2t
-? Multiply the numbers: $4\times3=12$.
+? $12$ is $4\times3$. The $3$ came from inside $\sin3x$.
 \pd{y}{t}=4\sin3x\,(-2\sin2t)
 ? $\cos2t$ gives $-2\sin2t$. $\sin3x$ has no $t$, so it stays.
 ! \pd{y}{t}=-8\sin3x\sin2t
-? Multiply the numbers: $4\times(-2)=-8$.`),
+? $-8$ is $4\times(-2)$. The $-2$ came from $\cos2t$, which gives $-2\sin2t$.`),
 ex('p3', 'Prove that', 'The doctor’s explanation, Lecture 2 Problem 3, Sheet 4 [3]', r`$z=\sin xy$. Show that $\frac{1}{y}\pd{z}{x}=\frac{1}{x}\pd{z}{y}$`, r`
 \pd{z}{x}=y\cos xy
 ? $\sin$ becomes $\cos$. Then multiply by the derivative of the inside: $xy$ by $x$ is $y$.
 \pd{z}{y}=x\cos xy
 ? $\sin$ gives $\cos$. The $x$ in front comes from the inside: $xy$ by $y$ is $x$.
 \text{L.H.S}=\frac{1}{y}\,(y\cos xy)=\cos xy
-? Put $\pd{z}{x}$ in the left side. The $y$ on the top and the bottom cancels.
+? $y\cos xy$ is the $\pd{z}{x}$ you found. The $y$ on the top and the bottom cancels. We do each side alone to see if they are the same.
 \text{R.H.S}=\frac{1}{x}\,(x\cos xy)=\cos xy
-? Put $\pd{z}{y}$ in the right side. The $x$ on the top and the bottom cancels.
+? $x\cos xy$ is the $\pd{z}{y}$ you found. The $x$ on the top and the bottom cancels.
 ! \text{L.H.S}=\text{R.H.S}
 ? Both sides gave $\cos xy$, so they are equal. That is what the question asked for.`),
 ex('p4', 'Root in the denominator', 'The doctor’s explanation, Lecture 2 Problem 4, Section 2, Sheet 4 [2] 6', r`$z=\frac{1}{\sqrt{x^2+y^2}}$. Find $\pd{z}{x}$ and $\pd{z}{y}$`, r`
@@ -474,7 +474,7 @@ f_r=\frac{1}{2\pi\sqrt C}\;L^{-\frac12}
 \pd{f_r}{L}=\frac{1}{2\pi\sqrt C}\left(-\frac12\,L^{-\frac32}\right)
 ? Everything without $L$ is a number in front. Bring the power down, then subtract $1$ from it: $-\frac12-1=-\frac32$.
 =\frac{-1}{4\pi\sqrt C}\;L^{-\frac32}
-? Multiply the numbers: $\frac12\cdot\frac12=\frac14$, and the minus stays.
+? The $\frac14$ comes from $\frac12\cdot\frac12$. The minus comes from the power $-\frac12$.
 ! \pd{f_r}{L}=\frac{-1}{4\pi\sqrt{CL^3}}
 ? $L^{-\frac32}=\frac{1}{\sqrt{L^3}}$, so both roots join into one.`),
 pr('e139-9', r`Plucked string`, 'Lecture 2 Exercise 139, 9', r`$y=\sin\left(\frac{n\pi}{L}\right)x\left\{k\cos\left(\frac{n\pi b}{L}\right)t+c\sin\left(\frac{n\pi b}{L}\right)t\right\}$. Find $\pd{y}{t}$ and $\pd{y}{x}$.`, r`
@@ -543,7 +543,7 @@ a=\sqrt x,\qquad b=\sqrt y,\qquad t=\frac{a-b}{a+b}
 ? $t$ by $b$, times $b$ by $y$. The top is $-(a+b)-(a-b)=-2a$.
 # Divide them:
 \pd{t}{x}\div\pd{t}{y}=-\frac{b^2}{a^2}=-\frac yx
-? Flip the second one and multiply. $(a+b)^2$ cancels, and $b^2=y$, $a^2=x$.
+? We divide because the question wants $\pd{u}{x}$ compared with $\pd{u}{y}$. $(a+b)^2$ is in both, so it cancels. Then $b^2=y$ and $a^2=x$.
 ! \pd{u}{x}=-\frac yx\pd{u}{y}
 ? $u=\sin^{-1}t$, so both sides get the same factor $\frac{1}{\sqrt{1-t^2}}$.`),
 { gen: 'second', t: 'Find the second derivatives' },
@@ -692,7 +692,7 @@ $$\dd{z}{t}=\pd{z}{x}\dd{x}{t}+\pd{z}{y}\dd{y}{t}$$
 ex('c3', 'Function of three brackets', 'The doctor’s explanation, Lecture 3 Problem 3, Section 3', r`$u=f(y-z,\;z-x,\;x-y)$. Prove that $\pd{u}{x}+\pd{u}{y}+\pd{u}{z}=0$`, r`
 # Let:
 r=y-z,\qquad s=z-x,\qquad t=x-y
-? Now $u=f(r,s,t)$. Give each bracket its own letter.
+? The function has three brackets inside. One letter for each bracket makes it $u=f(r,s,t)$, so the chain rule is easy.
 \pd{u}{x}=\pd{u}{r}(0)+\pd{u}{s}(-1)+\pd{u}{t}(1)=-\pd{u}{s}+\pd{u}{t}
 ? Three roads to $x$: through $r$, $s$ and $t$. $r=y-z$ has no $x$, so it gives $0$. $s=z-x$ gives $-1$. $t=x-y$ gives $1$.
 \pd{u}{y}=\pd{u}{r}(1)+\pd{u}{s}(0)+\pd{u}{t}(-1)=\pd{u}{r}-\pd{u}{t}
@@ -783,7 +783,7 @@ x=u-(y+z)=u-uv=u(1-v)
 =(1-v)(u^2v)+u(uv^2)
 ? <b>First number $1-v$:</b> cover its row and column. $u\cdot uv-0\cdot uw=u^2v$<br><b>Second number $-u$, sign $-$:</b> $-(-u)=+u$. Cover its row and column. $v\cdot uv-0\cdot vw=uv^2$<br><b>Third number:</b> it is $0$, so its part is $0$.
 =u^2v-u^2v^2+u^2v^2
-? Open the bracket, one term at a time:<br>$1\times u^2v=u^2v$<br>$-v\times u^2v=-u^2v^2$<br>$u\times uv^2=u^2v^2$
+? Each term comes from one multiplication:<br>$1\times u^2v=u^2v$<br>$-v\times u^2v=-u^2v^2$<br>$u\times uv^2=u^2v^2$<br>We open the bracket so the same terms can cancel.
 ! =u^2v
 ? $-u^2v^2$ and $+u^2v^2$ are exactly the same with opposite signs, so they give $0$. Only $u^2v$ is left.`),
 ex('j4', 'Polar', 'Lecture 3 Jacobian 4, Section 3', r`$u=x^2-y^2,\quad v=2xy$ where $x=r\cos\theta,\quad y=r\sin\theta$. Show that $\frac{\partial(u,v)}{\partial(r,\theta)}=4r^3$`, r`
@@ -794,7 +794,7 @@ v=2xy=r^2\sin2\theta
 \J{u,v}{r,\theta}=\begin{vmatrix}2r\cos2\theta&-2r^2\sin2\theta\\2r\sin2\theta&2r^2\cos2\theta\end{vmatrix}
 ? Row 1 is $u$, row 2 is $v$. First by $r$, then by $\theta$. $\cos$ gives $-\sin$, so that one is negative.
 ! =4r^3(\cos^22\theta+\sin^22\theta)=4r^3
-? Multiply crosswise, ↘ minus ↙. Minus a minus gives plus, and $\cos^2+\sin^2=1$.`),
+? ↘ $2r\cos2\theta\cdot2r^2\cos2\theta=4r^3\cos^22\theta$<br>↙ $-4r^3\sin^22\theta$, and minus a minus gives plus.<br>We take $4r^3$ out because $\cos^2+\sin^2=1$.`),
 { gen: 'jacobian', t: 'Find the Jacobian' },
 r`<h2>Solve this on paper</h2>`,
 pr('j5', r`$u=\frac{yz}{x},\quad v=\frac{xz}{y},\quad w=\frac{xy}{z}$`, 'Section 3 Assignment, Lecture 3 Jacobian 5', r`Find $\frac{\partial(u,v,w)}{\partial(x,y,z)}$`, r`
@@ -840,7 +840,7 @@ u_x=e^x\sin y,\qquad u_y=e^x\cos y
 v_x=e^x\cos y,\qquad v_y=-e^x\sin y
 ? $e^x$ stays $e^x$ by $x$. By $y$, $\sin y$ gives $\cos y$ and $\cos y$ gives $-\sin y$.
 \J{u,v}{x,y}=\begin{vmatrix}e^x\sin y&e^x\cos y\\e^x\cos y&-e^x\sin y\end{vmatrix}
-? Put the four derivatives in. First row is $u$, second row is $v$. If this gives $0$ they are dependent, if not they are independent.
+? These are the four derivatives you found. Row 1 is $u$ and row 2 is $v$. We do this because $J=0$ means dependent, and any other answer means independent.
 =-e^{2x}\sin^2y-e^{2x}\cos^2y
 ? Multiply crosswise, ↘ minus ↙:<br>↘ $e^x\sin y\cdot(-e^x\sin y)=-e^{2x}\sin^2y$<br>↙ $e^x\cos y\cdot e^x\cos y=e^{2x}\cos^2y$<br>And $e^x\cdot e^x=e^{2x}$.
 =-e^{2x}(\sin^2y+\cos^2y)
@@ -860,7 +860,7 @@ v_x=\frac{(x-y)-(x+y)}{(x-y)^2}=\frac{-2y}{(x-y)^2}
 v_y=\frac{(x-y)+(x+y)}{(x-y)^2}=\frac{2x}{(x-y)^2}
 ? The same quotient rule, but by $y$.<br>First (top) is $x+y$. Its derivative by $y$ is $1$.<br>Second (bottom) is $x-y$. Its derivative by $y$ is $-1$.<br>Open the top: $x-y+x+y=2x$
 \J{u,v}{x,y}=\begin{vmatrix}\frac1y&-\frac{x}{y^2}\\[6pt]\frac{-2y}{(x-y)^2}&\frac{2x}{(x-y)^2}\end{vmatrix}
-? Put the four derivatives in. First row is $u$, second row is $v$. If this gives $0$, they are dependent.
+? These are the four derivatives you found. Row 1 is $u$ and row 2 is $v$. We do this because $J=0$ means dependent.
 =\frac{2x}{y(x-y)^2}-\frac{2x}{y(x-y)^2}=0
 ? Multiply crosswise, ↘ minus ↙:<br>↘ $\frac1y\cdot\frac{2x}{(x-y)^2}=\frac{2x}{y(x-y)^2}$<br>↙ $-\frac{x}{y^2}\cdot\frac{-2y}{(x-y)^2}=\frac{2x}{y(x-y)^2}$<br>They are the same, so they give $0$.
 # So u and v are functionally dependent. Divide v by y:

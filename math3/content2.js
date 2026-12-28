@@ -11,17 +11,19 @@ u_x=4x^3-4x+4y=0\quad\to(1)
 ? The surface is flat at these points, so both first derivatives are $0$.
 u_y=4y^3+4x-4y=0\quad\to(2)
 ? $y^4$ gives $4y^3$, $4xy$ gives $4x$, $-2y^2$ gives $-4y$. It must be $0$ too.
+# Add (1) and (2):
 4x^3+4y^3=0\;\Rightarrow\;y=-x
-? Add (1) and (2). $-4x+4x$ and $4y-4y$ cancel.
+? We add them because $-4x+4x$ and $4y-4y$ cancel. Then $4y^3=-4x^3$, so $y=-x$.
+# Put y = −x in (1):
 4x^3-8x=0\;\Rightarrow\;x=0,\;\sqrt2,\;-\sqrt2
-? Put $y=-x$ in (1). Then $4x(x^2-2)=0$.
+? (1) has $x$ and $y$ together, and you can't solve one equation with two unknowns. With $y=-x$ only $x$ is left.<br>$4y$ becomes $-4x$, so $-4x-4x=-8x$. Then $4x(x^2-2)=0$.
 u_{xx}=12x^2-4,\qquad u_{yy}=12y^2-4,\qquad u_{xy}=4
 ? $4x^3-4x$ by $x$ gives $12x^2-4$. $4y^3-4y$ by $y$ gives $12y^2-4$. $4y$ by $y$ gives $4$. We need them for the test.
 ! (0,0):\;\D=(-4)(-4)-(4)^2=0,\;\text{not an extreme point}
-? $\D=u_{xx}u_{yy}-(u_{xy})^2$. When it is $0$ the test fails.
+? The numbers come from the second derivatives at $x=0$ and $y=0$: $-4$, $-4$ and $4$. $\D=u_{xx}u_{yy}-(u_{xy})^2$, and when it is $0$ the test fails.
 # At (√2, −√2) and (−√2, √2):
 \D=(20)(20)-(4)^2=384>0,\qquad u_{xx}=20>0
-? $x^2=2$ and $y^2=2$, so $12(2)-4=20$.
+? The numbers come from $x^2=2$ and $y^2=2$: $12(2)-4=20$ for both. $u_{xy}$ is always $4$.
 ! \text{Minimum}=4+4-4-8-4=-8
 ? It is a minimum because $\D>0$ and $u_{xx}>0$. The numbers come from putting the point in $u$: $x^4=4$, $y^4=4$, $-2x^2=-4$, $4xy=-8$, $-2y^2=-4$.`, { surf: 1 }),
 r`<div class="warn"><b>Mistake in Section 4.</b> The section divides $u_x$ by $4$ but leaves $u_{xy}=4$, so it gets $\D=-15$ and calls $(0,0)$ a saddle point by the test. With the correct numbers $\D=0$, which is what the doctor writes by hand. The two minimum points are the same either way.<br>If you are asked what $(0,0)$ really is: $u(x,x)=2x^4>0$ but $u(x,0)=x^4-2x^2<0$ near it, so it is neither a maximum nor a minimum.</div>`,
@@ -32,8 +34,9 @@ f_x=3x^2y^2-4x^3y^2-3x^2y^3=0\;\Rightarrow\;3-4x-3y=0
 ? $x^3$ gives $3x^2$ and $x^4$ gives $4x^3$. It is $0$ because the surface is flat there.<br>$3-4x-3y$ is what stays after you take $x^2y^2$ out.
 f_y=2x^3y-2x^4y-3x^3y^2=0\;\Rightarrow\;2-2x-3y=0
 ? $y^2$ gives $2y$ and $y^3$ gives $3y^2$.<br>$2-2x-3y$ is what stays after you take $x^3y$ out.
+# Solve the two equations together:
 x=\frac12,\qquad y=\frac13
-? Subtract the two: $1-2x=0$.<br>Calculator, EQN mode: $4x+3y=3$ and $2x+3y=2$.
+? Both equations have $-3y$, so we subtract to lose $y$: $1-2x=0$, so $x=\frac12$. Then $2-1-3y=0$, so $y=\frac13$.<br>Calculator, EQN mode: $4x+3y=3$ and $2x+3y=2$.
 f_{xx}=6xy^2-12x^2y^2-6xy^3=-\frac19
 ? Differentiate $f_x$ by $x$ again. The $-\frac19$ comes from putting $x=\frac12$ and $y=\frac13$: $\frac13-\frac13-\frac19$.
 f_{yy}=2x^3-2x^4-6x^3y=-\frac18
@@ -51,8 +54,9 @@ f_x=100y-2xy-y^2=0\;\Rightarrow\;100-2x-y=0
 ? $100xy$ gives $100y$, $x^2y$ gives $2xy$ and $xy^2$ gives $y^2$.<br>$100-2x-y$ is what stays after you take $y$ out. $y$ is positive, so it is not $0$.
 f_y=100x-x^2-2xy=0\;\Rightarrow\;100-x-2y=0
 ? $100xy$ gives $100x$, $x^2y$ gives $x^2$ and $xy^2$ gives $2xy$.<br>$100-x-2y$ is what stays after you take $x$ out.
+# Solve the two equations together:
 x=\frac{100}{3},\qquad y=\frac{100}{3}
-? Calculator, EQN mode: $2x+y=100$ and $x+2y=100$.
+? There are two unknowns, so we need the two equations together.<br>Calculator, EQN mode: $2x+y=100$ and $x+2y=100$.
 f_{xx}=-2y=-\frac{200}{3},\qquad f_{yy}=-2x=-\frac{200}{3}
 ? In $f_x$ only $-2xy$ has $x$, so it gives $-2y$. In $f_y$ only $-2xy$ has $y$, so it gives $-2x$. Then put $\frac{100}{3}$.
 f_{xy}=100-2x-2y=-\frac{100}{3}
@@ -96,8 +100,9 @@ f_x=36x^2y^2-12x^3y^2-12x^2y^3=0\;\Rightarrow\;3-x-y=0
 ? $12\cdot3=36$, $3\cdot4=12$ and $4\cdot3=12$. It is $0$ because the surface is flat there.<br>$3-x-y$ is what stays after you take $12x^2y^2$ out.
 f_y=24x^3y-6x^4y-12x^3y^2=0\;\Rightarrow\;4-x-2y=0
 ? $12\cdot2=24$, $3\cdot2=6$ and $4\cdot3=12$.<br>$4-x-2y$ is what stays after you take $6x^3y$ out.
+# Solve the two equations together:
 x=2,\qquad y=1
-? Subtract the two: $-1+y=0$.<br>Calculator, EQN mode: $x+y=3$ and $x+2y=4$.
+? Both equations have $-x$, so we subtract to lose $x$: $-1+y=0$, so $y=1$. Then $3-x-1=0$, so $x=2$.<br>Calculator, EQN mode: $x+y=3$ and $x+2y=4$.
 f_{xx}=72xy^2-36x^2y^2-24xy^3=-48
 ? Differentiate $f_x$ by $x$ again. The $-48$ comes from putting $x=2$ and $y=1$: $144-144-48$.
 f_{yy}=24x^3-6x^4-24x^3y=-96
@@ -110,38 +115,42 @@ f_{xy}=72x^2y-24x^3y-36x^2y^2=-48
 ? It is a maximum because $\D>0$ and $f_{xx}<0$. The $16$ comes from putting $x=2$ and $y=1$ in the question: $x^3=8$, $y^2=1$, and the bracket is $2$.`),
 r`<div class="warn"><b>Mistake in Section 4.</b> The section divides $f_x$ by $12$ and $f_y$ by $6$ before the second derivatives and gets $\D=48$. You may divide to solve the equations, but take $f_{xx},f_{yy},f_{xy}$ from the original $f_x,f_y$. The answer, maximum at $(2,1)$, is still right.</div>`,
 pr('m6', r`$f=x^2y-3x^2-2y^2-4y+3$`, 'Section 4 Q3', 'Find the extreme values.', r`
-f_x=2xy-6x=0\;\Rightarrow\;x=0\;\text{ or }\;y=3
+f_x=2xy-6x=0\;\Rightarrow\;x=0\;\text{ or }\;y=3\quad\to(1)
 ? $2x(y-3)=0$, so one of them is $0$.
-f_y=x^2-4y-4=0
+f_y=x^2-4y-4=0\quad\to(2)
 ? $x^2y$ gives $x^2$, $-2y^2$ gives $-4y$ and $-4y$ gives $-4$. It is $0$ because the surface is flat there.
+# Put y = 3 in (2):
 y=3:\quad x^2-12-4=0\;\Rightarrow\;x=\pm4
-? Put $y=3$ in $f_y$. $x^2=16$ has two roots.
+? $y=3$ makes $f_x=0$, but the point must make $f_y=0$ too. So we use $f_y$ to get its $x$: $x^2=16$, and that has two roots.
+# Put x = 0 in (2):
 x=0:\quad-4y-4=0\;\Rightarrow\;y=-1
-? Put $x=0$ in $f_y$.
+? $x=0$ makes $f_x=0$ too, so we use $f_y$ again to get its $y$: $-4y=4$.
 f_{xx}=2y-6,\qquad f_{yy}=-4,\qquad f_{xy}=2x
 ? $2xy-6x$ by $x$ gives $2y-6$. $x^2-4y-4$ by $y$ gives $-4$. $2xy$ by $y$ gives $2x$. We need them for the test.
 ! (\pm4,3):\;\D=(0)(-4)-(\pm8)^2=-64<0,\;\text{Saddle points}
-? $\D=f_{xx}f_{yy}-(f_{xy})^2$. Negative always means saddle.
+? The numbers come from the second derivatives at $y=3$ and $x=\pm4$: $2(3)-6=0$, $-4$ and $2(\pm4)=\pm8$. $\D=f_{xx}f_{yy}-(f_{xy})^2$, and negative always means saddle.
 (0,-1):\quad\D=(-8)(-4)-(0)^2=32>0,\qquad f_{xx}=-8<0
-? Put $x=0$ and $y=-1$ in the three.
+? The three numbers come from the second derivatives at $x=0$ and $y=-1$: $2(-1)-6=-8$, $-4$ and $2(0)=0$.
 ! (0,-1):\;\text{Maximum}=0-0-2+4+3=5
 ? It is a maximum because $\D>0$ and $f_{xx}<0$. The numbers come from putting $x=0$ and $y=-1$ in $f$: $-2(1)=-2$ and $-4(-1)=4$.`),
 pr('m7', r`$f=x^4+y^4-4a^2xy$`, 'Section 4 Q4, Assignment', 'Find the extreme values.', r`
-f_x=4x^3-4a^2y=0\;\Rightarrow\;y=\frac{x^3}{a^2}
+f_x=4x^3-4a^2y=0\;\Rightarrow\;y=\frac{x^3}{a^2}\quad\to(1)
 ? $x^4$ gives $4x^3$ and $4a^2xy$ gives $4a^2y$. Then move $4a^2y$ to the other side and divide by $4a^2$. We want $y$ alone to put it in the next one.
-f_y=4y^3-4a^2x=0\;\Rightarrow\;y^3=a^2x
+f_y=4y^3-4a^2x=0\;\Rightarrow\;y^3=a^2x\quad\to(2)
 ? $y^4$ gives $4y^3$ and $4a^2xy$ gives $4a^2x$. Then move it to the other side and divide by $4$.
+# Put (1) in (2):
 \frac{x^9}{a^6}=a^2x\;\Rightarrow\;x(x^8-a^8)=0\;\Rightarrow\;x=0,\;\pm a
-? Put the first $y$ in the second one. Do not divide by $x$, or you lose $x=0$.
+? Each equation has $x$ and $y$ together, and you can't solve one equation with two unknowns. Now only $x$ is left.<br>$\left(\frac{x^3}{a^2}\right)^3=\frac{x^9}{a^6}$. Don't divide by $x$, or you lose $x=0$.
+# Put each x in (1) to get y:
 \text{Points: }(0,0),\quad(a,a),\quad(-a,-a)
-? Put each $x$ in $y=\frac{x^3}{a^2}$.
+? A point needs $x$ and $y$. Each $y$ comes from (1): $0$ gives $0$, $a$ gives $\frac{a^3}{a^2}=a$, and $-a$ gives $-a$.
 f_{xx}=12x^2,\qquad f_{yy}=12y^2,\qquad f_{xy}=-4a^2
 ? $4x^3$ by $x$ gives $12x^2$. $4y^3$ by $y$ gives $12y^2$. $-4a^2y$ by $y$ gives $-4a^2$. We need them for the test.
 ! (0,0):\;\D=0-16a^4<0,\;\text{Saddle point}
-? $\D=f_{xx}f_{yy}-(f_{xy})^2$. Negative always means saddle.
+? The numbers come from the second derivatives at $x=0$ and $y=0$: $0$, $0$ and $-4a^2$, and $(-4a^2)^2=16a^4$. $\D=f_{xx}f_{yy}-(f_{xy})^2$, and negative always means saddle.
 # At (a, a) and (−a, −a):
 \D=(12a^2)(12a^2)-16a^4=128a^4>0,\qquad f_{xx}=12a^2>0
-? $x^2=a^2$ and $y^2=a^2$ at both points.
+? The numbers come from $x^2=a^2$ and $y^2=a^2$: $12a^2$ for both. $12\cdot12=144$, and $144-16=128$.
 ! \text{Minimum}=a^4+a^4-4a^4=-2a^4
 ? It is a minimum because $\D>0$ and $f_{xx}>0$. The numbers come from putting $x=a$ and $y=a$ in $f$: $x^4=a^4$, $y^4=a^4$ and $4a^2xy=4a^4$.`),
 pr('m8', r`$f=xy(a-x-y)$`, 'Section 4 Q5, Assignment', r`Find the extreme values. Take $a>0$.`, r`
@@ -159,7 +168,7 @@ f_{xx}=-2y,\qquad f_{yy}=-2x,\qquad f_{xy}=a-2x-2y
 ? $x$ or $y$ is $0$, so $f_{xx}f_{yy}=0$. $f_{xy}$ is $a$ or $-a$.
 # At (a/3, a/3):
 \D=\left(-\frac{2a}{3}\right)^2-\left(-\frac a3\right)^2=\frac{a^2}{3}>0,\qquad f_{xx}=-\frac{2a}{3}<0
-? Put $x=\frac a3$ and $y=\frac a3$ in the three: $\frac{4a^2}{9}-\frac{a^2}{9}$.
+? The numbers come from the second derivatives at $x=y=\frac a3$: $-2y=-\frac{2a}{3}$, $-2x=-\frac{2a}{3}$ and $a-\frac{4a}{3}=-\frac a3$. Then $\frac{4a^2}{9}-\frac{a^2}{9}=\frac{a^2}{3}$.
 ! \text{Maximum}=\frac{a^2}{9}\cdot\frac a3=\frac{a^3}{27}
 ? $\D>0$ and $f_{xx}<0$ mean maximum. Put the point in $f$: $a-\frac{2a}{3}=\frac a3$.`),
 ]});
@@ -173,7 +182,7 @@ $$\begin{aligned}\frac{1}{3!}\big[&f_{xxx}(x-a)^3+3f_{xxy}(x-a)^2(y-b)\\&+3f_{xy
 <div class="how"><h3>How to solve</h3><ol><li>Read $a$ and $b$ from the question. “In powers of $(x-1)$ and $(y+2)$” means $a=1,\;b=-2$.</li><li>Make a list of six lines: $f,\,f_x,\,f_y,\,f_{xy},\,f_{xx},\,f_{yy}$. Beside each one, its value at $(a,b)$.</li><li>Put the six numbers in the standard form.</li><li>Take the common factor out.</li></ol></div>`,
 ex('t1', 'The lecture example', 'The doctor’s explanation, Lecture 5 Problem 1, Section 5 Q1', r`Expand $e^x\cos y$ about the point $\left(1,\frac\pi4\right)$`, r`
 f=e^x\cos y\;\to\;\frac{e}{\sqrt2}
-? Put $x=1$ and $y=\frac\pi4$ in every one. $\cos\frac\pi4=\sin\frac\pi4=\frac{1}{\sqrt2}$.
+? $x=1$ and $y=\frac\pi4$ come from the point in the question. $\cos\frac\pi4=\sin\frac\pi4=\frac{1}{\sqrt2}$ and $e^1=e$. Taylor's formula needs the values at this point.
 f_x=e^x\cos y\;\to\;\frac{e}{\sqrt2},\qquad f_y=-e^x\sin y\;\to\;-\frac{e}{\sqrt2}
 ? $e^x$ stays the same. $\cos y$ gives $-\sin y$.
 f_{xx}=e^x\cos y\;\to\;\frac{e}{\sqrt2},\qquad f_{yy}=-e^x\cos y\;\to\;-\frac{e}{\sqrt2}
@@ -185,13 +194,13 @@ f_{xy}=-e^x\sin y\;\to\;-\frac{e}{\sqrt2}
 r`<div class="warn"><b>Slide mistake.</b> Lecture 5 writes $f_{xx}=-e^x\cos y$. It has no minus: differentiating $e^x\cos y$ by $x$ changes nothing. The section and the final answer are right.</div>`,
 ex('t2', 'Polynomial, third order', 'The doctor’s explanation, Lecture 5 Problem 2, Section 5', r`Expand $x^2y+3y-2$ in powers of $(x-1)$ and $(y+2)$`, r`
 f=x^2y+3y-2\;\to\;-10
-? Put $x=1$ and $y=-2$ in every one: $-2-6-2=-10$.
+? $x=1$ and $y=-2$ come from $(x-1)$ and $(y+2)$ in the question. $-2-6-2=-10$. Taylor's formula needs the values at this point.
 f_x=2xy\;\to\;-4,\qquad f_y=x^2+3\;\to\;4
 ? $x^2y$ by $x$ gives $2xy$, and $2(1)(-2)=-4$. By $y$ it gives $x^2$ and $3y$ gives $3$, so $1+3=4$.
 f_{xx}=2y\;\to\;-4,\qquad f_{xy}=2x\;\to\;2,\qquad f_{yy}=0
 ? Differentiate again. $f_y$ has no $y$, so $f_{yy}=0$.
 f_{xxy}=2,\qquad f_{xxx}=f_{xyy}=f_{yyy}=0
-? Differentiate $f_{xx}=2y$ by $y$. The others are $0$.
+? $f_{xx}=2y$ by $y$ gives $2$. The others have nothing left to differentiate, so they give $0$.
 \begin{aligned}f={}&-10-4(x-1)+4(y+2)+\tfrac12(-4)(x-1)^2\\&+2(x-1)(y+2)+\tfrac16\left[3(2)(x-1)^2(y+2)\right]\end{aligned}
 ? Put the numbers in Taylor's formula. $(y-b)=(y+2)$, because $b=-2$.
 ! \begin{aligned}x^2y+3y-2={}&-10-4(x-1)+4(y+2)\\&-2(x-1)^2+2(x-1)(y+2)\\&+(x-1)^2(y+2)\end{aligned}
@@ -201,7 +210,7 @@ r`<div class="warn"><b>Slide mistakes.</b> In this problem Lecture 5 writes $f_x
 r`<h2>Solve these on paper</h2>`,
 pr('t3', r`$f(x,y)=x\,e^y$ near $(1,0)$`, 'Section 5 Q2', 'Expand.', r`
 f=xe^y\;\to\;1
-? Put $x=1$ and $y=0$ in every one. $e^0=1$.
+? $x=1$ and $y=0$ come from the point in the question. $1\cdot e^0=1$. Taylor's formula needs the values at this point.
 f_x=e^y\;\to\;1,\qquad f_y=xe^y\;\to\;1
 ? $xe^y$ by $x$ gives $e^y$, because $e^y$ is a number. By $y$ it stays $xe^y$. Then $e^0=1$ and $1\cdot e^0=1$.
 f_{xx}=0,\qquad f_{xy}=e^y\;\to\;1,\qquad f_{yy}=xe^y\;\to\;1
@@ -210,7 +219,7 @@ f_{xx}=0,\qquad f_{xy}=e^y\;\to\;1,\qquad f_{yy}=xe^y\;\to\;1
 ? $b=0$, so $(y-b)$ is just $y$. $f_{xx}=0$, so its term disappears.`),
 pr('t4', r`$f(x,y)=e^{xy}$ near $(1,1)$`, 'Section 5 Q3', 'Expand.', r`
 f=e^{xy}\;\to\;e
-? Put $x=1$ and $y=1$ in every one.
+? $x=1$ and $y=1$ come from the point in the question. $e^{1\cdot1}=e$. Taylor's formula needs the values at this point.
 f_x=ye^{xy}\;\to\;e,\qquad f_y=xe^{xy}\;\to\;e
 ? The $y$ and the $x$ in front come from the power: $xy$ by $x$ is $y$, and by $y$ is $x$. Then $1\cdot e^1=e$.
 f_{xx}=y^2e^{xy}\;\to\;e,\qquad f_{yy}=x^2e^{xy}\;\to\;e
@@ -232,13 +241,13 @@ ex('i50', 'Limits with a letter', 'The doctor’s explanation, Lecture 6 Example
 =\int_0^1\left[x^2y+\frac{y^3}{3}\right]_x^1dx
 ? $x^2$ gives $x^2y$, because it is a number when you integrate by $y$. $y^2$ gives $\frac{y^3}{3}$.
 =\int_0^1\left[\left(x^2+\frac13\right)-\left(x^3+\frac{x^3}{3}\right)\right]dx
-? Put $y=1$, then subtract what you get with $y=x$.
+? The first bracket is $y=1$ and the second is $y=x$. They are the limits, and it is always top minus bottom.
 =\int_0^1\left(x^2+\frac13-\frac{4x^3}{3}\right)dx
-? Put the same letters together: $-x^3-\frac{x^3}{3}=-\frac{4x^3}{3}$.
+? $-\frac{4x^3}{3}$ comes from $-x^3-\frac{x^3}{3}$. We collect them so there is less to integrate.
 =\left[\frac{x^3}{3}+\frac x3-\frac{x^4}{3}\right]_0^1
 ? Integrate by $x$: add $1$ to the power and divide by it. $\frac43\cdot\frac{x^4}{4}=\frac{x^4}{3}$.
 =\frac13+\frac13-\frac13
-? Put $x=1$. Then put $x=0$, and all of it gives $0$.
+? These are the three terms at $x=1$. At $x=0$ they are all $0$.
 ! =\frac13
 ? $\frac13-\frac13=0$, so only one $\frac13$ is left.`),
 ex('i52', 'Reverse the order', 'The doctor’s explanation, Lecture 6 Example 52, Section 6 Ex 4', r`Evaluate $\iint_R e^{x^2}\,dx\,dy$ where $R:\;2y\le x\le2$ and $0\le y\le1$`, r`
@@ -260,7 +269,7 @@ u=x^2,\qquad du=2x\,dx,\qquad x\,dx=\frac12du
 =\frac12\cdot\frac12\int_0^4e^u\,du=\frac14\left[e^u\right]_0^4
 ? The first $\frac12$ is from the line before. The second is from $x\,dx=\frac12du$. The limits $0$ and $4$ are $x^2$ at $x=0$ and $x=2$.
 ! =\frac14\left(e^4-1\right)
-? Put $u=4$, then $u=0$. $e^0=1$.`, { reg: 'r52' }),
+? $e^4$ is the top limit $u=4$, and $1$ is the bottom limit $u=0$, because $e^0=1$.`, { reg: 'r52' }),
 ex('i53', 'Reverse the order, with a root', 'The doctor’s explanation, Lecture 6 Example 53, Section 6 Ex 5', r`Evaluate $\int_0^2\!\int_0^{\frac{y^2}{2}}\frac{y}{\sqrt{x^2+y^2+1}}\,dx\,dy$`, r`
 # 1. Get the points of the curve x = ½y²:
 y=0\;\to\;x=0,\qquad y=2\;\to\;x=2
@@ -285,7 +294,7 @@ I=\int_0^2\int_{\sqrt{2x}}^2\frac{y}{\sqrt{x^2+y^2+1}}\,dy\,dx
 \int_0^2\sqrt{x^2+5}\,dx=3+\frac52\ln5-\frac52\ln\sqrt5=3+\frac54\ln5
 ? At $x=2$: $3+\frac52\ln5$. At $x=0$: $\frac52\ln\sqrt5$, and $\ln\sqrt5=\frac12\ln5$.
 \int_0^2(x+1)\,dx=\left[\frac{x^2}{2}+x\right]_0^2=4
-? Put $x=2$: $2+2=4$. Put $x=0$: $0$.
+? At the top limit $x=2$: $2+2=4$. At the bottom limit $x=0$: $0$.
 ! I=3+\frac54\ln5-4=\frac54\ln5-1
 ? $3+\frac54\ln5$ is the first integral and $4$ is the second. $3-4=-1$.`, { reg: 'r53' }),
 r`<p class="src">Section 6 prints the inside limit of this one as $\frac{x^2}{2}$. It is $\frac{y^2}{2}$, as in the lecture. The slides write $\log$ for $\ln$.</p>`,
@@ -295,11 +304,11 @@ pr('i49', r`$\int_0^1\!\int_0^2(x+2)\,dy\,dx$`, 'The doctor’s explanation, Lec
 =\int_0^1\left[xy+2y\right]_0^2dx
 ? $x$ gives $xy$ and $2$ gives $2y$. The inside is $dy$, so $x$ is a number.
 =\int_0^1(2x+4)\,dx
-? Put $y=2$: $2x+4$. Put $y=0$: $0$.
+? At the top limit $y=2$: $2x+4$. At the bottom limit $y=0$: $0$. Top minus bottom.
 =\left[x^2+4x\right]_0^1
 ? Integrate by $x$: $2x$ gives $x^2$, and $4$ gives $4x$.
 =1+4
-? Put $x=1$. Then put $x=0$, and it gives $0$.
+? At the top limit $x=1$: $1+4$. At the bottom limit $x=0$: $0$.
 ! =5
 ? $1+4=5$.`),
 pr('i51', r`$\int_2^3\!\int_1^2\frac{dx\,dy}{xy}$`, 'The doctor’s explanation, Lecture 6 Example 51, Section 6 Ex 3', 'Evaluate.', r`
@@ -310,7 +319,7 @@ pr('i51', r`$\int_2^3\!\int_1^2\frac{dx\,dy}{xy}$`, 'The doctor’s explanation,
 =\ln2\left[\ln y\right]_2^3
 ? $\ln1=0$, so the first bracket is $\ln2$. It is a number, so it stays in front. The integral of $\frac1y$ is $\ln y$.
 =\ln2\,(\ln3-\ln2)
-? Put $y=3$, then $y=2$, and subtract.
+? $\ln3$ is the top limit and $\ln2$ is the bottom one.
 ! =\ln2\,\ln\frac32
 ? Subtracting two $\ln$ divides their insides: $\ln3-\ln2=\ln\frac32$.`),
 pr('i54', 'Volume in the first octant', 'The doctor’s explanation, Lecture 6 Example 54', r`The cylinder $x^2+z^2=1$ is cut by the planes $y=0,\;z=0$ and $x=y$. Find the volume of the region in the first octant.`, r`
@@ -322,11 +331,11 @@ V=\iint z\,dy\,dx=\int_0^1\int_0^x\sqrt{1-x^2}\,dy\,dx
 =\int_0^1\sqrt{1-x^2}\left[y\right]_0^xdx
 ? The $y$ comes from $dy$: the root has no $y$, so it is a number and stays outside.
 =\int_0^1x\sqrt{1-x^2}\,dx
-? Put $y=x$, then $y=0$.
+? The new $x$ comes from the top limit $y=x$. The bottom limit $y=0$ gives $0$.
 =-\frac13\left[(1-x^2)^{\frac32}\right]_0^1
 ? The derivative of $1-x^2$ is $-2x$, so you get $-\frac12\cdot\frac23=-\frac13$.
 ! V=\frac13\text{ cubic units}
-? Put $x=1$: the bracket is $0$. Put $x=0$: the bracket is $1$. So $-\frac13(0-1)=\frac13$.`),
+? At the top limit $x=1$ the bracket is $0$. At the bottom limit $x=0$ it is $1$. So $-\frac13(0-1)=\frac13$.`),
 ]});
 
 LESSONS.push({ id: 'triple', t: 'Triple integrals', src: 'Lecture 6, Section 6', part: 'Multiple integrals', body: [
@@ -337,13 +346,13 @@ ex('i63', 'Number limits', 'The doctor’s explanation, Lecture 6 Example 63, Se
 =\int_0^2\int_1^3\left[\frac{xy^2z^2}{2}\right]_1^2dy\,dx
 ? $z$ gives $\frac{z^2}{2}$. $x$ and $y^2$ are numbers when you integrate by $z$.
 =\int_0^2\int_1^3\left(2xy^2-\frac{xy^2}{2}\right)dy\,dx=\frac32\int_0^2\int_1^3xy^2\,dy\,dx
-? Put $z=2$, then $z=1$, and subtract. $2-\frac12=\frac32$.
+? $2xy^2$ is the top limit $z=2$: $\frac{4}{2}=2$. $\frac{xy^2}{2}$ is the bottom limit $z=1$. The $\frac32$ comes from $2-\frac12$.
 =\frac32\int_0^2\left[\frac{xy^3}{3}\right]_1^3dx
 ? $y^2$ gives $\frac{y^3}{3}$. $x$ is a number here.
 =\frac12\int_0^2(27x-x)\,dx=13\int_0^2x\,dx
-? Put $y=3$, then $y=1$, and subtract. $\frac32\cdot\frac13=\frac12$, and half of $26x$ is $13x$.
+? $27x$ is the top limit $y=3$: $3^3=27$. $x$ is the bottom limit $y=1$. The $\frac12$ comes from $\frac32\cdot\frac13$, and half of $26x$ is $13x$.
 ! =13\left[\frac{x^2}{2}\right]_0^2=26
-? Put $x=2$: $13\times2=26$.`),
+? At the top limit $x=2$: $\frac42=2$, and $13\times2=26$. At $x=0$: $0$.`),
 ex('i64', 'Letter limits', 'Lecture 6 Example 64', r`Evaluate $\int_0^a\!\int_0^x\!\int_0^yxyz\,dz\,dy\,dx$`, r`
 =\int_0^a\int_0^x\left[\frac{xyz^2}{2}\right]_0^ydy\,dx
 =\frac12\int_0^a\int_0^xxy^3\,dy\,dx
@@ -367,7 +376,7 @@ pr('i65', r`$\int_0^\pi\!\int_0^{\frac\pi2}\!\int_0^1r^2\sin\theta\,dr\,d\theta\
 =\frac13\left[\phi\right]_0^\pi
 ? $d\phi$ gives $\phi$, because $0+1=1$ is all that is left inside.
 ! =\frac\pi3
-? Put $\phi=\pi$, then $\phi=0$.`),
+? The $\pi$ is the top limit. The bottom limit gives $0$.`),
 ]});
 
 LESSONS.push({ id: 'separable', t: 'Separation of variables', src: 'Lecture 7, Section 7', part: 'Differential equations', body: [
@@ -401,7 +410,7 @@ ex('o4', 'Particular solution', 'Lecture 7 Problem 4, Section 7', r`Solve $2t\le
 2=\frac12-\frac52\ln1+c\;\Rightarrow\;c=\frac32
 ? $\ln1=0$, so $c=2-\frac12$.
 ! \theta=\frac{t^2}{2}-\frac52\ln t+\frac32\qquad\text{particular solution}
-? Put $c=\frac32$ back.`),
+? $\frac32$ is the $c$ you just found. Now there is no unknown number left, so it is the particular solution.`),
 { gen: 'separable', t: 'Find the particular solution' },
 r`<h2>Solve these on paper</h2>`,
 pr('o3', r`$5\dd{y}{x}+2x=3$`, 'Lecture 7 Problem 3', r`Find the particular solution given $y=1\frac25$ when $x=2$.`, r`
@@ -417,7 +426,7 @@ y=\frac{3x}{5}-\frac{x^2}{5}+c
 c=1
 ? $\frac65-\frac45=\frac25$, and $\frac75-\frac25=1$.
 ! y=\frac{3x}{5}-\frac{x^2}{5}+1
-? Put $c=1$ back in the general solution.`),
+? The $1$ is the $c$ you just found. Now there is no unknown number left.`),
 pr('o5', r`Bending moment: $\dd{M}{x}=-w(l-x)$`, 'Lecture 7 Problem 5, Section 7', r`$w$ and $l$ are constants. Find $M$ in terms of $x$ given $M=\frac12wl^2$ when $x=0$.`, r`
 \int dM=\int(-wl+wx)\,dx
 ? $-w(l-x)=-wl+wx$, because minus times minus is plus. $dx$ comes from multiplying both sides by it, so we can integrate.
@@ -441,25 +450,25 @@ pr('o178-2', r`$2x\dd{y}{x}=3-x^3$`, 'Section 7, Lecture 7 Exercise 178, 2', 'So
 \dd{y}{x}=\frac{3}{2x}-\frac{x^3}{2x}
 ? Divide $3$ by $2x$ and $x^3$ by $2x$. We do this to get $\dd{y}{x}$ alone.
 dy=\left(\frac{3}{2x}-\frac12x^2\right)dx
-? Multiply both sides by $dx$. $\frac{x^3}{2x}=\frac12x^2$.
+? $\frac12x^2$ comes from $\frac{x^3}{2x}$. $dx$ goes to the other side so we can integrate.
 \int dy=\int\left(\frac{3}{2x}-\frac12x^2\right)dx
 ? Now each side has only its own letter, so integrate both sides.
 ! y=\frac32\ln x-\frac16x^3+c
 ? $\frac{3}{2x}$ gives $\frac32\ln x$. $\frac12x^2$ gives $\frac12\cdot\frac{x^3}{3}=\frac16x^3$. Add $c$.`),
 pr('o178-3', r`$\dd{y}{x}+x=3$`, 'Section 7, Lecture 7 Exercise 178, 3', r`Solve, given $y=2$ when $x=1$.`, r`
 dy=(3-x)\,dx
-? Move $x$ to the other side, then multiply by $dx$.
+? $-x$ comes from moving $x$ to the other side. $dx$ goes there too, so we can integrate.
 \int dy=\int(3-x)\,dx
 ? Now each side has only its own letter, so integrate both sides.
 y=3x-\frac12x^2+c
 ? $3$ gives $3x$, and $x$ gives $\frac12x^2$. Add $c$.
 # Since y = 2 when x = 1:
 2=3-\frac12+c
-? Put $y=2$ and $x=1$ in, to find $c$.
+? The $2$ and the $1$ come from the question: $y=2$ when $x=1$. We use them to find $c$.
 c=-\frac12
 ? $3-\frac12=\frac52$, and $2-\frac52=-\frac12$.
 ! y=3x-\frac12x^2-\frac12
-? Put $c=-\frac12$ back in the general solution.`),
+? $-\frac12$ is the $c$ you just found.`),
 pr('o178-4', r`$3\dd{y}{\theta}+\sin\theta=0$`, 'Section 7 Assignment, Exercise 178, 4', r`Solve, given $y=\frac23$ when $\theta=\frac\pi3$.`, r`
 \dd{y}{\theta}=-\frac13\sin\theta
 ? The minus comes from moving $\sin\theta$ to the other side. The $\frac13$ comes from dividing by the $3$ in front.
@@ -473,17 +482,17 @@ y=\frac13\cos\theta+c
 c=\frac12
 ? $\frac13\cdot\frac12=\frac16$, and $\frac23-\frac16=\frac46-\frac16=\frac12$.
 ! y=\frac13\cos\theta+\frac12
-? Put $c=\frac12$ back in the general solution.`),
+? $\frac12$ is the $c$ you just found.`),
 pr('o178-5', r`$\frac{1}{e^x}+2=x-3\dd{y}{x}$`, 'Section 7 Assignment, Exercise 178, 5', r`Solve, given $y=1$ when $x=0$.`, r`
 3\dd{y}{x}=x-2-e^{-x}
-? Get $\dd{y}{x}$ alone on one side. $\frac{1}{e^x}=e^{-x}$.
+? $e^{-x}$ is $\frac{1}{e^x}$. We move everything else away, because we want $\dd{y}{x}$ alone.
 \dd{y}{x}=\frac13\left(x-2-e^{-x}\right)
 ? The $\frac13$ comes from dividing by the $3$ in front of $\dd{y}{x}$.
 y=\frac13\left(\frac{x^2}{2}-2x+e^{-x}\right)+c
 ? $x$ gives $\frac{x^2}{2}$, $-2$ gives $-2x$ and $-e^{-x}$ gives $+e^{-x}$. $c$ comes from integrating.
 # Since y = 1 when x = 0:
 1=\frac13(1)+c
-? Put $y=1$ and $x=0$ in, to find $c$. Only $e^0=1$ is left in the bracket.
+? The $1$ comes from the question: $y=1$ when $x=0$. In the bracket only $e^0=1$ is left. We do this to find $c$.
 c=\frac23
 ? $1-\frac13=\frac23$.
 ! y=\frac16\left(x^2-4x+\frac{2}{e^x}+4\right)
