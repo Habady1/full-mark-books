@@ -500,19 +500,15 @@ u=\ln(x^2+y^2)-\ln x-\ln y
 ? $\ln$ of a fraction splits into a subtraction. Short terms are easier.
 \pd{u}{x}=\frac{2x}{x^2+y^2}-\frac1x
 ? $\ln$: the derivative of the inside over the inside. $\ln y$ has no $x$, so it becomes $0$.
-\pdm{u}{y}{x}=\frac{(0)(x^2+y^2)-(2y)(2x)}{(x^2+y^2)^2}-0
-? <b>Quotient rule:</b> $\frac{(\text{der first})(\text{second})-(\text{der second})(\text{first})}{(\text{second})^2}$<br>First (top) is $2x$. Its derivative by $y$ is $0$.<br>Second (bottom) is $x^2+y^2$. Its derivative by $y$ is $2y$.<br>$\frac1x$ has no $y$, so its derivative is $0$ too.
-\pdm{u}{y}{x}=-\frac{4xy}{(x^2+y^2)^2}\quad\to(1)
-? The top is $0-4xy=-4xy$. We call it (1), to compare it with the other one at the end.
+\pdm{u}{y}{x}=\frac{0-(2y)(2x)}{(x^2+y^2)^2}=-\frac{4xy}{(x^2+y^2)^2}\quad\to(1)
+? <b>Quotient rule:</b> $\frac{(\text{der first})(\text{second})-(\text{der second})(\text{first})}{(\text{second})^2}$<br>The top $2x$ by $y$ is $0$. The bottom by $y$ is $2y$.
 \pd{u}{y}=\frac{2y}{x^2+y^2}-\frac1y
-? Go back to $u$ and differentiate by $y$. $\ln$ gives the derivative of the inside over the inside: $y^2$ gives $2y$. $-\ln x$ gives $0$, and $-\ln y$ gives $-\frac1y$.
-\pdm{u}{x}{y}=\frac{(0)(x^2+y^2)-(2x)(2y)}{(x^2+y^2)^2}-0
-? <b>Quotient rule:</b> $\frac{(\text{der first})(\text{second})-(\text{der second})(\text{first})}{(\text{second})^2}$<br>First (top) is $2y$. Its derivative by $x$ is $0$.<br>Second (bottom) is $x^2+y^2$. Its derivative by $x$ is $2x$.<br>$\frac1y$ has no $x$, so its derivative is $0$ too.
-\pdm{u}{x}{y}=-\frac{4xy}{(x^2+y^2)^2}\quad\to(2)
-? The top is $0-4xy=-4xy$. We call it (2).
+? The same as before, but by $y$.
+\pdm{u}{x}{y}=\frac{0-(2x)(2y)}{(x^2+y^2)^2}=-\frac{4xy}{(x^2+y^2)^2}\quad\to(2)
+? The same quotient rule, but by $x$.
 # From (1) and (2):
 ! \pdm{u}{x}{y}=\pdm{u}{y}{x}
-? (1) and (2) are the same answer, so the order of differentiating does not matter. That is what the question asked for.`),
+? They are the same.`),
 ex('x4', 'Show that the sum is zero', 'Section 2, Lecture 2 Example 4', r`$u=\sin^{-1}\left(\frac xy\right)+\tan^{-1}\left(\frac yx\right)$. Show that $x\pd{u}{x}+y\pd{u}{y}=0$`, r`
 \pd{u}{x}=\frac{1}{\sqrt{1-\left(\frac xy\right)^2}}\left(\frac1y\right)+\frac{1}{1+\left(\frac yx\right)^2}\left(\frac{-y}{x^2}\right)
 ? $\sin^{-1}(\;)$ gives $\frac{1}{\sqrt{1-(\;)^2}}$ and $\tan^{-1}(\;)$ gives $\frac{1}{1+(\;)^2}$.<br>Multiply each one by the derivative of its inside: $\frac1y$ and $\frac{-y}{x^2}$.
@@ -526,48 +522,30 @@ y\pd{u}{y}=\frac{-x}{\sqrt{y^2-x^2}}+\frac{xy}{x^2+y^2}\quad\to(2)
 ! x\pd{u}{x}+y\pd{u}{y}=0
 ? The first parts are the same with opposite signs, and so are the second parts. Everything gives $0$.`),
 ex('x6', 'Three variables', 'Section 2, Lecture 2 Example 6', r`$V=(x^2+y^2+z^2)^{-\frac12}$. Show that $\pds{V}{x}+\pds{V}{y}+\pds{V}{z}=0$`, r`
-\pd{V}{x}=-\frac12(x^2+y^2+z^2)^{-\frac32}(2x)
-? Power rule: $-\frac12$ comes down and the power becomes $-\frac32$.<br>$2x$ is the derivative of the inside.
 \pd{V}{x}=-x(x^2+y^2+z^2)^{-\frac32}
-? $-\frac12\times2x=-x$.
+? $-\frac12$ comes down and the power becomes $-\frac32$. Then times the inside $2x$: $-\frac12\times2x=-x$.
 \pds{V}{x}=-(x^2+y^2+z^2)^{-\frac32}+3x^2(x^2+y^2+z^2)^{-\frac52}
 ? $x$ is outside and inside the bracket, so use the product rule.<br><b>Product rule:</b> $(\text{der first})(\text{second})+(\text{der second})(\text{first})$
-\pds{V}{x}=(x^2+y^2+z^2)^{-\frac52}\left[3x^2-(x^2+y^2+z^2)\right]\quad\to(1)
+\pds{V}{x}=(x^2+y^2+z^2)^{-\frac52}\left[3x^2-(x^2+y^2+z^2)\right]
 ? Take out the smaller power. $(\;)^{-\frac32}$ is $(\;)^{-\frac52}$ times the bracket once.
-# In the same way:
-\pds{V}{y}=(x^2+y^2+z^2)^{-\frac52}\left[3y^2-(x^2+y^2+z^2)\right]\quad\to(2)
-? The function looks the same in $x$, $y$ and $z$. So you do not solve again, just put $y$ in place of the $x$ in $3x^2$.
-\pds{V}{z}=(x^2+y^2+z^2)^{-\frac52}\left[3z^2-(x^2+y^2+z^2)\right]\quad\to(3)
-? $x$, $y$ and $z$ do the same job in $V$, so only the letter changes.
-# Add (1), (2) and (3):
+# y and z are the same, only the letter changes. Add the three:
 =(x^2+y^2+z^2)^{-\frac52}\left[3(x^2+y^2+z^2)-3(x^2+y^2+z^2)\right]
-? Take the same bracket with power $-\frac52$ out. Then $3x^2+3y^2+3z^2=3(x^2+y^2+z^2)$, and we subtract $(x^2+y^2+z^2)$ three times.
+? $3x^2+3y^2+3z^2=3(x^2+y^2+z^2)$, and we subtract the bracket three times.
 ! \pds{V}{x}+\pds{V}{y}+\pds{V}{z}=0
-? The two parts in the bracket are the same, so one minus the other is $0$.`),
+? The two parts are the same, so one minus the other is $0$.`),
 ex('x14-3', 'Using a substitution', 'Section 2, Lecture 2 Exercise 1.4, 3', r`$u=\sin^{-1}\left(\frac{\sqrt x-\sqrt y}{\sqrt x+\sqrt y}\right)$. Show that $\pd{u}{x}=-\frac yx\pd{u}{y}$`, r`
 # Let:
 a=\sqrt x,\qquad b=\sqrt y,\qquad t=\frac{a-b}{a+b}
 ? $a$ and $b$ hide the roots, so the next step is short.
-\pd{t}{a}=\frac{(a+b)-(a-b)}{(a+b)^2}=\frac{2b}{(a+b)^2}
-? <b>Quotient rule:</b> $\frac{(\text{der first})(\text{second})-(\text{der second})(\text{first})}{(\text{second})^2}$<br>First (top) is $a-b$. Its derivative by $a$ is $1$.<br>Second (bottom) is $a+b$. Its derivative by $a$ is $1$.
-\pd{a}{x}=\frac{1}{2\sqrt x}=\frac{1}{2a}
-? $\sqrt x=x^{\frac12}$. Bring the power down and subtract $1$ from it: $\frac12x^{-\frac12}=\frac{1}{2\sqrt x}$. And $\sqrt x=a$.
-\pd{t}{x}=\frac{2b}{(a+b)^2}\left(\frac{1}{2a}\right)=\frac{b}{a(a+b)^2}
-? Chain rule: $t$ depends on $a$, and $a$ depends on $x$.
-\pd{t}{b}=\frac{-(a+b)-(a-b)}{(a+b)^2}=\frac{-2a}{(a+b)^2}
-? The same quotient rule, but by $b$.<br>First (top) is $a-b$. Its derivative by $b$ is $-1$.<br>Second (bottom) is $a+b$. Its derivative by $b$ is $1$.<br>Open the top: $-a-b-a+b=-2a$
-\pd{t}{y}=\frac{-2a}{(a+b)^2}\left(\frac{1}{2b}\right)=\frac{-a}{b(a+b)^2}
-? $t$ depends on $b$, and $b$ depends on $y$, so multiply them. $b=\sqrt y$ gives $\frac{1}{2b}$. The $2$ cancels.
+\pd{t}{x}=\frac{2b}{(a+b)^2}\cdot\frac{1}{2a}=\frac{b}{a(a+b)^2}
+? $t$ by $a$, times $a$ by $x$. For $t$ use the quotient rule:<br>$\frac{(\text{der first})(\text{second})-(\text{der second})(\text{first})}{(\text{second})^2}=\frac{(a+b)-(a-b)}{(a+b)^2}$
+\pd{t}{y}=\frac{-2a}{(a+b)^2}\cdot\frac{1}{2b}=\frac{-a}{b(a+b)^2}
+? $t$ by $b$, times $b$ by $y$. The top is $-(a+b)-(a-b)=-2a$.
 # Divide them:
-\pd{t}{x}\div\pd{t}{y}=\frac{b}{a}\cdot\frac{-b}{a}=-\frac{b^2}{a^2}=-\frac yx
-? To divide, flip the second one and multiply. $(a+b)^2$ cancels. Then $a^2=x$ and $b^2=y$, because $a$ and $b$ were the roots.
-\pd{t}{x}=-\frac yx\pd{t}{y}
-? Multiply both sides by $\pd{t}{y}$ to get $\pd{t}{x}$ alone.
-# Multiply both sides by
-\frac{1}{\sqrt{1-t^2}}
-? $u=\sin^{-1}t$, so this factor turns $\pd{t}{x}$ into $\pd{u}{x}$ and $\pd{t}{y}$ into $\pd{u}{y}$.
+\pd{t}{x}\div\pd{t}{y}=-\frac{b^2}{a^2}=-\frac yx
+? Flip the second one and multiply. $(a+b)^2$ cancels, and $b^2=y$, $a^2=x$.
 ! \pd{u}{x}=-\frac yx\pd{u}{y}
-? This is what the question asked for.`),
+? $u=\sin^{-1}t$, so both sides get the same factor $\frac{1}{\sqrt{1-t^2}}$.`),
 { gen: 'second', t: 'Find the second derivatives' },
 r`<h2>Solve these on paper</h2>`,
 pr('s4-4-1', r`$f(x,y)=\cos2x-x^2e^{5y}+3y^2$`, 'Sheet 4 [4] 1', r`Find the 2nd order derivatives and verify $f_{xy}=f_{yx}$.`, r`
@@ -714,30 +692,16 @@ $$\dd{z}{t}=\pd{z}{x}\dd{x}{t}+\pd{z}{y}\dd{y}{t}$$
 ex('c3', 'Function of three brackets', 'The doctor’s explanation, Lecture 3 Problem 3, Section 3', r`$u=f(y-z,\;z-x,\;x-y)$. Prove that $\pd{u}{x}+\pd{u}{y}+\pd{u}{z}=0$`, r`
 # Let:
 r=y-z,\qquad s=z-x,\qquad t=x-y
-? Give each bracket its own letter. Now $u$ is made of three simple things: $r$, $s$ and $t$.
-u=f(r,s,t)
-? You do not know $f$, so give each bracket a name and use the chain rule.
-\pd{r}{x}=0,\qquad\pd{r}{y}=1,\qquad\pd{r}{z}=-1
-? Differentiate $r=y-z$ by each letter. It has no $x$, so by $x$ it is $0$. $y$ gives $1$ and $-z$ gives $-1$.
-\pd{s}{x}=-1,\qquad\pd{s}{y}=0,\qquad\pd{s}{z}=1
-? Same with $s=z-x$. $-x$ gives $-1$, there is no $y$, and $z$ gives $1$.
-\pd{t}{x}=1,\qquad\pd{t}{y}=-1,\qquad\pd{t}{z}=0
-? Same with $t=x-y$. $x$ gives $1$, $-y$ gives $-1$, and there is no $z$.
-\pd{u}{x}=\pd{u}{r}\pd{r}{x}+\pd{u}{s}\pd{s}{x}+\pd{u}{t}\pd{t}{x}
-? Go down the tree from $u$ to $x$. There are three roads: through $r$, through $s$ and through $t$. Multiply along each road, then add the roads.
-\pd{u}{x}=-\pd{u}{s}+\pd{u}{t}\quad\to(1)
-? $r=y-z$ has no $x$, so $\pd{r}{x}=0$ and its branch disappears.
-\pd{u}{y}=\pd{u}{r}\pd{r}{y}+\pd{u}{s}\pd{s}{y}+\pd{u}{t}\pd{t}{y}
-? The same three roads, but now each one ends at $y$.
-\pd{u}{y}=\pd{u}{r}-\pd{u}{t}\quad\to(2)
-? Put the small derivatives in: $\pd{r}{y}=1$, $\pd{s}{y}=0$, $\pd{t}{y}=-1$. The middle part disappears because it is multiplied by $0$.
-\pd{u}{z}=\pd{u}{r}\pd{r}{z}+\pd{u}{s}\pd{s}{z}+\pd{u}{t}\pd{t}{z}
-? The same three roads, but now each one ends at $z$.
-\pd{u}{z}=-\pd{u}{r}+\pd{u}{s}\quad\to(3)
-? Put the small derivatives in: $\pd{r}{z}=-1$, $\pd{s}{z}=1$, $\pd{t}{z}=0$.
-# Add (1), (2) and (3):
+? Now $u=f(r,s,t)$. Give each bracket its own letter.
+\pd{u}{x}=\pd{u}{r}(0)+\pd{u}{s}(-1)+\pd{u}{t}(1)=-\pd{u}{s}+\pd{u}{t}
+? Three roads to $x$: through $r$, $s$ and $t$. The numbers are $r$, $s$ and $t$ differentiated by $x$.
+\pd{u}{y}=\pd{u}{r}(1)+\pd{u}{s}(0)+\pd{u}{t}(-1)=\pd{u}{r}-\pd{u}{t}
+? The same three roads, but by $y$.
+\pd{u}{z}=\pd{u}{r}(-1)+\pd{u}{s}(1)+\pd{u}{t}(0)=-\pd{u}{r}+\pd{u}{s}
+? The same three roads, but by $z$.
+# Add the three:
 ! \pd{u}{x}+\pd{u}{y}+\pd{u}{z}=0
-? Each one appears once with $+$ and once with $-$.`, { tree: 'u:r,s,t:x,y,z' }),
+? Each one appears once with $+$ and once with $-$, so everything cancels.`, { tree: 'u:r,s,t:x,y,z' }),
 ex('c1', 'The bracket squared', 'Lecture 3 Problem 1', r`$U=\ln(x^3+y^3+z^3-3xyz)$. Prove that $\left(\pd{}{x}+\pd{}{y}+\pd{}{z}\right)^2U=\frac{-9}{(x+y+z)^2}$`, r`
 \pd{U}{x}=\frac{3x^2-3yz}{x^3+y^3+z^3-3xyz}
 ? The derivative of $\ln$: the derivative of the inside on top, the inside itself below.
@@ -823,41 +787,30 @@ x=u-(y+z)=u-uv=u(1-v)
 ! =u^2v
 ? $-u^2v^2$ and $+u^2v^2$ are exactly the same with opposite signs, so they give $0$. Only $u^2v$ is left.`),
 ex('j4', 'Polar', 'Lecture 3 Jacobian 4, Section 3', r`$u=x^2-y^2,\quad v=2xy$ where $x=r\cos\theta,\quad y=r\sin\theta$. Show that $\frac{\partial(u,v)}{\partial(r,\theta)}=4r^3$`, r`
-u=r^2\cos^2\theta-r^2\sin^2\theta=r^2\cos2\theta
-? Put $x=r\cos\theta$ and $y=r\sin\theta$ in $x^2-y^2$.<br>Then use $\cos^2\theta-\sin^2\theta=\cos2\theta$.
-v=2\,r\cos\theta\,r\sin\theta=r^2\sin2\theta
-? Put the same $x$ and $y$ in $2xy$. Then use $2\sin\theta\cos\theta=\sin2\theta$.
+u=x^2-y^2=r^2\cos2\theta
+? $r^2(\cos^2\theta-\sin^2\theta)$, and that bracket is $\cos2\theta$.
+v=2xy=r^2\sin2\theta
+? $2r^2\sin\theta\cos\theta$, and $2\sin\theta\cos\theta=\sin2\theta$.
 \J{u,v}{r,\theta}=\begin{vmatrix}2r\cos2\theta&-2r^2\sin2\theta\\2r\sin2\theta&2r^2\cos2\theta\end{vmatrix}
-? Row 1: $u$ by $r$, then by $\theta$.<br>Row 2: the same for $v$.
-=4r^3\cos^22\theta+4r^3\sin^22\theta
-? Multiply crosswise, ↘ minus ↙:<br>↘ $2r\cos2\theta\cdot2r^2\cos2\theta=4r^3\cos^22\theta$<br>↙ $-2r^2\sin2\theta\cdot2r\sin2\theta=-4r^3\sin^22\theta$<br>Minus a minus gives plus.
-=4r^3(\cos^22\theta+\sin^22\theta)
-? Both terms have $4r^3$, so take it out. We do this because $\cos^2+\sin^2$ is a rule we know.
-! =4r^3
-? $\cos^2+\sin^2=1$ for any angle, also $2\theta$.`),
+? Row 1 is $u$, row 2 is $v$. First by $r$, then by $\theta$. $\cos$ gives $-\sin$, so that one is negative.
+! =4r^3(\cos^22\theta+\sin^22\theta)=4r^3
+? Multiply crosswise, ↘ minus ↙. Minus a minus gives plus, and $\cos^2+\sin^2=1$.`),
 { gen: 'jacobian', t: 'Find the Jacobian' },
 r`<h2>Solve this on paper</h2>`,
 pr('j5', r`$u=\frac{yz}{x},\quad v=\frac{xz}{y},\quad w=\frac{xy}{z}$`, 'Section 3 Assignment, Lecture 3 Jacobian 5', r`Find $\frac{\partial(u,v,w)}{\partial(x,y,z)}$`, r`
 u_x=-\frac{yz}{x^2},\qquad u_y=\frac zx,\qquad u_z=\frac yx
-? $u=yz\cdot x^{-1}$. By $x$ it gives $-yz\,x^{-2}$. By $y$ and $z$ the other letters are numbers.
+? The bottom letter gives $-\frac{1}{x^2}$. The other letters are numbers.
 v_x=\frac zy,\qquad v_y=-\frac{xz}{y^2},\qquad v_z=\frac xy
-? $v=\frac{xz}{y}$. By $x$ and by $z$, $y$ is a number under the fraction. By $y$: $\frac1y$ gives $-\frac{1}{y^2}$.
+? The same for $v=\frac{xz}{y}$.
 w_x=\frac yz,\qquad w_y=\frac xz,\qquad w_z=-\frac{xy}{z^2}
-? $w=\frac{xy}{z}$. By $x$ and by $y$, $z$ is a number under the fraction. By $z$: $\frac1z$ gives $-\frac{1}{z^2}$.
+? The same for $w=\frac{xy}{z}$.
 J=\begin{vmatrix}-\frac{yz}{x^2}&\frac zx&\frac yx\\[4pt]\frac zy&-\frac{xz}{y^2}&\frac xy\\[4pt]\frac yz&\frac xz&-\frac{xy}{z^2}\end{vmatrix}
-? Put the nine derivatives in. Row 1 is $u$, row 2 is $v$, row 3 is $w$. The columns are by $x$, by $y$, by $z$.
-# Take 1/x², 1/y² and 1/z² out of the rows:
-=\frac{1}{x^2y^2z^2}\begin{vmatrix}-yz&xz&xy\\yz&-xz&xy\\yz&xz&-xy\end{vmatrix}
-? A common factor of a row can come out in front of the determinant.
-# Take yz, xz and xy out of the columns:
+? Row 1 is $u$, row 2 is $v$, row 3 is $w$.
+# Take 1/x², 1/y², 1/z² out of the rows, then yz, xz, xy out of the columns:
 =\frac{(yz)(xz)(xy)}{x^2y^2z^2}\begin{vmatrix}-1&1&1\\1&-1&1\\1&1&-1\end{vmatrix}
-? A column works the same way. Now only $1$ and $-1$ are left.
-=1\left[-1(1-1)-1(-1-1)+1(1+1)\right]
-? $(yz)(xz)(xy)=x^2y^2z^2$, so the fraction in front is $1$.
-=0+2+2
-? First part: $-1(0)=0$<br>Second part: $-1(-2)=2$<br>Third part: $1(2)=2$
-! =4
-? Add them: $0+2+2=4$. All the letters cancelled, so the answer is only a number.`),
+? We do this only to leave easy numbers. The fraction in front is $1$.
+! =-1(1-1)-1(-1-1)+1(1+1)=4
+? $0+2+2=4$.`),
 ]});
 
 LESSONS.push({ id: 'depend', t: 'Functional dependence', src: 'Lecture 3, Section 3, the doctor’s explanation', part: 'Partial differentiation', body: [

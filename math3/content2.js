@@ -8,127 +8,59 @@ r`<p class="lead">A maximum is a hilltop, a minimum is the bottom of a bowl, a s
 <div class="how"><h3>How to solve</h3><ol><li>Find $f_x$ and $f_y$, and put each one $=0$.</li><li>Solve the two equations to get the <b>stationary points</b>.</li><li>Find $f_{xx},f_{yy},f_{xy}$.</li><li>For every point, calculate $\D$ and look at $f_{xx}$.</li><li>For a max or a min, put the point in $f$ to get the value.</li></ol></div>`,
 ex('m1', 'The doctor’s example', 'The doctor’s explanation, Lecture 4 Problem 1, Section 4 Q1', r`Locate the stationary points and examine their nature: $u=x^4+y^4-2x^2+4xy-2y^2$`, r`
 u_x=4x^3-4x+4y=0\quad\to(1)
-? At a stationary point the surface is flat, so both first derivatives are $0$.
+? The surface is flat at these points, so both first derivatives are $0$.
 u_y=4y^3+4x-4y=0\quad\to(2)
-? Differentiate by $y$: $y^4$ gives $4y^3$, $4xy$ gives $4x$, and $-2y^2$ gives $-4y$. It must be $0$ too.
-# Add (1) and (2):
-4x^3+4y^3=0
-? $4y$ cancels $-4y$, and $-4x$ cancels $4x$.
-x^3=-y^3
-? Divide by $4$, then move $y^3$ to the other side.
-y=-x\quad\to(3)
-? Take the cube root of both sides. The cube root of a minus is a minus.
-# Put (3) in (1):
-4x^3-8x=0
-? $4y=-4x$, so $-4x-4x=-8x$.
-x(x^2-2)=0
-? Divide by $4$, then take the common $x$ out.
-x=0,\;\sqrt2,\;-\sqrt2
-? When two things multiply to $0$, one of them is $0$. So $x=0$, or $x^2=2$, and that gives $x=\pm\sqrt2$.
-\text{Points: }(0,0),\quad(\sqrt2,-\sqrt2),\quad(-\sqrt2,\sqrt2)
-? From (3), each $y$ is the opposite of its $x$.
+? The same, by $y$.
+4x^3+4y^3=0\;\Rightarrow\;y=-x
+? Add (1) and (2). $-4x+4x$ and $4y-4y$ cancel.
+4x^3-8x=0\;\Rightarrow\;x=0,\;\sqrt2,\;-\sqrt2
+? Put $y=-x$ in (1). Then $4x(x^2-2)=0$.
 u_{xx}=12x^2-4,\qquad u_{yy}=12y^2-4,\qquad u_{xy}=4
-? Differentiate $u_x$ by $x$, then $u_y$ by $y$, then $u_x$ by $y$. We need all three for the test.
-# At (0, 0):
-\D=(-4)(-4)-(4)^2=0
-? $\D=u_{xx}u_{yy}-(u_{xy})^2$. Put $x=0$ and $y=0$ in the three second derivatives.
-! (0,0):\;\text{the test fails, not an extreme point}
-? When the test gives $0$ it cannot decide. The doctor writes that this point is not an extreme point.
+? The three second derivatives, for the test.
+! (0,0):\;\D=(-4)(-4)-(4)^2=0,\;\text{not an extreme point}
+? $\D=u_{xx}u_{yy}-(u_{xy})^2$. When it is $0$ the test fails.
 # At (√2, −√2) and (−√2, √2):
-\D=(20)(20)-(4)^2=384>0
-? $x^2=2$ and $y^2=2$ at both points, so $u_{xx}=12(2)-4=20$ and $u_{yy}=20$.
-u_{xx}=20>0
-? $\D>0$ says maximum or minimum. $u_{xx}>0$ curves up like a bowl, so it is a minimum.
-u=4+4-4-8-4=-8
-? Put the point in $u$ itself to get the value. $x^4=4$, $y^4=4$, $-2x^2=-4$, $4xy=-8$, $-2y^2=-4$.
-! (\sqrt2,-\sqrt2),\;(-\sqrt2,\sqrt2):\;\text{Minimum}=-8
-? Both points give the same numbers, so both are a minimum with the same value.`, { surf: 1 }),
+\D=(20)(20)-(4)^2=384>0,\qquad u_{xx}=20>0
+? $x^2=2$ and $y^2=2$, so $12(2)-4=20$.
+! \text{Minimum}=4+4-4-8-4=-8
+? $\D>0$ and $u_{xx}>0$ mean minimum. Put the point in $u$ to get the value.`, { surf: 1 }),
 r`<div class="warn"><b>Mistake in Section 4.</b> The section divides $u_x$ by $4$ but leaves $u_{xy}=4$, so it gets $\D=-15$ and calls $(0,0)$ a saddle point by the test. With the correct numbers $\D=0$, which is what the doctor writes by hand. The two minimum points are the same either way.<br>If you are asked what $(0,0)$ really is: $u(x,x)=2x^4>0$ but $u(x,0)=x^4-2x^2<0$ near it, so it is neither a maximum nor a minimum.</div>`,
 ex('m2', 'Product with a bracket', 'The doctor’s explanation, Lecture 4 Problem 2', r`Investigate the maxima and minima of $f(x,y)=x^3y^2(1-x-y)$`, r`
 f=x^3y^2-x^4y^2-x^3y^3
 ? Open the bracket first, so you only need the power rule.
-f_x=3x^2y^2-4x^3y^2-3x^2y^3=0
-? Differentiate by $x$ and put it equal to $0$, because the surface is flat at a maximum or a minimum. $y$ is a number here.
-x^2y^2(3-4x-3y)=0\quad\to(1)
-? Taking $x^2y^2$ out leaves a simple straight equation.
-f_y=2x^3y-2x^4y-3x^3y^2=0
-? Differentiate by $y$ and put it equal to $0$. $x$ is a number here.
-x^3y(2-2x-3y)=0\quad\to(2)
-? Take the common $x^3y$ out. This leaves a small bracket that is easy to solve.
-3-4x-3y=0
-? From (1), the bracket must be $0$. The other choice, $x=0$ or $y=0$, does not help the test.
-2-2x-3y=0
-? If $x=0$ or $y=0$, then $\D=0$ and the test fails. So use the two brackets.
-# Subtract them:
-1-2x=0
-? $3-2=1$, $-4x-(-2x)=-2x$, and $-3y$ cancels $-3y$. We subtract to lose $y$.
-x=\frac12
-? Move $1$, then divide by $-2$.
-2-1-3y=0
-? Put $x=\frac12$ in the second bracket: $2x=1$.
-y=\frac13
-? $1-3y=0$, so $3y=1$.
-\text{Point: }\left(\frac12,\frac13\right)
-? Put $x$ and $y$ together. This is the point we test.
-f_{xx}=6xy^2-12x^2y^2-6xy^3=\frac13-\frac13-\frac19=-\frac19
-? Differentiate $f_x$ by $x$ again. Then put $x=\frac12$ and $y=\frac13$.
-f_{yy}=2x^3-2x^4-6x^3y=\frac14-\frac18-\frac14=-\frac18
-? Differentiate $f_y$ by $y$ again. Then put the point in.
-f_{xy}=6x^2y-8x^3y-9x^2y^2=\frac12-\frac13-\frac14=-\frac{1}{12}
-? Differentiate $f_x$ by $y$. Then put the point in.
-\D=\left(-\frac19\right)\left(-\frac18\right)-\left(-\frac{1}{12}\right)^2
-? $\D=f_{xx}f_{yy}-(f_{xy})^2$.
-\D=\frac{1}{72}-\frac{1}{144}=\frac{1}{144}>0
-? $\frac19\cdot\frac18=\frac{1}{72}$, because minus times minus is plus. $\left(\frac{1}{12}\right)^2=\frac{1}{144}$. And $\frac{1}{72}=\frac{2}{144}$.
-f_{xx}<0
-? $\D>0$ says maximum or minimum. $f_{xx}<0$ curves down like a hill, so it is a maximum.
-f\left(\frac12,\frac13\right)=\frac18\cdot\frac19\left(1-\frac12-\frac13\right)=\frac{1}{72}\cdot\frac16
-? Put the point in $f$ itself to get the value. $x^3=\frac18$, $y^2=\frac19$, and the bracket is $\frac16$.
-! \text{Maximum at }\left(\frac12,\frac13\right),\text{ value }\frac{1}{432}
-? $72\times6=432$.`),
+f_x=3x^2y^2-4x^3y^2-3x^2y^3=0\;\Rightarrow\;3-4x-3y=0
+? Differentiate by $x$, then divide by the common $x^2y^2$.
+f_y=2x^3y-2x^4y-3x^3y^2=0\;\Rightarrow\;2-2x-3y=0
+? Differentiate by $y$, then divide by the common $x^3y$.
+x=\frac12,\qquad y=\frac13
+? Subtract the two: $1-2x=0$.<br>Calculator, EQN mode: $4x+3y=3$ and $2x+3y=2$.
+f_{xx}=6xy^2-12x^2y^2-6xy^3=-\frac19
+? Differentiate $f_x$ by $x$, then put the point in: $\frac13-\frac13-\frac19$.
+f_{yy}=2x^3-2x^4-6x^3y=-\frac18
+? Differentiate $f_y$ by $y$, then put the point in: $\frac14-\frac18-\frac14$.
+f_{xy}=6x^2y-8x^3y-9x^2y^2=-\frac{1}{12}
+? Differentiate $f_x$ by $y$, then put the point in: $\frac12-\frac13-\frac14$.
+\D=\left(-\frac19\right)\left(-\frac18\right)-\left(-\frac{1}{12}\right)^2=\frac{1}{144}>0
+? $\D=f_{xx}f_{yy}-(f_{xy})^2$, so $\frac{1}{72}-\frac{1}{144}$.
+! \text{Maximum at }\left(\frac12,\frac13\right)=\frac18\cdot\frac19\cdot\frac16=\frac{1}{432}
+? $\D>0$ and $f_{xx}<0$ mean maximum. Put the point in $f$: $1-\frac12-\frac13=\frac16$.`),
 ex('m3', 'Word problem', 'The doctor’s explanation, Lecture 4 Problem 3, Section 4', r`Find three positive numbers whose sum is $100$ and whose product is maximum.`, r`
-x+y+z=100
-? Give the three numbers letters. This is the first thing the question says: the sum is $100$.
-z=100-x-y
-? The test works with two letters, so use the sum to remove $z$.
-f(x,y)=xyz=xy(100-x-y)
-? This is the second thing: we want the biggest product. We put $z$ in, so only two letters are left.
-f=100xy-x^2y-xy^2
-? Open the bracket, so it is easy to differentiate.
-f_x=100y-2xy-y^2=0
-? Differentiate by $x$ and put it equal to $0$, because the surface is flat at a maximum. $y$ is a number here.
-y(100-2x-y)=0\quad\to(1)
-? Take $y$ out as a common factor.
-f_y=100x-x^2-2xy=0
-? Differentiate by $y$ and put it equal to $0$. $x$ is a number here.
-x(100-x-2y)=0\quad\to(2)
-? Take the common $x$ out.
-# The numbers are positive, so solve the brackets:
-100-2x-y=0
-? This is the bracket from (1). $y=0$ is not allowed, because the numbers are positive.
-200-2x-4y=0
-? This is the second bracket times $2$. Now $2x$ cancels when you subtract.
-# Subtract them:
--100+3y=0
-? $100-200=-100$, $-2x$ cancels $-2x$, and $-y-(-4y)=3y$.
-y=\frac{100}{3}
-? Move $-100$, then divide by $3$.
-x=\frac{100}{3}
-? Put $y=\frac{100}{3}$ in $100-2x-y=0$: $2x=\frac{200}{3}$, so $x=\frac{100}{3}$.
-f_{xx}=-2y=-\frac{200}{3}
-? Differentiate $f_x$ by $x$ again: only $-2xy$ has $x$. Then put $y=\frac{100}{3}$.
-f_{yy}=-2x=-\frac{200}{3}
-? Differentiate $f_y$ by $y$ again: only $-2xy$ has $y$. Then put $x=\frac{100}{3}$.
+f=xy(100-x-y)=100xy-x^2y-xy^2
+? The sum is $100$, so $z=100-x-y$. Put it in the product $xyz$.
+f_x=100y-2xy-y^2=0\;\Rightarrow\;100-2x-y=0
+? Differentiate by $x$, then divide by $y$. The numbers are positive, so $y$ is not $0$.
+f_y=100x-x^2-2xy=0\;\Rightarrow\;100-x-2y=0
+? Differentiate by $y$, then divide by $x$.
+x=\frac{100}{3},\qquad y=\frac{100}{3}
+? Calculator, EQN mode: $2x+y=100$ and $x+2y=100$.
+f_{xx}=-2y=-\frac{200}{3},\qquad f_{yy}=-2x=-\frac{200}{3}
+? Differentiate again, then put the point in.
 f_{xy}=100-2x-2y=-\frac{100}{3}
-? Differentiate $f_x$ by $y$. Then put the point in: $\frac{300-200-200}{3}=-\frac{100}{3}$.
-\D=\left(-\frac{200}{3}\right)\left(-\frac{200}{3}\right)-\left(-\frac{100}{3}\right)^2=\frac{10000}{3}>0
-? $\D=f_{xx}f_{yy}-(f_{xy})^2$, at $x=y=\frac{100}{3}$.
-f_{xx}<0\quad\text{Maximum}
-? $\D>0$ says maximum or minimum. $f_{xx}<0$ curves down like a hill, so it is a maximum.
-z=100-\frac{100}{3}-\frac{100}{3}
-? Go back to $z=100-x-y$ to get the third number.
+? Differentiate $f_x$ by $y$, then put the point in.
+\D=\left(-\frac{200}{3}\right)^2-\left(-\frac{100}{3}\right)^2=\frac{10000}{3}>0
+? $\D=f_{xx}f_{yy}-(f_{xy})^2$. $f_{xx}<0$, so it is a maximum.
 ! x=y=z=\frac{100}{3}
-? The three numbers are equal. Check: their sum is $100$.`),
+? $z=100-\frac{100}{3}-\frac{100}{3}$.`),
 { gen: 'maxmin', t: 'Classify the points' },
 r`<h2>Solve these on paper</h2>`,
 pr('m4', r`$f=2(x^2-y^2)-x^4+y^4$`, 'Lecture 4 Problem 4', 'Find the maxima and minima.', r`
@@ -160,134 +92,76 @@ f(\pm1,0)=2-0-1+0=1
 pr('m5', r`$f=x^3y^2(12-3x-4y)$`, 'Section 4 Q2', 'Find the extreme values.', r`
 f=12x^3y^2-3x^4y^2-4x^3y^3
 ? Open the bracket first, so you only need the power rule.
-f_x=36x^2y^2-12x^3y^2-12x^2y^3=0
-? Differentiate by $x$ and put it equal to $0$, because the surface is flat at a maximum or a minimum. $y$ is a number here.
-12x^2y^2(3-x-y)=0\quad\to(1)
-? Take the common $12x^2y^2$ out. This leaves a small bracket that is easy to solve.
-f_y=24x^3y-6x^4y-12x^3y^2=0
-? Differentiate by $y$ and put it equal to $0$. $x$ is a number here.
-6x^3y(4-x-2y)=0\quad\to(2)
-? Take the common $6x^3y$ out.
-3-x-y=0
-? From (1), the bracket must be $0$.
-4-x-2y=0
-? From (2), the bracket must be $0$.
-# Subtract them:
--1+y=0
-? $3-4=-1$, $-x$ cancels $-x$, and $-y-(-2y)=y$. We subtract to lose $x$.
-y=1,\qquad x=2
-? $y=1$ from the line above. Put it in $3-x-y=0$ to get $x=2$.
-\text{Point: }(2,1)
-? If $x=0$ or $y=0$, then $\D=0$ and the test fails, so only this point is used.
-f_{xx}=72xy^2-36x^2y^2-24xy^3=144-144-48=-48
-? The numbers come from putting $x=2$ and $y=1$ in.
-f_{yy}=24x^3-6x^4-24x^3y=192-96-192=-96
-? Differentiate $f_y$ by $y$ again. Then put $x=2$ and $y=1$.
-f_{xy}=72x^2y-24x^3y-36x^2y^2=288-192-144=-48
-? Differentiate $f_x$ by $y$. Then put $x=2$ and $y=1$.
-\D=(-48)(-96)-(-48)^2=4608-2304=2304>0
-? $\D=f_{xx}f_{yy}-(f_{xy})^2$. It is positive, so this point is a maximum or a minimum.
-f_{xx}<0
-? $\D>0$ and $f_{xx}<0$, so it is a maximum.
-f(2,1)=(8)(1)(12-6-4)=16
-? Put the point in $f$ itself to get the value. $x^3=8$, $y^2=1$, and the bracket is $2$.
-! \text{Maximum at }(2,1),\text{ value }16
-? $\D>0$ and $f_{xx}<0$ together mean maximum.`),
+f_x=36x^2y^2-12x^3y^2-12x^2y^3=0\;\Rightarrow\;3-x-y=0
+? Differentiate by $x$, then divide by the common $12x^2y^2$.
+f_y=24x^3y-6x^4y-12x^3y^2=0\;\Rightarrow\;4-x-2y=0
+? Differentiate by $y$, then divide by the common $6x^3y$.
+x=2,\qquad y=1
+? Subtract the two: $-1+y=0$.<br>Calculator, EQN mode: $x+y=3$ and $x+2y=4$.
+f_{xx}=72xy^2-36x^2y^2-24xy^3=-48
+? Differentiate $f_x$ by $x$, then put the point in: $144-144-48$.
+f_{yy}=24x^3-6x^4-24x^3y=-96
+? Differentiate $f_y$ by $y$, then put the point in: $192-96-192$.
+f_{xy}=72x^2y-24x^3y-36x^2y^2=-48
+? Differentiate $f_x$ by $y$, then put the point in: $288-192-144$.
+\D=(-48)(-96)-(-48)^2=2304>0
+? $\D=f_{xx}f_{yy}-(f_{xy})^2$.
+! \text{Maximum at }(2,1)=(8)(1)(12-6-4)=16
+? $\D>0$ and $f_{xx}<0$ mean maximum. Put the point in $f$ to get the value.`),
 r`<div class="warn"><b>Mistake in Section 4.</b> The section divides $f_x$ by $12$ and $f_y$ by $6$ before the second derivatives and gets $\D=48$. You may divide to solve the equations, but take $f_{xx},f_{yy},f_{xy}$ from the original $f_x,f_y$. The answer, maximum at $(2,1)$, is still right.</div>`,
 pr('m6', r`$f=x^2y-3x^2-2y^2-4y+3$`, 'Section 4 Q3', 'Find the extreme values.', r`
-f_x=2xy-6x=0
-? Differentiate by $x$ and put it equal to $0$, because the surface is flat at a maximum or a minimum. $y$ is a number here.
-2x(y-3)=0\quad\to(1)
-? A product is $0$ when one part is $0$. So there are two cases: $y=3$ or $x=0$.
-f_y=x^2-4y-4=0\quad\to(2)
-? Differentiate by $y$ and put it equal to $0$. $x$ is a number here.
-# From (1), y = 3:
-x^2-12-4=0
-? Put $y=3$ in (2): $-4y=-12$.
-x=\pm4
-? $x^2=16$, and a square has two roots, $+4$ and $-4$.
-# From (1), x = 0:
--4y-4=0
-? Put $x=0$ in (2), so $x^2$ disappears.
-y=-1
-? Move $-4$, then divide by $-4$.
-\text{Points: }(4,3),\quad(-4,3),\quad(0,-1)
-? $y=3$ came with $x=4$ and $x=-4$. $x=0$ came with $y=-1$.
+f_x=2xy-6x=0\;\Rightarrow\;x=0\;\text{ or }\;y=3
+? $2x(y-3)=0$, so one of them is $0$.
+f_y=x^2-4y-4=0
+? Differentiate by $y$ and put it equal to $0$.
+y=3:\quad x^2-12-4=0\;\Rightarrow\;x=\pm4
+? Put $y=3$ in $f_y$. $x^2=16$ has two roots.
+x=0:\quad-4y-4=0\;\Rightarrow\;y=-1
+? Put $x=0$ in $f_y$.
 f_{xx}=2y-6,\qquad f_{yy}=-4,\qquad f_{xy}=2x
-? Differentiate $f_x$ by $x$, then $f_y$ by $y$, then $f_x$ by $y$. We need all three for the test.
-# At (4, 3) and (−4, 3):
-\D=(0)(-4)-(\pm8)^2=-64<0
-? $\D=f_{xx}f_{yy}-(f_{xy})^2$. At $y=3$, $f_{xx}=2(3)-6=0$.
-! (4,3)\text{ and }(-4,3):\;\text{Saddle points}
-? $\D<0$ always means a saddle point: up in one direction and down in the other.
-# At (0, −1):
-\D=(-8)(-4)-(0)^2=32>0,\qquad f_{xx}=-8<0
-? Put $x=0$ and $y=-1$: $f_{xx}=-2-6=-8$, $f_{yy}=-4$ and $f_{xy}=0$.
-f(0,-1)=0-0-2+4+3=5
-? Put the point in $f$ itself to get the value.
-! (0,-1):\;\text{Maximum, value }5
-? $\D>0$ and $f_{xx}<0$ together mean maximum.`),
+? The three second derivatives, for the test.
+! (\pm4,3):\;\D=(0)(-4)-(\pm8)^2=-64<0,\;\text{Saddle points}
+? $\D=f_{xx}f_{yy}-(f_{xy})^2$. Negative always means saddle.
+(0,-1):\quad\D=(-8)(-4)-(0)^2=32>0,\qquad f_{xx}=-8<0
+? Put $x=0$ and $y=-1$ in the three.
+! (0,-1):\;\text{Maximum}=0-0-2+4+3=5
+? $\D>0$ and $f_{xx}<0$ mean maximum. Put the point in $f$ to get the value.`),
 pr('m7', r`$f=x^4+y^4-4a^2xy$`, 'Section 4 Q4, Assignment', 'Find the extreme values.', r`
-f_x=4x^3-4a^2y=0
-? Differentiate by $x$ and put it equal to $0$, because the surface is flat there. $a$ and $y$ are numbers here.
-y=\frac{x^3}{a^2}\quad\to(1)
-? Divide by $4$, then get $y$ alone. We will put it in the other equation.
-f_y=4y^3-4a^2x=0
-? Differentiate by $y$ and put it equal to $0$. $a$ and $x$ are numbers here.
-y^3=a^2x\quad\to(2)
-? Divide by $4$, then move $a^2x$ to the other side.
-# Put (1) in (2):
-\frac{x^9}{a^6}=a^2x
-? $y^3=\left(\frac{x^3}{a^2}\right)^3=\frac{x^9}{a^6}$.
-x(x^8-a^8)=0
-? Multiply by $a^6$: $x^9=a^8x$. Move it to one side, then take the common $x$ out. Do not divide by $x$, or you lose the point $(0,0)$.
-x=0,\;\pm a
-? $x^8=a^8$ gives $x=\pm a$.
+f_x=4x^3-4a^2y=0\;\Rightarrow\;y=\frac{x^3}{a^2}
+? Differentiate by $x$, then get $y$ alone.
+f_y=4y^3-4a^2x=0\;\Rightarrow\;y^3=a^2x
+? Differentiate by $y$, then divide by $4$.
+\frac{x^9}{a^6}=a^2x\;\Rightarrow\;x(x^8-a^8)=0\;\Rightarrow\;x=0,\;\pm a
+? Put the first $y$ in the second one. Do not divide by $x$, or you lose $x=0$.
 \text{Points: }(0,0),\quad(a,a),\quad(-a,-a)
-? Put each $x$ in (1) to get its $y$.
+? Put each $x$ in $y=\frac{x^3}{a^2}$.
 f_{xx}=12x^2,\qquad f_{yy}=12y^2,\qquad f_{xy}=-4a^2
-? Differentiate $f_x$ by $x$, then $f_y$ by $y$, then $f_x$ by $y$. We need all three for the test.
-# At (0, 0):
-\D=0-16a^4=-16a^4<0
-? Put $x=0$ and $y=0$: $f_{xx}$ and $f_{yy}$ are $0$, and $(-4a^2)^2=16a^4$.
-! (0,0):\;\text{Saddle point}
-? $\D<0$ always means a saddle point.
+? The three second derivatives, for the test.
+! (0,0):\;\D=0-16a^4<0,\;\text{Saddle point}
+? $\D=f_{xx}f_{yy}-(f_{xy})^2$. Negative always means saddle.
 # At (a, a) and (−a, −a):
 \D=(12a^2)(12a^2)-16a^4=128a^4>0,\qquad f_{xx}=12a^2>0
-? $x^2=a^2$ and $y^2=a^2$ at both points. $144a^4-16a^4=128a^4$.
-f=a^4+a^4-4a^4=-2a^4
-? Put the point in $f$ itself. $xy=a^2$ at both points, so $-4a^2xy=-4a^4$.
-! (a,a)\text{ and }(-a,-a):\;\text{Minimum, value }-2a^4
-? $\D>0$ and $f_{xx}>0$ together mean minimum.`),
+? $x^2=a^2$ and $y^2=a^2$ at both points.
+! \text{Minimum}=a^4+a^4-4a^4=-2a^4
+? $\D>0$ and $f_{xx}>0$ mean minimum. Put the point in $f$ to get the value.`),
 pr('m8', r`$f=xy(a-x-y)$`, 'Section 4 Q5, Assignment', r`Find the extreme values. Take $a>0$.`, r`
 f=axy-x^2y-xy^2
-? Open the bracket, so it is easy to differentiate.
-f_x=ay-2xy-y^2=0
-? Differentiate by $x$ and put it equal to $0$, because the surface is flat there. $a$ and $y$ are numbers here.
-y(a-2x-y)=0\quad\to(1)
-? Take the common $y$ out.
-f_y=ax-x^2-2xy=0
-? Differentiate by $y$ and put it equal to $0$. $a$ and $x$ are numbers here.
-x(a-x-2y)=0\quad\to(2)
-? Take the common $x$ out.
+? Open the bracket first, so you only need the power rule.
+f_x=y(a-2x-y)=0
+? $f_x=ay-2xy-y^2$. Take the common $y$ out.
+f_y=x(a-x-2y)=0
+? $f_y=ax-x^2-2xy$. Take the common $x$ out.
 \text{Points: }(0,0),\quad(a,0),\quad(0,a),\quad\left(\frac a3,\frac a3\right)
 ? Each equation can be $0$ in two ways, so there are four combinations.
 f_{xx}=-2y,\qquad f_{yy}=-2x,\qquad f_{xy}=a-2x-2y
-? Differentiate $f_x$ by $x$, then $f_y$ by $y$, then $f_x$ by $y$. We need all three for the test.
-# At (0, 0), (a, 0) and (0, a):
-\D=0-a^2=-a^2<0
-? At these points $x$ or $y$ is $0$, so $f_{xx}f_{yy}=0$. $f_{xy}$ is $a$ or $-a$, and its square is $a^2$.
-! (0,0),(a,0),(0,a):\;\text{Saddle points}
-? $\D<0$ always means a saddle point.
+? The three second derivatives, for the test.
+! (0,0),(a,0),(0,a):\;\D=0-a^2<0,\;\text{Saddle points}
+? $x$ or $y$ is $0$, so $f_{xx}f_{yy}=0$. $f_{xy}$ is $a$ or $-a$.
 # At (a/3, a/3):
-\D=\left(-\frac{2a}{3}\right)\left(-\frac{2a}{3}\right)-\left(-\frac a3\right)^2=\frac{a^2}{3}>0
-? Put $x=\frac a3$ and $y=\frac a3$ in the three. $\frac{4a^2}{9}-\frac{a^2}{9}=\frac{3a^2}{9}=\frac{a^2}{3}$.
-f_{xx}=-\frac{2a}{3}<0
-? $a>0$, so this is negative and the point is a maximum.
-f=\frac{a^2}{9}\left(a-\frac{2a}{3}\right)=\frac{a^3}{27}
-? Put the point in $f$ itself. $xy=\frac{a^2}{9}$, and the bracket is $\frac a3$.
-! \left(\frac a3,\frac a3\right):\;\text{Maximum, value }\frac{a^3}{27}
-? $\D>0$ and $f_{xx}<0$ together mean maximum.`),
+\D=\left(-\frac{2a}{3}\right)^2-\left(-\frac a3\right)^2=\frac{a^2}{3}>0,\qquad f_{xx}=-\frac{2a}{3}<0
+? Put $x=\frac a3$ and $y=\frac a3$ in the three: $\frac{4a^2}{9}-\frac{a^2}{9}$.
+! \text{Maximum}=\frac{a^2}{9}\cdot\frac a3=\frac{a^3}{27}
+? $\D>0$ and $f_{xx}<0$ mean maximum. Put the point in $f$: $a-\frac{2a}{3}=\frac a3$.`),
 ]});
 
 LESSONS.push({ id: 'taylor', t: 'Taylor’s series', src: 'Lecture 5, Section 5', part: 'Using partial derivatives', body: [
@@ -298,77 +172,53 @@ $$\begin{aligned}f(x,y)={}&f(a,b)\\&+f_x(a,b)(x-a)+f_y(a,b)(y-b)\\&+\tfrac12f_{x
 $$\begin{aligned}\frac{1}{3!}\big[&f_{xxx}(x-a)^3+3f_{xxy}(x-a)^2(y-b)\\&+3f_{xyy}(x-a)(y-b)^2+f_{yyy}(y-b)^3\big]\end{aligned}$$</div>
 <div class="how"><h3>How to solve</h3><ol><li>Read $a$ and $b$ from the question. “In powers of $(x-1)$ and $(y+2)$” means $a=1,\;b=-2$.</li><li>Make a list of six lines: $f,\,f_x,\,f_y,\,f_{xy},\,f_{xx},\,f_{yy}$. Beside each one, its value at $(a,b)$.</li><li>Put the six numbers in the standard form.</li><li>Take the common factor out.</li></ol></div>`,
 ex('t1', 'The lecture example', 'The doctor’s explanation, Lecture 5 Problem 1, Section 5 Q1', r`Expand $e^x\cos y$ about the point $\left(1,\frac\pi4\right)$`, r`
-f=e^x\cos y\qquad\to\quad f\left(1,\tfrac\pi4\right)=\frac{e}{\sqrt2}
-? Put $x=1$ and $y=\frac\pi4$ in. $\cos\frac\pi4=\sin\frac\pi4=\frac{1}{\sqrt2}$ and $e^1=e$.<br>Do the same in every line below.
-f_x=e^x\cos y\qquad\to\quad f_x\left(1,\tfrac\pi4\right)=\frac{e}{\sqrt2}
-? By $x$, $\cos y$ is a number and $e^x$ stays $e^x$. So nothing changes.
-f_y=-e^x\sin y\qquad\to\quad f_y\left(1,\tfrac\pi4\right)=-\frac{e}{\sqrt2}
-? The derivative of $\cos y$ is $-\sin y$. $e^x$ is a number here.
-f_{xy}=-e^x\sin y\qquad\to\quad f_{xy}\left(1,\tfrac\pi4\right)=-\frac{e}{\sqrt2}
-? Take $f_x=e^x\cos y$ and differentiate it by $y$: $\cos y$ gives $-\sin y$. At $\frac\pi4$, $\sin y=\frac{1}{\sqrt2}$.
-f_{xx}=e^x\cos y\qquad\to\quad f_{xx}\left(1,\tfrac\pi4\right)=\frac{e}{\sqrt2}
-? Take $f_x$ and differentiate it by $x$ again. $e^x$ stays, so nothing changes.
-f_{yy}=-e^x\cos y\qquad\to\quad f_{yy}\left(1,\tfrac\pi4\right)=-\frac{e}{\sqrt2}
-? Take $f_y=-e^x\sin y$ and differentiate it by $y$ again: $\sin y$ gives $\cos y$, and the minus stays.
+f=e^x\cos y\;\to\;\frac{e}{\sqrt2}
+? Put $x=1$ and $y=\frac\pi4$ in every one. $\cos\frac\pi4=\sin\frac\pi4=\frac{1}{\sqrt2}$.
+f_x=e^x\cos y\;\to\;\frac{e}{\sqrt2},\qquad f_y=-e^x\sin y\;\to\;-\frac{e}{\sqrt2}
+? $e^x$ stays the same. $\cos y$ gives $-\sin y$.
+f_{xx}=e^x\cos y\;\to\;\frac{e}{\sqrt2},\qquad f_{yy}=-e^x\cos y\;\to\;-\frac{e}{\sqrt2}
+? Differentiate $f_x$ by $x$, and $f_y$ by $y$.
+f_{xy}=-e^x\sin y\;\to\;-\frac{e}{\sqrt2}
+? Differentiate $f_x$ by $y$.
 ! \begin{aligned}e^x\cos y=\frac{e}{\sqrt2}\Big[&1+(x-1)-\left(y-\tfrac\pi4\right)\\&-(x-1)\left(y-\tfrac\pi4\right)+\tfrac12(x-1)^2\\&-\tfrac12\left(y-\tfrac\pi4\right)^2+\cdots\Big]\end{aligned}
-? Put these six numbers in Taylor's formula. $\frac{e}{\sqrt2}$ is in all of them, so take it out.`),
+? Put the six numbers in Taylor's formula. $\frac{e}{\sqrt2}$ is in all of them, so take it out.`),
 r`<div class="warn"><b>Slide mistake.</b> Lecture 5 writes $f_{xx}=-e^x\cos y$. It has no minus: differentiating $e^x\cos y$ by $x$ changes nothing. The section and the final answer are right.</div>`,
 ex('t2', 'Polynomial, third order', 'The doctor’s explanation, Lecture 5 Problem 2, Section 5', r`Expand $x^2y+3y-2$ in powers of $(x-1)$ and $(y+2)$`, r`
-a=1,\qquad b=-2
-? $(y+2)=(y-(-2))$, so $b=-2$.
-f=x^2y+3y-2\qquad\to\quad f(1,-2)=-2-6-2=-10
-? Put $x=1$ and $y=-2$ in $f$. Do the same in every line below.
-f_x=2xy\qquad\to\quad f_x(1,-2)=-4
-? By $x$: $x^2y$ gives $2xy$, and the rest gives $0$. Then $2(1)(-2)=-4$.
-f_y=x^2+3\qquad\to\quad f_y(1,-2)=4
-? By $y$: $x^2y$ gives $x^2$, and $3y$ gives $3$. Then $1+3=4$.
-f_{xx}=2y\qquad\to\quad f_{xx}(1,-2)=-4
-? Take $f_x=2xy$ and differentiate it by $x$ again. Then $2(-2)=-4$.
-f_{xy}=2x\qquad\to\quad f_{xy}(1,-2)=2
-? Take $f_x=2xy$ and differentiate it by $y$. Then $2(1)=2$.
-f_{yy}=0
-? Take $f_y=x^2+3$ and differentiate it by $y$. There is no $y$, so it is $0$.
-f_{xxy}=2
-? Take $f_{xx}=2y$ and differentiate it by $y$.
-f_{xxx}=f_{xyy}=f_{yyy}=0
-? $f$ is a polynomial, so its derivatives end. This is why there are no dots at the end.
+f=x^2y+3y-2\;\to\;-10
+? Put $x=1$ and $y=-2$ in every one: $-2-6-2=-10$.
+f_x=2xy\;\to\;-4,\qquad f_y=x^2+3\;\to\;4
+? By $x$, $y$ is a number. By $y$, $x$ is a number.
+f_{xx}=2y\;\to\;-4,\qquad f_{xy}=2x\;\to\;2,\qquad f_{yy}=0
+? Differentiate again. $f_y$ has no $y$, so $f_{yy}=0$.
+f_{xxy}=2,\qquad f_{xxx}=f_{xyy}=f_{yyy}=0
+? Differentiate $f_{xx}=2y$ by $y$. The others are $0$.
 \begin{aligned}f={}&-10-4(x-1)+4(y+2)+\tfrac12(-4)(x-1)^2\\&+2(x-1)(y+2)+\tfrac16\left[3(2)(x-1)^2(y+2)\right]\end{aligned}
-? $\frac16=\frac{1}{3!}$, and the $3$ is in front of $f_{xxy}$ in the third order formula.
+? Put the numbers in Taylor's formula. $(y-b)=(y+2)$, because $b=-2$.
 ! \begin{aligned}x^2y+3y-2={}&-10-4(x-1)+4(y+2)\\&-2(x-1)^2+2(x-1)(y+2)\\&+(x-1)^2(y+2)\end{aligned}
-? Multiply the numbers: $\frac12(-4)=-2$, and $\frac16\cdot3\cdot2=1$.`),
+? $\frac12(-4)=-2$ and $\frac16\cdot3\cdot2=1$.`),
 r`<div class="warn"><b>Slide mistakes.</b> In this problem Lecture 5 writes $f_x(1,-2)=-10$, $f_{xy}(1,-2)=4$ and starts the answer with $+10$. The correct values are $-4$, $2$ and $-10$. Check with $x=1,y=-2$: the left side is $-10$, so the answer must start with $-10$.</div>`,
 { gen: 'taylor', t: 'The six numbers' },
 r`<h2>Solve these on paper</h2>`,
 pr('t3', r`$f(x,y)=x\,e^y$ near $(1,0)$`, 'Section 5 Q2', 'Expand.', r`
-f=xe^y\qquad\to\quad f(1,0)=1
-? Put $x=1$ and $y=0$ in. $e^0=1$. Do the same in every line below.
-f_x=e^y\qquad\to\quad f_x(1,0)=1
-? By $x$, $e^y$ is a number and $x$ gives $1$. Then put $y=0$: $e^0=1$.
-f_y=xe^y\qquad\to\quad f_y(1,0)=1
-? By $y$, $x$ is a number and $e^y$ stays. Then put $x=1$ and $y=0$.
-f_{xy}=e^y\qquad\to\quad f_{xy}(1,0)=1
-? Take $f_x=e^y$ and differentiate it by $y$. It stays the same.
-f_{xx}=0
-? Take $f_x=e^y$ and differentiate it by $x$. There is no $x$, so it is $0$.
-f_{yy}=xe^y\qquad\to\quad f_{yy}(1,0)=1
-? Take $f_y=xe^y$ and differentiate it by $y$ again. It stays the same.
+f=xe^y\;\to\;1
+? Put $x=1$ and $y=0$ in every one. $e^0=1$.
+f_x=e^y\;\to\;1,\qquad f_y=xe^y\;\to\;1
+? By $x$, $e^y$ is a number. By $y$, $e^y$ stays the same.
+f_{xx}=0,\qquad f_{xy}=e^y\;\to\;1,\qquad f_{yy}=xe^y\;\to\;1
+? Differentiate again. $f_x$ has no $x$, so $f_{xx}=0$.
 ! xe^y=1+(x-1)+y+(x-1)y+\tfrac12y^2+\cdots
 ? $b=0$, so $(y-b)$ is just $y$. $f_{xx}=0$, so its term disappears.`),
 pr('t4', r`$f(x,y)=e^{xy}$ near $(1,1)$`, 'Section 5 Q3', 'Expand.', r`
-f=e^{xy}\qquad\to\quad f(1,1)=e
-? Put $x=1$ and $y=1$ in: $e^{1\cdot1}=e$. Do the same in every line below.
-f_x=ye^{xy}\qquad\to\quad f_x(1,1)=e
-? $e$ to a power stays, times the derivative of the power. $xy$ by $x$ is $y$.
-f_y=xe^{xy}\qquad\to\quad f_y(1,1)=e
-? $e$ to a power stays, times the derivative of the power. $xy$ by $y$ is $x$.
-f_{xy}=(1+xy)e^{xy}\qquad\to\quad f_{xy}(1,1)=2e
+f=e^{xy}\;\to\;e
+? Put $x=1$ and $y=1$ in every one.
+f_x=ye^{xy}\;\to\;e,\qquad f_y=xe^{xy}\;\to\;e
+? $e$ stays, times the derivative of the power.
+f_{xx}=y^2e^{xy}\;\to\;e,\qquad f_{yy}=x^2e^{xy}\;\to\;e
+? The same again, so another $y$ or another $x$ comes down.
+f_{xy}=(1+xy)e^{xy}\;\to\;2e
 ? $f_x=y\,e^{xy}$ has $y$ in both parts, so use the product rule.<br><b>Product rule:</b> $(\text{der first})(\text{second})+(\text{der second})(\text{first})$
-f_{xx}=y^2e^{xy}\qquad\to\quad f_{xx}(1,1)=e
-? Take $f_x=ye^{xy}$ and differentiate it by $x$ again. $y$ is a number, and the power gives another $y$.
-f_{yy}=x^2e^{xy}\qquad\to\quad f_{yy}(1,1)=e
-? Take $f_y=xe^{xy}$ and differentiate it by $y$ again. $x$ is a number, and the power gives another $x$.
 ! \begin{aligned}e^{xy}=e\Big[&1+(x-1)+(y-1)+2(x-1)(y-1)\\&+\tfrac12(x-1)^2+\tfrac12(y-1)^2+\cdots\Big]\end{aligned}
-? Put the values in the Taylor formula with $a=1$ and $b=1$. Every value has $e$, so take $e$ out. $f_{xy}=2e$, so it gives the $2$.`),
+? Put the numbers in Taylor's formula. $e$ is in all of them, so take it out.`),
 ]});
 
 LESSONS.push({ id: 'double', t: 'Double integrals', src: 'Lecture 6, Section 6', part: 'Multiple integrals', body: [
@@ -392,53 +242,32 @@ ex('i50', 'Limits with a letter', 'The doctor’s explanation, Lecture 6 Example
 ! =\frac13
 ? $\frac13-\frac13=0$, so only one $\frac13$ is left.`),
 ex('i52', 'Reverse the order', 'The doctor’s explanation, Lecture 6 Example 52, Section 6 Ex 4', r`Evaluate $\iint_R e^{x^2}\,dx\,dy$ where $R:\;2y\le x\le2$ and $0\le y\le1$`, r`
-# This cannot be integrated by x, so integrate by y first.
-? $\int e^{x^2}\,dx$ needs an $x$ beside it. Change the order, and the $x$ appears.
 # From the drawing: y goes from 0 up to the line, x goes from 0 to 2.
-x=2y\;\Rightarrow\;y=\frac x2
-? Get $y$ alone, because now $y$ is the inside integral and we need its limits.
 I=\int_0^2\int_0^{\frac x2}e^{x^2}\,dy\,dx
-? It is the same region, only read the other way.
-=\int_0^2\left[y\,e^{x^2}\right]_0^{\frac x2}dx
-? By $y$, $e^{x^2}$ is only a number, so its integral is $y$ times it.
+? $e^{x^2}$ cannot be integrated by $x$, so change the order. $x=2y$ gives $y=\frac x2$.
 =\frac12\int_0^2x\,e^{x^2}\,dx
-? Put $y=\frac x2$, then $y=0$. The $\frac12$ is a number, so it goes outside.
-# Let:
-u=x^2,\qquad du=2x\,dx,\qquad x\,dx=\frac12du
-? The derivative of $x^2$ is $2x$, and we have $x$ next to $e^{x^2}$. That is why this substitution works.
-=\frac12\cdot\frac12\int_0^4e^u\,du
-? The limits change with the letter: $x=0$ gives $u=0$ and $x=2$ gives $u=4$.
-=\frac14\left[e^u\right]_0^4
-? The integral of $e^u$ is $e^u$. $\frac12\cdot\frac12=\frac14$.
+? By $y$, $e^{x^2}$ is a number, so you get $y\,e^{x^2}$. Then put $y=\frac x2$ and $y=0$.
+=\frac12\left[\frac12e^{x^2}\right]_0^2
+? The derivative of $e^{x^2}$ is $2x\,e^{x^2}$. We have only $x$, so put $\frac12$.
 ! =\frac14\left(e^4-1\right)
-? Put $u=4$, then $u=0$. $e^0=1$.`, { reg: 'r52' }),
+? Put $x=2$, then $x=0$. $e^0=1$.`, { reg: 'r52' }),
 ex('i53', 'Reverse the order, with a root', 'The doctor’s explanation, Lecture 6 Example 53, Section 6 Ex 5', r`Evaluate $\int_0^2\!\int_0^{\frac{y^2}{2}}\frac{y}{\sqrt{x^2+y^2+1}}\,dx\,dy$`, r`
 # From the drawing: y goes from the curve up to 2, x goes from 0 to 2.
-x=\frac{y^2}{2}\;\Rightarrow\;y=\sqrt{2x}
-? Get $y$ alone, because now $y$ is the inside integral and we need its limits. Multiply by $2$, then take the root.
 I=\int_0^2\int_{\sqrt{2x}}^2\frac{y}{\sqrt{x^2+y^2+1}}\,dy\,dx
-? By $x$ it is hard. By $y$ it is easy: the $y$ on top is half the derivative of $x^2+y^2+1$.
+? By $x$ it is hard, so change the order. $x=\frac{y^2}{2}$ gives $y=\sqrt{2x}$.
 =\int_0^2\left[\sqrt{x^2+y^2+1}\right]_{\sqrt{2x}}^2dx
-? The derivative of $x^2+y^2+1$ by $y$ is $2y$, and we have $y$ on the top. So the integral is the root itself.
-=\int_0^2\left[\sqrt{x^2+5}-\sqrt{x^2+2x+1}\right]dx
-? At the lower limit $y^2=2x$. And $x^2+2x+1=(x+1)^2$, so that root disappears.
+? The $y$ on top is half the derivative of the inside, so the integral is the root itself.
 =\int_0^2\sqrt{x^2+5}\,dx-\int_0^2(x+1)\,dx
-? $x^2+2x+1=(x+1)^2$, so its root is $x+1$. Then split it into two integrals.
+? At $y=2$: $x^2+5$. At $y^2=2x$: $x^2+2x+1=(x+1)^2$, so its root is $x+1$.
 # Use this rule:
 \int\sqrt{x^2+a^2}\,dx=\frac x2\sqrt{x^2+a^2}+\frac{a^2}{2}\ln\left(x+\sqrt{x^2+a^2}\right)
 ? This is a ready rule. Here $a^2=5$.
-\int_0^2\sqrt{x^2+5}\,dx=\left[\frac x2\sqrt{x^2+5}+\frac52\ln\left(x+\sqrt{x^2+5}\right)\right]_0^2
-? Put $a^2=5$ in the rule, with limits from $0$ to $2$.
-=3+\frac52\ln5-\frac52\ln\sqrt5
-? Put $x=2$: $\sqrt{4+5}=3$, so you get $3$ and $\frac52\ln(2+3)$. Put $x=0$: you get $0$ and $\frac52\ln\sqrt5$.
-=3+\frac54\ln5
-? $\ln\sqrt5=\frac12\ln5$, so $\frac52-\frac54=\frac54$.
+\int_0^2\sqrt{x^2+5}\,dx=3+\frac52\ln5-\frac52\ln\sqrt5=3+\frac54\ln5
+? At $x=2$: $3+\frac52\ln5$. At $x=0$: $\frac52\ln\sqrt5$, and $\ln\sqrt5=\frac12\ln5$.
 \int_0^2(x+1)\,dx=\left[\frac{x^2}{2}+x\right]_0^2=4
-? Integrate each term. Put $x=2$: $2+2=4$. Put $x=0$: $0$.
-I=3+\frac54\ln5-4
-? The first integral minus the second one.
-! I=\frac54\ln5-1
-? $3-4=-1$.`, { reg: 'r53' }),
+? Put $x=2$: $2+2=4$. Put $x=0$: $0$.
+! I=3+\frac54\ln5-4=\frac54\ln5-1
+? The first integral minus the second one.`, { reg: 'r53' }),
 r`<p class="src">Section 6 prints the inside limit of this one as $\frac{x^2}{2}$. It is $\frac{y^2}{2}$, as in the lecture. The slides write $\log$ for $\ln$.</p>`,
 { gen: 'double', t: 'Evaluate the double integral' },
 r`<h2>Solve these on paper</h2>`,
@@ -487,20 +316,14 @@ r`<p class="lead">Same idea, three times: $z$ first, then $y$, then $x$.</p>
 ex('i63', 'Number limits', 'The doctor’s explanation, Lecture 6 Example 63, Section 6 Ex 6', r`Evaluate $\int_0^2\!\int_1^3\!\int_1^2xy^2z\,dz\,dy\,dx$`, r`
 =\int_0^2\int_1^3\left[\frac{xy^2z^2}{2}\right]_1^2dy\,dx
 ? $x$ and $y$ are numbers while you integrate by $z$.
-=\int_0^2\int_1^3\left(2xy^2-\frac{xy^2}{2}\right)dy\,dx
-? Put $z=2$: $\frac{4xy^2}{2}=2xy^2$. Put $z=1$: $\frac{xy^2}{2}$. Then subtract.
 =\frac32\int_0^2\int_1^3xy^2\,dy\,dx
-? $2-\frac12=\frac32$, and a number can come out in front.
+? $z=2$ gives $2$ and $z=1$ gives $\frac12$, so $2-\frac12=\frac32$.
 =\frac32\int_0^2\left[\frac{xy^3}{3}\right]_1^3dx
-? Integrate by $y$: $y^2$ gives $\frac{y^3}{3}$, and $x$ is a number.
-=\frac12\int_0^2(27x-x)\,dx
-? Put $y=3$: $27x$. Put $y=1$: $x$. And $\frac32\cdot\frac13=\frac12$.
+? Integrate by $y$. $x$ is a number.
 =13\int_0^2x\,dx
-? $27x-x=26x$, and half of it is $13x$.
-=13\left[\frac{x^2}{2}\right]_0^2
-? Integrate by $x$: $x$ gives $\frac{x^2}{2}$.
-! =26
-? Put $x=2$: $13\cdot\frac42=26$. Put $x=0$: $0$.`),
+? $\frac{27x}{3}-\frac x3=\frac{26x}{3}$, and $\frac32\cdot\frac{26}{3}=13$.
+! =13\left[\frac{x^2}{2}\right]_0^2=26
+? $13\times2=26$.`),
 ex('i64', 'Letter limits', 'Lecture 6 Example 64', r`Evaluate $\int_0^a\!\int_0^x\!\int_0^yxyz\,dz\,dy\,dx$`, r`
 =\int_0^a\int_0^x\left[\frac{xyz^2}{2}\right]_0^ydy\,dx
 =\frac12\int_0^a\int_0^xxy^3\,dy\,dx
@@ -548,21 +371,15 @@ dy=\left(\frac2x-4x^2\right)dx
 ! y=2\ln x-\frac43x^3+c
 ? $\int\frac1x\,dx=\ln x$. One $c$ is enough for both sides.`),
 ex('o4', 'Particular solution', 'Lecture 7 Problem 4, Section 7', r`Solve $2t\left(t-\dd{\theta}{t}\right)=5$, given $\theta=2$ when $t=1$`, r`
-t-\dd{\theta}{t}=\frac{5}{2t}
-? Divide both sides by $2t$ to free the bracket.
 \dd{\theta}{t}=t-\frac{5}{2t}
-? Get $\dd{\theta}{t}$ alone: move $t$ to the other side, then multiply by $-1$.
-\int d\theta=\int\left(t-\frac{5}{2t}\right)dt
-? Multiply by $dt$. Now each side has only its own letter, so integrate both sides.
+? Divide by $2t$, then move the letters to get $\dd{\theta}{t}$ alone.
 \theta=\frac{t^2}{2}-\frac52\ln t+c\qquad\text{general solution}
-? $t$ gives $\frac{t^2}{2}$ and $\frac1t$ gives $\ln t$. It is called general because $c$ can still be any number.
+? Multiply by $dt$ and integrate both sides.
 # Since θ = 2 when t = 1:
-2=\frac12-\frac52\ln1+c
-? Put $\theta=2$ and $t=1$ in, to find $c$.
-c=\frac32
+2=\frac12-\frac52\ln1+c\;\Rightarrow\;c=\frac32
 ? $\ln1=0$, so $c=2-\frac12$.
 ! \theta=\frac{t^2}{2}-\frac52\ln t+\frac32\qquad\text{particular solution}
-? Put $c=\frac32$ back. It is called particular because there is no unknown number left.`),
+? Put $c=\frac32$ back.`),
 { gen: 'separable', t: 'Find the particular solution' },
 r`<h2>Solve these on paper</h2>`,
 pr('o3', r`$5\dd{y}{x}+2x=3$`, 'Lecture 7 Problem 3', r`Find the particular solution given $y=1\frac25$ when $x=2$.`, r`
@@ -580,19 +397,15 @@ c=1
 ! y=\frac{3x}{5}-\frac{x^2}{5}+1
 ? Put $c=1$ back in the general solution.`),
 pr('o5', r`Bending moment: $\dd{M}{x}=-w(l-x)$`, 'Lecture 7 Problem 5, Section 7', r`$w$ and $l$ are constants. Find $M$ in terms of $x$ given $M=\frac12wl^2$ when $x=0$.`, r`
-dM=(-wl+wx)\,dx
-? Multiply both sides by $dx$ and open the bracket: $-w(l-x)=-wl+wx$.
 \int dM=\int(-wl+wx)\,dx
-? Now each side has only its own letter, so integrate both sides.
+? Multiply by $dx$ and open the bracket. $w$ and $l$ are numbers.
 M=-wlx+\frac12wx^2+c\qquad\text{general solution}
-? $-wl$ is a number, so it gives $-wlx$. $wx$ gives $\frac12wx^2$. Add $c$.
+? Integrate both sides.
 # Since M = ½wl² when x = 0:
 c=\frac12wl^2
 ? With $x=0$ the other two terms are $0$.
-M=\frac12wl^2-wlx+\frac12wx^2
-? Put $c=\frac12wl^2$ back in the general solution.
 M=\frac12w(l^2-2lx+x^2)
-? Take the common $\frac12w$ out. $wlx$ is $2$ times $\frac12wlx$, so it gives $2lx$.
+? Put $c$ back and take the common $\frac12w$ out.
 ! M=\frac12w(l-x)^2\qquad\text{particular solution}
 ? $l^2-2lx+x^2$ is the perfect square $(l-x)^2$.`),
 pr('o178-1', r`$\dd{y}{x}=\cos4x-2x$`, 'Section 7, Lecture 7 Exercise 178, 1', 'Solve.', r`
@@ -669,74 +482,45 @@ r`<p class="lead">Write the equation as $M\,dx+N\,dy=0$, test it, then use one f
 <h3>The solution</h3>$$\underset{(y\text{ constant})}{\int M\,dx}\;+\;\underset{(\text{terms free from }x)}{\int N\,dy}=c$$</div>
 <div class="how"><h3>How to solve</h3><ol><li>Arrange as $M\,dx+N\,dy=0$. $M$ is everything with $dx$, $N$ everything with $dy$, signs included.</li><li>Find $\pd{M}{y}$ and $\pd{N}{x}$. If equal, write “the equation is exact”.</li><li>Integrate all of $M$ by $x$, with $y$ constant.</li><li>From $N$, take <b>only the terms that have no $x$</b> and integrate them by $y$. If there are none, use $0$.</li><li>Add them and write $=c$.</li></ol></div>`,
 ex('q1', r`Starting from $\dd{y}{x}$`, 'Section 8, Lecture 9 Problem 1', r`Solve $\dd{y}{x}+\frac{y\cos x+\sin y+y}{\sin x+x\cos y+x}=0$`, r`
-(y\cos x+\sin y+y)\,dx+(\sin x+x\cos y+x)\,dy=0
-? Multiply by the denominator and by $dx$ to get the form $M\,dx+N\,dy=0$.
-M=y\cos x+\sin y+y
-? $M$ is everything multiplied by $dx$.
-N=\sin x+x\cos y+x
-? $N$ is everything multiplied by $dy$.
+M=y\cos x+\sin y+y,\qquad N=\sin x+x\cos y+x
+? $M$ is beside $dx$ and $N$ is beside $dy$, after you move everything to one side.
 \pd{M}{y}=\cos x+\cos y+1
-? $x$ is a number here. $y\cos x$ gives $\cos x$, $\sin y$ gives $\cos y$ and $y$ gives $1$.
-\pd{N}{x}=\cos x+\cos y+1
-? $y$ is a number here. $\sin x$ gives $\cos x$, $x\cos y$ gives $\cos y$ and $x$ gives $1$.
-\pd{M}{y}=\pd{N}{x}\qquad\text{The equation is exact.}
-? They are equal, so $M$ and $N$ come from one function. Then the formula works.
-\int M\,dx+\int N\,dy=c
-? This is the formula for exact equations. In the first integral $y$ is a number. In the second, take only the terms of $N$ that have no $x$.
-# Every term of N has x, so the second integral is 0:
-? $\int M\,dx$ already covers the terms that have $x$. Adding them again would count them twice.
+? $x$ is a number here.
+\pd{N}{x}=\cos x+\cos y+1\qquad\text{Exact}
+? $y$ is a number here. The two are equal, so it is exact.
 \int(y\cos x+\sin y+y)\,dx+\int0\,dy=c
-? Put $M$ in the first integral, and $0$ in the second.
+? The second integral takes only the terms of $N$ that have no $x$. There are none, so it is $0$.
 ! y\sin x+(\sin y+y)\,x=c
-? The integral of $\cos x$ is $\sin x$. $\sin y+y$ has no $x$, so it is only multiplied by $x$.`),
+? $y$ is a number while you integrate by $x$.`),
 ex('q3', 'Watch the signs', 'Section 8, Lecture 9 Problem 3', r`Solve $(x+y-1)\,dy-(x-y+2)\,dx=0$`, r`
-M=-(x-y+2)
-? $M$ multiplies $dx$ and $N$ multiplies $dy$. The minus belongs to $M$.
-N=x+y-1
-? $N$ is everything multiplied by $dy$.
-\pd{M}{y}=1,\qquad\pd{N}{x}=1
-? $M=-x+y-2$, so by $y$ it is $1$. $N=x+y-1$, so by $x$ it is $1$.
-\pd{M}{y}=\pd{N}{x}\qquad\text{The equation is exact.}
-? They are equal, so the formula works.
-# Terms of N free from x: y − 1
+M=-(x-y+2),\qquad N=x+y-1
+? $M$ is beside $dx$ and $N$ is beside $dy$. The minus belongs to $M$.
+\pd{M}{y}=1,\qquad\pd{N}{x}=1\qquad\text{Exact}
+? $M=-x+y-2$. The two are equal, so it is exact.
 \int-(x-y+2)\,dx+\int(y-1)\,dy=c
-? Use the formula $\int M\,dx+\int N\,dy=c$. In the second integral, take only the terms of $N$ that have no $x$.
+? In the second integral, take only the terms of $N$ that have no $x$: $y-1$.
 -\frac{x^2}{2}+xy-2x+\frac{y^2}{2}-y=c
-? First integral, with $y$ as a number: $-x$ gives $-\frac{x^2}{2}$, $y$ gives $xy$, $-2$ gives $-2x$.<br>Second integral: $y$ gives $\frac{y^2}{2}$, $-1$ gives $-y$.
+? $y$ is a number in the first integral.
 ! x^2-y^2-2xy+4x+2y=c_1
 ? Multiply by $-2$ to remove the fractions. $-2c$ is still a constant, so call it $c_1$.`),
 { gen: 'exact', t: 'Solve the exact equation' },
 r`<h2>Solve these on paper</h2>`,
 pr('q2', r`$\left(1+e^{\frac xy}\right)dx+e^{\frac xy}\left(1-\frac xy\right)dy=0$`, 'Section 8, Lecture 9 Problem 2', 'Solve.', r`
-M=1+e^{\frac xy}
-? $M$ is everything multiplied by $dx$.
-N=e^{\frac xy}\left(1-\frac xy\right)
-? $N$ is everything multiplied by $dy$.
+M=1+e^{\frac xy},\qquad N=e^{\frac xy}\left(1-\frac xy\right)
+? $M$ is beside $dx$ and $N$ is beside $dy$.
 \pd{M}{y}=e^{\frac xy}\left(\frac{-x}{y^2}\right)
-? $e$ to a power stays, times the derivative of the power. $\frac xy$ by $y$ gives $\frac{-x}{y^2}$.
-\pd{N}{x}=e^{\frac xy}\left(\frac{-1}{y}\right)+\left(1-\frac xy\right)e^{\frac xy}\left(\frac1y\right)
-? Product rule, because $x$ is in both parts of $N$.<br><b>Product rule:</b> $(\text{der first})(\text{second})+(\text{der second})(\text{first})$
-\pd{N}{x}=e^{\frac xy}\left(\frac{-x}{y^2}\right)
-? $\frac{-1}{y}$ and $\frac1y$ cancel.
-\pd{M}{y}=\pd{N}{x}\qquad\text{The equation is exact.}
-? They are equal, so the formula works.
+? $e$ stays, times the derivative of the power. $\frac xy$ by $y$ gives $\frac{-x}{y^2}$.
+\pd{N}{x}=e^{\frac xy}\left(\frac{-1}{y}\right)+\left(1-\frac xy\right)e^{\frac xy}\left(\frac1y\right)=e^{\frac xy}\left(\frac{-x}{y^2}\right)
+? $x$ is in both parts, so use the product rule:<br>$(\text{der first})(\text{second})+(\text{der second})(\text{first})$<br>$\frac{-1}{y}$ and $\frac1y$ cancel. The two are equal, so it is exact.
 \int\left(1+e^{\frac xy}\right)dx+\int0\,dy=c
 ? Both terms of $N$ have $x$, so the second integral is $0$.
-x+\frac{e^{\frac xy}}{\frac1y}=c
-? $y$ is a number here, so divide by $\frac1y$, the derivative of the power.
 ! x+y\,e^{\frac xy}=c
-? Dividing by $\frac1y$ is the same as multiplying by $y$.`),
+? $y$ is a number here. Divide by the derivative of the power, $\frac1y$, and that is the same as multiplying by $y$.`),
 pr('q4', r`$(e^y+1)\cos x\,dx+e^y\sin x\,dy=0$`, 'Section 8, Lecture 9 Problem 4', 'Solve.', r`
-M=(e^y+1)\cos x
-? $M$ is everything multiplied by $dx$.
-N=e^y\sin x
-? $N$ is everything multiplied by $dy$.
-\pd{M}{y}=e^y\cos x
-? $\cos x$ is a number here. $e^y$ stays, and $1$ gives $0$.
-\pd{N}{x}=e^y\cos x
-? $e^y$ is a number here, and $\sin x$ gives $\cos x$.
-\pd{M}{y}=\pd{N}{x}\qquad\text{The equation is exact.}
-? They are equal, so the formula works.
+M=(e^y+1)\cos x,\qquad N=e^y\sin x
+? $M$ is beside $dx$ and $N$ is beside $dy$.
+\pd{M}{y}=e^y\cos x,\qquad\pd{N}{x}=e^y\cos x\qquad\text{Exact}
+? The two are equal, so it is exact.
 \int(e^y+1)\cos x\,dx+\int0\,dy=c
 ? $N$ has $\sin x$, so nothing in it is free from $x$.
 ! (e^y+1)\sin x=c

@@ -80,25 +80,17 @@ xq('x-lim1', 'limits', 'Limit that does not exist', r`Show that $\lim_{(x,y)\to(
 xq('x-def1', 'partial', 'Partial derivatives from the definition', r`Using the basic definition of partial derivative, find $\pd{f}{x}$ and $\pd{f}{y}$ for $f(x,y)=xy^2+yx^2+5$`, r`
 # Δx is how much x moved. Δy is how much y moved. Leave them as letters.
 \pd{f}{x}=\lim_{\Delta x\to0}\frac{f(x+\Delta x,y)-f(x,y)}{\Delta x}
-? This is the definition, and the question asks for it by name. It says: how much did $f$ change when $x$ moved a little, divided by how much $x$ moved.
-=\lim_{\Delta x\to0}\frac{(x+\Delta x)y^2+y(x+\Delta x)^2+5-(xy^2+yx^2+5)}{\Delta x}
-? Put $x+\Delta x$ in place of every $x$, then subtract $f$.
+? This is the definition: move $x$ a little, and see how much $f$ changed.
 =\lim_{\Delta x\to0}\frac{y^2\,\Delta x+2xy\,\Delta x+y(\Delta x)^2}{\Delta x}
-? Every term without $\Delta x$ cancels. Now you can divide by $\Delta x$.
-=\lim_{\Delta x\to0}(y^2+2xy+y\,\Delta x)
-? Divide every term by $\Delta x$. One $\Delta x$ cancels from each.
-! \pd{f}{x}=y^2+2xy
-? $\Delta x$ goes to $0$, so the term that still has it disappears.
+? Put $x+\Delta x$ in place of $x$ and open the brackets. Every term without $\Delta x$ cancels.
+! \pd{f}{x}=\lim_{\Delta x\to0}(y^2+2xy+y\,\Delta x)=y^2+2xy
+? Divide by $\Delta x$, then put $\Delta x=0$.
 \pd{f}{y}=\lim_{\Delta y\to0}\frac{f(x,y+\Delta y)-f(x,y)}{\Delta y}
-? The same definition, but now $y$ moves and $x$ stays.
-=\lim_{\Delta y\to0}\frac{x(y+\Delta y)^2+(y+\Delta y)x^2+5-(xy^2+yx^2+5)}{\Delta y}
-? Put $y+\Delta y$ in place of every $y$, then subtract $f$.
+? The same definition, but $y$ moves.
 =\lim_{\Delta y\to0}\frac{2xy\,\Delta y+x(\Delta y)^2+x^2\,\Delta y}{\Delta y}
-? Open the brackets: $(y+\Delta y)^2=y^2+2y\,\Delta y+(\Delta y)^2$. Every term without $\Delta y$ cancels.
-=\lim_{\Delta y\to0}(2xy+x\,\Delta y+x^2)
-? Divide every term by $\Delta y$. One $\Delta y$ cancels from each.
-! \pd{f}{y}=2xy+x^2
-? $\Delta y$ goes to $0$, so the term that still has it disappears.`);
+? Put $y+\Delta y$ in place of $y$ and open the brackets. Every term without $\Delta y$ cancels.
+! \pd{f}{y}=\lim_{\Delta y\to0}(2xy+x\,\Delta y+x^2)=2xy+x^2
+? Divide by $\Delta y$, then put $\Delta y=0$.`);
 xq('x-def2', 'partial', 'Partial derivative from the definition', r`Using the definition of partial derivative, find $f_x$ for $f(x,y)=xy^2+x^2y+4$`, r`
 # Δx is how much x moved. Leave it as a letter.
 f_x=\lim_{\Delta x\to0}\frac{f(x+\Delta x,y)-f(x,y)}{\Delta x}
@@ -149,73 +141,50 @@ xq('x-sec', 'second', 'Second partial derivatives', r`Find the second partial de
 ! \pdm{z}{x}{y}=-8\sin(2x+4y)
 ? Take $\pd{z}{y}=4\cos(2x+4y)$ and differentiate it by $x$: $4\times2=8$.`);
 xq('x-sinxy2', 'second', 'Prove that, with $\\sin xy$', r`If $z=\sin xy$, prove that $\frac1y\pd{z}{x}=\frac1x\pd{z}{y}$ and $z_{xy}-z_{yx}=0$`, r`
-z_x=y\cos xy
-? $\sin$ gives $\cos$ and the inside stays. Then multiply by the derivative of the inside: $xy$ by $x$ is $y$.
-\frac1yz_x=\cos xy\quad\to(1)
-? Multiply by $\frac1y$, because the question has it. The $y$ cancels.
-z_y=x\cos xy
-? The same, but $xy$ by $y$ is $x$.
-\frac1xz_y=\cos xy\quad\to(2)
-? Multiply by $\frac1x$, because the question has it. The $x$ cancels.
-# From (1) and (2):
+\frac1y\pd{z}{x}=\frac1y(y\cos xy)=\cos xy
+? $\sin$ gives $\cos$, times the inside. $xy$ by $x$ is $y$, and it cancels.
+\frac1x\pd{z}{y}=\frac1x(x\cos xy)=\cos xy
+? $xy$ by $y$ is $x$, and it cancels.
 ! \frac1y\pd{z}{x}=\frac1x\pd{z}{y}
-? (1) and (2) are the same, so the two sides are equal.
+? Both are $\cos xy$.
 # For the second part:
 z_{xy}=\cos xy-xy\sin xy
 ? Differentiate $z_x=y\cos xy$ by $y$. It has $y$ twice, so use the product rule.
 z_{yx}=\cos xy-xy\sin xy
 ? Differentiate $z_y=x\cos xy$ by $x$, also with the product rule.
 ! z_{xy}-z_{yx}=0
-? The two mixed derivatives are the same, so one minus the other is $0$.`);
+? They are the same.`);
 
 /* ---------- chain rule ---------- */
 xq('x-ch1', 'chain', 'Chain rule with $s$ and $t$', r`Use the chain rule to find $\pd{z}{t},\;\pd{z}{s}$ where $z(x,y)=\sin^{-1}(x+y)$, $\;x=s+t$, $\;y=s-t$. (The paper writes arcsin.)`, r`
 \pd{z}{x}=\pd{z}{y}=\frac{1}{\sqrt{1-(x+y)^2}}
-? The rule is $\frac{u'}{\sqrt{1-u^2}}$ with $u=x+y$. The derivative of $u$ is $1$ by $x$ and by $y$.
-\pd{x}{t}=1,\qquad\pd{y}{t}=-1,\qquad\pd{x}{s}=1,\qquad\pd{y}{s}=1
-? These are the small derivatives at the bottom of the tree. $x=s+t$ gives $1$ and $1$. $y=s-t$ gives $1$ by $s$ and $-1$ by $t$.
-\pd{z}{t}=\pd{z}{x}\pd{x}{t}+\pd{z}{y}\pd{y}{t}
-? Go down the tree from $z$ to $t$. There are two roads: through $x$ and through $y$. Multiply along each road, then add.
-=\frac{1}{\sqrt{1-(x+y)^2}}(1)+\frac{1}{\sqrt{1-(x+y)^2}}(-1)
-? Put the derivatives in.
+? The $\sin^{-1}$ rule. The inside $x+y$ gives $1$ by $x$ and $1$ by $y$.
+\pd{z}{t}=\pd{z}{x}\pd{x}{t}+\pd{z}{y}\pd{y}{t}=\pd{z}{x}(1)+\pd{z}{y}(-1)
+? Two roads to $t$. $x=s+t$ gives $1$, and $y=s-t$ gives $-1$.
 ! \pd{z}{t}=0
-? The two parts are the same with opposite signs, so they give $0$.
-\pd{z}{s}=\pd{z}{x}\pd{x}{s}+\pd{z}{y}\pd{y}{s}
-? The same two roads, but now each one ends at $s$.
-=\frac{2}{\sqrt{1-(x+y)^2}}
-? Both small derivatives by $s$ are $1$, so you add the same thing twice.
-x+y=(s+t)+(s-t)=2s
-? $t$ cancels. This is also why $\pd{z}{t}=0$.
+? The two parts are the same with opposite signs.
+\pd{z}{s}=\pd{z}{x}(1)+\pd{z}{y}(1)=\frac{2}{\sqrt{1-(x+y)^2}}
+? Two roads to $s$. Both give $1$.
 ! \pd{z}{s}=\frac{2}{\sqrt{1-4s^2}}
-? $(x+y)^2=(2s)^2=4s^2$. The answer should have only $s$ and $t$.`, { fig: { tree: 'z:x,y:s,t' } });
+? $x+y=(s+t)+(s-t)=2s$.`, { fig: { tree: 'z:x,y:s,t' } });
 xq('x-ch2', 'chain', 'Chain rule with $u$ and $v$', r`If $z=u^2-v^2$, $\;u=x\cos y$ and $v=x\sin y$, find $\pd{z}{x}$ and $\pd{z}{y}$`, r`
 \pd{z}{u}=2u,\qquad\pd{z}{v}=-2v
-? $z=u^2-v^2$. By $u$, $v$ is a number, so you get $2u$. By $v$, $u$ is a number, so you get $-2v$.
+? Differentiate $z=u^2-v^2$ by each letter.
 \pd{u}{x}=\cos y,\qquad\pd{v}{x}=\sin y
-? By $x$, $\cos y$ and $\sin y$ are numbers in front, and $x$ gives $1$.
+? By $x$, $\cos y$ and $\sin y$ are numbers.
 \pd{u}{y}=-x\sin y,\qquad\pd{v}{y}=x\cos y
-? By $y$, $x$ is a number in front. $\cos y$ gives $-\sin y$, and $\sin y$ gives $\cos y$.
-\pd{z}{x}=\pd{z}{u}\pd{u}{x}+\pd{z}{v}\pd{v}{x}
-? Go down the tree from $z$ to $x$. There are two roads: through $u$ and through $v$. Multiply along each road, then add.
-=2u\cos y-2v\sin y
-? Put the derivatives in.
-=2x\cos^2y-2x\sin^2y
-? Put $u=x\cos y$ and $v=x\sin y$ back.
-! \pd{z}{x}=2x\cos2y
-? $\cos^2y-\sin^2y=\cos2y$.
-\pd{z}{y}=\pd{z}{u}\pd{u}{y}+\pd{z}{v}\pd{v}{y}
-? The same two roads, but now each one ends at $y$.
-=2u(-x\sin y)-2v(x\cos y)
-? Put the derivatives in.
-=-2x^2\sin y\cos y-2x^2\sin y\cos y
-? Put $u=x\cos y$ and $v=x\sin y$ back.
-=-4x^2\sin y\cos y
-? Both terms are the same, so add them: $-2-2=-4$.
-! \pd{z}{y}=-2x^2\sin2y
-? $2\sin y\cos y=\sin2y$.
+? By $y$, $x$ is a number. $\cos$ gives $-\sin$ and $\sin$ gives $\cos$.
+\pd{z}{x}=\pd{z}{u}\pd{u}{x}+\pd{z}{v}\pd{v}{x}=2u\cos y-2v\sin y
+? Two roads from $z$ to $x$: through $u$ and through $v$.
+! \pd{z}{x}=2x(\cos^2y-\sin^2y)=2x\cos2y
+? Put $u=x\cos y$ and $v=x\sin y$ back. $\cos^2y-\sin^2y=\cos2y$.
+\pd{z}{y}=\pd{z}{u}\pd{u}{y}+\pd{z}{v}\pd{v}{y}=-2ux\sin y-2vx\cos y
+? The same two roads, but to $y$.
+! \pd{z}{y}=-4x^2\sin y\cos y=-2x^2\sin2y
+? Put $u$ and $v$ back: $-2x^2\sin y\cos y$ twice. $2\sin y\cos y=\sin2y$.
 # Shorter way, when the question does not say “use the chain rule”: put u and v in first.
 z=x^2\cos^2y-x^2\sin^2y=x^2\cos2y
-? $\cos^2y-\sin^2y=\cos2y$. Now differentiate once by $x$ and once by $y$ and you get the same two answers.`, { fig: { tree: 'z:u,v:x,y' } });
+? Now differentiate this by $x$ and by $y$. You get the same two answers.`, { fig: { tree: 'z:u,v:x,y' } });
 xq('x-tank', 'chain', 'Water tank', r`A water tank has the shape of a circular cone with base radius $2$ m and height $4$ m. The radius of the cone is always half the height. If water is being pumped into the tank at a rate of $2$ m³ per min, find the rate at which the water level is rising when the water is $3$ m deep. (The paper prints “circular half”. It means a cone.)`, r`
 # Given and asked:
 \dd{V}{t}=2,\qquad\text{find }\dd{h}{t}\text{ when }h=3
@@ -233,70 +202,40 @@ V=\frac13\pi\left(\frac h2\right)^2h=\frac{\pi h^3}{12}
 
 /* ---------- max and min, Taylor ---------- */
 xq('x-max1', 'maxmin', 'Max, min and saddle points', r`Find the local maximum and minimum values and saddle points for $f(x,y)=x^3-12xy+8y^3$`, r`
-f_x=3x^2-12y=0
-? Differentiate by $x$ and put it equal to $0$, because the surface is flat at a maximum or a minimum. $y$ is a number here.
-y=\frac{x^2}{4}\quad\to(1)
-? Get $y$ alone: $12y=3x^2$, then divide by $12$. We will put it in the other equation.
-f_y=-12x+24y^2=0
-? Differentiate by $y$ and put it equal to $0$. $x$ is a number here.
-x=2y^2\quad\to(2)
-? Get $x$ alone: $12x=24y^2$, then divide by $12$.
-# Put (1) in (2):
-x=2\left(\frac{x^2}{4}\right)^2=\frac{x^4}{8}
-? $\left(\frac{x^2}{4}\right)^2=\frac{x^4}{16}$, and $2\cdot\frac{x^4}{16}=\frac{x^4}{8}$.
-x(x^3-8)=0
-? Multiply by $8$ and move everything to one side: $x^4-8x=0$. Then take the common $x$ out. Do not divide by $x$, or you lose the point $(0,0)$.
-x=0,\;2
-? $x^3=8$ gives $x=2$.
+f_x=3x^2-12y=0\;\Rightarrow\;y=\frac{x^2}{4}
+? Differentiate by $x$, then get $y$ alone.
+f_y=-12x+24y^2=0\;\Rightarrow\;x=2y^2
+? Differentiate by $y$, then get $x$ alone.
+x=\frac{x^4}{8}\;\Rightarrow\;x(x^3-8)=0\;\Rightarrow\;x=0,\;2
+? Put the first in the second: $2\left(\frac{x^2}{4}\right)^2=\frac{x^4}{8}$. Do not divide by $x$, or you lose $x=0$.
 \text{Points: }(0,0),\quad(2,1)
-? Put each $x$ in (1) to get its $y$.
+? Put each $x$ in $y=\frac{x^2}{4}$.
 f_{xx}=6x,\qquad f_{yy}=48y,\qquad f_{xy}=-12
-? Differentiate $f_x$ by $x$, then $f_y$ by $y$, then $f_x$ by $y$. We need all three for the test.
-# At (0, 0):
-\D=(0)(0)-(-12)^2=-144<0
-? $\D=f_{xx}f_{yy}-(f_{xy})^2$. Put $x=0$ and $y=0$ in.
-! (0,0):\;\text{Saddle point}
-? $\D<0$ always means a saddle point.
-# At (2, 1):
-\D=(12)(48)-(-12)^2=432>0,\qquad f_{xx}=12>0
-? $\D>0$ and $f_{xx}>0$, so it is a minimum.
-f(2,1)=8-24+8=-8
-? Put the point in $f$ itself to get the value: $x^3=8$, $-12xy=-24$, $8y^3=8$.
-! (2,1):\;\text{Minimum, value }-8
-? $\D>0$ and $f_{xx}>0$ together mean minimum.
+? The three second derivatives, for the test.
+! (0,0):\;\D=(0)(0)-(-12)^2=-144<0,\;\text{Saddle point}
+? $\D=f_{xx}f_{yy}-(f_{xy})^2$. Negative always means saddle.
+(2,1):\quad\D=(12)(48)-(-12)^2=432>0,\qquad f_{xx}=12>0
+? Put $x=2$ and $y=1$ in the three.
+! (2,1):\;\text{Minimum}=8-24+8=-8
+? $\D>0$ and $f_{xx}>0$ mean minimum. Put the point in $f$ to get the value.
 # There is no local maximum.`);
 xq('x-crit', 'maxmin', 'Critical points', r`Find the critical points of the function $f(x,y)=x^3+y^2-2xy+7x-8y+2$, then determine whether they are local minima, local maxima or saddle points`, r`
-f_x=3x^2-2y+7=0\quad\to(1)
-? Differentiate by $x$ and put it equal to $0$, because the surface is flat at a critical point. $y$ is a number here.
-f_y=2y-2x-8=0
-? Differentiate by $y$ and put it equal to $0$. $x$ is a number here.
-y=x+4\quad\to(2)
-? Divide by $2$, then get $y$ alone. We will put it in the other equation.
-# Put (2) in (1):
-3x^2-2(x+4)+7=0
-? Put $x+4$ in place of $y$, so only $x$ is left.
-3x^2-2x-1=0
-? Open the bracket: $-2x-8$, and $-8+7=-1$.
-(3x+1)(x-1)=0
-? Factor it. Check by opening it: $3x^2-3x+x-1=3x^2-2x-1$. You can also use the calculator here.
-x=-\frac13,\quad x=1
-? When two brackets multiply to $0$, one of them is $0$.
+f_x=3x^2-2y+7=0
+? Differentiate by $x$ and put it equal to $0$.
+f_y=2y-2x-8=0\;\Rightarrow\;y=x+4
+? Differentiate by $y$, then get $y$ alone.
+3x^2-2x-1=0\;\Rightarrow\;x=-\frac13,\quad x=1
+? Put $y=x+4$ in the first one: $3x^2-2x-8+7=0$.<br>Calculator, EQN mode gives the two roots.
 \text{Points: }\left(-\frac13,\frac{11}{3}\right),\quad(1,5)
-? Put each $x$ in (2): $-\frac13+4=\frac{11}{3}$ and $1+4=5$.
+? Put each $x$ in $y=x+4$.
 f_{xx}=6x,\qquad f_{yy}=2,\qquad f_{xy}=-2
-? Differentiate $f_x$ by $x$, then $f_y$ by $y$, then $f_x$ by $y$. We need all three for the test.
-# At the first point:
-\D=(-2)(2)-(-2)^2=-8<0
-? $\D=f_{xx}f_{yy}-(f_{xy})^2$. Put $x=-\frac13$: $f_{xx}=6\left(-\frac13\right)=-2$.
-! \left(-\frac13,\frac{11}{3}\right):\;\text{Saddle point}
-? $\D<0$ always means a saddle point.
-# At the second point:
-\D=(6)(2)-(-2)^2=8>0,\qquad f_{xx}=6>0
-? Put $x=1$: $f_{xx}=6$.
-f(1,5)=1+25-10+7-40+2=-15
-? Put the point in $f$ itself to get the value.
-! (1,5):\;\text{Local minimum, value }-15
-? $\D>0$ and $f_{xx}>0$ together mean minimum.`);
+? The three second derivatives, for the test.
+! \left(-\frac13,\frac{11}{3}\right):\;\D=(-2)(2)-(-2)^2=-8<0,\;\text{Saddle point}
+? $\D=f_{xx}f_{yy}-(f_{xy})^2$. Negative always means saddle.
+(1,5):\quad\D=(6)(2)-(-2)^2=8>0,\qquad f_{xx}=6>0
+? Put $x=1$ in the three.
+! (1,5):\;\text{Local minimum}=-15
+? $\D>0$ and $f_{xx}>0$ mean minimum. Put the point in $f$: $1+25-10+7-40+2$.`);
 xq('x-tay', 'taylor', 'Second order Taylor polynomial', r`Find the second order Taylor polynomial for $f(x,y)=e^{x+y}-\sin(xy)$ at $(0,0)$`, r`
 f=e^{x+y}-\sin(xy)\qquad\to\quad f(0,0)=1
 ? $e^0=1$ and $\sin0=0$.
@@ -316,19 +255,13 @@ f_{yy}=e^{x+y}+x^2\sin(xy)\qquad\to\quad f_{yy}(0,0)=1
 /* ---------- double and triple integrals ---------- */
 xq('x-dbl1', 'double', 'Double integral', r`Evaluate the double integral $\int_1^2\!\int_1^x(2x^2y^{-2}+2y)\,dy\,dx$`, r`
 =\int_1^2\left[-\frac{2x^2}{y}+y^2\right]_1^xdx
-? $y^{-2}$ gives $\frac{y^{-1}}{-1}=-\frac1y$. $x$ is a number here.
-=\int_1^2\left[(-2x+x^2)-(-2x^2+1)\right]dx
-? Put $y=x$, then subtract what you get with $y=1$.
+? $y^{-2}$ gives $-\frac1y$. $x$ is a number here.
 =\int_1^2(3x^2-2x-1)\,dx
-? Open the brackets and put the same letters together: $x^2+2x^2=3x^2$.
+? $y=x$ gives $-2x+x^2$. $y=1$ gives $-2x^2+1$. Then subtract.
 =\left[x^3-x^2-x\right]_1^2
-? Integrate by $x$: $3x^2$ gives $x^3$, $-2x$ gives $-x^2$, and $-1$ gives $-x$.
-=(8-4-2)-(1-1-1)
-? Put $x=2$, then $x=1$, and subtract.
-=2-(-1)
-? $8-4-2=2$, and $1-1-1=-1$.
-! =3
-? Minus a minus gives plus: $2+1$.`);
+? Add $1$ to each power and divide by it.
+! =2-(-1)=3
+? $x=2$ gives $8-4-2=2$. $x=1$ gives $1-1-1=-1$.`);
 xq('x-vol', 'double', 'Volume of a solid', r`Find the volume of the solid region bounded by the surface $f(x,y)=e^{-x^2}$ and the planes $z=0,\;y=0,\;y=x$ and $x=1$`, r`
 # In the xy plane: y goes from 0 to x, and x goes from 0 to 1.
 V=\int_0^1\int_0^xe^{-x^2}\,dy\,dx
@@ -372,24 +305,17 @@ xq('x-tri1', 'triple', 'Triple integral', r`Evaluate $\int_0^1\!\int_0^{x^2}\!\i
 
 /* ---------- separation of variables ---------- */
 xq('x-sep1', 'separable', 'Separable, initial value problem', r`Solve the initial value problem $\cos x\,(e^{2y}-y)\dd{y}{x}=e^y\sin2x$, $\;y(0)=0$`, r`
-\frac{e^{2y}-y}{e^y}\,dy=\frac{\sin2x}{\cos x}\,dx
-? Every $y$ with $dy$ and every $x$ with $dx$. So divide by $e^y$ and by $\cos x$.
 (e^y-ye^{-y})\,dy=2\sin x\,dx
-? $\sin2x=2\sin x\cos x$, so $\cos x$ cancels.
-\int e^y\,dy-\int ye^{-y}\,dy=2\int\sin x\,dx
-? Now each side has only its own letter, so integrate both sides. The left side has two terms, so split it.
-# The second one by parts:
+? Divide by $e^y$ and by $\cos x$, so each side has its own letter. $\frac{\sin2x}{\cos x}=2\sin x$.
 \int ye^{-y}\,dy=-ye^{-y}-e^{-y}
-? $u=y$ and $dv=e^{-y}dy$, so $du=dy$ and $v=-e^{-y}$. Then $uv-\int v\,du$.
+? This part needs by parts: $u=y$ and $dv=e^{-y}dy$.
 e^y+ye^{-y}+e^{-y}=-2\cos x+c
-? $e^y$ stays. Minus the integral by parts makes both of its terms plus. $\sin x$ gives $-\cos x$.
+? Integrate both sides. The minus in front of the by parts makes both terms plus.
 # Since y = 0 when x = 0:
-1+0+1=-2+c
-? Put $y=0$ and $x=0$ in, to find $c$. $e^0=1$, the middle term is $0$, and $\cos0=1$.
-c=4
-? $2=-2+c$, so $c=4$.
+1+0+1=-2+c\;\Rightarrow\;c=4
+? $e^0=1$ and $\cos0=1$.
 ! e^y+ye^{-y}+e^{-y}=4-2\cos x
-? Put $c=4$ back. $y$ cannot be left alone here, so the answer stays like this.`);
+? Put $c=4$ back.`);
 xq('x-sep2', 'separable', 'Separable', r`Solve $2y\,dy=(x^2+1)\,dx$`, r`
 \int2y\,dy=\int(x^2+1)\,dx
 ? The letters are already separated, so integrate both sides.
@@ -429,47 +355,30 @@ v=\frac yx
 
 /* ---------- exact ---------- */
 xq('x-ex1', 'exact', 'Exact or not', r`Determine whether the following differential equation is exact or not exact and find the general solution: $(e^{2y}-y\cos xy)\,dx+(2xe^{2y}-x\cos xy+2y)\,dy=0$`, r`
-M=e^{2y}-y\cos xy
-? $M$ is everything multiplied by $dx$.
-N=2xe^{2y}-x\cos xy+2y
-? $N$ is everything multiplied by $dy$.
+M=e^{2y}-y\cos xy,\qquad N=2xe^{2y}-x\cos xy+2y
+? $M$ is beside $dx$ and $N$ is beside $dy$.
 \pd{M}{y}=2e^{2y}-\cos xy+xy\sin xy
 ? $y\cos xy$ has $y$ twice, so use the product rule: $\cos xy-xy\sin xy$. The minus in front changes both signs.
-\pd{N}{x}=2e^{2y}-\cos xy+xy\sin xy
-? $y$ is a number here. $2xe^{2y}$ gives $2e^{2y}$, and $2y$ gives $0$.<br>For $x\cos xy$ use the product rule: $(\text{der first})(\text{second})+(\text{der second})(\text{first})=\cos xy-xy\sin xy$. The minus in front changes both signs.
-\pd{M}{y}=\pd{N}{x}\qquad\text{The equation is exact.}
-? They are equal, so the formula works.
-# Terms of N free from x: 2y
+\pd{N}{x}=2e^{2y}-\cos xy+xy\sin xy\qquad\text{Exact}
+? $x\cos xy$ has $x$ twice, so the same product rule. The two are equal, so it is exact.
 \int(e^{2y}-y\cos xy)\,dx+\int2y\,dy=c
-? Use the formula $\int M\,dx+\int N\,dy=c$. In the second integral, take only the terms of $N$ that have no $x$.
+? In the second integral, take only the terms of $N$ that have no $x$. Here it is $2y$.
 ! xe^{2y}-\sin xy+y^2=c
 ? The integral of $y\cos xy$ by $x$ is $y\cdot\frac{\sin xy}{y}=\sin xy$.`);
 xq('x-ex2', 'exact', 'Exact or not', r`Determine whether the following differential equation is exact or not exact and find the general solution: $(ye^{2x}+8)\,dx=\left(\frac12e^{2x}-7y\right)dy$`, r`
-# First test it exactly as it is printed. Move everything to one side:
-(ye^{2x}+8)\,dx-\left(\frac12e^{2x}-7y\right)dy=0
-? Move the right side to the left, so its sign changes. The form must be $M\,dx+N\,dy=0$.
+# As printed:
 M=ye^{2x}+8,\qquad N=-\frac12e^{2x}+7y
-? $M$ is everything multiplied by $dx$. $N$ is everything multiplied by $dy$, and the minus outside goes into both terms.
-\pd{M}{y}=e^{2x},\qquad\pd{N}{x}=-e^{2x}
-? $N$ takes the minus when it moves to the left side.
-! \pd{M}{y}\ne\pd{N}{x}\qquad\text{As printed, it is not exact.}
-? One is $+e^{2x}$ and the other is $-e^{2x}$, so they are not equal.
-# Only the sign is different, so the paper most likely has a printing mistake. With this sign it is exact:
-(ye^{2x}+8)\,dx+\left(\frac12e^{2x}-7y\right)dy=0
-? Only the sign between the two parts changed.
-M=ye^{2x}+8,\qquad N=\frac12e^{2x}-7y
-? Now there is no minus outside, so $N$ is the bracket as it is.
-\pd{M}{y}=e^{2x},\qquad\pd{N}{x}=e^{2x}
-? $M$ by $y$: $ye^{2x}$ gives $e^{2x}$. $N$ by $x$: $\frac12e^{2x}$ gives $\frac12\cdot2e^{2x}=e^{2x}$.
-\pd{M}{y}=\pd{N}{x}\qquad\text{The equation is exact.}
-? They are equal, so the formula works.
-# Terms of N free from x: −7y
+? Move everything to one side, so the sign of $N$ changes.
+! \pd{M}{y}=e^{2x},\qquad\pd{N}{x}=-e^{2x}\qquad\text{Not exact}
+? They are not equal.
+# Only the sign is different, so the paper most likely has a printing mistake. With + it is exact:
+\pd{M}{y}=e^{2x},\qquad\pd{N}{x}=e^{2x}\qquad\text{Exact}
+? Now $N=\frac12e^{2x}-7y$, and they are equal.
 \int(ye^{2x}+8)\,dx+\int-7y\,dy=c
-? Use the formula $\int M\,dx+\int N\,dy=c$. In the second integral, take only the terms of $N$ that have no $x$.
+? In the second integral, take only the terms of $N$ that have no $x$.
 ! \frac12ye^{2x}+8x-\frac72y^2=c
-? First integral, with $y$ as a number: $e^{2x}$ gives $\frac12e^{2x}$, and $8$ gives $8x$.<br>Second integral: $-7y$ gives $-\frac72y^2$.
-# In an exam: write the test, then ask about the sign.
-? The printed one has no simple general solution. This is why it looks like a mistake in the paper.`);
+? $y$ is a number in the first integral.
+# In an exam: write the test, then ask about the sign.`);
 
 /* ---------- linear, first order ---------- */
 xq('x-lin1', 'separable', 'Linear, initial value problem', r`Solve the initial value problem $\dd{y}{x}-2xy=2$, $\;y(0)=1$`, r`
