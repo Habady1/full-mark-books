@@ -270,6 +270,7 @@ addEventListener('resize', () => { clearTimeout(timer); timer = setTimeout(() =>
 const redraw = () => requestAnimationFrame(() => draws.forEach(d => d.f()));
 function look() { STUDY.look($('#look')); redraw(); }
 document.fonts?.ready.then(() => { fit(); redraw(); });
+document.fonts?.addEventListener?.('loadingdone', () => fit());   // a font that comes late makes lines wider
 addEventListener('hashchange', () => show());
 document.addEventListener('toggle', e => { if (e.target.matches?.('.gens') && e.target.open) fit(e.target); }, true);
 

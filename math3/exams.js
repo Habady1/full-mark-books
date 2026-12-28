@@ -11,9 +11,12 @@ y^2-x\ge0
 x\le y^2
 ? Move $-x$ to the other side, so it becomes $+x$. Then read it from the other side.
 ! D=\{(x,y):x\le y^2\}
-? Write the condition as a set: all the points that make it true.
-# Draw x = y² as a solid curve and shade the side of (−1, 0).
-? Solid, because $\ge$ includes the curve.<br>Test $(-1,0)$: $0-(-1)=1\ge0$, so this side works.`, { fig: { d: 'x1' } });
+? It is the condition from the line above. We write it as a set because the domain is all the points $(x,y)$ that make it true.
+# Draw the curve x = y². Get its points:
+y=0\;\to\;x=0,\qquad y=\pm1\;\to\;x=1,\qquad y=\pm2\;\to\;x=4
+? Put easy numbers for $y$ in $x=y^2$. The points are $(0,0)$, $(1,1)$, $(1,-1)$, $(4,2)$ and $(4,-2)$.
+# Solid curve. Test (−1, 0): 0 − (−1) = 1 ≥ 0 is right, so shade its side.
+? Solid, because $\ge$ includes the curve. We test one point to know which side is right.`, { fig: { d: 'x1' } });
 xq('x-dom2', 'domain', 'Domain, logarithm over a fraction', r`Find and sketch the domain of $f(x,y)=\frac{\ln(x+y+1)}{y-x}$`, r`
 # Logarithm:
 x+y+1>0
@@ -27,8 +30,11 @@ y\ne x
 ? Move $-x$ to the other side, so it becomes $+x$.
 ! D=\{(x,y):x+y>-1,\;y\ne x\}
 ? Both conditions must be true together, so write them with a comma between them.
-# Both lines are dashed. Shade the side of (0, 1).
-? Dashed, because $>$ and $\ne$ do not include the line.<br>Test $(0,1)$: $0+1>-1$, so this side works.`, { fig: { d: 'x2' } });
+# Draw the two lines. Get two points for each:
+x+y=-1:\quad(0,-1),\;(-1,0)\qquad\qquad y=x:\quad(0,0),\;(1,1)
+? Put $0$ for each letter in $x+y=-1$. For $y=x$, both numbers are the same.
+# Both are dashed. Test (0, 0) in the first condition: 0 > −1 is right, so shade its side.
+? Dashed, because $>$ and $\ne$ do not include the line. $y\ne x$ only removes a line, so it needs no test.`, { fig: { d: 'x2' } });
 xq('x-dom3', 'domain', 'Domain, cosine of a fraction', r`Find the domain of $f(x,y)=\cos\left(\frac{x}{y-5}\right)$`, r`
 # Cosine accepts everything, but the fraction inside does not.
 y-5\ne0
@@ -36,7 +42,7 @@ y-5\ne0
 y\ne5
 ? Move $-5$ to the other side, so it becomes $+5$.
 ! D=\{(x,y):y\ne5\}
-? Write the condition as a set: every point except the ones on the line $y=5$.`, { fig: { d: 'x3' } });
+? It is the condition from the line above, written as a set: every point except the ones on the line $y=5$.`, { fig: { d: 'x3' } });
 xq('x-dom4', 'domain', 'Domain, root of a fraction', r`Find the domain of $f(x,y)=\sqrt{\frac{x+y}{x-y}}$`, r`
 \frac{x+y}{x-y}\ge0,\qquad x-y\ne0
 ? Under the root: $0$ or positive. The denominator: never $0$.
@@ -55,17 +61,21 @@ x-y^2>0
 x>y^2
 ? Move $-y^2$ to the other side, so it becomes $+y^2$.
 ! D=\{(x,y):x>y^2\}
-? Write the condition as a set: all the points that make it true.
-# Draw x = y² as a dashed curve and shade the side of (1, 0).`, { fig: { d: 'x5' } });
+? It is the condition from the line above. We write it as a set because the domain is all the points $(x,y)$ that make it true.
+# Draw the curve x = y². Get its points:
+y=0\;\to\;x=0,\qquad y=\pm1\;\to\;x=1,\qquad y=\pm2\;\to\;x=4
+? Put easy numbers for $y$ in $x=y^2$. The points are $(0,0)$, $(1,1)$, $(1,-1)$, $(4,2)$ and $(4,-2)$.
+# Dashed curve. Test (1, 0): 1 − 0 > 0 is right, so shade its side.
+? Dashed, because $>$ does not include the curve. We test one point to know which side is right.`, { fig: { d: 'x5' } });
 xq('x-dom6', 'domain', 'Domain, outside a circle', r`Find and sketch the domain of $f(x,y)=\sqrt{x^2+y^2-4}$`, r`
 x^2+y^2-4\ge0
 ? It is under the root, so it must be $0$ or positive.
 x^2+y^2\ge4
 ? Move $-4$ to the other side, so it becomes $+4$.
 ! D=\{(x,y):x^2+y^2\ge4\}
-? Write the condition as a set. It is the circle with radius $2$ and everything outside it.
+? It is the condition from the line above, written as a set. It is the circle with radius $2$ and everything outside it.
 # Draw a solid circle of radius 2 and shade outside it.
-? $4=2^2$, so the radius is $2$.`, { fig: { d: 'x6' } });
+? The radius is $2$ because $4=2^2$. Solid, because $\ge$ includes the circle.`, { fig: { d: 'x6' } });
 xq('x-lim1', 'limits', 'Limit that does not exist', r`Show that $\lim_{(x,y)\to(0,0)}\frac{x^2-y^2}{x^2+y^2}$ does not exist`, r`
 # Let y = mx:
 \lim_{x\to0}\frac{x^2-(mx)^2}{x^2+(mx)^2}
@@ -104,9 +114,9 @@ f_x=\lim_{\Delta x\to0}\frac{f(x+\Delta x,y)-f(x,y)}{\Delta x}
 =\lim_{\Delta x\to0}\frac{(x+\Delta x)y^2+(x+\Delta x)^2y+4-(xy^2+x^2y+4)}{\Delta x}
 ? The first part is $f$ with $x+\Delta x$ in place of every $x$. The bracket after the minus is $f$ itself from the question.
 =\lim_{\Delta x\to0}\frac{y^2\,\Delta x+2xy\,\Delta x+y(\Delta x)^2}{\Delta x}
-? Every term without $\Delta x$ cancels. Now you can divide by $\Delta x$.
+? $(x+\Delta x)y^2$ gives $y^2\Delta x$. $(x+\Delta x)^2=x^2+2x\,\Delta x+(\Delta x)^2$, times $y$, gives $2xy\,\Delta x$ and $y(\Delta x)^2$. Every term without $\Delta x$ cancels with $f$, and so does the $4$.
 =\lim_{\Delta x\to0}(y^2+2xy+y\,\Delta x)
-? Divide every term by $\Delta x$. One $\Delta x$ cancels from each.
+? $\Delta x$ is in every term on the top, so one cancels with the bottom.
 ! f_x=y^2+2xy
 ? $\Delta x$ goes to $0$, so the term that still has it disappears.`);
 xq('x-slope', 'partial', 'Slope of the tangent line', r`Let $f(x,y)=4-2x^2-y^2$. Find the slope of the tangent line at the point $(1,1,1)$ on the curve formed by the intersection of the surface $z=f(x,y)$ and (i) the plane $y=1$, (ii) the plane $x=1$`, r`
@@ -139,7 +149,7 @@ xq('x-sec', 'second', 'Second partial derivatives', r`Find the second partial de
 \pd{z}{x}=2\cos(2x+4y)
 ? $\sin$ gives $\cos$. The $2$ in front comes from the inside: $2x+4y$ by $x$ is $2$.
 \pd{z}{y}=4\cos(2x+4y)
-? By $y$ the inside gives $4$.
+? $\sin$ gives $\cos$. The $4$ in front comes from the inside: $2x+4y$ by $y$ is $4$.
 ! \pds{z}{x}=-4\sin(2x+4y)
 ? Take $\pd{z}{x}=2\cos(2x+4y)$ and differentiate it by $x$ again. $\cos$ gives $-\sin$, and the inside gives $2$: $2\times2=4$.
 ! \pds{z}{y}=-16\sin(2x+4y)
@@ -148,16 +158,16 @@ xq('x-sec', 'second', 'Second partial derivatives', r`Find the second partial de
 ? Take $\pd{z}{y}=4\cos(2x+4y)$ and differentiate it by $x$: $4\times2=8$.`);
 xq('x-sinxy2', 'second', 'Prove that, with $\\sin xy$', r`If $z=\sin xy$, prove that $\frac1y\pd{z}{x}=\frac1x\pd{z}{y}$ and $z_{xy}-z_{yx}=0$`, r`
 \frac1y\pd{z}{x}=\frac1y(y\cos xy)=\cos xy
-? $\sin$ gives $\cos$, times the inside. $xy$ by $x$ is $y$, and it cancels.
+? $\pd{z}{x}=y\cos xy$: $\sin$ gives $\cos$, and the $y$ comes from the inside, $xy$ by $x$. It cancels with $\frac1y$.
 \frac1x\pd{z}{y}=\frac1x(x\cos xy)=\cos xy
-? $xy$ by $y$ is $x$, and it cancels.
+? $\pd{z}{y}=x\cos xy$: the $x$ comes from the inside, $xy$ by $y$. It cancels with $\frac1x$.
 ! \frac1y\pd{z}{x}=\frac1x\pd{z}{y}
 ? Both are $\cos xy$.
 # For the second part:
 z_{xy}=\cos xy-xy\sin xy
-? Differentiate $z_x=y\cos xy$ by $y$. It has $y$ twice, so use the product rule.
+? It is $z_x=y\cos xy$ by $y$, and $y$ is there twice, so it gives two parts. $y$ gives $1$, so $\cos xy$. Then $\cos xy$ gives $-x\sin xy$, times $y$.
 z_{yx}=\cos xy-xy\sin xy
-? $z_y=x\cos xy$ has $x$ twice, so it gives two parts: $\cos xy$ and $-xy\sin xy$.
+? It is $z_y=x\cos xy$ by $x$, and $x$ is there twice, so it gives two parts. $x$ gives $1$, so $\cos xy$. Then $\cos xy$ gives $-y\sin xy$, times $x$.
 ! z_{xy}-z_{yx}=0
 ? $z_{xy}$ and $z_{yx}$ are both $\cos xy-xy\sin xy$, so one minus the other is $0$.`);
 
@@ -233,7 +243,7 @@ f_{xx}=6x,\qquad f_{yy}=48y,\qquad f_{xy}=-12
 \D=f_{xx}f_{yy}-(f_{xy})^2
 ? You memorize this formula. It tells you the kind of the point, and that is why we found the three second derivatives.<br>$\D>0$ and $f_{xx}>0$: minimum.<br>$\D>0$ and $f_{xx}<0$: maximum.<br>$\D<0$: saddle point.<br>$\D=0$: the test fails.
 ! (0,0):\;\D=(0)(0)-(-12)^2=-144<0,\;\text{Saddle point}
-? The numbers come from the second derivatives at $x=0$ and $y=0$: $6(0)=0$, $48(0)=0$ and $-12$. $\D=f_{xx}f_{yy}-(f_{xy})^2$, and negative always means saddle.
+? The numbers come from the second derivatives at $x=0$ and $y=0$: $6(0)=0$, $48(0)=0$ and $-12$. Negative always means saddle.
 (2,1):\quad\D=(12)(48)-(-12)^2=432>0,\qquad f_{xx}=12>0
 ? The numbers come from the second derivatives at $x=2$ and $y=1$: $6(2)=12$, $48(1)=48$ and $-12$.
 ! (2,1):\;\text{Minimum}=8-24+8=-8
@@ -246,7 +256,7 @@ f_y=2y-2x-8=0\;\Rightarrow\;y=x+4\quad\to(2)
 ? $y^2$ gives $2y$, $-2xy$ gives $-2x$ and $-8y$ gives $-8$. Then divide by $2$ and move $x$ and $4$ to the other side.
 # Put (2) in (1):
 3x^2-2(x+4)+7=3x^2-2x-1=0\;\Rightarrow\;x=-\frac13,\quad x=1
-? (1) has $x$ and $y$ together, and you can't solve one equation with two unknowns. Now only $x$ is left.<br>$-2(x+4)=-2x-8$, and $-8+7=-1$.<br>Calculator, EQN mode gives the two roots.
+? (1) has $x$ and $y$ together, and you can't solve one equation with two unknowns. Now only $x$ is left.<br>$-2(x+4)=-2x-8$, and $-8+7=-1$.<br>Then $3x^2-2x-1=(3x+1)(x-1)$. The calculator, EQN mode, gives the same two roots.
 # Put each x in (2) to get y:
 \text{Points: }\left(-\frac13,\frac{11}{3}\right),\quad(1,5)
 ? A point needs $x$ and $y$. Each $y$ comes from (2): $-\frac13+4=\frac{11}{3}$ and $1+4=5$.
@@ -256,7 +266,7 @@ f_{xx}=6x,\qquad f_{yy}=2,\qquad f_{xy}=-2
 \D=f_{xx}f_{yy}-(f_{xy})^2
 ? You memorize this formula. It tells you the kind of the point, and that is why we found the three second derivatives.<br>$\D>0$ and $f_{xx}>0$: minimum.<br>$\D>0$ and $f_{xx}<0$: maximum.<br>$\D<0$: saddle point.<br>$\D=0$: the test fails.
 ! \left(-\frac13,\frac{11}{3}\right):\;\D=(-2)(2)-(-2)^2=-8<0,\;\text{Saddle point}
-? The numbers come from the second derivatives at $x=-\frac13$: $6\left(-\frac13\right)=-2$, $2$ and $-2$. $\D=f_{xx}f_{yy}-(f_{xy})^2$, and negative always means saddle.
+? The numbers come from the second derivatives at $x=-\frac13$: $6\left(-\frac13\right)=-2$, $2$ and $-2$. Negative always means saddle.
 (1,5):\quad\D=(6)(2)-(-2)^2=8>0,\qquad f_{xx}=6>0
 ? The numbers come from the second derivatives at $x=1$: $6(1)=6$, $2$ and $-2$.
 ! (1,5):\;\text{Local minimum}=-15
@@ -305,8 +315,10 @@ V=\int_0^1\int_0^xe^{-x^2}\,dy\,dx
 ? The height is $z=e^{-x^2}$, added over the base. Use $dy$ first, because $e^{-x^2}$ cannot be integrated by $x$ alone.
 =\int_0^1\left[y\,e^{-x^2}\right]_0^xdx=\int_0^1x\,e^{-x^2}\,dx
 ? $e^{-x^2}$ has no $y$, so it is a number here. Then put $y=x$ and $y=0$.
+u=-x^2,\qquad du=-2x\,dx,\qquad x\,dx=-\frac12du
+? The $x$ beside $e^{-x^2}$ is almost the derivative of the power, so this substitution works. $-\frac12$ comes from dividing by $-2$.
 =-\frac12\left[e^{-x^2}\right]_0^1
-? The derivative of $-x^2$ is $-2x$. We have only $x$, so $-\frac12$ comes out.
+? The $-\frac12$ is from $x\,dx=-\frac12du$. $e^u$ stays $e^u$, and $u$ is $-x^2$.
 ! V=-\frac12\left(e^{-1}-1\right)=\frac12\left(1-\frac1e\right)\cong0.316\text{ cubic units}
 ? $e^{-1}$ is the top limit $x=1$ and $1$ is the bottom limit $x=0$. The minus in front changes both signs, and $e^{-1}=\frac1e$.`, { fig: { reg: 'x1' } });
 xq('x-dbl2', 'double', 'Double integral, letter limits', r`Evaluate $\int_1^2\!\int_y^{y^2}dx\,dy$`, r`
@@ -340,15 +352,20 @@ xq('x-tri1', 'triple', 'Triple integral', r`Evaluate $\int_0^1\!\int_0^{x^2}\!\i
 xq('x-sep1', 'separable', 'Separable, initial value problem', r`Solve the initial value problem $\cos x\,(e^{2y}-y)\dd{y}{x}=e^y\sin2x$, $\;y(0)=0$`, r`
 \frac{e^{2y}-y}{e^y}\,dy=\frac{\sin2x}{\cos x}\,dx
 ? Both come from dividing: $e^y$ goes under the $y$ side and $\cos x$ goes under the $x$ side. We want every $y$ with $dy$ and every $x$ with $dx$.
+\frac{e^{2y}}{e^y}-\frac{y}{e^y}=e^y-ye^{-y},\qquad\frac{\sin2x}{\cos x}=\frac{2\sin x\cos x}{\cos x}=2\sin x
+? $e^{2y}$ over $e^y$ leaves $e^y$, and $\frac{1}{e^y}=e^{-y}$. $\sin2x=2\sin x\cos x$, so $\cos x$ cancels. We do this to get terms we can integrate.
 \int(e^y-ye^{-y})\,dy=\int2\sin x\,dx
-? $\sin2x=2\sin x\cos x$, so $\cos x$ cancels. Now integrate both sides.
-\int ye^{-y}\,dy=-ye^{-y}-e^{-y}
-? This part needs by parts: $u=y$ and $dv=e^{-y}dy$.
+? These are the two sides from the line above. We have $dy$ and $dx$, so we integrate both sides.
+# The part with y times e needs by parts. The formula:
+\int u\,dv=uv-\int v\,du
+? You memorize this formula. We need it because $y$ and $e^{-y}$ are multiplied. Take $u=y$, so $du=dy$. Take $dv=e^{-y}dy$, so $v=-e^{-y}$.
+\int ye^{-y}\,dy=-ye^{-y}+\int e^{-y}\,dy=-ye^{-y}-e^{-y}
+? $uv$ is $y$ times $-e^{-y}$. Minus $\int v\,du$ becomes $+\int e^{-y}dy$, because $v$ is negative. Then $e^{-y}$ gives $-e^{-y}$.
 e^y+ye^{-y}+e^{-y}=-2\cos x+c
-? The minus in front of the by parts makes both terms plus. $\sin x$ gives $-\cos x$.
+? $e^y$ stays $e^y$. The minus in front of $ye^{-y}$ changes both signs of the by parts answer. $2\sin x$ gives $-2\cos x$. $c$ comes from integrating.
 # Since y = 0 when x = 0:
 1+0+1=-2+c\;\Rightarrow\;c=4
-? $e^0=1$ and $\cos0=1$.
+? The $1$ is $e^0$, the $0$ is $ye^{-y}$ with $y=0$, and the last $1$ is $e^{-0}$. The $-2$ is $-2\cos0$. We do this to find $c$.
 ! e^y+ye^{-y}+e^{-y}=4-2\cos x
 ? $4$ is the $c$ you just found.`);
 xq('x-sep2', 'separable', 'Separable', r`Solve $2y\,dy=(x^2+1)\,dx$`, r`
@@ -392,6 +409,7 @@ v=\frac yx
 xq('x-ex1', 'exact', 'Exact or not', r`Determine whether the following differential equation is exact or not exact and find the general solution: $(e^{2y}-y\cos xy)\,dx+(2xe^{2y}-x\cos xy+2y)\,dy=0$`, r`
 M=e^{2y}-y\cos xy,\qquad N=2xe^{2y}-x\cos xy+2y
 ? $M$ is what is beside $dx$ in the question, and $N$ is what is beside $dy$.
+# The test. It is exact when these two are the same:
 \pd{M}{y}=2e^{2y}-\cos xy+xy\sin xy
 ? $e^{2y}$ gives $2e^{2y}$. $y\cos xy$ has $y$ twice, so it gives two parts: $\cos xy$ and $-xy\sin xy$. The minus in front changes both signs.
 \pd{N}{x}=2e^{2y}-\cos xy+xy\sin xy\qquad\text{Exact}
@@ -407,6 +425,7 @@ xq('x-ex2', 'exact', 'Exact or not', r`Determine whether the following different
 # As printed:
 M=ye^{2x}+8,\qquad N=-\frac12e^{2x}+7y
 ? $M$ is beside $dx$. The $N$ side was on the right of $=$, so moving it changes its signs.
+# The test. It is exact when these two are the same:
 ! \pd{M}{y}=e^{2x},\qquad\pd{N}{x}=-e^{2x}\qquad\text{Not exact}
 ? $ye^{2x}$ by $y$ gives $e^{2x}$. $-\frac12e^{2x}$ by $x$ gives $-e^{2x}$, because $\frac12\cdot2=1$. One is plus and one is minus, so it is not exact.
 # Only the sign is different, so the paper most likely has a printing mistake. With + it is exact:

@@ -289,6 +289,7 @@ let w0 = innerWidth, timer;
 addEventListener('resize', () => { clearTimeout(timer); timer = setTimeout(() => { if (innerWidth !== w0) { w0 = innerWidth; fit(); } }, 120); });
 function look() { STUDY.look($('#look')); }
 document.fonts?.ready.then(() => { fit(); });
+document.fonts?.addEventListener?.('loadingdone', () => fit());   // a font that comes late makes lines wider
 addEventListener('hashchange', () => show());
 document.addEventListener('toggle', e => { if (e.target.matches?.('.gens') && e.target.open) fit(e.target); }, true);
 

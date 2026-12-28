@@ -43,7 +43,7 @@ x^2-y>0
 x^2>y
 ? Move $y$ to the other side, so its sign changes.
 ! D=\{(x,y):y<x^2\}
-? Write the condition as a set. $y<x^2$ is the same as $x^2>y$, only read from the other side.`, { d: 'par' }),
+? It is the condition from the line above, written as a set. $y<x^2$ is the same as $x^2>y$, only read from the other side.`, { d: 'par' }),
 ex('d-mix', 'Root and fraction together', 'The doctor’s explanation, Lecture 1', r`Find the domain of $g(x,y)=\sqrt{\frac{xy}{x^2+y^2}}$`, r`
 # Root:
 \frac{xy}{x^2+y^2}\ge 0
@@ -82,19 +82,27 @@ y-x-2\ge 0
 y-x\ge 2
 ? Move $-2$ to the other side, so it becomes $+2$.
 ! D=\{(x,y):y-x\ge 2\}
-? Write the condition as a set: all the points that make it true.`, { d: 's1' }),
+? It is the condition from the line above. We write it as a set because the domain is all the points $(x,y)$ that make it true.
+# Draw the line y = x + 2. Get two points:
+x=0\;\to\;y=2,\qquad y=0\;\to\;x=-2
+? Put $0$ for each letter in $y-x=2$. The points are $(0,2)$ and $(-2,0)$. Two points are enough to draw a line.
+# Solid line. Test (0, 0) to know the side: 0 ≥ 2 is wrong, so shade the other side.
+? Solid, because $\ge$ includes the line. We test one point because a whole side is either all right or all wrong.`, { d: 's1' }),
 pr('s1-2', r`$f(x,y)=\ln(x^2+y^2-4)$`, 'Section 1, Sheet 1, 2', 'Find and sketch the domain.', r`
 x^2+y^2-4>0
 ? It is inside $\ln$, so it must be positive.
 x^2+y^2>4
 ? Move $-4$ to the other side, so it becomes $+4$.
 ! D=\{(x,y):x^2+y^2>4\}
-? Write the condition as a set. It is everything outside a circle with radius $2$. The circle itself is not included, because of $>$.`, { d: 's2' }),
+? It is the condition from the line above, written as a set. It is everything outside a circle with radius $2$. The circle itself is not included, because of $>$.
+# Draw a dashed circle of radius 2 and shade outside it.
+? The radius is $2$ because $4=2^2$. Dashed, because $>$ does not include the circle.`, { d: 's2' }),
 pr('s1-3', r`$f(x,y)=4x-7y$`, 'Section 1, Sheet 1, 3', 'Find and sketch the domain.', r`
 # Polynomial, so every point works.
 ? There is no root, no $\ln$ and no fraction, so nothing can go wrong.
 ! D=\R^2
-? There is no root, no $\ln$ and no letter in a denominator, so nothing can go wrong. $\R^2$ means every point in the plane.`, { d: 's3' }),
+? $\R^2$ means every point in the plane: any $x$ with any $y$.
+# Shade the whole plane. There is no line to draw.`, { d: 's3' }),
 pr('s1-4', r`$f(x,y)=\sqrt{9-x^2}$`, 'Section 1, Sheet 1, 4', 'Find and sketch the domain.', r`
 9-x^2\ge 0
 ? It is under the root, so it must be $0$ or positive.
@@ -105,19 +113,31 @@ x^2\le 9
 -3\le x\le 3
 ? There is no $y$ under the root, so $y$ can be any number.
 ! D=\{(x,y):-3\le x\le 3\}
-? Write the condition as a set. $y$ is not in the function, so $y$ can be anything.`, { d: 's4' }),
+? It is the condition from the line above, written as a set. $y$ is not in the function, so $y$ can be anything.
+# Draw the two lines x = −3 and x = 3, both solid, and shade between them.
+? They stand up because only $x$ is in the condition. Solid, because $\le$ includes the lines.`, { d: 's4' }),
 pr('s1-5', r`$f(x,y)=\ln(y-2x)$`, 'Section 1, Sheet 1, 5', 'Find and sketch the domain.', r`
 y-2x>0
 ? It is inside $\ln$, so it must be positive.
 ! D=\{(x,y):y-2x>0\}
-? Write the condition as a set: all the points that make it true.`, { d: 's5' }),
+? It is the condition from the line above. We write it as a set because the domain is all the points $(x,y)$ that make it true.
+# Draw the line y = 2x. Get two points:
+x=0\;\to\;y=0,\qquad x=1\;\to\;y=2
+? Put $x=0$ and $x=1$ in $y=2x$. The points are $(0,0)$ and $(1,2)$.
+# Dashed line. Test (0, 1): 1 − 0 > 0 is right, so shade its side.
+? Dashed, because $>$ does not include the line. We don't test $(0,0)$ because the line passes through it.`, { d: 's5' }),
 pr('s1-6', r`$h(x,t)=\frac{1}{x+t}$`, 'Section 1, Sheet 1, 6', 'Find and sketch the domain.', r`
 x+t\ne 0
 ? You can never divide by $0$.
 x\ne -t
 ? Move $t$ to the other side, so its sign changes.
 ! D=\{(x,t):x\ne -t\}
-? Write the condition as a set: every point except the ones on the line $x=-t$.`, { d: 's6' }),
+? It is the condition from the line above, written as a set: every point except the ones on the line $x=-t$.
+# Draw the line x = −t. Get two points:
+t=0\;\to\;x=0,\qquad t=1\;\to\;x=-1
+? Put $t=0$ and $t=1$ in $x=-t$. The points $(x,t)$ are $(0,0)$ and $(-1,1)$.
+# Dashed line. Shade both sides of it.
+? Dashed, because $\ne$ removes the line. Only the line is wrong, so both sides are right.`, { d: 's6' }),
 pr('s1-7', r`$f(x,y)=\frac{\sqrt{x+y+1}}{x-1}$`, 'Section 1, Sheet 1, 7', 'Find and sketch the domain.', r`
 # Root:
 x+y+1\ge 0
@@ -130,28 +150,40 @@ x-1\ne 0
 x\ne 1
 ? Move $-1$ to the other side, so it becomes $+1$.
 ! D=\{(x,y):x+y\ge -1,\;x\ne 1\}
-? Both conditions must be true together.`, { d: 's7' }),
+? Both conditions must be true together.
+# Draw the line x + y = −1. Get two points:
+x=0\;\to\;y=-1,\qquad y=0\;\to\;x=-1
+? Put $0$ for each letter in $x+y=-1$. The points are $(0,-1)$ and $(-1,0)$.
+# This line is solid. Test (0, 0): 0 ≥ −1 is right, so shade its side.
+? Solid, because $\ge$ includes the line. We test one point to know which side is right.
+# Then draw x = 1 dashed.
+? Dashed, because $x\ne1$ removes this line.`, { d: 's7' }),
 pr('s1-8', r`$f(x,y)=x\ln(y^2-x)$`, 'Section 1, Sheet 1, 8', 'Find and sketch the domain.', r`
 y^2-x>0
 ? It is inside $\ln$, so it must be positive. The $x$ in front can be any number.
 y^2>x
 ? Move $-x$ to the other side, so it becomes $+x$.
 ! D=\{(x,y):y^2>x\}
-? Write the condition as a set: all the points that make it true.`, { d: 's8' }),
+? It is the condition from the line above. We write it as a set because the domain is all the points $(x,y)$ that make it true.
+# Draw the curve x = y². Get its points:
+y=0\;\to\;x=0,\qquad y=\pm1\;\to\;x=1,\qquad y=\pm2\;\to\;x=4
+? Put easy numbers for $y$ in $x=y^2$. The points are $(0,0)$, $(1,1)$, $(1,-1)$, $(4,2)$ and $(4,-2)$.
+# Dashed curve. Test (−1, 0): 0 > −1 is right, so shade its side.
+? Dashed, because $>$ does not include the curve. We test one point to know which side is right.`, { d: 's8' }),
 pr('d-more1', r`$z=\sqrt{4-x^2-y^2}$`, 'The doctor’s explanation, Lecture 1', 'Find the domain.', r`
 4-x^2-y^2\ge 0
 ? It is under the root, so it must be $0$ or positive.
 4\ge x^2+y^2
 ? Move $-x^2-y^2$ to the other side, so both become positive.
 ! D=\{(x,y):x^2+y^2\le 4\}
-? Write the condition as a set, read from the other side. It is a circle with radius $2$ and everything inside it.`, { d: 'c4' }),
+? It is the condition from the line above, written as a set, read from the other side. It is a circle with radius $2$ and everything inside it.`, { d: 'c4' }),
 pr('d-more2', r`$z=\ln(1-x-y)$`, 'The doctor’s explanation, Lecture 1', 'Find the domain.', r`
 1-x-y>0
 ? It is inside $\ln$, so it must be positive.
 1>x+y
 ? Move $-x-y$ to the other side, so both become positive.
 ! D=\{(x,y):x+y<1\}
-? Write the condition as a set, read from the other side.`, { d: 'l1' }),
+? It is the condition from the line above, written as a set, read from the other side.`, { d: 'l1' }),
 pr('d-more3', r`$f(x,y)=\sin\left(\frac{x-1}{y-1}\right)$`, 'The doctor’s explanation, Lecture 1', 'Find the domain.', r`
 # Sine accepts everything, but the fraction inside does not.
 y-1\ne 0
@@ -159,7 +191,7 @@ y-1\ne 0
 y\ne 1
 ? Move $-1$ to the other side, so it becomes $+1$.
 ! D=\{(x,y):y\ne 1\}
-? Write the condition as a set: every point except the ones on the line $y=1$.`),
+? It is the condition from the line above, written as a set: every point except the ones on the line $y=1$.`),
 pr('d-more4', r`$f(x,y)=2xy-3x+4y$ and $z=\cos(x)\sin(y)$`, 'The doctor’s explanation, Lecture 1', 'Find the domain of each.', r`
 # Polynomial, and sine and cosine: every point works in both.
 ! D=\R^2
@@ -341,13 +373,13 @@ ex('p6', 'Pendulum', 'The doctor’s explanation, Lecture 2 Problem 6, Section 2
 t=\frac{2\pi}{\sqrt g}\,\sqrt l
 ? Split the root: $\sqrt{\frac lg}=\frac{\sqrt l}{\sqrt g}$. By $l$, everything with $g$ is just a number in front.
 \pd{t}{l}=\frac{2\pi}{\sqrt g}\left(\frac12\,l^{-\frac12}\right)
-? $\sqrt l=l^{\frac12}$. Bring the power down, then subtract $1$ from it: $\frac12\,l^{-\frac12}$.
+? $\sqrt l$ is $l^{\frac12}$. The $\frac12$ comes down in front, and the new power is $\frac12-1=-\frac12$.
 ! \pd{t}{l}=\frac{\pi}{\sqrt{lg}}
 ? The $2$ cancels the $\frac12$, and $l^{-\frac12}=\frac{1}{\sqrt l}$. Then $\sqrt g\,\sqrt l=\sqrt{lg}$.
 t=2\pi\sqrt l\;g^{-\frac12}
 ? Now by $g$, so everything with $l$ is the number in front. $\frac{1}{\sqrt g}=g^{-\frac12}$.
 \pd{t}{g}=2\pi\sqrt l\left(-\frac12\,g^{-\frac32}\right)
-? Bring the power down, then subtract $1$ from it: $-\frac12-1=-\frac32$.
+? The $-\frac12$ is the power of $g$, and it comes down in front. The new power is $-\frac12-1=-\frac32$.
 ! \pd{t}{g}=-\pi\sqrt{\frac{l}{g^3}}
 ? The $2$ cancels the $\frac12$, and $g^{-\frac32}=\frac{1}{\sqrt{g^3}}$. Then $\frac{\sqrt l}{\sqrt{g^3}}=\sqrt{\frac{l}{g^3}}$.`),
 ex('s4-1-2', 'Using the definition', 'Sheet 4 [1] 2', r`Use the definition to find $f_x$ and $f_y$ for $f(x,y)=x^2y^2+xy-7$`, r`
@@ -431,18 +463,17 @@ z=x^3y^2-y\,x^{-2}+y^{-1}
 ! \pd{z}{y}=2x^3y-\frac{1}{x^2}-\frac{1}{y^2}`),
 pr('s4-2-8', r`$z=\cos3x\sin4y$`, 'Sheet 4 [2] 8, Section 2', r`Find $\pd{z}{x}$ and $\pd{z}{y}$.`, r`
 ! \pd{z}{x}=-3\sin3x\sin4y
-? $\cos3x$ gives $-3\sin3x$. $\sin4y$ has no $x$, so it stays.
+? $\cos$ gives $-\sin$. The $3$ comes from the inside: $3x$ by $x$ is $3$. $\sin4y$ has no $x$, so it stays.
 ! \pd{z}{y}=4\cos3x\cos4y
-? $\sin4y$ gives $4\cos4y$. $\cos3x$ has no $y$, so it stays.`),
+? $\sin$ gives $\cos$. The $4$ comes from the inside: $4y$ by $y$ is $4$. $\cos3x$ has no $y$, so it stays.`),
 pr('e139-a', r`$z=2xy,\quad z=x^3-2xy+y^2,\quad z=\frac{x}{y}$`, 'Section 2, Lecture 2 Exercise 139, 1 to 3', r`Find $\pd{z}{x}$ and $\pd{z}{y}$ for each.`, r`
-z=2xy
-? This is the first function.
+# First function, z = 2xy:
 ! \pd{z}{x}=2y,\qquad\pd{z}{y}=2x
 ? By $x$, $2y$ is the number in front, so $x$ gives $2y$. By $y$, $2x$ is the number in front.
-z=x^3-2xy+y^2
-? This is the second function.
+# Second function, z = x³ − 2xy + y²:
 ! \pd{z}{x}=3x^2-2y,\qquad\pd{z}{y}=-2x+2y
 ? By $x$: $x^3$ gives $3x^2$, $-2xy$ gives $-2y$, and $y^2$ gives $0$.<br>By $y$: $x^3$ gives $0$, $-2xy$ gives $-2x$, and $y^2$ gives $2y$.
+# Third function, z = x ÷ y:
 z=x\,y^{-1}
 ? This is $\frac xy$ written as a power, so the power rule works for $y$.
 ! \pd{z}{x}=\frac1y,\qquad\pd{z}{y}=-\frac{x}{y^2}
@@ -451,7 +482,7 @@ pr('e139-4', r`$z=\sin(4x+3y)$`, 'Section 2, Lecture 2 Exercise 139, 4', r`Find 
 ! \pd{z}{x}=4\cos(4x+3y)
 ? $\sin$ gives $\cos$ and the inside stays. Then multiply by the derivative of the inside: $4x+3y$ by $x$ is $4$.
 ! \pd{z}{y}=3\cos(4x+3y)
-? $\sin$ becomes $\cos$, times the derivative of the inside: $4$ by $x$ and $3$ by $y$.`),
+? $\sin$ gives $\cos$ and the inside stays. The $3$ comes from the inside: $4x+3y$ by $y$ is $3$.`),
 pr('p5', r`Gas: $pV=mRT$`, 'The doctor’s explanation, Lecture 2 Problem 5', r`$m$ and $R$ are constants. Find $\pd{p}{T}$ and $\pd{p}{V}$.`, r`
 p=\frac{mRT}{V}
 ? Divide $pV=mRT$ by $V$ to get $p$ alone.
@@ -513,7 +544,7 @@ ex('x4', 'Show that the sum is zero', 'Section 2, Lecture 2 Example 4', r`$u=\si
 \pd{u}{x}=\frac{1}{\sqrt{1-\left(\frac xy\right)^2}}\left(\frac1y\right)+\frac{1}{1+\left(\frac yx\right)^2}\left(\frac{-y}{x^2}\right)
 ? $\sin^{-1}(\;)$ gives $\frac{1}{\sqrt{1-(\;)^2}}$ and $\tan^{-1}(\;)$ gives $\frac{1}{1+(\;)^2}$.<br>Multiply each one by the derivative of its inside: $\frac1y$ and $\frac{-y}{x^2}$.
 x\pd{u}{x}=\frac{x}{\sqrt{y^2-x^2}}-\frac{xy}{x^2+y^2}\quad\to(1)
-? The $y$ went inside the root: $y\sqrt{1-\frac{x^2}{y^2}}=\sqrt{y^2-x^2}$.
+? Multiply by $x$, because the question has $x\pd{u}{x}$.<br>First part: $x\cdot\frac1y=\frac xy$, and $y\sqrt{1-\frac{x^2}{y^2}}=\sqrt{y^2-x^2}$<br>Second part: $x\cdot\frac{-y}{x^2}=\frac{-y}{x}$, and $\frac{-y}{x}\cdot\frac{x^2}{x^2+y^2}=\frac{-xy}{x^2+y^2}$
 \pd{u}{y}=\frac{1}{\sqrt{1-\left(\frac xy\right)^2}}\left(\frac{-x}{y^2}\right)+\frac{1}{1+\left(\frac yx\right)^2}\left(\frac1x\right)
 ? The same two rules, $\sin^{-1}$ and $\tan^{-1}$, but the inside is differentiated by $y$: $\frac xy$ gives $\frac{-x}{y^2}$, and $\frac yx$ gives $\frac1x$.
 y\pd{u}{y}=\frac{-x}{\sqrt{y^2-x^2}}+\frac{xy}{x^2+y^2}\quad\to(2)
@@ -529,8 +560,8 @@ ex('x6', 'Three variables', 'Section 2, Lecture 2 Example 6', r`$V=(x^2+y^2+z^2)
 \pds{V}{x}=(x^2+y^2+z^2)^{-\frac52}\left[3x^2-(x^2+y^2+z^2)\right]
 ? Take $(\;)^{-\frac52}$ out of both. The second term leaves $3x^2$. The first leaves one bracket, because $-\frac52+1=-\frac32$.
 # y and z are the same, only the letter changes. Add the three:
-=(x^2+y^2+z^2)^{-\frac52}\left[3(x^2+y^2+z^2)-3(x^2+y^2+z^2)\right]
-? $3x^2+3y^2+3z^2=3(x^2+y^2+z^2)$, and we subtract the bracket three times.
+\pds{V}{x}+\pds{V}{y}+\pds{V}{z}=(\;)^{-\frac52}\left[3(x^2+y^2+z^2)-3(x^2+y^2+z^2)\right]
+? $(\;)$ is the bracket $x^2+y^2+z^2$, only written shorter.<br>$3x^2+3y^2+3z^2=3(x^2+y^2+z^2)$, and we subtract the bracket three times.
 ! \pds{V}{x}+\pds{V}{y}+\pds{V}{z}=0
 ? $3(x^2+y^2+z^2)-3(x^2+y^2+z^2)=0$, and $0$ times anything is $0$.`),
 ex('x14-3', 'Using a substitution', 'Section 2, Lecture 2 Exercise 1.4, 3', r`$u=\sin^{-1}\left(\frac{\sqrt x-\sqrt y}{\sqrt x+\sqrt y}\right)$. Show that $\pd{u}{x}=-\frac yx\pd{u}{y}$`, r`
@@ -541,11 +572,14 @@ a=\sqrt x,\qquad b=\sqrt y,\qquad t=\frac{a-b}{a+b}
 ? $t$ by $a$, times $a$ by $x$. For $t$ use the quotient rule:<br>$\frac{(\text{der first})(\text{second})-(\text{der second})(\text{first})}{(\text{second})^2}=\frac{(a+b)-(a-b)}{(a+b)^2}$
 \pd{t}{y}=\frac{-2a}{(a+b)^2}\cdot\frac{1}{2b}=\frac{-a}{b(a+b)^2}
 ? $t$ by $b$, times $b$ by $y$. The top is $-(a+b)-(a-b)=-2a$.
+# u is made of t, so go through t:
+\pd{u}{x}=\frac{1}{\sqrt{1-t^2}}\pd{t}{x},\qquad\pd{u}{y}=\frac{1}{\sqrt{1-t^2}}\pd{t}{y}
+? $u=\sin^{-1}t$, and that gives $\frac{1}{\sqrt{1-t^2}}$. Then multiply by the derivative of $t$. The first fraction is the same in both.
 # Divide them:
-\pd{t}{x}\div\pd{t}{y}=-\frac{b^2}{a^2}=-\frac yx
-? We divide because the question wants $\pd{u}{x}$ compared with $\pd{u}{y}$. $(a+b)^2$ is in both, so it cancels. Then $b^2=y$ and $a^2=x$.
+\pd{u}{x}\div\pd{u}{y}=\frac{b}{a(a+b)^2}\cdot\frac{b(a+b)^2}{-a}=-\frac{b^2}{a^2}=-\frac yx
+? We divide because the question compares $\pd{u}{x}$ with $\pd{u}{y}$. The root part and $(a+b)^2$ are in both, so they cancel. Then $b^2=y$ and $a^2=x$.
 ! \pd{u}{x}=-\frac yx\pd{u}{y}
-? $u=\sin^{-1}t$, so both sides get the same factor $\frac{1}{\sqrt{1-t^2}}$.`),
+? Multiply both sides by $\pd{u}{y}$, so it goes to the right side. That is what the question asked for.`),
 { gen: 'second', t: 'Find the second derivatives' },
 r`<h2>Solve these on paper</h2>`,
 pr('s4-4-1', r`$f(x,y)=\cos2x-x^2e^{5y}+3y^2$`, 'Sheet 4 [4] 1', r`Find the 2nd order derivatives and verify $f_{xy}=f_{yx}$.`, r`
@@ -693,8 +727,11 @@ ex('c3', 'Function of three brackets', 'The doctor’s explanation, Lecture 3 Pr
 # Let:
 r=y-z,\qquad s=z-x,\qquad t=x-y
 ? The function has three brackets inside. One letter for each bracket makes it $u=f(r,s,t)$, so the chain rule is easy.
-\pd{u}{x}=\pd{u}{r}(0)+\pd{u}{s}(-1)+\pd{u}{t}(1)=-\pd{u}{s}+\pd{u}{t}
-? Three roads to $x$: through $r$, $s$ and $t$. $r=y-z$ has no $x$, so it gives $0$. $s=z-x$ gives $-1$. $t=x-y$ gives $1$.
+\pd{u}{x}=\pd{u}{r}\pd{r}{x}+\pd{u}{s}\pd{s}{x}+\pd{u}{t}\pd{t}{x}
+? This is the chain rule. $u$ is made of $r$, $s$ and $t$, and each one can have $x$ in it. So there are three roads to $x$, and we add them.
+=\pd{u}{r}(0)+\pd{u}{s}(-1)+\pd{u}{t}(1)=-\pd{u}{s}+\pd{u}{t}
+? The three numbers are $\pd{r}{x}$, $\pd{s}{x}$ and $\pd{t}{x}$. $r=y-z$ has no $x$, so it gives $0$. $s=z-x$ gives $-1$. $t=x-y$ gives $1$.
+# The same rule by y, then by z:
 \pd{u}{y}=\pd{u}{r}(1)+\pd{u}{s}(0)+\pd{u}{t}(-1)=\pd{u}{r}-\pd{u}{t}
 ? Three roads to $y$. $r=y-z$ gives $1$. $s=z-x$ has no $y$, so it gives $0$. $t=x-y$ gives $-1$.
 \pd{u}{z}=\pd{u}{r}(-1)+\pd{u}{s}(1)+\pd{u}{t}(0)=-\pd{u}{r}+\pd{u}{s}
@@ -765,8 +802,11 @@ w_x=2x,\qquad w_y=0,\qquad w_z=1
 ? <b>First number $1$:</b> cover its row and column. $1\cdot1-2z\cdot0=1-0$<br><b>Second number $2y$, sign $-$:</b> cover its row and column. $0\cdot1-2z\cdot2x=0-4xz$<br><b>Third number:</b> it is $0$, so its part is $0$.
 =1+8xyz
 ? $1(1-0)=1$<br>$-2y(0-4xz)=-2y(-4xz)=+8xyz$, because minus times minus is plus.
+# The question wants the opposite one. The rule:
+J\,J'=1
+? $J$ is the one you found and $J'$ is the opposite one. You memorize this rule. It saves you from finding $x,y,z$ alone, and that is very hard here.
 ! \frac{\partial(x,y,z)}{\partial(u,v,w)}=\frac{1}{1+8xyz}
-? $J\,J'=1$, so the opposite one is $1$ over it.`),
+? $J\,J'=1$ gives $J'=\frac1J$, and $J=1+8xyz$.`),
 ex('j3', 'Find x, y, z first', 'Lecture 3 Jacobian 3, Section 3', r`$x+y+z=u,\quad y+z=uv,\quad z=uvw$. Evaluate $\frac{\partial(x,y,z)}{\partial(u,v,w)}$`, r`
 z=uvw
 ? This one is given, and it already has only $u,v,w$. We need $x$, $y$ and $z$ alone, because the question asks for the derivatives of $x,y,z$.
@@ -793,24 +833,27 @@ v=2xy=r^2\sin2\theta
 ? $2r^2\sin\theta\cos\theta$, and $2\sin\theta\cos\theta=\sin2\theta$.
 \J{u,v}{r,\theta}=\begin{vmatrix}2r\cos2\theta&-2r^2\sin2\theta\\2r\sin2\theta&2r^2\cos2\theta\end{vmatrix}
 ? Row 1 is $u$, row 2 is $v$. First by $r$, then by $\theta$. $\cos$ gives $-\sin$, so that one is negative.
+=(2r\cos2\theta)(2r^2\cos2\theta)-(-2r^2\sin2\theta)(2r\sin2\theta)
+? Multiply crosswise, ↘ minus ↙. The first two are on ↘ and the last two are on ↙.
 ! =4r^3(\cos^22\theta+\sin^22\theta)=4r^3
-? ↘ $2r\cos2\theta\cdot2r^2\cos2\theta=4r^3\cos^22\theta$<br>↙ $-4r^3\sin^22\theta$, and minus a minus gives plus.<br>We take $4r^3$ out because $\cos^2+\sin^2=1$.`),
+? $2r\cdot2r^2=4r^3$ in both, and minus a minus gives plus. Take $4r^3$ out. Then $\cos^22\theta+\sin^22\theta=1$, so only $4r^3$ is left.`),
 { gen: 'jacobian', t: 'Find the Jacobian' },
 r`<h2>Solve this on paper</h2>`,
 pr('j5', r`$u=\frac{yz}{x},\quad v=\frac{xz}{y},\quad w=\frac{xy}{z}$`, 'Section 3 Assignment, Lecture 3 Jacobian 5', r`Find $\frac{\partial(u,v,w)}{\partial(x,y,z)}$`, r`
 u_x=-\frac{yz}{x^2},\qquad u_y=\frac zx,\qquad u_z=\frac yx
-? The bottom letter gives $-\frac{1}{x^2}$. The other letters are numbers.
+? $u=\frac{yz}{x}$. By $x$, $\frac1x$ gives $-\frac{1}{x^2}$ and $yz$ is a number. By $y$, $\frac zx$ is the number in front of $y$. By $z$, $\frac yx$ is the number in front of $z$.
 v_x=\frac zy,\qquad v_y=-\frac{xz}{y^2},\qquad v_z=\frac xy
-? The same for $v=\frac{xz}{y}$.
+? $v=\frac{xz}{y}$. $\frac zy$ is the number in front of $x$. By $y$, $\frac1y$ gives $-\frac{1}{y^2}$. $\frac xy$ is the number in front of $z$.
 w_x=\frac yz,\qquad w_y=\frac xz,\qquad w_z=-\frac{xy}{z^2}
-? The same for $w=\frac{xy}{z}$.
+? $w=\frac{xy}{z}$. $\frac yz$ is the number in front of $x$, and $\frac xz$ is in front of $y$. By $z$, $\frac1z$ gives $-\frac{1}{z^2}$.
 J=\begin{vmatrix}-\frac{yz}{x^2}&\frac zx&\frac yx\\[4pt]\frac zy&-\frac{xz}{y^2}&\frac xy\\[4pt]\frac yz&\frac xz&-\frac{xy}{z^2}\end{vmatrix}
 ? The nine come from the three lines above: row 1 is $u$, row 2 is $v$, row 3 is $w$.
 # Take 1/x², 1/y², 1/z² out of the rows, then yz, xz, xy out of the columns:
 =\frac{(yz)(xz)(xy)}{x^2y^2z^2}\begin{vmatrix}-1&1&1\\1&-1&1\\1&1&-1\end{vmatrix}
 ? Row 1 has $\frac{1}{x^2}$ in it, row 2 has $\frac{1}{y^2}$ and row 3 has $\frac{1}{z^2}$. Then the columns have $yz$, $xz$ and $xy$.<br>We take them out to leave only $1$ and $-1$. The fraction in front is $1$, because $(yz)(xz)(xy)=x^2y^2z^2$.
+# Open along the first row, signs + − +:
 ! =-1(1-1)-1(-1-1)+1(1+1)=4
-? $0+2+2=4$.`),
+? The fraction in front is $1$.<br><b>First number $-1$:</b> cover its row and column. $(-1)(-1)-1\cdot1=1-1$<br><b>Second number $1$, sign $-$:</b> $1\cdot(-1)-1\cdot1=-1-1$<br><b>Third number $1$:</b> $1\cdot1-(-1)\cdot1=1+1$<br>So $0+2+2=4$.`),
 ]});
 
 LESSONS.push({ id: 'depend', t: 'Functional dependence', src: 'Lecture 3, Section 3, the doctor’s explanation', part: 'Partial differentiation', body: [
@@ -827,8 +870,10 @@ v_x=\frac{1}{1+x^2},\qquad v_y=\frac{1}{1+y^2}
 ? The derivative of $\tan^{-1}x$ is $\frac{1}{1+x^2}$. $\tan^{-1}y$ has no $x$, so it becomes $0$.
 \J{u,v}{x,y}=\begin{vmatrix}\frac{1+y^2}{(1-xy)^2}&\frac{1+x^2}{(1-xy)^2}\\[6pt]\frac{1}{1+x^2}&\frac{1}{1+y^2}\end{vmatrix}
 ? These are the four derivatives you just found. Row 1 is $u_x$ then $u_y$. Row 2 is $v_x$ then $v_y$.
+=\frac{1+y^2}{(1-xy)^2}\cdot\frac{1}{1+y^2}-\frac{1+x^2}{(1-xy)^2}\cdot\frac{1}{1+x^2}
+? Multiply crosswise, ↘ minus ↙: $u_x$ times $v_y$, minus $u_y$ times $v_x$.
 =\frac{1}{(1-xy)^2}-\frac{1}{(1-xy)^2}=0
-? In each product the same bracket is on top and below, so it cancels.
+? $1+y^2$ is on the top and the bottom of the first part, so it cancels. $1+x^2$ cancels in the second part. What is left is the same thing twice, so it gives $0$.
 # So u and v are functionally dependent.
 v=\tan^{-1}x+\tan^{-1}y=\tan^{-1}\left(\frac{x+y}{1-xy}\right)
 ? This is a ready rule: $\tan^{-1}x+\tan^{-1}y=\tan^{-1}\left(\frac{x+y}{1-xy}\right)$. We use it because its inside is the same as $u$.
