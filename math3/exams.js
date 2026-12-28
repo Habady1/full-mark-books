@@ -79,6 +79,7 @@ xq('x-lim1', 'limits', 'Limit that does not exist', r`Show that $\lim_{(x,y)\to(
 /* ---------- partial derivatives ---------- */
 xq('x-def1', 'partial', 'Partial derivatives from the definition', r`Using the basic definition of partial derivative, find $\pd{f}{x}$ and $\pd{f}{y}$ for $f(x,y)=xy^2+yx^2+5$`, r`
 # Δx is how much x moved. Δy is how much y moved. Leave them as letters.
+# Part 1, by x:
 \pd{f}{x}=\lim_{\Delta x\to0}\frac{f(x+\Delta x,y)-f(x,y)}{\Delta x}
 ? This is the definition: move $x$ a little, and see how much $f$ changed.
 =\lim_{\Delta x\to0}\frac{(x+\Delta x)y^2+y(x+\Delta x)^2+5-(xy^2+yx^2+5)}{\Delta x}
@@ -87,6 +88,7 @@ xq('x-def1', 'partial', 'Partial derivatives from the definition', r`Using the b
 ? Open the brackets. Every term without $\Delta x$ cancels.
 ! \pd{f}{x}=\lim_{\Delta x\to0}(y^2+2xy+y\,\Delta x)=y^2+2xy
 ? Divide by $\Delta x$, then put $\Delta x=0$.
+# Part 2, by y:
 \pd{f}{y}=\lim_{\Delta y\to0}\frac{f(x,y+\Delta y)-f(x,y)}{\Delta y}
 ? The same definition, but $y$ moves.
 =\lim_{\Delta y\to0}\frac{x(y+\Delta y)^2+(y+\Delta y)x^2+5-(xy^2+yx^2+5)}{\Delta y}
@@ -161,16 +163,23 @@ z_{yx}=\cos xy-xy\sin xy
 
 /* ---------- chain rule ---------- */
 xq('x-ch1', 'chain', 'Chain rule with $s$ and $t$', r`Use the chain rule to find $\pd{z}{t},\;\pd{z}{s}$ where $z(x,y)=\sin^{-1}(x+y)$, $\;x=s+t$, $\;y=s-t$. (The paper writes arcsin.)`, r`
+# The question asks for two answers. Both need this first:
 \pd{z}{x}=\pd{z}{y}=\frac{1}{\sqrt{1-(x+y)^2}}
-? The $\sin^{-1}$ rule. The inside $x+y$ gives $1$ by $x$ and $1$ by $y$.
+? The $\sin^{-1}$ rule: $\frac{\text{der inside}}{\sqrt{1-\text{inside}^2}}$. The inside is $x+y$, and it gives $1$ by $x$ and $1$ by $y$. So the two are the same.
+# Part 1, by t:
 \pd{z}{t}=\pd{z}{x}\pd{x}{t}+\pd{z}{y}\pd{y}{t}=\pd{z}{x}(1)+\pd{z}{y}(-1)
-? Two roads to $t$. $x=s+t$ gives $1$, and $y=s-t$ gives $-1$.
+? Two roads to $t$: through $x$ and through $y$. $x=s+t$ gives $1$, and $y=s-t$ gives $-1$.
 ! \pd{z}{t}=0
-? The two parts are the same with opposite signs.
-\pd{z}{s}=\pd{z}{x}(1)+\pd{z}{y}(1)=\frac{2}{\sqrt{1-(x+y)^2}}
-? Two roads to $s$. Both give $1$.
+? $\pd{z}{x}$ and $\pd{z}{y}$ are the same, so one minus the other is $0$.
+# Part 2, by s:
+\pd{z}{s}=\pd{z}{x}\pd{x}{s}+\pd{z}{y}\pd{y}{s}=\pd{z}{x}(1)+\pd{z}{y}(1)
+? Two roads to $s$. $x=s+t$ gives $1$, and $y=s-t$ gives $1$ too.
+=\frac{1}{\sqrt{1-(x+y)^2}}+\frac{1}{\sqrt{1-(x+y)^2}}=\frac{2}{\sqrt{1-(x+y)^2}}
+? The same thing twice, so $1+1=2$ on the top. This is where the $2$ comes from.
+x+y=(s+t)+(s-t)=2s\;\Rightarrow\;(x+y)^2=4s^2
+? The answer must have $s$ and $t$, not $x$ and $y$. $t$ cancels, and $(2s)^2=4s^2$.
 ! \pd{z}{s}=\frac{2}{\sqrt{1-4s^2}}
-? $x+y=(s+t)+(s-t)=2s$.`, { fig: { tree: 'z:x,y:s,t' } });
+? Put $4s^2$ in place of $(x+y)^2$.`, { fig: { tree: 'z:x,y:s,t' } });
 xq('x-ch2', 'chain', 'Chain rule with $u$ and $v$', r`If $z=u^2-v^2$, $\;u=x\cos y$ and $v=x\sin y$, find $\pd{z}{x}$ and $\pd{z}{y}$`, r`
 \pd{z}{u}=2u,\qquad\pd{z}{v}=-2v
 ? Differentiate $z=u^2-v^2$ by each letter.
@@ -178,10 +187,12 @@ xq('x-ch2', 'chain', 'Chain rule with $u$ and $v$', r`If $z=u^2-v^2$, $\;u=x\cos
 ? By $x$, $\cos y$ and $\sin y$ are numbers.
 \pd{u}{y}=-x\sin y,\qquad\pd{v}{y}=x\cos y
 ? By $y$, $x$ is a number. $\cos$ gives $-\sin$ and $\sin$ gives $\cos$.
+# Part 1, by x:
 \pd{z}{x}=\pd{z}{u}\pd{u}{x}+\pd{z}{v}\pd{v}{x}=2u\cos y-2v\sin y
 ? Two roads from $z$ to $x$: through $u$ and through $v$.
 ! \pd{z}{x}=2x(\cos^2y-\sin^2y)=2x\cos2y
 ? Put $u=x\cos y$ and $v=x\sin y$ back. $\cos^2y-\sin^2y=\cos2y$.
+# Part 2, by y:
 \pd{z}{y}=\pd{z}{u}\pd{u}{y}+\pd{z}{v}\pd{v}{y}=-2ux\sin y-2vx\cos y
 ? The same two roads, but to $y$.
 ! \pd{z}{y}=-4x^2\sin y\cos y=-2x^2\sin2y
