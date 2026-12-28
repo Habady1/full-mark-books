@@ -17,10 +17,18 @@ u_y=4y^3+4x-4y=0\quad\to(2)
 # Put y = −x in (1):
 4x^3-8x=0\;\Rightarrow\;x=0,\;\sqrt2,\;-\sqrt2
 ? (1) has $x$ and $y$ together, and you can't solve one equation with two unknowns. With $y=-x$ only $x$ is left.<br>$4y$ becomes $-4x$, so $-4x-4x=-8x$. Then $4x(x^2-2)=0$.
+# Put each x in y = −x:
+\text{Points: }(0,0),\quad(\sqrt2,-\sqrt2),\quad(-\sqrt2,\sqrt2)
+? A point needs $x$ and $y$. Each $y$ is its $x$ with the opposite sign.
 u_{xx}=12x^2-4,\qquad u_{yy}=12y^2-4,\qquad u_{xy}=4
 ? $4x^3-4x$ by $x$ gives $12x^2-4$. $4y^3-4y$ by $y$ gives $12y^2-4$. $4y$ by $y$ gives $4$. We need them for the test.
-! (0,0):\;\D=(-4)(-4)-(4)^2=0,\;\text{not an extreme point}
+# The test:
+\D=u_{xx}u_{yy}-(u_{xy})^2
+? You memorize this formula. It tells you the kind of the point, and that is why we found the three second derivatives.<br>$\D>0$ and $u_{xx}>0$: minimum.<br>$\D>0$ and $u_{xx}<0$: maximum.<br>$\D<0$: saddle point.<br>$\D=0$: the test fails.
+(0,0):\quad\D=(-4)(-4)-(4)^2=0
 ? The numbers come from the second derivatives at $x=0$ and $y=0$: $-4$, $-4$ and $4$. $\D=u_{xx}u_{yy}-(u_{xy})^2$, and when it is $0$ the test fails.
+! (0,0):\;\text{Not an extreme point}
+? $\D=0$, so the test can't tell its kind. The doctor writes it this way.
 # At (√2, −√2) and (−√2, √2):
 \D=(20)(20)-(4)^2=384>0,\qquad u_{xx}=20>0
 ? The numbers come from $x^2=2$ and $y^2=2$: $12(2)-4=20$ for both. $u_{xy}$ is always $4$.
@@ -43,6 +51,9 @@ f_{yy}=2x^3-2x^4-6x^3y=-\frac18
 ? Differentiate $f_y$ by $y$ again. The $-\frac18$ comes from putting the same point: $\frac14-\frac18-\frac14$.
 f_{xy}=6x^2y-8x^3y-9x^2y^2=-\frac{1}{12}
 ? Differentiate $f_x$ by $y$. The $-\frac{1}{12}$ comes from putting the same point: $\frac12-\frac13-\frac14$.
+# The test:
+\D=f_{xx}f_{yy}-(f_{xy})^2
+? You memorize this formula. It tells you the kind of the point, and that is why we found the three second derivatives.<br>$\D>0$ and $f_{xx}>0$: minimum.<br>$\D>0$ and $f_{xx}<0$: maximum.<br>$\D<0$: saddle point.<br>$\D=0$: the test fails.
 \D=\left(-\frac19\right)\left(-\frac18\right)-\left(-\frac{1}{12}\right)^2=\frac{1}{144}>0
 ? $\D=f_{xx}f_{yy}-(f_{xy})^2$, so $\frac{1}{72}-\frac{1}{144}$.
 ! \text{Maximum at }\left(\frac12,\frac13\right)=\frac18\cdot\frac19\cdot\frac16=\frac{1}{432}
@@ -61,6 +72,9 @@ f_{xx}=-2y=-\frac{200}{3},\qquad f_{yy}=-2x=-\frac{200}{3}
 ? In $f_x$ only $-2xy$ has $x$, so it gives $-2y$. In $f_y$ only $-2xy$ has $y$, so it gives $-2x$. Then put $\frac{100}{3}$.
 f_{xy}=100-2x-2y=-\frac{100}{3}
 ? $f_x=100y-2xy-y^2$ by $y$ gives $100-2x-2y$. Then $\frac{300-200-200}{3}=-\frac{100}{3}$.
+# The test:
+\D=f_{xx}f_{yy}-(f_{xy})^2
+? You memorize this formula. It tells you the kind of the point, and that is why we found the three second derivatives.<br>$\D>0$ and $f_{xx}>0$: minimum.<br>$\D>0$ and $f_{xx}<0$: maximum.<br>$\D<0$: saddle point.<br>$\D=0$: the test fails.
 \D=\left(-\frac{200}{3}\right)^2-\left(-\frac{100}{3}\right)^2=\frac{10000}{3}>0
 ? $\D=f_{xx}f_{yy}-(f_{xy})^2$. $f_{xx}<0$, so it is a maximum.
 ! x=y=z=\frac{100}{3}
@@ -109,6 +123,9 @@ f_{yy}=24x^3-6x^4-24x^3y=-96
 ? Differentiate $f_y$ by $y$ again. The $-96$ comes from putting $x=2$ and $y=1$: $192-96-192$.
 f_{xy}=72x^2y-24x^3y-36x^2y^2=-48
 ? Differentiate $f_x$ by $y$. The $-48$ comes from putting $x=2$ and $y=1$: $288-192-144$.
+# The test:
+\D=f_{xx}f_{yy}-(f_{xy})^2
+? You memorize this formula. It tells you the kind of the point, and that is why we found the three second derivatives.<br>$\D>0$ and $f_{xx}>0$: minimum.<br>$\D>0$ and $f_{xx}<0$: maximum.<br>$\D<0$: saddle point.<br>$\D=0$: the test fails.
 \D=(-48)(-96)-(-48)^2=2304>0
 ? $\D=f_{xx}f_{yy}-(f_{xy})^2$.
 ! \text{Maximum at }(2,1)=(8)(1)(12-6-4)=16
@@ -127,6 +144,9 @@ x=0:\quad-4y-4=0\;\Rightarrow\;y=-1
 ? $x=0$ makes $f_x=0$ too, so we use $f_y$ again to get its $y$: $-4y=4$.
 f_{xx}=2y-6,\qquad f_{yy}=-4,\qquad f_{xy}=2x
 ? $2xy-6x$ by $x$ gives $2y-6$. $x^2-4y-4$ by $y$ gives $-4$. $2xy$ by $y$ gives $2x$. We need them for the test.
+# The test:
+\D=f_{xx}f_{yy}-(f_{xy})^2
+? You memorize this formula. It tells you the kind of the point, and that is why we found the three second derivatives.<br>$\D>0$ and $f_{xx}>0$: minimum.<br>$\D>0$ and $f_{xx}<0$: maximum.<br>$\D<0$: saddle point.<br>$\D=0$: the test fails.
 ! (\pm4,3):\;\D=(0)(-4)-(\pm8)^2=-64<0,\;\text{Saddle points}
 ? The numbers come from the second derivatives at $y=3$ and $x=\pm4$: $2(3)-6=0$, $-4$ and $2(\pm4)=\pm8$. $\D=f_{xx}f_{yy}-(f_{xy})^2$, and negative always means saddle.
 (0,-1):\quad\D=(-8)(-4)-(0)^2=32>0,\qquad f_{xx}=-8<0
@@ -146,6 +166,9 @@ f_y=4y^3-4a^2x=0\;\Rightarrow\;y^3=a^2x\quad\to(2)
 ? A point needs $x$ and $y$. Each $y$ comes from (1): $0$ gives $0$, $a$ gives $\frac{a^3}{a^2}=a$, and $-a$ gives $-a$.
 f_{xx}=12x^2,\qquad f_{yy}=12y^2,\qquad f_{xy}=-4a^2
 ? $4x^3$ by $x$ gives $12x^2$. $4y^3$ by $y$ gives $12y^2$. $-4a^2y$ by $y$ gives $-4a^2$. We need them for the test.
+# The test:
+\D=f_{xx}f_{yy}-(f_{xy})^2
+? You memorize this formula. It tells you the kind of the point, and that is why we found the three second derivatives.<br>$\D>0$ and $f_{xx}>0$: minimum.<br>$\D>0$ and $f_{xx}<0$: maximum.<br>$\D<0$: saddle point.<br>$\D=0$: the test fails.
 ! (0,0):\;\D=0-16a^4<0,\;\text{Saddle point}
 ? The numbers come from the second derivatives at $x=0$ and $y=0$: $0$, $0$ and $-4a^2$, and $(-4a^2)^2=16a^4$. $\D=f_{xx}f_{yy}-(f_{xy})^2$, and negative always means saddle.
 # At (a, a) and (−a, −a):
@@ -164,6 +187,9 @@ f_y=x(a-x-2y)=0
 ? $x=0$ with $y=0$ gives $(0,0)$. $y=0$ with $a-x-2y=0$ gives $(a,0)$. $x=0$ with $a-2x-y=0$ gives $(0,a)$. The two brackets together give $\left(\frac a3,\frac a3\right)$.
 f_{xx}=-2y,\qquad f_{yy}=-2x,\qquad f_{xy}=a-2x-2y
 ? $f_x=ay-2xy-y^2$ by $x$ gives $-2y$, and by $y$ gives $a-2x-2y$. $f_y=ax-x^2-2xy$ by $y$ gives $-2x$. We need them for the test.
+# The test:
+\D=f_{xx}f_{yy}-(f_{xy})^2
+? You memorize this formula. It tells you the kind of the point, and that is why we found the three second derivatives.<br>$\D>0$ and $f_{xx}>0$: minimum.<br>$\D>0$ and $f_{xx}<0$: maximum.<br>$\D<0$: saddle point.<br>$\D=0$: the test fails.
 ! (0,0),(a,0),(0,a):\;\D=0-a^2<0,\;\text{Saddle points}
 ? $x$ or $y$ is $0$, so $f_{xx}f_{yy}=0$. $f_{xy}$ is $a$ or $-a$.
 # At (a/3, a/3):
@@ -181,53 +207,91 @@ $$\begin{aligned}f(x,y)={}&f(a,b)\\&+f_x(a,b)(x-a)+f_y(a,b)(y-b)\\&+\tfrac12f_{x
 $$\begin{aligned}\frac{1}{3!}\big[&f_{xxx}(x-a)^3+3f_{xxy}(x-a)^2(y-b)\\&+3f_{xyy}(x-a)(y-b)^2+f_{yyy}(y-b)^3\big]\end{aligned}$$</div>
 <div class="how"><h3>How to solve</h3><ol><li>Read $a$ and $b$ from the question. “In powers of $(x-1)$ and $(y+2)$” means $a=1,\;b=-2$.</li><li>Make a list of six lines: $f,\,f_x,\,f_y,\,f_{xy},\,f_{xx},\,f_{yy}$. Beside each one, its value at $(a,b)$.</li><li>Put the six numbers in the standard form.</li><li>Take the common factor out.</li></ol></div>`,
 ex('t1', 'The lecture example', 'The doctor’s explanation, Lecture 5 Problem 1, Section 5 Q1', r`Expand $e^x\cos y$ about the point $\left(1,\frac\pi4\right)$`, r`
+# 1. Write the formula:
+\begin{aligned}f(x,y)={}&f+f_x(x-a)+f_y(y-b)+\tfrac12f_{xx}(x-a)^2\\&+f_{xy}(x-a)(y-b)+\tfrac12f_{yy}(y-b)^2+\cdots\end{aligned}
+? This is Taylor's formula, you memorize it. It needs six numbers: $f,\;f_x,\;f_y,\;f_{xx},\;f_{xy},\;f_{yy}$. That is why we find them next. The point is $\left(1,\frac\pi4\right)$, so $a=1$ and $b=\frac\pi4$.
+# 2. Find the six numbers. Put x = 1 and y = π/4 in each one:
 f=e^x\cos y\;\to\;\frac{e}{\sqrt2}
-? $x=1$ and $y=\frac\pi4$ come from the point in the question. $\cos\frac\pi4=\sin\frac\pi4=\frac{1}{\sqrt2}$ and $e^1=e$. Taylor's formula needs the values at this point.
-f_x=e^x\cos y\;\to\;\frac{e}{\sqrt2},\qquad f_y=-e^x\sin y\;\to\;-\frac{e}{\sqrt2}
-? $e^x$ stays the same. $\cos y$ gives $-\sin y$.
-f_{xx}=e^x\cos y\;\to\;\frac{e}{\sqrt2},\qquad f_{yy}=-e^x\cos y\;\to\;-\frac{e}{\sqrt2}
-? $f_x=e^x\cos y$ by $x$ stays the same. $f_y=-e^x\sin y$ by $y$ gives $-e^x\cos y$, because $\sin$ gives $\cos$.
+? $e^1=e$ and $\cos\frac\pi4=\frac{1}{\sqrt2}$, so $e\cdot\frac{1}{\sqrt2}$.
+f_x=e^x\cos y\;\to\;\frac{e}{\sqrt2}
+? $e^x$ by $x$ stays $e^x$, so nothing changed and the number is the same.
+f_y=-e^x\sin y\;\to\;-\frac{e}{\sqrt2}
+? The minus comes from $\cos y$, which gives $-\sin y$. And $\sin\frac\pi4=\frac{1}{\sqrt2}$ too.
+f_{xx}=e^x\cos y\;\to\;\frac{e}{\sqrt2}
+? This is $f_x=e^x\cos y$ by $x$ again. $e^x$ stays, so nothing changed.
 f_{xy}=-e^x\sin y\;\to\;-\frac{e}{\sqrt2}
-? $f_x=e^x\cos y$ by $y$: the minus comes from $\cos y$, which gives $-\sin y$.
-! \begin{aligned}e^x\cos y=\frac{e}{\sqrt2}\Big[&1+(x-1)-\left(y-\tfrac\pi4\right)\\&-(x-1)\left(y-\tfrac\pi4\right)+\tfrac12(x-1)^2\\&-\tfrac12\left(y-\tfrac\pi4\right)^2+\cdots\Big]\end{aligned}
-? The six numbers go in Taylor's formula with $a=1$ and $b=\frac\pi4$. $\frac{e}{\sqrt2}$ is in all of them, so it goes outside and leaves $1$ or $-1$. The $\frac12$ is from the formula.`),
+? This is $f_x=e^x\cos y$ by $y$. $\cos y$ gives $-\sin y$.
+f_{yy}=-e^x\cos y\;\to\;-\frac{e}{\sqrt2}
+? This is $f_y=-e^x\sin y$ by $y$ again. $\sin y$ gives $\cos y$, and the minus stays.
+# 3. Put the six numbers in the formula:
+\begin{aligned}={}&\tfrac{e}{\sqrt2}+\tfrac{e}{\sqrt2}(x-1)-\tfrac{e}{\sqrt2}\left(y-\tfrac\pi4\right)+\tfrac12\cdot\tfrac{e}{\sqrt2}(x-1)^2\\&-\tfrac{e}{\sqrt2}(x-1)\left(y-\tfrac\pi4\right)-\tfrac12\cdot\tfrac{e}{\sqrt2}\left(y-\tfrac\pi4\right)^2+\cdots\end{aligned}
+? Each number goes in its place in the formula. The two $\frac12$ are from the formula.
+# 4. e ÷ √2 is in every term, so take it out:
+! \begin{aligned}e^x\cos y=\frac{e}{\sqrt2}\Big[&1+(x-1)-\left(y-\tfrac\pi4\right)+\tfrac12(x-1)^2\\&-(x-1)\left(y-\tfrac\pi4\right)-\tfrac12\left(y-\tfrac\pi4\right)^2+\cdots\Big]\end{aligned}
+? The $1$ is what is left from the first term. This is only to make the answer shorter.`),
 r`<div class="warn"><b>Slide mistake.</b> Lecture 5 writes $f_{xx}=-e^x\cos y$. It has no minus: differentiating $e^x\cos y$ by $x$ changes nothing. The section and the final answer are right.</div>`,
 ex('t2', 'Polynomial, third order', 'The doctor’s explanation, Lecture 5 Problem 2, Section 5', r`Expand $x^2y+3y-2$ in powers of $(x-1)$ and $(y+2)$`, r`
+# 1. Write the formula, up to the third order:
+\begin{aligned}f(x,y)={}&f+f_x(x-a)+f_y(y-b)+\tfrac12f_{xx}(x-a)^2\\&+f_{xy}(x-a)(y-b)+\tfrac12f_{yy}(y-b)^2\\&+\tfrac16\left[f_{xxx}(x-a)^3+3f_{xxy}(x-a)^2(y-b)+\cdots\right]\end{aligned}
+? This is Taylor's formula, you memorize it. It needs the numbers $f,\;f_x,\;f_y$ and so on. That is why we find them next.<br>$(x-1)$ gives $a=1$. $(y+2)=(y-(-2))$ gives $b=-2$. The third order is there because $x^2y$ has power $3$.
+# 2. Find the numbers. Put x = 1 and y = −2 in each one:
 f=x^2y+3y-2\;\to\;-10
-? $x=1$ and $y=-2$ come from $(x-1)$ and $(y+2)$ in the question. $-2-6-2=-10$. Taylor's formula needs the values at this point.
-f_x=2xy\;\to\;-4,\qquad f_y=x^2+3\;\to\;4
-? $x^2y$ by $x$ gives $2xy$, and $2(1)(-2)=-4$. By $y$ it gives $x^2$ and $3y$ gives $3$, so $1+3=4$.
+? $1(-2)+3(-2)-2=-2-6-2$.
+f_x=2xy\;\to\;-4
+? $x^2$ gives $2x$, and $3y-2$ has no $x$. Then $2(1)(-2)=-4$.
+f_y=x^2+3\;\to\;4
+? $x^2y$ gives $x^2$ and $3y$ gives $3$. Then $1+3=4$.
 f_{xx}=2y\;\to\;-4,\qquad f_{xy}=2x\;\to\;2,\qquad f_{yy}=0
-? Differentiate again. $f_y$ has no $y$, so $f_{yy}=0$.
+? $f_x=2xy$ by $x$ gives $2y$, and by $y$ gives $2x$. $f_y=x^2+3$ has no $y$, so it gives $0$.
 f_{xxy}=2,\qquad f_{xxx}=f_{xyy}=f_{yyy}=0
 ? $f_{xx}=2y$ by $y$ gives $2$. The others have nothing left to differentiate, so they give $0$.
-\begin{aligned}f={}&-10-4(x-1)+4(y+2)+\tfrac12(-4)(x-1)^2\\&+2(x-1)(y+2)+\tfrac16\left[3(2)(x-1)^2(y+2)\right]\end{aligned}
-? Put the numbers in Taylor's formula. $(y-b)=(y+2)$, because $b=-2$.
+# 3. Put the numbers in the formula:
+\begin{aligned}={}&-10-4(x-1)+4(y+2)+\tfrac12(-4)(x-1)^2\\&+2(x-1)(y+2)+\tfrac16\left[3(2)(x-1)^2(y+2)\right]\end{aligned}
+? Each number goes in its place. The terms with $0$ disappear. The $\frac12$, the $\frac16$ and the $3$ are from the formula.
 ! \begin{aligned}x^2y+3y-2={}&-10-4(x-1)+4(y+2)\\&-2(x-1)^2+2(x-1)(y+2)\\&+(x-1)^2(y+2)\end{aligned}
-? $\frac12(-4)=-2$ and $\frac16\cdot3\cdot2=1$.`),
+? $-2$ comes from $\frac12(-4)$, and $1$ comes from $\frac16\cdot3\cdot2$.`),
 r`<div class="warn"><b>Slide mistakes.</b> In this problem Lecture 5 writes $f_x(1,-2)=-10$, $f_{xy}(1,-2)=4$ and starts the answer with $+10$. The correct values are $-4$, $2$ and $-10$. Check with $x=1,y=-2$: the left side is $-10$, so the answer must start with $-10$.</div>`,
 { gen: 'taylor', t: 'The six numbers' },
 r`<h2>Solve these on paper</h2>`,
 pr('t3', r`$f(x,y)=x\,e^y$ near $(1,0)$`, 'Section 5 Q2', 'Expand.', r`
+# 1. Write the formula:
+\begin{aligned}f(x,y)={}&f+f_x(x-a)+f_y(y-b)+\tfrac12f_{xx}(x-a)^2\\&+f_{xy}(x-a)(y-b)+\tfrac12f_{yy}(y-b)^2+\cdots\end{aligned}
+? This is Taylor's formula, you memorize it. It needs six numbers: $f,\;f_x,\;f_y,\;f_{xx},\;f_{xy},\;f_{yy}$. That is why we find them next. The point is $(1,0)$, so $a=1$ and $b=0$.
+# 2. Find the six numbers. Put x = 1 and y = 0 in each one:
 f=xe^y\;\to\;1
-? $x=1$ and $y=0$ come from the point in the question. $1\cdot e^0=1$. Taylor's formula needs the values at this point.
-f_x=e^y\;\to\;1,\qquad f_y=xe^y\;\to\;1
-? $xe^y$ by $x$ gives $e^y$, because $e^y$ is a number. By $y$ it stays $xe^y$. Then $e^0=1$ and $1\cdot e^0=1$.
+? $1\cdot e^0=1$.
+f_x=e^y\;\to\;1
+? $x$ gives $1$, and $e^y$ is a number, so it stays. Then $e^0=1$.
+f_y=xe^y\;\to\;1
+? $e^y$ by $y$ stays $e^y$, and $x$ is a number. Then $1\cdot e^0=1$.
 f_{xx}=0,\qquad f_{xy}=e^y\;\to\;1,\qquad f_{yy}=xe^y\;\to\;1
-? Differentiate again. $f_x$ has no $x$, so $f_{xx}=0$.
+? $f_x=e^y$ has no $x$, so $f_{xx}=0$. By $y$ it stays $e^y$. $f_y=xe^y$ by $y$ stays the same.
+# 3. Put the six numbers in the formula:
+=1+1(x-1)+1(y-0)+\tfrac12(0)(x-1)^2+1(x-1)(y-0)+\tfrac12(1)(y-0)^2+\cdots
+? Each number goes in its place in the formula. The two $\frac12$ are from the formula.
 ! xe^y=1+(x-1)+y+(x-1)y+\tfrac12y^2+\cdots
-? $b=0$, so $(y-b)$ is just $y$. $f_{xx}=0$, so its term disappears.`),
+? $(y-0)$ is just $y$. The term with $0$ disappears.`),
 pr('t4', r`$f(x,y)=e^{xy}$ near $(1,1)$`, 'Section 5 Q3', 'Expand.', r`
+# 1. Write the formula:
+\begin{aligned}f(x,y)={}&f+f_x(x-a)+f_y(y-b)+\tfrac12f_{xx}(x-a)^2\\&+f_{xy}(x-a)(y-b)+\tfrac12f_{yy}(y-b)^2+\cdots\end{aligned}
+? This is Taylor's formula, you memorize it. It needs six numbers: $f,\;f_x,\;f_y,\;f_{xx},\;f_{xy},\;f_{yy}$. That is why we find them next. The point is $(1,1)$, so $a=1$ and $b=1$.
+# 2. Find the six numbers. Put x = 1 and y = 1 in each one:
 f=e^{xy}\;\to\;e
-? $x=1$ and $y=1$ come from the point in the question. $e^{1\cdot1}=e$. Taylor's formula needs the values at this point.
-f_x=ye^{xy}\;\to\;e,\qquad f_y=xe^{xy}\;\to\;e
-? The $y$ and the $x$ in front come from the power: $xy$ by $x$ is $y$, and by $y$ is $x$. Then $1\cdot e^1=e$.
+? $e^{1\cdot1}=e$.
+f_x=ye^{xy}\;\to\;e
+? The $y$ comes from the power: $xy$ by $x$ is $y$. Then $1\cdot e=e$.
+f_y=xe^{xy}\;\to\;e
+? The $x$ comes from the power: $xy$ by $y$ is $x$. Then $1\cdot e=e$.
 f_{xx}=y^2e^{xy}\;\to\;e,\qquad f_{yy}=x^2e^{xy}\;\to\;e
-? The same again, so another $y$ or another $x$ comes down.
+? $f_x$ by $x$ brings another $y$ down, so $y^2$. $f_y$ by $y$ brings another $x$ down, so $x^2$.
 f_{xy}=(1+xy)e^{xy}\;\to\;2e
-? $f_x=y\,e^{xy}$ has $y$ in both parts, so use the product rule.<br><b>Product rule:</b> $(\text{der first})(\text{second})+(\text{der second})(\text{first})$
-! \begin{aligned}e^{xy}=e\Big[&1+(x-1)+(y-1)+2(x-1)(y-1)\\&+\tfrac12(x-1)^2+\tfrac12(y-1)^2+\cdots\Big]\end{aligned}
-? The numbers go in Taylor's formula with $a=1$ and $b=1$. $e$ is in all of them, so it goes outside. The $2$ is from $f_{xy}=2e$, and the $\frac12$ is from the formula.`),
+? $f_x=ye^{xy}$ has $y$ twice, so it gives two parts: $e^{xy}$ and $xy\,e^{xy}$. Then $1+1=2$.
+# 3. Put the six numbers in the formula:
+\begin{aligned}={}&e+e(x-1)+e(y-1)+\tfrac12e(x-1)^2\\&+2e(x-1)(y-1)+\tfrac12e(y-1)^2+\cdots\end{aligned}
+? Each number goes in its place in the formula. The two $\frac12$ are from the formula.
+# 4. e is in every term, so take it out:
+! \begin{aligned}e^{xy}=e\Big[&1+(x-1)+(y-1)+\tfrac12(x-1)^2\\&+2(x-1)(y-1)+\tfrac12(y-1)^2+\cdots\Big]\end{aligned}
+? The $1$ is what is left from the first term. This is only to make the answer shorter.`),
 ]});
 
 LESSONS.push({ id: 'double', t: 'Double integrals', src: 'Lecture 6, Section 6', part: 'Multiple integrals', body: [
@@ -519,6 +583,9 @@ M=y\cos x+\sin y+y,\qquad N=\sin x+x\cos y+x
 ? $y\cos x$ gives $\cos x$, $\sin y$ gives $\cos y$ and $y$ gives $1$. $x$ is a number here.
 \pd{N}{x}=\cos x+\cos y+1\qquad\text{Exact}
 ? $\sin x$ gives $\cos x$, $x\cos y$ gives $\cos y$ and $x$ gives $1$. It is the same as the line above, so it is exact.
+# The formula:
+\int M\,dx+\int(N\text{ without the terms that have }x)\,dy=c
+? You memorize this formula, and it works only when the equation is exact. That is why we did the test first.<br>The first integral already gives every term that has $x$. So from $N$ we take only what has no $x$, or we count it twice.
 \int(y\cos x+\sin y+y)\,dx+\int0\,dy=c
 ? The $0$ comes from $N=\sin x+x\cos y+x$: every term has $x$, and the second integral takes only terms with no $x$.
 ! y\sin x+(\sin y+y)\,x=c
@@ -528,6 +595,9 @@ M=-(x-y+2),\qquad N=x+y-1
 ? $M$ is what is beside $dx$. The minus comes from $-(x-y+2)\,dx$ in the question. $N$ is what is beside $dy$.
 \pd{M}{y}=1,\qquad\pd{N}{x}=1\qquad\text{Exact}
 ? $M=-x+y-2$. The two are equal, so it is exact.
+# The formula:
+\int M\,dx+\int(N\text{ without the terms that have }x)\,dy=c
+? You memorize this formula, and it works only when the equation is exact. That is why we did the test first.<br>The first integral already gives every term that has $x$. So from $N$ we take only what has no $x$, or we count it twice.
 \int-(x-y+2)\,dx+\int(y-1)\,dy=c
 ? $y-1$ comes from $N=x+y-1$ after you remove $x$. We remove it because the first integral already gives the terms with $x$.
 -\frac{x^2}{2}+xy-2x+\frac{y^2}{2}-y=c
@@ -543,6 +613,9 @@ M=1+e^{\frac xy},\qquad N=e^{\frac xy}\left(1-\frac xy\right)
 ? $e$ stays, times the derivative of the power. $\frac xy$ by $y$ gives $\frac{-x}{y^2}$.
 \pd{N}{x}=e^{\frac xy}\left(\frac{-1}{y}\right)+\left(1-\frac xy\right)e^{\frac xy}\left(\frac1y\right)=e^{\frac xy}\left(\frac{-x}{y^2}\right)
 ? $x$ is in both parts, so use the product rule:<br>$(\text{der first})(\text{second})+(\text{der second})(\text{first})$<br>$\frac{-1}{y}$ and $\frac1y$ cancel. The two are equal, so it is exact.
+# The formula:
+\int M\,dx+\int(N\text{ without the terms that have }x)\,dy=c
+? You memorize this formula, and it works only when the equation is exact. That is why we did the test first.<br>The first integral already gives every term that has $x$. So from $N$ we take only what has no $x$, or we count it twice.
 \int\left(1+e^{\frac xy}\right)dx+\int0\,dy=c
 ? The $0$ comes from $N=e^{\frac xy}\left(1-\frac xy\right)$: every term has $x$, and the second integral takes only terms with no $x$.
 ! x+y\,e^{\frac xy}=c
@@ -552,6 +625,9 @@ M=(e^y+1)\cos x,\qquad N=e^y\sin x
 ? $M$ is what is beside $dx$ in the question, and $N$ is what is beside $dy$.
 \pd{M}{y}=e^y\cos x,\qquad\pd{N}{x}=e^y\cos x\qquad\text{Exact}
 ? $e^y+1$ by $y$ gives $e^y$, and $\cos x$ stays. $\sin x$ by $x$ gives $\cos x$, and $e^y$ stays. They are the same, so it is exact.
+# The formula:
+\int M\,dx+\int(N\text{ without the terms that have }x)\,dy=c
+? You memorize this formula, and it works only when the equation is exact. That is why we did the test first.<br>The first integral already gives every term that has $x$. So from $N$ we take only what has no $x$, or we count it twice.
 \int(e^y+1)\cos x\,dx+\int0\,dy=c
 ? The $0$ comes from $N=e^y\sin x$: it has $x$, and the second integral takes only terms with no $x$.
 ! (e^y+1)\sin x=c

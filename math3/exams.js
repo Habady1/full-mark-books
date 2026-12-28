@@ -82,8 +82,8 @@ xq('x-def1', 'partial', 'Partial derivatives from the definition', r`Using the b
 # Part 1, by x:
 \pd{f}{x}=\lim_{\Delta x\to0}\frac{f(x+\Delta x,y)-f(x,y)}{\Delta x}
 ? $f(x+\Delta x,y)-f(x,y)$ is how much $f$ changed. $\Delta x$ is how much $x$ moved. The question asks for this definition by name.
-=\lim_{\Delta x\to0}\frac{(x+\Delta x)y^2+y(x+\Delta x)^2+5-(xy^2+yx^2+5)}{\Delta x}
-? The first part is $f$ with $x+\Delta x$ in place of every $x$. The bracket after the minus is $f$ itself from the question.
+=\lim_{\Delta x\to0}\frac{(x+\Delta x)y^2+y(x+\Delta x)^2-xy^2-yx^2}{\Delta x}
+? The first part is $f$ with $x+\Delta x$ in place of every $x$. The terms with minus are $f$ itself from the question. $5-5=0$, so the $5$ is gone.
 =\lim_{\Delta x\to0}\frac{y^2\,\Delta x+2xy\,\Delta x+y(\Delta x)^2}{\Delta x}
 ? $y^2\Delta x$ comes from the first bracket. $2xy\,\Delta x$ and $y(\Delta x)^2$ come from the square. Every term without $\Delta x$ cancels with $f$.
 ! \pd{f}{x}=\lim_{\Delta x\to0}(y^2+2xy+y\,\Delta x)=y^2+2xy
@@ -91,8 +91,8 @@ xq('x-def1', 'partial', 'Partial derivatives from the definition', r`Using the b
 # Part 2, by y:
 \pd{f}{y}=\lim_{\Delta y\to0}\frac{f(x,y+\Delta y)-f(x,y)}{\Delta y}
 ? The same definition, but now $y$ moves and $x$ stays.
-=\lim_{\Delta y\to0}\frac{x(y+\Delta y)^2+(y+\Delta y)x^2+5-(xy^2+yx^2+5)}{\Delta y}
-? The first part is $f$ with $y+\Delta y$ in place of every $y$. The bracket after the minus is $f$ itself.
+=\lim_{\Delta y\to0}\frac{x(y+\Delta y)^2+(y+\Delta y)x^2-xy^2-yx^2}{\Delta y}
+? The first part is $f$ with $y+\Delta y$ in place of every $y$. The terms with minus are $f$ itself. $5-5=0$ again.
 =\lim_{\Delta y\to0}\frac{2xy\,\Delta y+x(\Delta y)^2+x^2\,\Delta y}{\Delta y}
 ? $2xy\,\Delta y$ and $x(\Delta y)^2$ come from the square. $x^2\Delta y$ comes from the second bracket. Every term without $\Delta y$ cancels with $f$.
 ! \pd{f}{y}=\lim_{\Delta y\to0}(2xy+x\,\Delta y+x^2)=2xy+x^2
@@ -229,6 +229,9 @@ x=2\left(\frac{x^2}{4}\right)^2=\frac{x^4}{8}\;\Rightarrow\;x(x^3-8)=0\;\Rightar
 ? A point needs $x$ and $y$. Each $y$ comes from (1): $x=0$ gives $\frac04=0$, and $x=2$ gives $\frac44=1$.
 f_{xx}=6x,\qquad f_{yy}=48y,\qquad f_{xy}=-12
 ? $3x^2$ by $x$ gives $6x$. $24y^2$ by $y$ gives $48y$. $-12y$ by $y$ gives $-12$. We need them for the test.
+# The test:
+\D=f_{xx}f_{yy}-(f_{xy})^2
+? You memorize this formula. It tells you the kind of the point, and that is why we found the three second derivatives.<br>$\D>0$ and $f_{xx}>0$: minimum.<br>$\D>0$ and $f_{xx}<0$: maximum.<br>$\D<0$: saddle point.<br>$\D=0$: the test fails.
 ! (0,0):\;\D=(0)(0)-(-12)^2=-144<0,\;\text{Saddle point}
 ? The numbers come from the second derivatives at $x=0$ and $y=0$: $6(0)=0$, $48(0)=0$ and $-12$. $\D=f_{xx}f_{yy}-(f_{xy})^2$, and negative always means saddle.
 (2,1):\quad\D=(12)(48)-(-12)^2=432>0,\qquad f_{xx}=12>0
@@ -249,6 +252,9 @@ f_y=2y-2x-8=0\;\Rightarrow\;y=x+4\quad\to(2)
 ? A point needs $x$ and $y$. Each $y$ comes from (2): $-\frac13+4=\frac{11}{3}$ and $1+4=5$.
 f_{xx}=6x,\qquad f_{yy}=2,\qquad f_{xy}=-2
 ? $3x^2$ by $x$ gives $6x$. $2y$ by $y$ gives $2$. $-2y$ by $y$ gives $-2$. We need them for the test.
+# The test:
+\D=f_{xx}f_{yy}-(f_{xy})^2
+? You memorize this formula. It tells you the kind of the point, and that is why we found the three second derivatives.<br>$\D>0$ and $f_{xx}>0$: minimum.<br>$\D>0$ and $f_{xx}<0$: maximum.<br>$\D<0$: saddle point.<br>$\D=0$: the test fails.
 ! \left(-\frac13,\frac{11}{3}\right):\;\D=(-2)(2)-(-2)^2=-8<0,\;\text{Saddle point}
 ? The numbers come from the second derivatives at $x=-\frac13$: $6\left(-\frac13\right)=-2$, $2$ and $-2$. $\D=f_{xx}f_{yy}-(f_{xy})^2$, and negative always means saddle.
 (1,5):\quad\D=(6)(2)-(-2)^2=8>0,\qquad f_{xx}=6>0
@@ -256,20 +262,27 @@ f_{xx}=6x,\qquad f_{yy}=2,\qquad f_{xy}=-2
 ! (1,5):\;\text{Local minimum}=-15
 ? It is a minimum because $\D>0$ and $f_{xx}>0$. The $-15$ comes from putting $x=1$ and $y=5$ in $f$: $1+25-10+7-40+2$.`);
 xq('x-tay', 'taylor', 'Second order Taylor polynomial', r`Find the second order Taylor polynomial for $f(x,y)=e^{x+y}-\sin(xy)$ at $(0,0)$`, r`
-f=e^{x+y}-\sin(xy)\qquad\to\quad f(0,0)=1
+# 1. Write the formula:
+\begin{aligned}f(x,y)={}&f+f_x(x-a)+f_y(y-b)+\tfrac12f_{xx}(x-a)^2\\&+f_{xy}(x-a)(y-b)+\tfrac12f_{yy}(y-b)^2+\cdots\end{aligned}
+? This is Taylor's formula, you memorize it. It needs six numbers: $f,\;f_x,\;f_y,\;f_{xx},\;f_{xy},\;f_{yy}$. That is why we find them next. The point is $(0,0)$, so $a=0$ and $b=0$.
+# 2. Find the six numbers. Put x = 0 and y = 0 in each one:
+f=e^{x+y}-\sin(xy)\;\to\;1
 ? $e^0=1$ and $\sin0=0$.
-f_x=e^{x+y}-y\cos(xy)\qquad\to\quad f_x(0,0)=1
-? $e^{x+y}$ stays the same. $\sin(xy)$ by $x$ gives $y\cos(xy)$. Then put $x=0$ and $y=0$: $1-0=1$.
-f_y=e^{x+y}-x\cos(xy)\qquad\to\quad f_y(0,0)=1
-? $e^{x+y}$ stays the same. $\sin(xy)$ by $y$ gives $x\cos(xy)$. Then put $x=0$ and $y=0$: $1-0=1$.
-f_{xy}=e^{x+y}-\cos(xy)+xy\sin(xy)\qquad\to\quad f_{xy}(0,0)=0
-? $e^{x+y}$ stays. $-y\cos(xy)$ by $y$ gives two parts, because $y$ is there twice: $-\cos(xy)$ and $+xy\sin(xy)$.<br>The $0$ comes from putting $x=0$ and $y=0$: $1-1+0$.
-f_{xx}=e^{x+y}+y^2\sin(xy)\qquad\to\quad f_{xx}(0,0)=1
-? Take $f_x$ and differentiate it by $x$ again. $\cos(xy)$ gives $-y\sin(xy)$, and minus times minus is plus.
-f_{yy}=e^{x+y}+x^2\sin(xy)\qquad\to\quad f_{yy}(0,0)=1
-? Take $f_y$ and differentiate it by $y$ again. $\cos(xy)$ gives $-x\sin(xy)$, and minus times minus is plus.
+f_x=e^{x+y}-y\cos(xy)\;\to\;1
+? $e^{x+y}$ stays. The $y$ comes from inside $\sin(xy)$. Then $1-0=1$.
+f_y=e^{x+y}-x\cos(xy)\;\to\;1
+? $e^{x+y}$ stays. The $x$ comes from inside $\sin(xy)$. Then $1-0=1$.
+f_{xx}=e^{x+y}+y^2\sin(xy)\;\to\;1
+? $f_x$ by $x$: $\cos(xy)$ gives $-y\sin(xy)$, and minus times minus is plus. Then $1+0=1$.
+f_{yy}=e^{x+y}+x^2\sin(xy)\;\to\;1
+? $f_y$ by $y$: $\cos(xy)$ gives $-x\sin(xy)$, and minus times minus is plus. Then $1+0=1$.
+f_{xy}=e^{x+y}-\cos(xy)+xy\sin(xy)\;\to\;0
+? $f_x$ by $y$: $-y\cos(xy)$ has $y$ twice, so it gives two parts: $-\cos(xy)$ and $+xy\sin(xy)$. Then $1-1+0=0$.
+# 3. Put the six numbers in the formula:
+=1+1(x-0)+1(y-0)+\tfrac12(1)(x-0)^2+0+\tfrac12(1)(y-0)^2
+? Each number goes in its place in the formula. $f_{xy}=0$, so its term is $0$.
 ! f(x,y)\cong1+x+y+\tfrac12x^2+\tfrac12y^2
-? $a=0$ and $b=0$, so $(x-a)$ is $x$ and $(y-b)$ is $y$. $f_{xy}=0$, so the $xy$ term disappears.`);
+? $(x-0)$ is just $x$ and $(y-0)$ is just $y$.`);
 
 /* ---------- double and triple integrals ---------- */
 xq('x-dbl1', 'double', 'Double integral', r`Evaluate the double integral $\int_1^2\!\int_1^x(2x^2y^{-2}+2y)\,dy\,dx$`, r`
@@ -383,6 +396,9 @@ M=e^{2y}-y\cos xy,\qquad N=2xe^{2y}-x\cos xy+2y
 ? $e^{2y}$ gives $2e^{2y}$. $y\cos xy$ has $y$ twice, so it gives two parts: $\cos xy$ and $-xy\sin xy$. The minus in front changes both signs.
 \pd{N}{x}=2e^{2y}-\cos xy+xy\sin xy\qquad\text{Exact}
 ? $2xe^{2y}$ gives $2e^{2y}$. $x\cos xy$ has $x$ twice, so it gives the same two parts. $2y$ gives $0$. It is the same as the line above, so it is exact.
+# The formula:
+\int M\,dx+\int(N\text{ without the terms that have }x)\,dy=c
+? You memorize this formula, and it works only when the equation is exact. That is why we did the test first.<br>The first integral already gives every term that has $x$. So from $N$ we take only what has no $x$, or we count it twice.
 \int(e^{2y}-y\cos xy)\,dx+\int2y\,dy=c
 ? The $2y$ comes from $N$: it is the only term with no $x$. The others already come from the first integral.
 ! xe^{2y}-\sin xy+y^2=c
@@ -396,6 +412,9 @@ M=ye^{2x}+8,\qquad N=-\frac12e^{2x}+7y
 # Only the sign is different, so the paper most likely has a printing mistake. With + it is exact:
 \pd{M}{y}=e^{2x},\qquad\pd{N}{x}=e^{2x}\qquad\text{Exact}
 ? Now $N=\frac12e^{2x}-7y$, and they are equal.
+# The formula:
+\int M\,dx+\int(N\text{ without the terms that have }x)\,dy=c
+? You memorize this formula, and it works only when the equation is exact. That is why we did the test first.<br>The first integral already gives every term that has $x$. So from $N$ we take only what has no $x$, or we count it twice.
 \int(ye^{2x}+8)\,dx+\int-7y\,dy=c
 ? The $-7y$ comes from $N=\frac12e^{2x}-7y$: it is the only term with no $x$.
 ! \frac12ye^{2x}+8x-\frac72y^2=c
