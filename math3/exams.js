@@ -43,10 +43,10 @@ xq('x-dom4', 'domain', 'Domain, root of a fraction', r`Find the domain of $f(x,y
 # The fraction is positive when the top and the bottom have the same sign.
 # Case 1, both positive:
 x+y\ge0\quad\text{and}\quad x-y>0
-? Plus over plus is plus. The bottom has $>$ and not $\ge$, because it can never be $0$.
+? A fraction is positive when the top and the bottom are both plus. The bottom has $>$ and not $\ge$, because it can never be $0$.
 # Case 2, both negative:
 x+y\le0\quad\text{and}\quad x-y<0
-? Minus over minus is plus too. So this case also works.
+? It is also positive when both are minus, because minus over minus is plus. So there is a second part.
 ! D=\left\{(x,y):\frac{x+y}{x-y}\ge0,\;x\ne y\right\}
 ? $x+y$ may be $0$ because it is on top. $x-y$ may not.`, { fig: { d: 'x4' } });
 xq('x-dom5', 'domain', 'Domain, logarithm', r`Find and sketch the domain of $f(x,y)=\ln(x-y^2)$`, r`
@@ -81,18 +81,18 @@ xq('x-def1', 'partial', 'Partial derivatives from the definition', r`Using the b
 # Δx is how much x moved. Δy is how much y moved. Leave them as letters.
 # Part 1, by x:
 \pd{f}{x}=\lim_{\Delta x\to0}\frac{f(x+\Delta x,y)-f(x,y)}{\Delta x}
-? This is the definition: move $x$ a little, and see how much $f$ changed.
+? $f(x+\Delta x,y)-f(x,y)$ is how much $f$ changed. $\Delta x$ is how much $x$ moved. The question asks for this definition by name.
 =\lim_{\Delta x\to0}\frac{(x+\Delta x)y^2+y(x+\Delta x)^2+5-(xy^2+yx^2+5)}{\Delta x}
-? Put $x+\Delta x$ in place of every $x$, then subtract $f$.
+? The first part is $f$ with $x+\Delta x$ in place of every $x$. The bracket after the minus is $f$ itself from the question.
 =\lim_{\Delta x\to0}\frac{y^2\,\Delta x+2xy\,\Delta x+y(\Delta x)^2}{\Delta x}
 ? Open the brackets. Every term without $\Delta x$ cancels.
 ! \pd{f}{x}=\lim_{\Delta x\to0}(y^2+2xy+y\,\Delta x)=y^2+2xy
 ? Divide by $\Delta x$, then put $\Delta x=0$.
 # Part 2, by y:
 \pd{f}{y}=\lim_{\Delta y\to0}\frac{f(x,y+\Delta y)-f(x,y)}{\Delta y}
-? The same definition, but $y$ moves.
+? The same definition, but now $y$ moves and $x$ stays.
 =\lim_{\Delta y\to0}\frac{x(y+\Delta y)^2+(y+\Delta y)x^2+5-(xy^2+yx^2+5)}{\Delta y}
-? Put $y+\Delta y$ in place of every $y$, then subtract $f$.
+? The first part is $f$ with $y+\Delta y$ in place of every $y$. The bracket after the minus is $f$ itself.
 =\lim_{\Delta y\to0}\frac{2xy\,\Delta y+x(\Delta y)^2+x^2\,\Delta y}{\Delta y}
 ? Open the brackets. Every term without $\Delta y$ cancels.
 ! \pd{f}{y}=\lim_{\Delta y\to0}(2xy+x\,\Delta y+x^2)=2xy+x^2
@@ -102,7 +102,7 @@ xq('x-def2', 'partial', 'Partial derivative from the definition', r`Using the de
 f_x=\lim_{\Delta x\to0}\frac{f(x+\Delta x,y)-f(x,y)}{\Delta x}
 ? This is the definition, and the question asks for it by name. It says: how much did $f$ change when $x$ moved a little, divided by how much $x$ moved.
 =\lim_{\Delta x\to0}\frac{(x+\Delta x)y^2+(x+\Delta x)^2y+4-(xy^2+x^2y+4)}{\Delta x}
-? Put $x+\Delta x$ in place of every $x$, then subtract $f$.
+? The first part is $f$ with $x+\Delta x$ in place of every $x$. The bracket after the minus is $f$ itself from the question.
 =\lim_{\Delta x\to0}\frac{y^2\,\Delta x+2xy\,\Delta x+y(\Delta x)^2}{\Delta x}
 ? Every term without $\Delta x$ cancels. Now you can divide by $\Delta x$.
 =\lim_{\Delta x\to0}(y^2+2xy+y\,\Delta x)
@@ -131,13 +131,13 @@ xq('x-lap', 'second', 'Laplace’s equation', r`Show that the function $u(x,y)=e
 ? $\sin y$ gives $\cos y$, then $\cos y$ gives $-\sin y$.
 # Add (1) and (2):
 \pds{u}{x}+\pds{u}{y}=e^x\sin y-e^x\sin y
-? Put (1) and (2) in the left side of Laplace's equation.
+? The first part is (1) and the second is (2). We add them because Laplace's equation adds them.
 ! \pds{u}{x}+\pds{u}{y}=0
 ? They are the same with opposite signs, so they give $0$. That is what the question asked for.
 # So u is a solution of Laplace's equation.`);
 xq('x-sec', 'second', 'Second partial derivatives', r`Find the second partial derivatives $\pds{z}{x},\;\pds{z}{y},\;\pdm{z}{x}{y}$ for $z(x,y)=\sin(2x+4y)$`, r`
 \pd{z}{x}=2\cos(2x+4y)
-? The derivative of the inside $2x+4y$ by $x$ is $2$.
+? $\sin$ gives $\cos$. The $2$ in front comes from the inside: $2x+4y$ by $x$ is $2$.
 \pd{z}{y}=4\cos(2x+4y)
 ? By $y$ the inside gives $4$.
 ! \pds{z}{x}=-4\sin(2x+4y)
@@ -159,7 +159,7 @@ z_{xy}=\cos xy-xy\sin xy
 z_{yx}=\cos xy-xy\sin xy
 ? Differentiate $z_y=x\cos xy$ by $x$, also with the product rule.
 ! z_{xy}-z_{yx}=0
-? They are the same.`);
+? $z_{xy}$ and $z_{yx}$ are both $\cos xy-xy\sin xy$, so one minus the other is $0$.`);
 
 /* ---------- chain rule ---------- */
 xq('x-ch1', 'chain', 'Chain rule with $s$ and $t$', r`Use the chain rule to find $\pd{z}{t},\;\pd{z}{s}$ where $z(x,y)=\sin^{-1}(x+y)$, $\;x=s+t$, $\;y=s-t$. (The paper writes arcsin.)`, r`
@@ -170,7 +170,7 @@ xq('x-ch1', 'chain', 'Chain rule with $s$ and $t$', r`Use the chain rule to find
 \pd{z}{t}=\pd{z}{x}\pd{x}{t}+\pd{z}{y}\pd{y}{t}=\pd{z}{x}(1)+\pd{z}{y}(-1)
 ? Two roads to $t$: through $x$ and through $y$. $x=s+t$ gives $1$, and $y=s-t$ gives $-1$.
 ! \pd{z}{t}=0
-? $\pd{z}{x}$ and $\pd{z}{y}$ are the same, so one minus the other is $0$.
+? $\pd{z}{x}$ and $\pd{z}{y}$ are both $\frac{1}{\sqrt{1-(x+y)^2}}$. One has $(1)$ and the other has $(-1)$, so they cancel and give $0$.
 # Part 2, by s:
 \pd{z}{s}=\pd{z}{x}\pd{x}{s}+\pd{z}{y}\pd{y}{s}=\pd{z}{x}(1)+\pd{z}{y}(1)
 ? Two roads to $s$. $x=s+t$ gives $1$, and $y=s-t$ gives $1$ too.
@@ -179,22 +179,22 @@ xq('x-ch1', 'chain', 'Chain rule with $s$ and $t$', r`Use the chain rule to find
 x+y=(s+t)+(s-t)=2s\;\Rightarrow\;(x+y)^2=4s^2
 ? The answer must have $s$ and $t$, not $x$ and $y$. $t$ cancels, and $(2s)^2=4s^2$.
 ! \pd{z}{s}=\frac{2}{\sqrt{1-4s^2}}
-? Put $4s^2$ in place of $(x+y)^2$.`, { fig: { tree: 'z:x,y:s,t' } });
+? The $2$ is from adding the same thing twice. The $4s^2$ is $(x+y)^2$. We write it with $s$ because the answer must have $s$ and $t$.`, { fig: { tree: 'z:x,y:s,t' } });
 xq('x-ch2', 'chain', 'Chain rule with $u$ and $v$', r`If $z=u^2-v^2$, $\;u=x\cos y$ and $v=x\sin y$, find $\pd{z}{x}$ and $\pd{z}{y}$`, r`
 \pd{z}{u}=2u,\qquad\pd{z}{v}=-2v
 ? Differentiate $z=u^2-v^2$ by each letter.
 \pd{u}{x}=\cos y,\qquad\pd{v}{x}=\sin y
-? By $x$, $\cos y$ and $\sin y$ are numbers.
+? $x\cos y$ by $x$ gives $\cos y$, and $x\sin y$ by $x$ gives $\sin y$. The $y$ part is a number here.
 \pd{u}{y}=-x\sin y,\qquad\pd{v}{y}=x\cos y
 ? By $y$, $x$ is a number. $\cos$ gives $-\sin$ and $\sin$ gives $\cos$.
 # Part 1, by x:
 \pd{z}{x}=\pd{z}{u}\pd{u}{x}+\pd{z}{v}\pd{v}{x}=2u\cos y-2v\sin y
-? Two roads from $z$ to $x$: through $u$ and through $v$.
+? Two roads to $x$: through $u$ and through $v$. $2u$ and $-2v$ are from the first line. $\cos y$ and $\sin y$ are from the second.
 ! \pd{z}{x}=2x(\cos^2y-\sin^2y)=2x\cos2y
 ? Put $u=x\cos y$ and $v=x\sin y$ back. $\cos^2y-\sin^2y=\cos2y$.
 # Part 2, by y:
 \pd{z}{y}=\pd{z}{u}\pd{u}{y}+\pd{z}{v}\pd{v}{y}=-2ux\sin y-2vx\cos y
-? The same two roads, but to $y$.
+? Two roads to $y$: $2u$ times $-x\sin y$, and $-2v$ times $x\cos y$. They come from the first and the third lines.
 ! \pd{z}{y}=-4x^2\sin y\cos y=-2x^2\sin2y
 ? Put $u$ and $v$ back: $-2x^2\sin y\cos y$ twice. $2\sin y\cos y=\sin2y$.
 # Shorter way, when the question does not say “use the chain rule”: put u and v in first.
@@ -218,39 +218,39 @@ V=\frac13\pi\left(\frac h2\right)^2h=\frac{\pi h^3}{12}
 /* ---------- max and min, Taylor ---------- */
 xq('x-max1', 'maxmin', 'Max, min and saddle points', r`Find the local maximum and minimum values and saddle points for $f(x,y)=x^3-12xy+8y^3$`, r`
 f_x=3x^2-12y=0\;\Rightarrow\;y=\frac{x^2}{4}
-? Differentiate by $x$, then get $y$ alone.
+? $x^3$ gives $3x^2$ and $-12xy$ gives $-12y$. It is $0$ because the surface is flat there. Then $12y=3x^2$, and $\frac{3}{12}=\frac14$.
 f_y=-12x+24y^2=0\;\Rightarrow\;x=2y^2
-? Differentiate by $y$, then get $x$ alone.
+? $-12xy$ gives $-12x$ and $8y^3$ gives $24y^2$. Then $12x=24y^2$, and $\frac{24}{12}=2$.
 x=\frac{x^4}{8}\;\Rightarrow\;x(x^3-8)=0\;\Rightarrow\;x=0,\;2
 ? Put the first in the second: $2\left(\frac{x^2}{4}\right)^2=\frac{x^4}{8}$. Do not divide by $x$, or you lose $x=0$.
 \text{Points: }(0,0),\quad(2,1)
 ? Put each $x$ in $y=\frac{x^2}{4}$.
 f_{xx}=6x,\qquad f_{yy}=48y,\qquad f_{xy}=-12
-? The three second derivatives, for the test.
+? $3x^2$ by $x$ gives $6x$. $24y^2$ by $y$ gives $48y$. $-12y$ by $y$ gives $-12$. We need them for the test.
 ! (0,0):\;\D=(0)(0)-(-12)^2=-144<0,\;\text{Saddle point}
 ? $\D=f_{xx}f_{yy}-(f_{xy})^2$. Negative always means saddle.
 (2,1):\quad\D=(12)(48)-(-12)^2=432>0,\qquad f_{xx}=12>0
 ? Put $x=2$ and $y=1$ in the three.
 ! (2,1):\;\text{Minimum}=8-24+8=-8
-? $\D>0$ and $f_{xx}>0$ mean minimum. Put the point in $f$ to get the value.
+? It is a minimum because $\D>0$ and $f_{xx}>0$. The numbers come from putting $x=2$ and $y=1$ in $f$: $x^3=8$, $-12xy=-24$ and $8y^3=8$.
 # There is no local maximum.`);
 xq('x-crit', 'maxmin', 'Critical points', r`Find the critical points of the function $f(x,y)=x^3+y^2-2xy+7x-8y+2$, then determine whether they are local minima, local maxima or saddle points`, r`
 f_x=3x^2-2y+7=0
-? Differentiate by $x$ and put it equal to $0$.
+? $x^3$ gives $3x^2$, $-2xy$ gives $-2y$ and $7x$ gives $7$. It is $0$ because the surface is flat there.
 f_y=2y-2x-8=0\;\Rightarrow\;y=x+4
-? Differentiate by $y$, then get $y$ alone.
+? $y^2$ gives $2y$, $-2xy$ gives $-2x$ and $-8y$ gives $-8$. Then divide by $2$ and move $x$ and $4$ to the other side.
 3x^2-2x-1=0\;\Rightarrow\;x=-\frac13,\quad x=1
 ? Put $y=x+4$ in the first one: $3x^2-2x-8+7=0$.<br>Calculator, EQN mode gives the two roots.
 \text{Points: }\left(-\frac13,\frac{11}{3}\right),\quad(1,5)
 ? Put each $x$ in $y=x+4$.
 f_{xx}=6x,\qquad f_{yy}=2,\qquad f_{xy}=-2
-? The three second derivatives, for the test.
+? $3x^2$ by $x$ gives $6x$. $2y$ by $y$ gives $2$. $-2y$ by $y$ gives $-2$. We need them for the test.
 ! \left(-\frac13,\frac{11}{3}\right):\;\D=(-2)(2)-(-2)^2=-8<0,\;\text{Saddle point}
 ? $\D=f_{xx}f_{yy}-(f_{xy})^2$. Negative always means saddle.
 (1,5):\quad\D=(6)(2)-(-2)^2=8>0,\qquad f_{xx}=6>0
 ? Put $x=1$ in the three.
 ! (1,5):\;\text{Local minimum}=-15
-? $\D>0$ and $f_{xx}>0$ mean minimum. Put the point in $f$: $1+25-10+7-40+2$.`);
+? It is a minimum because $\D>0$ and $f_{xx}>0$. The $-15$ comes from putting $x=1$ and $y=5$ in $f$: $1+25-10+7-40+2$.`);
 xq('x-tay', 'taylor', 'Second order Taylor polynomial', r`Find the second order Taylor polynomial for $f(x,y)=e^{x+y}-\sin(xy)$ at $(0,0)$`, r`
 f=e^{x+y}-\sin(xy)\qquad\to\quad f(0,0)=1
 ? $e^0=1$ and $\sin0=0$.
@@ -259,7 +259,7 @@ f_x=e^{x+y}-y\cos(xy)\qquad\to\quad f_x(0,0)=1
 f_y=e^{x+y}-x\cos(xy)\qquad\to\quad f_y(0,0)=1
 ? $e^{x+y}$ stays the same. $\sin(xy)$ by $y$ gives $x\cos(xy)$. Then put $x=0$ and $y=0$: $1-0=1$.
 f_{xy}=e^{x+y}-\cos(xy)+xy\sin(xy)\qquad\to\quad f_{xy}(0,0)=0
-? $f_x$ has $y\cos(xy)$, and $y$ is in both parts, so use the product rule. The value is $1-1+0$.
+? $e^{x+y}$ stays. $-y\cos(xy)$ by $y$ gives two parts, because $y$ is there twice: $-\cos(xy)$ and $+xy\sin(xy)$.<br>The $0$ comes from putting $x=0$ and $y=0$: $1-1+0$.
 f_{xx}=e^{x+y}+y^2\sin(xy)\qquad\to\quad f_{xx}(0,0)=1
 ? Take $f_x$ and differentiate it by $x$ again. $\cos(xy)$ gives $-y\sin(xy)$, and minus times minus is plus.
 f_{yy}=e^{x+y}+x^2\sin(xy)\qquad\to\quad f_{yy}(0,0)=1
@@ -276,7 +276,7 @@ xq('x-dbl1', 'double', 'Double integral', r`Evaluate the double integral $\int_1
 =\int_1^2(3x^2-2x-1)\,dx
 ? The minus changes both signs in the second bracket. $x^2+2x^2=3x^2$.
 =\left[x^3-x^2-x\right]_1^2
-? Add $1$ to each power and divide by it.
+? $3x^2$ gives $x^3$, $-2x$ gives $-x^2$ and $-1$ gives $-x$.
 ! =(8-4-2)-(1-1-1)=3
 ? Put $x=2$, then $x=1$, and subtract: $2-(-1)=3$.`);
 xq('x-vol', 'double', 'Volume of a solid', r`Find the volume of the solid region bounded by the surface $f(x,y)=e^{-x^2}$ and the planes $z=0,\;y=0,\;y=x$ and $x=1$`, r`
@@ -294,11 +294,11 @@ V=\int_0^1\int_0^xe^{-x^2}\,dy\,dx
 ? Put $x=1$, then $x=0$. $e^0=1$. Then take the minus into the bracket.`, { fig: { reg: 'x1' } });
 xq('x-dbl2', 'double', 'Double integral, letter limits', r`Evaluate $\int_1^2\!\int_y^{y^2}dx\,dy$`, r`
 =\int_1^2\left[x\right]_y^{y^2}dy
-? The inside is $dx$ alone, so it is the integral of $1$, which is $x$.
+? The $x$ comes from $dx$: there is only $1$ inside, and $1$ gives $x$.
 =\int_1^2(y^2-y)\,dy
 ? Put $x=y^2$, then $x=y$, and subtract.
 =\left[\frac{y^3}{3}-\frac{y^2}{2}\right]_1^2
-? Integrate by $y$: add $1$ to the power and divide by it.
+? $y^2$ gives $\frac{y^3}{3}$ and $y$ gives $\frac{y^2}{2}$.
 =\left(\frac83-2\right)-\left(\frac13-\frac12\right)
 ? Put $y=2$, then $y=1$, and subtract.
 =\frac23+\frac16
@@ -307,7 +307,7 @@ xq('x-dbl2', 'double', 'Double integral, letter limits', r`Evaluate $\int_1^2\!\
 ? $\frac46+\frac16=\frac56$.`);
 xq('x-tri1', 'triple', 'Triple integral', r`Evaluate $\int_0^1\!\int_0^{x^2}\!\int_0^{xy}(xy+2z)\,dz\,dy\,dx$`, r`
 =\int_0^1\int_0^{x^2}\left[xyz+z^2\right]_0^{xy}dy\,dx
-? $x$ and $y$ are numbers while you integrate by $z$.
+? $xy$ gives $xyz$, because it is a number here. $2z$ gives $z^2$.
 =\int_0^1\int_0^{x^2}2x^2y^2\,dy\,dx
 ? Put $z=xy$: $xy\cdot xy+(xy)^2=2x^2y^2$.
 =\int_0^1\left[\frac{2x^2y^3}{3}\right]_0^{x^2}dx
@@ -322,7 +322,7 @@ xq('x-tri1', 'triple', 'Triple integral', r`Evaluate $\int_0^1\!\int_0^{x^2}\!\i
 /* ---------- separation of variables ---------- */
 xq('x-sep1', 'separable', 'Separable, initial value problem', r`Solve the initial value problem $\cos x\,(e^{2y}-y)\dd{y}{x}=e^y\sin2x$, $\;y(0)=0$`, r`
 \frac{e^{2y}-y}{e^y}\,dy=\frac{\sin2x}{\cos x}\,dx
-? Every $y$ with $dy$ and every $x$ with $dx$. So divide by $e^y$ and by $\cos x$.
+? Both come from dividing: $e^y$ goes under the $y$ side and $\cos x$ goes under the $x$ side. We want every $y$ with $dy$ and every $x$ with $dx$.
 \int(e^y-ye^{-y})\,dy=\int2\sin x\,dx
 ? $\sin2x=2\sin x\cos x$, so $\cos x$ cancels. Now integrate both sides.
 \int ye^{-y}\,dy=-ye^{-y}-e^{-y}
@@ -374,28 +374,28 @@ v=\frac yx
 /* ---------- exact ---------- */
 xq('x-ex1', 'exact', 'Exact or not', r`Determine whether the following differential equation is exact or not exact and find the general solution: $(e^{2y}-y\cos xy)\,dx+(2xe^{2y}-x\cos xy+2y)\,dy=0$`, r`
 M=e^{2y}-y\cos xy,\qquad N=2xe^{2y}-x\cos xy+2y
-? $M$ is beside $dx$ and $N$ is beside $dy$.
+? $M$ is what is beside $dx$ in the question, and $N$ is what is beside $dy$.
 \pd{M}{y}=2e^{2y}-\cos xy+xy\sin xy
-? $y\cos xy$ has $y$ twice, so use the product rule: $\cos xy-xy\sin xy$. The minus in front changes both signs.
+? $e^{2y}$ gives $2e^{2y}$. $y\cos xy$ has $y$ twice, so it gives two parts: $\cos xy$ and $-xy\sin xy$. The minus in front changes both signs.
 \pd{N}{x}=2e^{2y}-\cos xy+xy\sin xy\qquad\text{Exact}
-? $x\cos xy$ has $x$ twice, so the same product rule. The two are equal, so it is exact.
+? $2xe^{2y}$ gives $2e^{2y}$. $x\cos xy$ has $x$ twice, so it gives the same two parts. $2y$ gives $0$. It is the same as the line above, so it is exact.
 \int(e^{2y}-y\cos xy)\,dx+\int2y\,dy=c
-? In the second integral, take only the terms of $N$ that have no $x$. Here it is $2y$.
+? The $2y$ comes from $N$: it is the only term with no $x$. The others already come from the first integral.
 ! xe^{2y}-\sin xy+y^2=c
 ? The integral of $y\cos xy$ by $x$ is $y\cdot\frac{\sin xy}{y}=\sin xy$.`);
 xq('x-ex2', 'exact', 'Exact or not', r`Determine whether the following differential equation is exact or not exact and find the general solution: $(ye^{2x}+8)\,dx=\left(\frac12e^{2x}-7y\right)dy$`, r`
 # As printed:
 M=ye^{2x}+8,\qquad N=-\frac12e^{2x}+7y
-? Move everything to one side, so the sign of $N$ changes.
+? $M$ is beside $dx$. The $N$ side was on the right of $=$, so moving it changes its signs.
 ! \pd{M}{y}=e^{2x},\qquad\pd{N}{x}=-e^{2x}\qquad\text{Not exact}
-? They are not equal.
+? $ye^{2x}$ by $y$ gives $e^{2x}$. $-\frac12e^{2x}$ by $x$ gives $-e^{2x}$, because $\frac12\cdot2=1$. One is plus and one is minus, so it is not exact.
 # Only the sign is different, so the paper most likely has a printing mistake. With + it is exact:
 \pd{M}{y}=e^{2x},\qquad\pd{N}{x}=e^{2x}\qquad\text{Exact}
 ? Now $N=\frac12e^{2x}-7y$, and they are equal.
 \int(ye^{2x}+8)\,dx+\int-7y\,dy=c
-? In the second integral, take only the terms of $N$ that have no $x$.
+? The $-7y$ comes from $N=\frac12e^{2x}-7y$: it is the only term with no $x$.
 ! \frac12ye^{2x}+8x-\frac72y^2=c
-? $y$ is a number in the first integral.
+? $ye^{2x}$ gives $\frac12ye^{2x}$, because of the $2$ in the power. $8$ gives $8x$ and $-7y$ gives $-\frac72y^2$.
 # In an exam: write the test, then ask about the sign.`);
 
 /* ---------- linear, first order ---------- */

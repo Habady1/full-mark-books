@@ -10,36 +10,36 @@ ex('m1', 'The doctor’s example', 'The doctor’s explanation, Lecture 4 Proble
 u_x=4x^3-4x+4y=0\quad\to(1)
 ? The surface is flat at these points, so both first derivatives are $0$.
 u_y=4y^3+4x-4y=0\quad\to(2)
-? The same, by $y$.
+? $y^4$ gives $4y^3$, $4xy$ gives $4x$, $-2y^2$ gives $-4y$. It must be $0$ too.
 4x^3+4y^3=0\;\Rightarrow\;y=-x
 ? Add (1) and (2). $-4x+4x$ and $4y-4y$ cancel.
 4x^3-8x=0\;\Rightarrow\;x=0,\;\sqrt2,\;-\sqrt2
 ? Put $y=-x$ in (1). Then $4x(x^2-2)=0$.
 u_{xx}=12x^2-4,\qquad u_{yy}=12y^2-4,\qquad u_{xy}=4
-? The three second derivatives, for the test.
+? $4x^3-4x$ by $x$ gives $12x^2-4$. $4y^3-4y$ by $y$ gives $12y^2-4$. $4y$ by $y$ gives $4$. We need them for the test.
 ! (0,0):\;\D=(-4)(-4)-(4)^2=0,\;\text{not an extreme point}
 ? $\D=u_{xx}u_{yy}-(u_{xy})^2$. When it is $0$ the test fails.
 # At (√2, −√2) and (−√2, √2):
 \D=(20)(20)-(4)^2=384>0,\qquad u_{xx}=20>0
 ? $x^2=2$ and $y^2=2$, so $12(2)-4=20$.
 ! \text{Minimum}=4+4-4-8-4=-8
-? $\D>0$ and $u_{xx}>0$ mean minimum. Put the point in $u$ to get the value.`, { surf: 1 }),
+? It is a minimum because $\D>0$ and $u_{xx}>0$. The numbers come from putting the point in $u$: $x^4=4$, $y^4=4$, $-2x^2=-4$, $4xy=-8$, $-2y^2=-4$.`, { surf: 1 }),
 r`<div class="warn"><b>Mistake in Section 4.</b> The section divides $u_x$ by $4$ but leaves $u_{xy}=4$, so it gets $\D=-15$ and calls $(0,0)$ a saddle point by the test. With the correct numbers $\D=0$, which is what the doctor writes by hand. The two minimum points are the same either way.<br>If you are asked what $(0,0)$ really is: $u(x,x)=2x^4>0$ but $u(x,0)=x^4-2x^2<0$ near it, so it is neither a maximum nor a minimum.</div>`,
 ex('m2', 'Product with a bracket', 'The doctor’s explanation, Lecture 4 Problem 2', r`Investigate the maxima and minima of $f(x,y)=x^3y^2(1-x-y)$`, r`
 f=x^3y^2-x^4y^2-x^3y^3
-? Open the bracket first, so you only need the power rule.
+? Open the bracket: $x^3y^2$ times $1$, times $-x$ and times $-y$. We do this so each term is easy to differentiate.
 f_x=3x^2y^2-4x^3y^2-3x^2y^3=0\;\Rightarrow\;3-4x-3y=0
-? Differentiate by $x$, then divide by the common $x^2y^2$.
+? $x^3$ gives $3x^2$ and $x^4$ gives $4x^3$. It is $0$ because the surface is flat there.<br>$3-4x-3y$ is what stays after you take $x^2y^2$ out.
 f_y=2x^3y-2x^4y-3x^3y^2=0\;\Rightarrow\;2-2x-3y=0
-? Differentiate by $y$, then divide by the common $x^3y$.
+? $y^2$ gives $2y$ and $y^3$ gives $3y^2$.<br>$2-2x-3y$ is what stays after you take $x^3y$ out.
 x=\frac12,\qquad y=\frac13
 ? Subtract the two: $1-2x=0$.<br>Calculator, EQN mode: $4x+3y=3$ and $2x+3y=2$.
 f_{xx}=6xy^2-12x^2y^2-6xy^3=-\frac19
-? Differentiate $f_x$ by $x$, then put the point in: $\frac13-\frac13-\frac19$.
+? Differentiate $f_x$ by $x$ again. The $-\frac19$ comes from putting $x=\frac12$ and $y=\frac13$: $\frac13-\frac13-\frac19$.
 f_{yy}=2x^3-2x^4-6x^3y=-\frac18
-? Differentiate $f_y$ by $y$, then put the point in: $\frac14-\frac18-\frac14$.
+? Differentiate $f_y$ by $y$ again. The $-\frac18$ comes from putting the same point: $\frac14-\frac18-\frac14$.
 f_{xy}=6x^2y-8x^3y-9x^2y^2=-\frac{1}{12}
-? Differentiate $f_x$ by $y$, then put the point in: $\frac12-\frac13-\frac14$.
+? Differentiate $f_x$ by $y$. The $-\frac{1}{12}$ comes from putting the same point: $\frac12-\frac13-\frac14$.
 \D=\left(-\frac19\right)\left(-\frac18\right)-\left(-\frac{1}{12}\right)^2=\frac{1}{144}>0
 ? $\D=f_{xx}f_{yy}-(f_{xy})^2$, so $\frac{1}{72}-\frac{1}{144}$.
 ! \text{Maximum at }\left(\frac12,\frac13\right)=\frac18\cdot\frac19\cdot\frac16=\frac{1}{432}
@@ -48,15 +48,15 @@ ex('m3', 'Word problem', 'The doctor’s explanation, Lecture 4 Problem 3, Secti
 f=xy(100-x-y)=100xy-x^2y-xy^2
 ? The sum is $100$, so $z=100-x-y$. Put it in the product $xyz$.
 f_x=100y-2xy-y^2=0\;\Rightarrow\;100-2x-y=0
-? Differentiate by $x$, then divide by $y$. The numbers are positive, so $y$ is not $0$.
+? $100xy$ gives $100y$, $x^2y$ gives $2xy$ and $xy^2$ gives $y^2$.<br>$100-2x-y$ is what stays after you take $y$ out. $y$ is positive, so it is not $0$.
 f_y=100x-x^2-2xy=0\;\Rightarrow\;100-x-2y=0
-? Differentiate by $y$, then divide by $x$.
+? $100xy$ gives $100x$, $x^2y$ gives $x^2$ and $xy^2$ gives $2xy$.<br>$100-x-2y$ is what stays after you take $x$ out.
 x=\frac{100}{3},\qquad y=\frac{100}{3}
 ? Calculator, EQN mode: $2x+y=100$ and $x+2y=100$.
 f_{xx}=-2y=-\frac{200}{3},\qquad f_{yy}=-2x=-\frac{200}{3}
-? Differentiate again, then put the point in.
+? In $f_x$ only $-2xy$ has $x$, so it gives $-2y$. In $f_y$ only $-2xy$ has $y$, so it gives $-2x$. Then put $\frac{100}{3}$.
 f_{xy}=100-2x-2y=-\frac{100}{3}
-? Differentiate $f_x$ by $y$, then put the point in.
+? $f_x=100y-2xy-y^2$ by $y$ gives $100-2x-2y$. Then $\frac{300-200-200}{3}=-\frac{100}{3}$.
 \D=\left(-\frac{200}{3}\right)^2-\left(-\frac{100}{3}\right)^2=\frac{10000}{3}>0
 ? $\D=f_{xx}f_{yy}-(f_{xy})^2$. $f_{xx}<0$, so it is a maximum.
 ! x=y=z=\frac{100}{3}
@@ -91,70 +91,70 @@ f(\pm1,0)=2-0-1+0=1
 ? $\D<0$ is always a saddle point. You do not need $f_{xx}$.`),
 pr('m5', r`$f=x^3y^2(12-3x-4y)$`, 'Section 4 Q2', 'Find the extreme values.', r`
 f=12x^3y^2-3x^4y^2-4x^3y^3
-? Open the bracket first, so you only need the power rule.
+? Open the bracket: $x^3y^2$ times $12$, times $-3x$ and times $-4y$. We do this so each term is easy to differentiate.
 f_x=36x^2y^2-12x^3y^2-12x^2y^3=0\;\Rightarrow\;3-x-y=0
-? Differentiate by $x$, then divide by the common $12x^2y^2$.
+? $12\cdot3=36$, $3\cdot4=12$ and $4\cdot3=12$. It is $0$ because the surface is flat there.<br>$3-x-y$ is what stays after you take $12x^2y^2$ out.
 f_y=24x^3y-6x^4y-12x^3y^2=0\;\Rightarrow\;4-x-2y=0
-? Differentiate by $y$, then divide by the common $6x^3y$.
+? $12\cdot2=24$, $3\cdot2=6$ and $4\cdot3=12$.<br>$4-x-2y$ is what stays after you take $6x^3y$ out.
 x=2,\qquad y=1
 ? Subtract the two: $-1+y=0$.<br>Calculator, EQN mode: $x+y=3$ and $x+2y=4$.
 f_{xx}=72xy^2-36x^2y^2-24xy^3=-48
-? Differentiate $f_x$ by $x$, then put the point in: $144-144-48$.
+? Differentiate $f_x$ by $x$ again. The $-48$ comes from putting $x=2$ and $y=1$: $144-144-48$.
 f_{yy}=24x^3-6x^4-24x^3y=-96
-? Differentiate $f_y$ by $y$, then put the point in: $192-96-192$.
+? Differentiate $f_y$ by $y$ again. The $-96$ comes from putting $x=2$ and $y=1$: $192-96-192$.
 f_{xy}=72x^2y-24x^3y-36x^2y^2=-48
-? Differentiate $f_x$ by $y$, then put the point in: $288-192-144$.
+? Differentiate $f_x$ by $y$. The $-48$ comes from putting $x=2$ and $y=1$: $288-192-144$.
 \D=(-48)(-96)-(-48)^2=2304>0
 ? $\D=f_{xx}f_{yy}-(f_{xy})^2$.
 ! \text{Maximum at }(2,1)=(8)(1)(12-6-4)=16
-? $\D>0$ and $f_{xx}<0$ mean maximum. Put the point in $f$ to get the value.`),
+? It is a maximum because $\D>0$ and $f_{xx}<0$. The $16$ comes from putting $x=2$ and $y=1$ in the question: $x^3=8$, $y^2=1$, and the bracket is $2$.`),
 r`<div class="warn"><b>Mistake in Section 4.</b> The section divides $f_x$ by $12$ and $f_y$ by $6$ before the second derivatives and gets $\D=48$. You may divide to solve the equations, but take $f_{xx},f_{yy},f_{xy}$ from the original $f_x,f_y$. The answer, maximum at $(2,1)$, is still right.</div>`,
 pr('m6', r`$f=x^2y-3x^2-2y^2-4y+3$`, 'Section 4 Q3', 'Find the extreme values.', r`
 f_x=2xy-6x=0\;\Rightarrow\;x=0\;\text{ or }\;y=3
 ? $2x(y-3)=0$, so one of them is $0$.
 f_y=x^2-4y-4=0
-? Differentiate by $y$ and put it equal to $0$.
+? $x^2y$ gives $x^2$, $-2y^2$ gives $-4y$ and $-4y$ gives $-4$. It is $0$ because the surface is flat there.
 y=3:\quad x^2-12-4=0\;\Rightarrow\;x=\pm4
 ? Put $y=3$ in $f_y$. $x^2=16$ has two roots.
 x=0:\quad-4y-4=0\;\Rightarrow\;y=-1
 ? Put $x=0$ in $f_y$.
 f_{xx}=2y-6,\qquad f_{yy}=-4,\qquad f_{xy}=2x
-? The three second derivatives, for the test.
+? $2xy-6x$ by $x$ gives $2y-6$. $x^2-4y-4$ by $y$ gives $-4$. $2xy$ by $y$ gives $2x$. We need them for the test.
 ! (\pm4,3):\;\D=(0)(-4)-(\pm8)^2=-64<0,\;\text{Saddle points}
 ? $\D=f_{xx}f_{yy}-(f_{xy})^2$. Negative always means saddle.
 (0,-1):\quad\D=(-8)(-4)-(0)^2=32>0,\qquad f_{xx}=-8<0
 ? Put $x=0$ and $y=-1$ in the three.
 ! (0,-1):\;\text{Maximum}=0-0-2+4+3=5
-? $\D>0$ and $f_{xx}<0$ mean maximum. Put the point in $f$ to get the value.`),
+? It is a maximum because $\D>0$ and $f_{xx}<0$. The numbers come from putting $x=0$ and $y=-1$ in $f$: $-2(1)=-2$ and $-4(-1)=4$.`),
 pr('m7', r`$f=x^4+y^4-4a^2xy$`, 'Section 4 Q4, Assignment', 'Find the extreme values.', r`
 f_x=4x^3-4a^2y=0\;\Rightarrow\;y=\frac{x^3}{a^2}
-? Differentiate by $x$, then get $y$ alone.
+? $x^4$ gives $4x^3$ and $4a^2xy$ gives $4a^2y$. Then move $4a^2y$ to the other side and divide by $4a^2$. We want $y$ alone to put it in the next one.
 f_y=4y^3-4a^2x=0\;\Rightarrow\;y^3=a^2x
-? Differentiate by $y$, then divide by $4$.
+? $y^4$ gives $4y^3$ and $4a^2xy$ gives $4a^2x$. Then move it to the other side and divide by $4$.
 \frac{x^9}{a^6}=a^2x\;\Rightarrow\;x(x^8-a^8)=0\;\Rightarrow\;x=0,\;\pm a
 ? Put the first $y$ in the second one. Do not divide by $x$, or you lose $x=0$.
 \text{Points: }(0,0),\quad(a,a),\quad(-a,-a)
 ? Put each $x$ in $y=\frac{x^3}{a^2}$.
 f_{xx}=12x^2,\qquad f_{yy}=12y^2,\qquad f_{xy}=-4a^2
-? The three second derivatives, for the test.
+? $4x^3$ by $x$ gives $12x^2$. $4y^3$ by $y$ gives $12y^2$. $-4a^2y$ by $y$ gives $-4a^2$. We need them for the test.
 ! (0,0):\;\D=0-16a^4<0,\;\text{Saddle point}
 ? $\D=f_{xx}f_{yy}-(f_{xy})^2$. Negative always means saddle.
 # At (a, a) and (−a, −a):
 \D=(12a^2)(12a^2)-16a^4=128a^4>0,\qquad f_{xx}=12a^2>0
 ? $x^2=a^2$ and $y^2=a^2$ at both points.
 ! \text{Minimum}=a^4+a^4-4a^4=-2a^4
-? $\D>0$ and $f_{xx}>0$ mean minimum. Put the point in $f$ to get the value.`),
+? It is a minimum because $\D>0$ and $f_{xx}>0$. The numbers come from putting $x=a$ and $y=a$ in $f$: $x^4=a^4$, $y^4=a^4$ and $4a^2xy=4a^4$.`),
 pr('m8', r`$f=xy(a-x-y)$`, 'Section 4 Q5, Assignment', r`Find the extreme values. Take $a>0$.`, r`
 f=axy-x^2y-xy^2
-? Open the bracket first, so you only need the power rule.
+? Open the bracket: $xy$ times $a$, times $-x$ and times $-y$. We do this so each term is easy to differentiate.
 f_x=y(a-2x-y)=0
 ? $f_x=ay-2xy-y^2$. Take the common $y$ out.
 f_y=x(a-x-2y)=0
 ? $f_y=ax-x^2-2xy$. Take the common $x$ out.
 \text{Points: }(0,0),\quad(a,0),\quad(0,a),\quad\left(\frac a3,\frac a3\right)
-? Each equation can be $0$ in two ways, so there are four combinations.
+? $x=0$ with $y=0$ gives $(0,0)$. $y=0$ with $a-x-2y=0$ gives $(a,0)$. $x=0$ with $a-2x-y=0$ gives $(0,a)$. The two brackets together give $\left(\frac a3,\frac a3\right)$.
 f_{xx}=-2y,\qquad f_{yy}=-2x,\qquad f_{xy}=a-2x-2y
-? The three second derivatives, for the test.
+? $f_x=ay-2xy-y^2$ by $x$ gives $-2y$, and by $y$ gives $a-2x-2y$. $f_y=ax-x^2-2xy$ by $y$ gives $-2x$. We need them for the test.
 ! (0,0),(a,0),(0,a):\;\D=0-a^2<0,\;\text{Saddle points}
 ? $x$ or $y$ is $0$, so $f_{xx}f_{yy}=0$. $f_{xy}$ is $a$ or $-a$.
 # At (a/3, a/3):
@@ -177,17 +177,17 @@ f=e^x\cos y\;\to\;\frac{e}{\sqrt2}
 f_x=e^x\cos y\;\to\;\frac{e}{\sqrt2},\qquad f_y=-e^x\sin y\;\to\;-\frac{e}{\sqrt2}
 ? $e^x$ stays the same. $\cos y$ gives $-\sin y$.
 f_{xx}=e^x\cos y\;\to\;\frac{e}{\sqrt2},\qquad f_{yy}=-e^x\cos y\;\to\;-\frac{e}{\sqrt2}
-? Differentiate $f_x$ by $x$, and $f_y$ by $y$.
+? $f_x=e^x\cos y$ by $x$ stays the same. $f_y=-e^x\sin y$ by $y$ gives $-e^x\cos y$, because $\sin$ gives $\cos$.
 f_{xy}=-e^x\sin y\;\to\;-\frac{e}{\sqrt2}
-? Differentiate $f_x$ by $y$.
+? $f_x=e^x\cos y$ by $y$: the minus comes from $\cos y$, which gives $-\sin y$.
 ! \begin{aligned}e^x\cos y=\frac{e}{\sqrt2}\Big[&1+(x-1)-\left(y-\tfrac\pi4\right)\\&-(x-1)\left(y-\tfrac\pi4\right)+\tfrac12(x-1)^2\\&-\tfrac12\left(y-\tfrac\pi4\right)^2+\cdots\Big]\end{aligned}
-? Put the six numbers in Taylor's formula. $\frac{e}{\sqrt2}$ is in all of them, so take it out.`),
+? The six numbers go in Taylor's formula with $a=1$ and $b=\frac\pi4$. $\frac{e}{\sqrt2}$ is in all of them, so it goes outside and leaves $1$ or $-1$. The $\frac12$ is from the formula.`),
 r`<div class="warn"><b>Slide mistake.</b> Lecture 5 writes $f_{xx}=-e^x\cos y$. It has no minus: differentiating $e^x\cos y$ by $x$ changes nothing. The section and the final answer are right.</div>`,
 ex('t2', 'Polynomial, third order', 'The doctor’s explanation, Lecture 5 Problem 2, Section 5', r`Expand $x^2y+3y-2$ in powers of $(x-1)$ and $(y+2)$`, r`
 f=x^2y+3y-2\;\to\;-10
 ? Put $x=1$ and $y=-2$ in every one: $-2-6-2=-10$.
 f_x=2xy\;\to\;-4,\qquad f_y=x^2+3\;\to\;4
-? By $x$, $y$ is a number. By $y$, $x$ is a number.
+? $x^2y$ by $x$ gives $2xy$, and $2(1)(-2)=-4$. By $y$ it gives $x^2$ and $3y$ gives $3$, so $1+3=4$.
 f_{xx}=2y\;\to\;-4,\qquad f_{xy}=2x\;\to\;2,\qquad f_{yy}=0
 ? Differentiate again. $f_y$ has no $y$, so $f_{yy}=0$.
 f_{xxy}=2,\qquad f_{xxx}=f_{xyy}=f_{yyy}=0
@@ -203,7 +203,7 @@ pr('t3', r`$f(x,y)=x\,e^y$ near $(1,0)$`, 'Section 5 Q2', 'Expand.', r`
 f=xe^y\;\to\;1
 ? Put $x=1$ and $y=0$ in every one. $e^0=1$.
 f_x=e^y\;\to\;1,\qquad f_y=xe^y\;\to\;1
-? By $x$, $e^y$ is a number. By $y$, $e^y$ stays the same.
+? $xe^y$ by $x$ gives $e^y$, because $e^y$ is a number. By $y$ it stays $xe^y$. Then $e^0=1$ and $1\cdot e^0=1$.
 f_{xx}=0,\qquad f_{xy}=e^y\;\to\;1,\qquad f_{yy}=xe^y\;\to\;1
 ? Differentiate again. $f_x$ has no $x$, so $f_{xx}=0$.
 ! xe^y=1+(x-1)+y+(x-1)y+\tfrac12y^2+\cdots
@@ -212,13 +212,13 @@ pr('t4', r`$f(x,y)=e^{xy}$ near $(1,1)$`, 'Section 5 Q3', 'Expand.', r`
 f=e^{xy}\;\to\;e
 ? Put $x=1$ and $y=1$ in every one.
 f_x=ye^{xy}\;\to\;e,\qquad f_y=xe^{xy}\;\to\;e
-? $e$ stays, times the derivative of the power.
+? The $y$ and the $x$ in front come from the power: $xy$ by $x$ is $y$, and by $y$ is $x$. Then $1\cdot e^1=e$.
 f_{xx}=y^2e^{xy}\;\to\;e,\qquad f_{yy}=x^2e^{xy}\;\to\;e
 ? The same again, so another $y$ or another $x$ comes down.
 f_{xy}=(1+xy)e^{xy}\;\to\;2e
 ? $f_x=y\,e^{xy}$ has $y$ in both parts, so use the product rule.<br><b>Product rule:</b> $(\text{der first})(\text{second})+(\text{der second})(\text{first})$
 ! \begin{aligned}e^{xy}=e\Big[&1+(x-1)+(y-1)+2(x-1)(y-1)\\&+\tfrac12(x-1)^2+\tfrac12(y-1)^2+\cdots\Big]\end{aligned}
-? Put the numbers in Taylor's formula. $e$ is in all of them, so take it out.`),
+? The numbers go in Taylor's formula with $a=1$ and $b=1$. $e$ is in all of them, so it goes outside. The $2$ is from $f_{xy}=2e$, and the $\frac12$ is from the formula.`),
 ]});
 
 LESSONS.push({ id: 'double', t: 'Double integrals', src: 'Lecture 6, Section 6', part: 'Multiple integrals', body: [
@@ -230,7 +230,7 @@ $$\int_a^b\int_c^d f(x,y)\,dy\,dx$$$$=\int_a^b\left[\int_c^d f(x,y)\,dy\right]dx
 <div class="how"><h3>How to solve</h3><ol><li>Integrate the inside. Put its limits: top minus bottom.</li><li>Simplify until only one letter is left.</li><li>Integrate the outside and put its limits.</li><li>If the inside cannot be integrated, like $\int e^{x^2}dx$, <b>draw the region and reverse the order</b>.</li></ol></div>`,
 ex('i50', 'Limits with a letter', 'The doctor’s explanation, Lecture 6 Example 50, Section 6 Ex 2', r`Evaluate $\int_0^1\!\int_x^1(x^2+y^2)\,dy\,dx$`, r`
 =\int_0^1\left[x^2y+\frac{y^3}{3}\right]_x^1dx
-? The inside is $dy$, so $x^2$ is a number here.
+? $x^2$ gives $x^2y$, because it is a number when you integrate by $y$. $y^2$ gives $\frac{y^3}{3}$.
 =\int_0^1\left[\left(x^2+\frac13\right)-\left(x^3+\frac{x^3}{3}\right)\right]dx
 ? Put $y=1$, then subtract what you get with $y=x$.
 =\int_0^1\left(x^2+\frac13-\frac{4x^3}{3}\right)dx
@@ -252,13 +252,13 @@ y=0\;\to\;x=0,\qquad y=1\;\to\;x=2
 ? The arrow starts at $y=0$ and stops at the line. $x=2y$ gives $y=\frac x2$.<br>Then $x$ goes from the first point $0$ to the last one $2$.
 # 3. Solve:
 I=\int_0^2\int_0^{\frac x2}e^{x^2}\,dy\,dx
-? The same region, but now $dy$ is inside.
+? The limits come from step 2: $0$ and $\frac x2$ are for $y$, and $0$ and $2$ are for $x$. $dy$ is inside now.
 =\int_0^2\left[y\,e^{x^2}\right]_0^{\frac x2}dx=\frac12\int_0^2x\,e^{x^2}\,dx
 ? By $y$, $e^{x^2}$ is a number, so you get $y$ times it. Then put $y=\frac x2$ and $y=0$.
 u=x^2,\qquad du=2x\,dx,\qquad x\,dx=\frac12du
 ? Now there is an $x$ beside $e^{x^2}$, so this substitution works.<br>$x=0$ gives $u=0$ and $x=2$ gives $u=4$.
 =\frac12\cdot\frac12\int_0^4e^u\,du=\frac14\left[e^u\right]_0^4
-? Put $u$ and its new limits.
+? The first $\frac12$ is from the line before. The second is from $x\,dx=\frac12du$. The limits $0$ and $4$ are $x^2$ at $x=0$ and $x=2$.
 ! =\frac14\left(e^4-1\right)
 ? Put $u=4$, then $u=0$. $e^0=1$.`, { reg: 'r52' }),
 ex('i53', 'Reverse the order, with a root', 'The doctor’s explanation, Lecture 6 Example 53, Section 6 Ex 5', r`Evaluate $\int_0^2\!\int_0^{\frac{y^2}{2}}\frac{y}{\sqrt{x^2+y^2+1}}\,dx\,dy$`, r`
@@ -272,9 +272,9 @@ y=0\;\to\;x=0,\qquad y=2\;\to\;x=2
 ? The arrow starts at the curve and stops at $y=2$. $x=\frac{y^2}{2}$ gives $y=\sqrt{2x}$.
 # 3. Solve:
 I=\int_0^2\int_{\sqrt{2x}}^2\frac{y}{\sqrt{x^2+y^2+1}}\,dy\,dx
-? The same region, but now $dy$ is inside.
+? The limits come from step 2: $\sqrt{2x}$ and $2$ are for $y$, and $0$ and $2$ are for $x$. $dy$ is inside now.
 =\int_0^2\left[\sqrt{x^2+y^2+1}\right]_{\sqrt{2x}}^2dx
-? The $y$ on top is half the derivative of the inside, so the integral is the root itself.
+? Check it backwards: the root by $y$ gives $\frac{2y}{2\sqrt{x^2+y^2+1}}$, and the $2$ cancels. That is what we had, so the integral is the root.
 =\int_0^2\left[\sqrt{x^2+5}-\sqrt{x^2+2x+1}\right]dx
 ? Put $y=2$, so $y^2=4$. Then put $y=\sqrt{2x}$, so $y^2=2x$.
 =\int_0^2\sqrt{x^2+5}\,dx-\int_0^2(x+1)\,dx
@@ -287,13 +287,13 @@ I=\int_0^2\int_{\sqrt{2x}}^2\frac{y}{\sqrt{x^2+y^2+1}}\,dy\,dx
 \int_0^2(x+1)\,dx=\left[\frac{x^2}{2}+x\right]_0^2=4
 ? Put $x=2$: $2+2=4$. Put $x=0$: $0$.
 ! I=3+\frac54\ln5-4=\frac54\ln5-1
-? The first integral minus the second one.`, { reg: 'r53' }),
+? $3+\frac54\ln5$ is the first integral and $4$ is the second. $3-4=-1$.`, { reg: 'r53' }),
 r`<p class="src">Section 6 prints the inside limit of this one as $\frac{x^2}{2}$. It is $\frac{y^2}{2}$, as in the lecture. The slides write $\log$ for $\ln$.</p>`,
 { gen: 'double', t: 'Evaluate the double integral' },
 r`<h2>Solve these on paper</h2>`,
 pr('i49', r`$\int_0^1\!\int_0^2(x+2)\,dy\,dx$`, 'The doctor’s explanation, Lecture 6 Example 49, Section 6 Ex 1', 'Evaluate.', r`
 =\int_0^1\left[xy+2y\right]_0^2dx
-? The inside is $dy$, so $x+2$ is a number and its integral is $(x+2)y$.
+? $x$ gives $xy$ and $2$ gives $2y$. The inside is $dy$, so $x$ is a number.
 =\int_0^1(2x+4)\,dx
 ? Put $y=2$: $2x+4$. Put $y=0$: $0$.
 =\left[x^2+4x\right]_0^1
@@ -301,7 +301,7 @@ pr('i49', r`$\int_0^1\!\int_0^2(x+2)\,dy\,dx$`, 'The doctor’s explanation, Lec
 =1+4
 ? Put $x=1$. Then put $x=0$, and it gives $0$.
 ! =5
-? Add them.`),
+? $1+4=5$.`),
 pr('i51', r`$\int_2^3\!\int_1^2\frac{dx\,dy}{xy}$`, 'The doctor’s explanation, Lecture 6 Example 51, Section 6 Ex 3', 'Evaluate.', r`
 =\int_2^3\frac{1}{y}\left[\ln x\right]_1^2dy
 ? $\int\frac1x\,dx=\ln x$. The $\frac1y$ is a number here, so it waits outside.
@@ -315,12 +315,12 @@ pr('i51', r`$\int_2^3\!\int_1^2\frac{dx\,dy}{xy}$`, 'The doctor’s explanation,
 ? Subtracting two $\ln$ divides their insides: $\ln3-\ln2=\ln\frac32$.`),
 pr('i54', 'Volume in the first octant', 'The doctor’s explanation, Lecture 6 Example 54', r`The cylinder $x^2+z^2=1$ is cut by the planes $y=0,\;z=0$ and $x=y$. Find the volume of the region in the first octant.`, r`
 z=\sqrt{1-x^2}
-? $z$ is the height of the solid. In the first octant $z$ is positive, so take the positive root.
+? It comes from the question: $x^2+z^2=1$, so $z^2=1-x^2$. $z$ is the height, and it is positive in the first octant.
 # In the xy plane the region is bounded by x = 0, x = 1, y = 0 and y = x:
 V=\iint z\,dy\,dx=\int_0^1\int_0^x\sqrt{1-x^2}\,dy\,dx
-? The volume is the height $z$ added over the base, so $\sqrt{1-x^2}$ goes inside the integral.
+? $\sqrt{1-x^2}$ is the height $z$. The limits come from the base: $y$ goes from $y=0$ to $y=x$, and $x$ goes from $0$ to $1$.
 =\int_0^1\sqrt{1-x^2}\left[y\right]_0^xdx
-? There is no $y$ in $\sqrt{1-x^2}$, so it is a number here and stays outside. The integral of $1$ by $y$ is $y$.
+? The $y$ comes from $dy$: the root has no $y$, so it is a number and stays outside.
 =\int_0^1x\sqrt{1-x^2}\,dx
 ? Put $y=x$, then $y=0$.
 =-\frac13\left[(1-x^2)^{\frac32}\right]_0^1
@@ -335,11 +335,11 @@ r`<p class="lead">Same idea, three times: $z$ first, then $y$, then $x$.</p>
 <div class="how"><h3>How to solve</h3><ol><li>Integrate by $z$, with $x$ and $y$ as numbers. Put the limits. Now there is no $z$.</li><li>Integrate by $y$, with $x$ as a number. Put the limits.</li><li>Integrate by $x$.</li></ol></div>`,
 ex('i63', 'Number limits', 'The doctor’s explanation, Lecture 6 Example 63, Section 6 Ex 6', r`Evaluate $\int_0^2\!\int_1^3\!\int_1^2xy^2z\,dz\,dy\,dx$`, r`
 =\int_0^2\int_1^3\left[\frac{xy^2z^2}{2}\right]_1^2dy\,dx
-? $x$ and $y$ are numbers while you integrate by $z$.
+? $z$ gives $\frac{z^2}{2}$. $x$ and $y^2$ are numbers when you integrate by $z$.
 =\int_0^2\int_1^3\left(2xy^2-\frac{xy^2}{2}\right)dy\,dx=\frac32\int_0^2\int_1^3xy^2\,dy\,dx
 ? Put $z=2$, then $z=1$, and subtract. $2-\frac12=\frac32$.
 =\frac32\int_0^2\left[\frac{xy^3}{3}\right]_1^3dx
-? Integrate by $y$. $x$ is a number.
+? $y^2$ gives $\frac{y^3}{3}$. $x$ is a number here.
 =\frac12\int_0^2(27x-x)\,dx=13\int_0^2x\,dx
 ? Put $y=3$, then $y=1$, and subtract. $\frac32\cdot\frac13=\frac12$, and half of $26x$ is $13x$.
 ! =13\left[\frac{x^2}{2}\right]_0^2=26
@@ -365,7 +365,7 @@ pr('i65', r`$\int_0^\pi\!\int_0^{\frac\pi2}\!\int_0^1r^2\sin\theta\,dr\,d\theta\
 =\frac13\int_0^\pi(0+1)\,d\phi
 ? $-\cos\frac\pi2=0$, and minus $(-\cos0)$ is $+1$.
 =\frac13\left[\phi\right]_0^\pi
-? The integral of $1$ by $\phi$ is $\phi$.
+? $d\phi$ gives $\phi$, because $0+1=1$ is all that is left inside.
 ! =\frac\pi3
 ? Put $\phi=\pi$, then $\phi=0$.`),
 ]});
@@ -383,7 +383,7 @@ $$\dd{y}{x}=f(x)\cdot f(y)\;\Rightarrow\;\int\frac{dy}{f(y)}=\int f(x)\,dx$$</di
 <div class="how"><h3>How to solve</h3><ol><li>Get $\dd{y}{x}$ alone.</li><li>Separate the letters.</li><li>Integrate both sides and write $+c$ <b>once</b>.</li><li>If they give a condition, put it in, find $c$, and write the full answer again.</li></ol></div>`,
 ex('o2', 'General solution', 'Lecture 7 Problem 2, Section 7', r`Determine the general solution of $x\dd{y}{x}=2-4x^3$`, r`
 \dd{y}{x}=\frac2x-\frac{4x^3}{x}
-? Divide both sides by $x$ to get $\dd{y}{x}$ alone.
+? Divide $2$ by $x$ and $4x^3$ by $x$. We do this to get $\dd{y}{x}$ alone.
 dy=\left(\frac2x-4x^2\right)dx
 ? Multiply both sides by $dx$. We want $dy$ alone on one side, and everything with $x$ on the other.
 \int dy=\int\left(\frac2x-4x^2\right)dx
@@ -392,7 +392,7 @@ dy=\left(\frac2x-4x^2\right)dx
 ? $\int\frac1x\,dx=\ln x$. One $c$ is enough for both sides.`),
 ex('o4', 'Particular solution', 'Lecture 7 Problem 4, Section 7', r`Solve $2t\left(t-\dd{\theta}{t}\right)=5$, given $\theta=2$ when $t=1$`, r`
 \dd{\theta}{t}=t-\frac{5}{2t}
-? Divide by $2t$, then move the letters to get $\dd{\theta}{t}$ alone.
+? $\frac{5}{2t}$ comes from dividing $5$ by $2t$. So $t-\dd{\theta}{t}=\frac{5}{2t}$, then move the letters to get $\dd{\theta}{t}$ alone.
 \int d\theta=\int\left(t-\frac{5}{2t}\right)dt
 ? Multiply by $dt$. Now each side has only its own letter, so integrate both sides.
 \theta=\frac{t^2}{2}-\frac52\ln t+c\qquad\text{general solution}
@@ -406,7 +406,7 @@ ex('o4', 'Particular solution', 'Lecture 7 Problem 4, Section 7', r`Solve $2t\le
 r`<h2>Solve these on paper</h2>`,
 pr('o3', r`$5\dd{y}{x}+2x=3$`, 'Lecture 7 Problem 3', r`Find the particular solution given $y=1\frac25$ when $x=2$.`, r`
 \dd{y}{x}=\frac{3-2x}{5}=\frac35-\frac{2x}{5}
-? Move $2x$ to the other side, then divide by $5$.
+? $-2x$ comes from moving $2x$ to the other side. The $5$ comes from dividing by the $5$ in front of $\dd{y}{x}$.
 y=\int\left(\frac35-\frac{2x}{5}\right)dx
 ? Multiply by $dx$ and integrate both sides. The integral of $dy$ is $y$.
 y=\frac{3x}{5}-\frac{x^2}{5}+c
@@ -420,26 +420,26 @@ c=1
 ? Put $c=1$ back in the general solution.`),
 pr('o5', r`Bending moment: $\dd{M}{x}=-w(l-x)$`, 'Lecture 7 Problem 5, Section 7', r`$w$ and $l$ are constants. Find $M$ in terms of $x$ given $M=\frac12wl^2$ when $x=0$.`, r`
 \int dM=\int(-wl+wx)\,dx
-? Multiply by $dx$ and open the bracket. $w$ and $l$ are numbers.
+? $-w(l-x)=-wl+wx$, because minus times minus is plus. $dx$ comes from multiplying both sides by it, so we can integrate.
 M=-wlx+\frac12wx^2+c\qquad\text{general solution}
-? Integrate both sides.
+? $-wl$ gives $-wlx$, because it is a number. $wx$ gives $\frac12wx^2$. $c$ comes from integrating.
 # Since M = ½wl² when x = 0:
 c=\frac12wl^2
 ? With $x=0$ the other two terms are $0$.
 M=\frac12w(l^2-2lx+x^2)
-? Put $c$ back and take the common $\frac12w$ out.
+? $\frac12wl^2$ is $c$. Take $\frac12w$ out of the three terms: $wlx=\frac12w\cdot2lx$, so the $2$ comes from there.
 ! M=\frac12w(l-x)^2\qquad\text{particular solution}
-? $l^2-2lx+x^2$ is the perfect square $(l-x)^2$.`),
+? $(l-x)^2=l^2-2lx+x^2$, so it is the same bracket written shorter.`),
 pr('o178-1', r`$\dd{y}{x}=\cos4x-2x$`, 'Section 7, Lecture 7 Exercise 178, 1', 'Solve.', r`
 dy=(\cos4x-2x)\,dx
 ? Multiply both sides by $dx$. We want $dy$ alone on one side, and everything with $x$ on the other.
 \int dy=\int(\cos4x-2x)\,dx
 ? Now each side has only its own letter, so integrate both sides.
 ! y=\frac14\sin4x-x^2+c
-? The integral of $\cos$ is $\sin$. The inside is $4x$, so divide by $4$.`),
+? The $\frac14$ comes from the $4x$ inside: $\sin4x$ gives $4\cos4x$, so divide by $4$. $-2x$ gives $-x^2$.`),
 pr('o178-2', r`$2x\dd{y}{x}=3-x^3$`, 'Section 7, Lecture 7 Exercise 178, 2', 'Solve.', r`
 \dd{y}{x}=\frac{3}{2x}-\frac{x^3}{2x}
-? Divide both sides by $2x$ to get $\dd{y}{x}$ alone.
+? Divide $3$ by $2x$ and $x^3$ by $2x$. We do this to get $\dd{y}{x}$ alone.
 dy=\left(\frac{3}{2x}-\frac12x^2\right)dx
 ? Multiply both sides by $dx$. $\frac{x^3}{2x}=\frac12x^2$.
 \int dy=\int\left(\frac{3}{2x}-\frac12x^2\right)dx
@@ -462,11 +462,11 @@ c=-\frac12
 ? Put $c=-\frac12$ back in the general solution.`),
 pr('o178-4', r`$3\dd{y}{\theta}+\sin\theta=0$`, 'Section 7 Assignment, Exercise 178, 4', r`Solve, given $y=\frac23$ when $\theta=\frac\pi3$.`, r`
 \dd{y}{\theta}=-\frac13\sin\theta
-? Move $\sin\theta$ to the other side, then divide by $3$.
+? The minus comes from moving $\sin\theta$ to the other side. The $\frac13$ comes from dividing by the $3$ in front.
 \int dy=-\frac13\int\sin\theta\,d\theta
 ? Multiply by $d\theta$. Now each side has only its own letter, so integrate both sides. $-\frac13$ is a number, so it goes outside.
 y=\frac13\cos\theta+c
-? The integral of $\sin\theta$ is $-\cos\theta$, and minus times minus is plus.
+? $\sin\theta$ gives $-\cos\theta$, and $-\frac13$ times $-\cos\theta$ is $+\frac13\cos\theta$. $c$ comes from integrating.
 # Since y = ⅔ when θ = π/3:
 \frac23=\frac13\left(\frac12\right)+c
 ? $\cos\frac\pi3=\frac12$.
@@ -478,9 +478,9 @@ pr('o178-5', r`$\frac{1}{e^x}+2=x-3\dd{y}{x}$`, 'Section 7 Assignment, Exercise 
 3\dd{y}{x}=x-2-e^{-x}
 ? Get $\dd{y}{x}$ alone on one side. $\frac{1}{e^x}=e^{-x}$.
 \dd{y}{x}=\frac13\left(x-2-e^{-x}\right)
-? Divide both sides by $3$, to get $\dd{y}{x}$ alone.
+? The $\frac13$ comes from dividing by the $3$ in front of $\dd{y}{x}$.
 y=\frac13\left(\frac{x^2}{2}-2x+e^{-x}\right)+c
-? The integral of $-e^{-x}$ is $+e^{-x}$.
+? $x$ gives $\frac{x^2}{2}$, $-2$ gives $-2x$ and $-e^{-x}$ gives $+e^{-x}$. $c$ comes from integrating.
 # Since y = 1 when x = 0:
 1=\frac13(1)+c
 ? Put $y=1$ and $x=0$ in, to find $c$. Only $e^0=1$ is left in the bracket.
@@ -490,7 +490,7 @@ c=\frac23
 ? $\frac23=\frac46$, so everything fits in one bracket with $\frac16$.`),
 pr('o178-6', r`$\dd{y}{x}+\frac{x^2}{2}=3x$`, 'Section 7 Assignment, Exercise 178, 6', r`The gradient of a curve is given by this equation. Find the equation of the curve.`, r`
 \dd{y}{x}=3x-\frac{x^2}{2}
-? Move $\frac{x^2}{2}$ to the other side.
+? The minus comes from moving $\frac{x^2}{2}$ to the other side. We want $\dd{y}{x}$ alone.
 \int dy=\int\left(3x-\frac{x^2}{2}\right)dx
 ? Multiply by $dx$. Now each side has only its own letter, so integrate both sides.
 ! y=\frac32x^2-\frac{x^3}{6}+c
@@ -505,48 +505,48 @@ r`<p class="lead">Write the equation as $M\,dx+N\,dy=0$, test it, then use one f
 <div class="how"><h3>How to solve</h3><ol><li>Arrange as $M\,dx+N\,dy=0$. $M$ is everything with $dx$, $N$ everything with $dy$, signs included.</li><li>Find $\pd{M}{y}$ and $\pd{N}{x}$. If equal, write “the equation is exact”.</li><li>Integrate all of $M$ by $x$, with $y$ constant.</li><li>From $N$, take <b>only the terms that have no $x$</b> and integrate them by $y$. If there are none, use $0$.</li><li>Add them and write $=c$.</li></ol></div>`,
 ex('q1', r`Starting from $\dd{y}{x}$`, 'Section 8, Lecture 9 Problem 1', r`Solve $\dd{y}{x}+\frac{y\cos x+\sin y+y}{\sin x+x\cos y+x}=0$`, r`
 M=y\cos x+\sin y+y,\qquad N=\sin x+x\cos y+x
-? $M$ is beside $dx$ and $N$ is beside $dy$, after you move everything to one side.
+? Move the fraction to the other side and multiply both sides by its bottom and by $dx$. The top ends up beside $dx$, so it is $M$. The bottom ends up beside $dy$, so it is $N$.
 \pd{M}{y}=\cos x+\cos y+1
-? $x$ is a number here.
+? $y\cos x$ gives $\cos x$, $\sin y$ gives $\cos y$ and $y$ gives $1$. $x$ is a number here.
 \pd{N}{x}=\cos x+\cos y+1\qquad\text{Exact}
-? $y$ is a number here. The two are equal, so it is exact.
+? $\sin x$ gives $\cos x$, $x\cos y$ gives $\cos y$ and $x$ gives $1$. It is the same as the line above, so it is exact.
 \int(y\cos x+\sin y+y)\,dx+\int0\,dy=c
-? The second integral takes only the terms of $N$ that have no $x$. There are none, so it is $0$.
+? The $0$ comes from $N=\sin x+x\cos y+x$: every term has $x$, and the second integral takes only terms with no $x$.
 ! y\sin x+(\sin y+y)\,x=c
-? $y$ is a number while you integrate by $x$.`),
+? $y\cos x$ gives $y\sin x$. $\sin y+y$ is a number here, so it gives $(\sin y+y)x$. The integral of $0$ is a constant, so it is in $c$.`),
 ex('q3', 'Watch the signs', 'Section 8, Lecture 9 Problem 3', r`Solve $(x+y-1)\,dy-(x-y+2)\,dx=0$`, r`
 M=-(x-y+2),\qquad N=x+y-1
-? $M$ is beside $dx$ and $N$ is beside $dy$. The minus belongs to $M$.
+? $M$ is what is beside $dx$. The minus comes from $-(x-y+2)\,dx$ in the question. $N$ is what is beside $dy$.
 \pd{M}{y}=1,\qquad\pd{N}{x}=1\qquad\text{Exact}
 ? $M=-x+y-2$. The two are equal, so it is exact.
 \int-(x-y+2)\,dx+\int(y-1)\,dy=c
-? In the second integral, take only the terms of $N$ that have no $x$: $y-1$.
+? $y-1$ comes from $N=x+y-1$ after you remove $x$. We remove it because the first integral already gives the terms with $x$.
 -\frac{x^2}{2}+xy-2x+\frac{y^2}{2}-y=c
-? $y$ is a number in the first integral.
+? $-x$ gives $-\frac{x^2}{2}$, $y$ gives $xy$ and $-2$ gives $-2x$. Then from $dy$: $y$ gives $\frac{y^2}{2}$ and $-1$ gives $-y$.
 ! x^2-y^2-2xy+4x+2y=c_1
-? Multiply by $-2$ to remove the fractions. $-2c$ is still a constant, so call it $c_1$.`),
+? Multiply everything by $-2$, so the signs change and the fractions go. $-2c$ is still a constant, so call it $c_1$.`),
 { gen: 'exact', t: 'Solve the exact equation' },
 r`<h2>Solve these on paper</h2>`,
 pr('q2', r`$\left(1+e^{\frac xy}\right)dx+e^{\frac xy}\left(1-\frac xy\right)dy=0$`, 'Section 8, Lecture 9 Problem 2', 'Solve.', r`
 M=1+e^{\frac xy},\qquad N=e^{\frac xy}\left(1-\frac xy\right)
-? $M$ is beside $dx$ and $N$ is beside $dy$.
+? $M$ is what is beside $dx$ in the question, and $N$ is what is beside $dy$.
 \pd{M}{y}=e^{\frac xy}\left(\frac{-x}{y^2}\right)
 ? $e$ stays, times the derivative of the power. $\frac xy$ by $y$ gives $\frac{-x}{y^2}$.
 \pd{N}{x}=e^{\frac xy}\left(\frac{-1}{y}\right)+\left(1-\frac xy\right)e^{\frac xy}\left(\frac1y\right)=e^{\frac xy}\left(\frac{-x}{y^2}\right)
 ? $x$ is in both parts, so use the product rule:<br>$(\text{der first})(\text{second})+(\text{der second})(\text{first})$<br>$\frac{-1}{y}$ and $\frac1y$ cancel. The two are equal, so it is exact.
 \int\left(1+e^{\frac xy}\right)dx+\int0\,dy=c
-? Both terms of $N$ have $x$, so the second integral is $0$.
+? The $0$ comes from $N=e^{\frac xy}\left(1-\frac xy\right)$: every term has $x$, and the second integral takes only terms with no $x$.
 ! x+y\,e^{\frac xy}=c
-? $y$ is a number here. Divide by the derivative of the power, $\frac1y$, and that is the same as multiplying by $y$.`),
+? $1$ gives $x$. The $y$ in front comes from the power: $\frac xy$ by $x$ is $\frac1y$, and dividing by $\frac1y$ is multiplying by $y$.`),
 pr('q4', r`$(e^y+1)\cos x\,dx+e^y\sin x\,dy=0$`, 'Section 8, Lecture 9 Problem 4', 'Solve.', r`
 M=(e^y+1)\cos x,\qquad N=e^y\sin x
-? $M$ is beside $dx$ and $N$ is beside $dy$.
+? $M$ is what is beside $dx$ in the question, and $N$ is what is beside $dy$.
 \pd{M}{y}=e^y\cos x,\qquad\pd{N}{x}=e^y\cos x\qquad\text{Exact}
-? The two are equal, so it is exact.
+? $e^y+1$ by $y$ gives $e^y$, and $\cos x$ stays. $\sin x$ by $x$ gives $\cos x$, and $e^y$ stays. They are the same, so it is exact.
 \int(e^y+1)\cos x\,dx+\int0\,dy=c
-? $N$ has $\sin x$, so nothing in it is free from $x$.
+? The $0$ comes from $N=e^y\sin x$: it has $x$, and the second integral takes only terms with no $x$.
 ! (e^y+1)\sin x=c
-? The integral of $\cos x$ is $\sin x$. $e^y+1$ is a number here.`),
+? $\cos x$ gives $\sin x$. $e^y+1$ has no $x$, so it is a number and stays.`),
 r`<div class="warn"><b>Slide mistake.</b> The lecture ends problem 4 with $e^y\sin x=c$ and loses the $+1$. $(e^y+1)$ is constant when you integrate by $x$, so it stays: $(e^y+1)\sin x=c$.</div>`,
 ]});
 
