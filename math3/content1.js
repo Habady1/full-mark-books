@@ -616,7 +616,7 @@ pr('x14-6', r`$z=\tan(y-ax)+(y+ax)^{\frac32}$`, 'Lecture 2 Exercise 1.4, 6', r`P
 ! \pds{z}{x}-a^2\pds{z}{y}=0`),
 pr('x14-7', r`$u=\begin{vmatrix}x^2&y^2&z^2\\x&y&z\\1&1&1\end{vmatrix}$`, 'Lecture 2 Exercise 1.4, 7', r`Prove that $\pd{u}{x}+\pd{u}{y}+\pd{u}{z}=0$`, r`
 u=x^2(y-z)-y^2(x-z)+z^2(x-y)
-? Open the determinant along the first row with signs $+\;-\;+$.
+? Open the determinant along the first row with signs + − +.
 \pd{u}{x}=2x(y-z)-y^2+z^2
 \pd{u}{y}=x^2-2y(x-z)-z^2
 \pd{u}{z}=-x^2+y^2+2z(x-y)
@@ -638,18 +638,27 @@ $$\dd{z}{t}=\pd{z}{x}\dd{x}{t}+\pd{z}{y}\dd{y}{t}$$
 ex('c3', 'Function of three brackets', 'The doctor’s explanation, Lecture 3 Problem 3, Section 3', r`$u=f(y-z,\;z-x,\;x-y)$. Prove that $\pd{u}{x}+\pd{u}{y}+\pd{u}{z}=0$`, r`
 # Let:
 r=y-z,\qquad s=z-x,\qquad t=x-y
+? Give each bracket its own letter. Now $u$ is made of three simple things: $r$, $s$ and $t$.
 u=f(r,s,t)
 ? You do not know $f$, so give each bracket a name and use the chain rule.
 \pd{r}{x}=0,\qquad\pd{r}{y}=1,\qquad\pd{r}{z}=-1
+? Differentiate $r=y-z$ by each letter. It has no $x$, so by $x$ it is $0$. $y$ gives $1$ and $-z$ gives $-1$.
 \pd{s}{x}=-1,\qquad\pd{s}{y}=0,\qquad\pd{s}{z}=1
+? Same with $s=z-x$. $-x$ gives $-1$, there is no $y$, and $z$ gives $1$.
 \pd{t}{x}=1,\qquad\pd{t}{y}=-1,\qquad\pd{t}{z}=0
+? Same with $t=x-y$. $x$ gives $1$, $-y$ gives $-1$, and there is no $z$.
 \pd{u}{x}=\pd{u}{r}\pd{r}{x}+\pd{u}{s}\pd{s}{x}+\pd{u}{t}\pd{t}{x}
+? Go down the tree from $u$ to $x$. There are three roads: through $r$, through $s$ and through $t$. Multiply along each road, then add the roads.
 \pd{u}{x}=-\pd{u}{s}+\pd{u}{t}\quad\to(1)
 ? $r=y-z$ has no $x$, so $\pd{r}{x}=0$ and its branch disappears.
 \pd{u}{y}=\pd{u}{r}\pd{r}{y}+\pd{u}{s}\pd{s}{y}+\pd{u}{t}\pd{t}{y}
+? The same three roads, but now each one ends at $y$.
 \pd{u}{y}=\pd{u}{r}-\pd{u}{t}\quad\to(2)
+? Put the small derivatives in: $\pd{r}{y}=1$, $\pd{s}{y}=0$, $\pd{t}{y}=-1$. The middle part disappears because it is multiplied by $0$.
 \pd{u}{z}=\pd{u}{r}\pd{r}{z}+\pd{u}{s}\pd{s}{z}+\pd{u}{t}\pd{t}{z}
+? The same three roads, but now each one ends at $z$.
 \pd{u}{z}=-\pd{u}{r}+\pd{u}{s}\quad\to(3)
+? Put the small derivatives in: $\pd{r}{z}=-1$, $\pd{s}{z}=1$, $\pd{t}{z}=0$.
 # Add (1), (2) and (3):
 ! \pd{u}{x}+\pd{u}{y}+\pd{u}{z}=0
 ? Each one appears once with $+$ and once with $-$.`, { tree: 'u:r,s,t:x,y,z' }),
@@ -706,29 +715,37 @@ ex('j1', 'Find it, then flip it', 'The doctor’s explanation, Lecture 3 Jacobia
 u_x=1,\qquad u_y=2y,\qquad u_z=0
 ? $u=x+y^2$: by $x$ it is $1$, by $y$ it is $2y$, by $z$ it is $0$.<br>Do the same for $v$ and $w$.
 v_x=0,\qquad v_y=1,\qquad v_z=2z
+? $v=y+z^2$. It has no $x$, so by $x$ it is $0$. By $y$ it gives $1$, and $z^2$ gives $2z$.
 w_x=2x,\qquad w_y=0,\qquad w_z=1
+? $w=z+x^2$. $x^2$ gives $2x$, there is no $y$, and $z$ gives $1$.
 \J{u,v,w}{x,y,z}=\begin{vmatrix}1&2y&0\\0&1&2z\\2x&0&1\end{vmatrix}
 ? $u,v,w$ are already written with $x,y,z$, so this one is easy. Flip it at the end.
-# Open along the first row, signs $+\;-\;+$. For each number cover its row and column, then multiply the four that stay crosswise, ↘ minus ↙:
+# Open along the first row, signs + − +. For each number cover its row and column, then multiply the four that stay crosswise, ↘ minus ↙:
 =1(1-0)-2y(0-4xz)+0
+? <b>First number $1$:</b> cover its row and column. $1\cdot1-2z\cdot0=1-0$<br><b>Second number $2y$, sign $-$:</b> cover its row and column. $0\cdot1-2z\cdot2x=0-4xz$<br><b>Third number:</b> it is $0$, so its part is $0$.
 =1+8xyz
+? $1(1-0)=1$<br>$-2y(0-4xz)=-2y(-4xz)=+8xyz$, because minus times minus is plus.
 ! \frac{\partial(x,y,z)}{\partial(u,v,w)}=\frac{1}{1+8xyz}
 ? $J\,J'=1$, so the opposite one is $1$ over it.`),
 ex('j3', 'Find x, y, z first', 'Lecture 3 Jacobian 3, Section 3', r`$x+y+z=u,\quad y+z=uv,\quad z=uvw$. Evaluate $\frac{\partial(x,y,z)}{\partial(u,v,w)}$`, r`
 z=uvw
+? This one is given, and it already has only $u,v,w$. We need $x$, $y$ and $z$ alone, because the question asks for the derivatives of $x,y,z$.
 y=uv-z=uv-uvw=uv(1-w)
+? From the second equation $y+z=uv$, move $z$: $y=uv-z$<br>Then put $z=uvw$: $y=uv-uvw$<br>Take the common $uv$ out: $\frac{uv}{uv}=1$ and $\frac{uvw}{uv}=w$, so $uv(1-w)$.
 x=u-(y+z)=u-uv=u(1-v)
-? Start from the last equation and go back, so each letter is written with $u,v,w$ only.
+? From the first equation $x+(y+z)=u$, move $(y+z)$: $x=u-(y+z)$<br>The second equation says $y+z=uv$, so $x=u-uv$<br>Take the common $u$ out: $\frac uu=1$ and $\frac{uv}{u}=v$, so $u(1-v)$.
 \J{x,y,z}{u,v,w}=\begin{vmatrix}1-v&-u&0\\v(1-w)&u(1-w)&-uv\\vw&uw&uv\end{vmatrix}
-? Row 1: $x=u(1-v)$ by $u$, $v$ and $w$.<br>Row 2: $y$. Row 3: $z$.
+? Each row is one letter, differentiated by $u$, then $v$, then $w$.<br>Row 1: $x=u-uv$ gives $1-v$, then $-u$, then $0$.<br>Row 2: $y=uv-uvw$ gives $v-vw$, then $u-uw$, then $-uv$.<br>Row 3: $z=uvw$ gives $vw$, then $uw$, then $uv$.
 # R₂ + R₃ → R₂:
 =\begin{vmatrix}1-v&-u&0\\v&u&0\\vw&uw&uv\end{vmatrix}
-? Adding a row to another does not change the determinant. Here it makes the second row simple.
-# Open along the first row, signs $+\;-\;+$. For each number cover its row and column, then multiply the four that stay crosswise, ↘ minus ↙:
+? We do this to get another $0$. Adding a row to another does not change the determinant.<br>$v(1-w)+vw=v-vw+vw=v$<br>$u(1-w)+uw=u-uw+uw=u$<br>$-uv+uv=0$
+# Open along the first row, signs + − +. For each number cover its row and column, then multiply the four that stay crosswise, ↘ minus ↙:
 =(1-v)(u^2v)+u(uv^2)
-? The $0$ removes the third part.
+? <b>First number $1-v$:</b> cover its row and column. $u\cdot uv-0\cdot uw=u^2v$<br><b>Second number $-u$, sign $-$:</b> $-(-u)=+u$. Cover its row and column. $v\cdot uv-0\cdot vw=uv^2$<br><b>Third number:</b> it is $0$, so its part is $0$.
 =u^2v-u^2v^2+u^2v^2
-! =u^2v`),
+? Open the bracket, one term at a time:<br>$1\times u^2v=u^2v$<br>$-v\times u^2v=-u^2v^2$<br>$u\times uv^2=u^2v^2$
+! =u^2v
+? $-u^2v^2$ and $+u^2v^2$ are exactly the same with opposite signs, so they give $0$. Only $u^2v$ is left.`),
 ex('j4', 'Polar', 'Lecture 3 Jacobian 4, Section 3', r`$u=x^2-y^2,\quad v=2xy$ where $x=r\cos\theta,\quad y=r\sin\theta$. Show that $\frac{\partial(u,v)}{\partial(r,\theta)}=4r^3$`, r`
 u=r^2\cos^2\theta-r^2\sin^2\theta=r^2\cos2\theta
 ? Put $x=r\cos\theta$ and $y=r\sin\theta$ in $x^2-y^2$.<br>Then use $\cos^2\theta-\sin^2\theta=\cos2\theta$.
@@ -737,7 +754,9 @@ v=2\,r\cos\theta\,r\sin\theta=r^2\sin2\theta
 \J{u,v}{r,\theta}=\begin{vmatrix}2r\cos2\theta&-2r^2\sin2\theta\\2r\sin2\theta&2r^2\cos2\theta\end{vmatrix}
 ? Row 1: $u$ by $r$, then by $\theta$.<br>Row 2: the same for $v$.
 =4r^3\cos^22\theta+4r^3\sin^22\theta
+? Multiply crosswise, ↘ minus ↙:<br>↘ $2r\cos2\theta\cdot2r^2\cos2\theta=4r^3\cos^22\theta$<br>↙ $-2r^2\sin2\theta\cdot2r\sin2\theta=-4r^3\sin^22\theta$<br>Minus a minus gives plus.
 =4r^3(\cos^22\theta+\sin^22\theta)
+? Both terms have $4r^3$, so take it out. We do this because $\cos^2+\sin^2$ is a rule we know.
 ! =4r^3
 ? $\cos^2+\sin^2=1$ for any angle, also $2\theta$.`),
 { gen: 'jacobian', t: 'Find the Jacobian' },
@@ -746,8 +765,11 @@ pr('j5', r`$u=\frac{yz}{x},\quad v=\frac{xz}{y},\quad w=\frac{xy}{z}$`, 'Section
 u_x=-\frac{yz}{x^2},\qquad u_y=\frac zx,\qquad u_z=\frac yx
 ? $u=yz\cdot x^{-1}$. By $x$ it gives $-yz\,x^{-2}$. By $y$ and $z$ the other letters are numbers.
 v_x=\frac zy,\qquad v_y=-\frac{xz}{y^2},\qquad v_z=\frac xy
+? $v=\frac{xz}{y}$. By $x$ and by $z$, $y$ is a number under the fraction. By $y$: $\frac1y$ gives $-\frac{1}{y^2}$.
 w_x=\frac yz,\qquad w_y=\frac xz,\qquad w_z=-\frac{xy}{z^2}
+? $w=\frac{xy}{z}$. By $x$ and by $y$, $z$ is a number under the fraction. By $z$: $\frac1z$ gives $-\frac{1}{z^2}$.
 J=\begin{vmatrix}-\frac{yz}{x^2}&\frac zx&\frac yx\\[4pt]\frac zy&-\frac{xz}{y^2}&\frac xy\\[4pt]\frac yz&\frac xz&-\frac{xy}{z^2}\end{vmatrix}
+? Put the nine derivatives in. Row 1 is $u$, row 2 is $v$, row 3 is $w$. The columns are by $x$, by $y$, by $z$.
 # Take 1/x², 1/y² and 1/z² out of the rows:
 =\frac{1}{x^2y^2z^2}\begin{vmatrix}-yz&xz&xy\\yz&-xz&xy\\yz&xz&-xy\end{vmatrix}
 ? A common factor of a row can come out in front of the determinant.
@@ -757,7 +779,9 @@ J=\begin{vmatrix}-\frac{yz}{x^2}&\frac zx&\frac yx\\[4pt]\frac zy&-\frac{xz}{y^2
 =1\left[-1(1-1)-1(-1-1)+1(1+1)\right]
 ? $(yz)(xz)(xy)=x^2y^2z^2$, so the fraction in front is $1$.
 =0+2+2
-! =4`),
+? First part: $-1(0)=0$<br>Second part: $-1(-2)=2$<br>Third part: $1(2)=2$
+! =4
+? Add them: $0+2+2=4$. All the letters cancelled, so the answer is only a number.`),
 ]});
 
 LESSONS.push({ id: 'depend', t: 'Functional dependence', src: 'Lecture 3, Section 3, the doctor’s explanation', part: 'Partial differentiation', body: [
@@ -769,9 +793,11 @@ ex('f1', 'Dependent, with inverse tan', 'The doctor’s explanation, Lecture 3, 
 u_x=\frac{1(1-xy)-(-y)(x+y)}{(1-xy)^2}=\frac{1+y^2}{(1-xy)^2}
 ? <b>Quotient rule:</b> $\frac{(\text{der first})(\text{second})-(\text{der second})(\text{first})}{(\text{second})^2}$<br>First (top) is $x+y$. Its derivative by $x$ is $1$.<br>Second (bottom) is $1-xy$. Its derivative by $x$ is $-y$.<br>The top becomes $1-xy+xy+y^2$, and $xy$ cancels.
 u_y=\frac{1(1-xy)-(-x)(x+y)}{(1-xy)^2}=\frac{1+x^2}{(1-xy)^2}
+? The same quotient rule, but by $y$.<br>First (top) is $x+y$. Its derivative by $y$ is $1$.<br>Second (bottom) is $1-xy$. Its derivative by $y$ is $-x$.<br>Open the top: $1-xy+x^2+xy=1+x^2$
 v_x=\frac{1}{1+x^2},\qquad v_y=\frac{1}{1+y^2}
 ? The derivative of $\tan^{-1}x$ is $\frac{1}{1+x^2}$. $\tan^{-1}y$ has no $x$, so it becomes $0$.
 \J{u,v}{x,y}=\begin{vmatrix}\frac{1+y^2}{(1-xy)^2}&\frac{1+x^2}{(1-xy)^2}\\[6pt]\frac{1}{1+x^2}&\frac{1}{1+y^2}\end{vmatrix}
+? Put the four derivatives in. First row is $u$: by $x$, then by $y$. Second row is $v$: by $x$, then by $y$.
 =\frac{1}{(1-xy)^2}-\frac{1}{(1-xy)^2}=0
 ? In each product the same bracket is on top and below, so it cancels.
 # So u and v are functionally dependent.
@@ -781,28 +807,38 @@ v=\tan^{-1}x+\tan^{-1}y=\tan^{-1}\left(\frac{x+y}{1-xy}\right)
 ? The big bracket is exactly $u$.`),
 ex('f2i', 'Independent', 'The doctor’s explanation, Lecture 3 2 (i), Section 3 Assignment', r`$u=e^x\sin y,\quad v=e^x\cos y$. Dependent or not?`, r`
 u_x=e^x\sin y,\qquad u_y=e^x\cos y
+? $u=e^x\sin y$. By $x$, $\sin y$ is a number and $e^x$ stays $e^x$. By $y$, $e^x$ is a number and $\sin y$ gives $\cos y$.
 v_x=e^x\cos y,\qquad v_y=-e^x\sin y
 ? $e^x$ stays $e^x$ by $x$. By $y$, $\sin y$ gives $\cos y$ and $\cos y$ gives $-\sin y$.
 \J{u,v}{x,y}=\begin{vmatrix}e^x\sin y&e^x\cos y\\e^x\cos y&-e^x\sin y\end{vmatrix}
+? Put the four derivatives in. First row is $u$, second row is $v$. If this gives $0$ they are dependent, if not they are independent.
 =-e^{2x}\sin^2y-e^{2x}\cos^2y
+? Multiply crosswise, ↘ minus ↙:<br>↘ $e^x\sin y\cdot(-e^x\sin y)=-e^{2x}\sin^2y$<br>↙ $e^x\cos y\cdot e^x\cos y=e^{2x}\cos^2y$<br>And $e^x\cdot e^x=e^{2x}$.
 =-e^{2x}(\sin^2y+\cos^2y)
+? Both terms have $-e^{2x}$, so take it out. We do this because $\sin^2+\cos^2$ is a rule we know.
 =-e^{2x}\ne0
 ? $\sin^2y+\cos^2y=1$, and $e^{2x}$ is never $0$.
-! u\text{ and }v\text{ are functionally independent}`),
+! u\text{ and }v\text{ are functionally independent}
+? $J\ne0$, so no relation joins them. Dependent only when $J=0$.`),
 r`<div class="warn"><b>Slide mistake.</b> The slide writes $J=-e^x$. Multiplying $e^x\cdot e^x$ gives $e^{2x}$, so $J=-e^{2x}$. The conclusion is the same.</div>`,
 { gen: 'depend', t: 'Dependent or independent' },
 r`<h2>Solve these on paper</h2>`,
 pr('f2ii', r`$u=\frac xy,\quad v=\frac{x+y}{x-y}$`, 'Lecture 3 2 (ii), Section 3 Assignment', 'Are they functionally dependent? If yes, find the relation.', r`
 u_x=\frac1y,\qquad u_y=-\frac{x}{y^2}
+? $u=\frac xy$. By $x$, $\frac1y$ is a number and stays. By $y$, $\frac1y$ gives $-\frac{1}{y^2}$, and $x$ is a number.
 v_x=\frac{(x-y)-(x+y)}{(x-y)^2}=\frac{-2y}{(x-y)^2}
 ? <b>Quotient rule:</b> $\frac{(\text{der first})(\text{second})-(\text{der second})(\text{first})}{(\text{second})^2}$<br>First (top) is $x+y$. Its derivative by $x$ is $1$.<br>Second (bottom) is $x-y$. Its derivative by $x$ is $1$.
 v_y=\frac{(x-y)+(x+y)}{(x-y)^2}=\frac{2x}{(x-y)^2}
+? The same quotient rule, but by $y$.<br>First (top) is $x+y$. Its derivative by $y$ is $1$.<br>Second (bottom) is $x-y$. Its derivative by $y$ is $-1$.<br>Open the top: $x-y+x+y=2x$
 \J{u,v}{x,y}=\begin{vmatrix}\frac1y&-\frac{x}{y^2}\\[6pt]\frac{-2y}{(x-y)^2}&\frac{2x}{(x-y)^2}\end{vmatrix}
+? Put the four derivatives in. First row is $u$, second row is $v$. If this gives $0$, they are dependent.
 =\frac{2x}{y(x-y)^2}-\frac{2x}{y(x-y)^2}=0
+? Multiply crosswise, ↘ minus ↙:<br>↘ $\frac1y\cdot\frac{2x}{(x-y)^2}=\frac{2x}{y(x-y)^2}$<br>↙ $-\frac{x}{y^2}\cdot\frac{-2y}{(x-y)^2}=\frac{2x}{y(x-y)^2}$<br>They are the same, so they give $0$.
 # So u and v are functionally dependent. Divide v by y:
 v=\frac{y\left(\frac xy+1\right)}{y\left(\frac xy-1\right)}
 ? The relation must have only $u$ and $v$. Taking $y$ out makes $\frac xy$ appear, and that is $u$.
-! v=\frac{u+1}{u-1}`),
+! v=\frac{u+1}{u-1}
+? The $y$ on the top and the bottom cancels. Then put $u$ in place of $\frac xy$.`),
 pr('j2', r`$u=x+y+z$, $\;v=x^2+y^2+z^2-2xy-2yz-2xz$, $\;w=x^3+y^3+z^3-3xyz$`, 'The doctor’s explanation, Lecture 3 Jacobian 2, Section 3', 'Show that they are functionally related.', r`
 J=\begin{vmatrix}1&1&1\\2x-2y-2z&2y-2x-2z&2z-2y-2x\\3x^2-3yz&3y^2-3xz&3z^2-3xy\end{vmatrix}
 ? Row 1: $u$ by $x$, $y$ and $z$.<br>Row 2: $v$. Row 3: $w$.
@@ -813,7 +849,9 @@ J=\begin{vmatrix}1&1&1\\2x-2y-2z&2y-2x-2z&2z-2y-2x\\3x^2-3yz&3y^2-3xz&3z^2-3xy\e
 =4(y-x)\cdot3(z-x)u-3(y-x)u\cdot4(z-x)
 ? Multiply the four that stay crosswise, ↘ minus ↙.
 =12u\left[(y-x)(z-x)-(y-x)(z-x)\right]
+? Both terms have $12u$: $4\times3=12$. Take it out to see what is left.
 =0
+? The two things inside the bracket are exactly the same, so one minus the other is $0$.
 ! u,v,w\text{ are functionally related}
 ? $J=0$ means one of them can be written using the others.`),
 ]});
