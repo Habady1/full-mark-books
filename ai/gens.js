@@ -203,6 +203,24 @@ const GENS = (() => {
     return { q: `Apply the backtrack search algorithm. The start state is (${g.start}) and the goal state is (${G}). Show the values of SL, NSL and DE, and the path. Take the children in alphabetical order (left to right).`, draw: { [d]: netDraw(g) }, fig: d, f: [{ l: 'Path from start to goal', t: 'order', a: p.join('') }, { l: 'DE at the end (newest first, like the table)', t: 'order', a: R.DE.join('') }], s };
   }
 
-  return { bfs: () => blind(false), dfs: () => blind(true), ucs, best, puzzle, minimax, alphabeta, backtrack };
+  /* ---------- hill climbing: go to the best child, only if it is better. Sometimes it gets stuck ---------- */
+  function hill() {
+    const want = flip(.6), { g, path, ok } = until(() => {
+      const L = pick(TREES), id = letters(L.at.length), kids = Object.fromEntries(id.map(i => [i, []])), e = L.e.map(t => t.split('>').map(i => id[i])); e.forEach(([a, b]) => kids[a].push(b)); id.forEach(i => kids[i].sort());
+      const low = id.filter((i, k) => !kids[i].length && L.at[k][1] > 3), G = pick(low), h = Object.fromEntries(id.map((i, k) => [i, i === G ? 0 : Math.max(1, 12 - Math.round(L.at[k][1] * 2) + int(-4, 2))])), path = [id[0]];
+      for (;;) { const x = path.at(-1); if (x === G) break; const K = [...kids[x]].sort((a, b) => h[a] - h[b]); if (!K.length || (K[1] && h[K[0]] === h[K[1]]) || h[K[0]] === h[x]) return null; if (h[K[0]] > h[x]) break; path.push(K[0]); }
+      const ok = path.at(-1) === G; return ok === want && path.length > (ok ? 3 : 2) && { g: { id, kids, e, h, G, n: Object.fromEntries(id.map((i, k) => [i, [...L.at[k], i, 'h=' + h[i]]])) }, path, ok };
+    });
+    const d = name('hill'), { kids, h, G } = g, w = i => i + h[i], s = [`@@ ${d} cur=${path[0]}`, '|| Current state:3 | Children:4 | Best child:3'];
+    path.forEach((x, i) => {
+      const next = path[i + 1], K = kids[x]; if (x === G) { s.push(`| ${w(x)} | goal, stop |  ~ ${st({ cur: x, path })}`); return; }
+      const best = [...K].sort((a, b) => h[a] - h[b])[0]; s.push(`| ${w(x)} | ${K.map(w).join(', ')} | ${next ? w(next) : 'none is better, stop'} ~ ${st({ cur: x, open: K, closed: path.slice(0, i), path: path.slice(0, i + 1) })}`);
+      if (!next) s.push(`? The best child is ${w(best)}. ${h[best]} is not lower than ${h[x]}, so do not move. There is no Open list, so you cannot go back.`); else if (!i) s.push(`? ${next} has the lowest h of the children, and ${h[next]} is lower than ${h[x]}. So move to ${next}. The other children are forgotten.`);
+    });
+    s.push(ok ? `! Final path: ${arrow(path)}` : `! Path: ${arrow(path)}<br>It stops at ${path.at(-1)}: local maximum, the goal ${G} is not reached`);
+    return { q: `Apply hill climbing from ${path[0]} to the goal ${G}. At every step move to the best child, only if it is better than the current state. The number under each node is h, and a lower h is better.`, draw: { [d]: { n: g.n, e: g.e.map(([a, b]) => a + '>' + b), goal: G } }, fig: d, f: [{ l: 'Path (all the nodes you stand on)', t: 'order', a: path.join('') }, { l: 'How does it end?', t: 'pick', o: ['It reaches the goal', 'It stops at a local maximum'], a: ok ? 0 : 1 }], s };
+  }
+
+  return { hill, bfs: () => blind(false), dfs: () => blind(true), ucs, best, puzzle, minimax, alphabeta, backtrack };
 })();
 if (typeof module !== 'undefined') module.exports = { GENS };

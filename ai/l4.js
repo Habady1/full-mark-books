@@ -339,6 +339,7 @@ pr('s5-h1b', 'The same tree with steepest-ascent', 'Sheet 5, Question 1 with the
 | D4 | K0 | K0 ~ cur=D open=K closed=A path=A,D
 | K0 | goal, stop |  ~ cur=K path=A,D,K
 ! Final path: A → D → K`),
+{ gen: 'hill', t: 'Hill climbing, new tree' },
 pr('s5-h2', 'Steepest-ascent on the 8-puzzle', 'Sheet 5, Hill Climbing, Question 2', r`Given the initial state of an 8-puzzle problem and the final state to be reached, find the most cost effective path to reach the final state from the initial state using the Hill Climbing algorithm.<figure data-board="123/86_/754;Initial state | 123/8_4/765;Final state"></figure>`, r`
 h = number of tiles out of place
 @ sh2 path=s,r,t,z

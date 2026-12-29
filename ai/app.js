@@ -133,7 +133,7 @@ const final = () => {
   const c = count(FINAL.flatMap(x => x.q).map(id => ITEMS[id])), row = x => { const n = fcount(x); return `<li><a href="#final-${x.id}"><span>${x.t}${x.was ? '<small>It was in the quiz</small>' : ''}</span><b>${n.done} of ${n.total}</b></a></li>`; };
   return `<h1>Final: solving only</h1><p class="lead">Only the questions you solve on paper. No definitions. <b>${c.done}</b> of ${c.total} done.</p>
   <p>The solution is exactly what you write in the exam. The “?” buttons are only for you.</p>
-  <div class="btns"><a class="btn" href="#final-${(FINAL.find(x => fcount(x).done < x.q.length) || FINAL[0]).id}">${c.done ? 'Continue' : 'Start'}</a><a class="btn alt" href="#quiz-final">Quiz on these only</a></div>
+  <div class="btns"><a class="btn" href="#final-${(FINAL.find(x => fcount(x).done < x.q.length) || FINAL[0]).id}">${c.done ? 'Continue' : 'Start'}</a><a class="btn alt" href="#final-exam">Practice exam</a></div>
   <ol class="rows">${FINAL.map(row).join('')}</ol>`;
 };
 const finalPage = x => {
@@ -143,8 +143,35 @@ const finalPage = x => {
   <nav class="tabs" aria-label="Topics of the final">${FINAL.map(y => `<a href="#final-${y.id}"${y === x ? ' aria-current="page"' : ''}>${y.t}</a>`).join('')}</nav><p class="lead">${M(x.say)}</p><div class="pills"></div>
   ${M(box)}<div class="warn trap"><h3>What loses marks</h3><ul>${x.trap.map(t => `<li>${M(t)}</li>`).join('')}</ul></div>
   ${x.q.map(id => prHTML(ITEMS[id])).join('')}${x.gen.map(g => genHTML(g, 'More practice: ' + LES[x.les].body.find(b => b.gen === g).t)).join('')}
-  <nav class="pn" aria-label="Next">${next ? `<a class="btn" href="#final-${next.id}">Next: ${next.t}</a>` : '<a class="btn" href="#quiz-final">Quiz on these only</a>'}<a class="btn alt" href="#${x.les}">Open the full lesson</a></nav>`;
+  <nav class="pn" aria-label="Next">${next ? `<a class="btn" href="#final-${next.id}">Next: ${next.t}</a>` : '<a class="btn" href="#final-exam">Practice exam</a>'}<a class="btn alt" href="#${x.les}">Open the full lesson</a></nav>`;
 };
+/* The practice exam: one new question from every topic of the final. It is kept in S.fx, so a refresh loses nothing.
+   v = the answers of every question, done = the solutions are shown, best = your best percentage */
+const FX = [['back', 'backtrack'], ['blind', 'dfs', 'bfs'], ['ucs', 'ucs'], ['best', 'best'], ['puzzle', 'puzzle'], ['hill', 'hill'], ['minimax', 'minimax'], ['alphabeta', 'alphabeta']];
+const fxNew = () => { S.fx = { q: FX.map(([t, ...g]) => { const id = rnd(g); return { t, g: id, p: GENS[id](), v: [] }; }), done: false, best: S.fx?.best ?? null }; save(); };
+const fxOK = (f, v) => f.t === 'pick' ? v === f.a : right(f, String(v ?? '')) === true || (f.a === '' && /^(none|no|-|0)$/i.test(String(v ?? '').trim()));
+const fxPart = x => x.p.f.filter((f, i) => fxOK(f, x.v[i])).length / x.p.f.length, fxScore = () => Math.round(100 * S.fx.q.reduce((a, x) => a + fxPart(x), 0) / S.fx.q.length);
+const fxPage = () => {
+  if (!S.fx?.q) fxNew(); const E = S.fx, D = E.done, n = D ? fxScore() : 0, weak = E.q.filter(x => fxPart(x) < 1), T = x => FIN['final-' + x.t].t;
+  const fld = (x, k) => (f, i) => {
+    const v = x.v[i], ok = fxOK(f, v), c = D ? (ok ? ' right' : ' wrong') : '', a = D && !ok ? `<p class="fa">Answer: <b>${f.t === 'pick' ? f.o[f.a] : f.t === 'order' ? [...String(f.a)].join(', ') || 'none' : f.a}</b></p>` : '', id = `fx-${k}-${i}`;
+    return f.t === 'pick' ? `<div class="fld${c}" data-fi="${i}"><p style="margin:0 0 6px">${M(f.l)}</p><div class="pick">${f.o.map((o, m) => `<button type="button" data-fp="${m}" aria-pressed="${v === m}"${D ? ' disabled' : ''}>${o}</button>`).join('')}</div>${a}</div>`
+      : `<div class="fld${c}" data-fi="${i}"><label for="${id}">${M(f.l)}</label><input type="text" id="${id}" value="${esc(String(v ?? ''))}" autocomplete="off" autocapitalize="off" spellcheck="false"${f.t === 'order' ? ' placeholder="A B C"' : ''}${D ? ' readonly' : ''}>${a}</div>`;
+  };
+  const Q = (x, k) => {
+    const p = x.p, g = fxPart(x); Object.assign(DRAW, p.draw || {});
+    return `<article class="item" data-fx="${k}"><div class="t"><h2>Question ${k + 1}</h2><p class="src">${T(x)}${D ? (g === 1 ? ' <b class="ok">all right</b>' : ` <b class="no">${p.f.filter((f, i) => fxOK(f, x.v[i])).length} of ${p.f.length} right</b>`) : ''}</p></div><div class="b"><p class="q">${M(p.q)}</p><figure>${p.fig ? pic(p.fig) : bos(p.board)}</figure>${p.f.map(fld(x, k)).join('')}${D ? paper(exact(x.g, p.s, p.fig)) + (g < 1 ? `<div class="btns"><a class="btn alt" href="#final-${x.t}">Study ${T(x)} again</a></div>` : '') : ''}</div></article>`;
+  };
+  return `<h1>Practice exam</h1>${D ? `<p class="score" role="status"><b>${n}%</b> ${n > 75 ? 'You are above 75%' : 'Aim for more than 75%'}</p>${weak.length ? `<p>Study again: ${weak.map(x => `<a href="#final-${x.t}">${T(x)}</a>`).join(', ')}.</p>` : '<p>Everything is right.</p>'}`
+    : `<p class="lead">One new question from every topic. Solve on paper, then type only the results.</p>${E.best !== null ? `<p class="src">Your best: ${E.best}%</p>` : ''}`}
+  ${E.q.map(Q).join('')}<div class="btns">${D ? '<button type="button" data-fxa="new">New practice exam</button>' : '<button type="button" data-fxa="done">Finish and show the solutions</button><button type="button" class="alt" data-fxa="new">Change the questions</button>'}<a class="btn alt" href="#final">Back to the topics</a></div>`;
+};
+document.addEventListener('input', e => { const q = e.target.closest('[data-fx]'); if (q) { S.fx.q[q.dataset.fx].v[e.target.closest('[data-fi]').dataset.fi] = e.target.value; save(); } });
+document.addEventListener('click', e => {
+  const b = e.target.closest('button[data-fp],button[data-fxa]'); if (!b) return; const D = b.dataset;
+  if (D.fp) { S.fx.q[b.closest('[data-fx]').dataset.fx].v[b.closest('[data-fi]').dataset.fi] = +D.fp; save(); $$('button', b.parentElement).forEach(x => x.setAttribute('aria-pressed', x === b)); return; }
+  if (D.fxa === 'done') { S.fx.done = true; S.fx.best = Math.max(S.fx.best ?? 0, fxScore()); save(); } else fxNew(); show();
+});
 const srcKeys = () => {
   const g = {};
   [...Object.values(ITEMS), ...Object.values(QZ).map(b => ({ src: b.src, q0: 1 }))].forEach(b => { const t = b.src.match(/(Lecture|Sheet) \d+( & \d+)?/g) || []; [...new Set(t)].forEach(k => { g[k] ||= []; if (!b.q0) g[k].push(b); }); });
@@ -236,7 +263,7 @@ function fit(root = document) {
     const r = W / k.scrollWidth; if (r < 1) k.style.fontSize = Math.max(.68, r * .985) + 'em'; e.classList.toggle('long', k.scrollWidth > W + 1); });
   $$('.im', root).forEach(e => { e.style.fontSize = ''; e.classList.remove('long'); const w = e.parentElement.closest('p,li,td,h2,h3,button,label,legend,summary,span:not(.im),div')?.clientWidth || 0; const n = e.firstElementChild?.getBoundingClientRect().width || 0; if (w && n > w) { e.style.fontSize = Math.max(.68, w / n * .97) + 'em'; if (e.firstElementChild.getBoundingClientRect().width > w + 1) e.classList.add('long'); } });
 }
-const PAGES = { home, final, ...Object.fromEntries(Object.entries(FIN).map(([id, x]) => [id, () => finalPage(x)])), real: EX.list, revision, sheets, 'slide-mistakes': slide, 'my-mistakes': mine, quiz: quizzes, random };
+const PAGES = { home, final, 'final-exam': fxPage, ...Object.fromEntries(Object.entries(FIN).map(([id, x]) => [id, () => finalPage(x)])), real: EX.list, revision, sheets, 'slide-mistakes': slide, 'my-mistakes': mine, quiz: quizzes, random };
 /* the pins at the top of a page. They take the shape of the lesson, or your percentage */
 const deck = document.createElement('div'); deck.className = 'deck'; deck.innerHTML = '<canvas aria-hidden="true"></canvas>';
 $('#main').append(deck); const band = Pins(deck.firstChild, { band: 1, high: 1, pitch: 52, center: () => [0, .02, .96, .84] });

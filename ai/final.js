@@ -19,7 +19,7 @@ const FINAL = [
   { id: 'puzzle', t: '8-puzzle', les: 'puzzle', was: 1, rule: ['Three heuristics for one board'], q: ['pz-64', 'pz-65', 'pz-68', 'pz-69', 'pz-70', 'x25-6'], gen: ['puzzle'],
     say: r`It is best-first search with boards in place of letters. Move the empty square, write h under every new board, and go on from the smallest one.`,
     trap: ['Never count the empty square.', 'Compare with the <b>goal in the question</b>. It is not always 1 to 8 in order.', 'Do not draw the board you came from again.', 'If the question uses $f=g+h$, g is the number of moves from the start.'] },
-  { id: 'hill', t: 'Hill climbing', les: 'hill', rule: ['Two kinds of hill climbing in Sheet 5'], q: ['s5-h1', 's5-h1b', 's5-h2'], gen: [],
+  { id: 'hill', t: 'Hill climbing', les: 'hill', rule: ['Two kinds of hill climbing in Sheet 5'], q: ['s5-h1', 's5-h1b', 's5-h2'], gen: ['hill'],
     say: r`It is best-first with no Open list. Look only at the children, go to a better one, and never go back.`,
     trap: ['Go only to a child that is <b>better</b> than the current state.', 'Never go back to an old node. There is no Open list.', 'No better child? Stop and write “local maximum”.'] },
   { id: 'minimax', t: 'Minimax', les: 'minimax', q: ['mm-5', 'mm-6', 'mm-9', 'mm-13'], gen: ['minimax'],
