@@ -23,7 +23,7 @@ const row = t => {                                                              
 const lines = s => {
   if (!Array.isArray(s)) s = s.trim().split('\n'); const cut = s.findIndex(l => l.startsWith('+++ '));
   if (cut >= 0) return lines(s.slice(0, cut)) + `<li class="help"><details class="xtra"><summary>${s[cut].slice(4)}<small>Only for you</small></summary><ol class="paper">${lines(s.slice(cut + 1))}</ol></details></li>`;
-  let g = ''; const L = (Array.isArray(s) ? s : s.trim().split('\n')).map(l => l.trim()).filter(Boolean);
+  let g = 'minmax(0,1fr)'; const L = (Array.isArray(s) ? s : s.trim().split('\n')).map(l => l.trim()).filter(Boolean);
   return L.map((l, i) => {
     const rest = l.slice(2).trim(), more = () => { let k = i + 1; while (L[k]?.startsWith('? ')) k++; return /^\|(?!\|)/.test(L[k] || ''); };
     if (l.startsWith('? ')) return STUDY.why(M(rest));
