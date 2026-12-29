@@ -41,6 +41,9 @@ function lit(li) {                                                              
 
 const LES = Object.fromEntries(LESSONS.map(l => [l.id, l])), ITEMS = {};
 LESSONS.forEach(l => l.body.forEach(b => { if (b.k) ITEMS[b.id] = { ...b, les: l.id }; }));
+/* In a lesson these are solved examples and the drawing starts the solution. When the solution is hidden (quiz, final) the question must show it. */
+Object.entries({ 'sp-rom': 'sp-rom', 'sp-tree': 'sp-rom', 'bk-57': 'bk-g', 'mm-5': 'g5', 'mm-6': 'g6', 'mm-9': 'g9', 'ab-13': 'g13', 'ab-12': 'g12' }).forEach(([id, n]) => { ITEMS[id].fig = n; });
+ITEMS['sp-8p'].q += '<figure data-board="724/5_6/831;Start | _12/345/678;Goal"></figure>';
 XQ.forEach(b => { if (b.k) ITEMS[b.id] = { ...b, real: 1, src: 'Final exam: ' + EXAMS.filter(x => x.q.some(g => g.slice(2).some(q => q[1] === b.id))).map(x => x.t).join(', ') }; });   // the real exams do not count in the percentages
 const GRP = id => MAIN.find(g => id in g.in);
 const prs = l => l.body.filter(b => b.k === 'pr' || b.k === 'ex');                // every example and question of your files
@@ -166,7 +169,7 @@ const defs = g => Object.keys(DEFQ).filter(k => DEFQ[k].les in g.in);
 const mix = g => { const q = quick(5, g), n = Math.min(5, gitems(g).length); return { qk: q, wr: [...some(g, q.length ? 4 : n), ...shuf(defs(g)).slice(0, n < 5 ? 3 : 0)] }; };
 const QUIZ = [
   { id: 'full', t: 'Full quiz', d: 'Ten quick questions and one question from every lesson', ids: () => ({ qk: quick(10), wr: MAIN.slice(1).map(g => part(...Object.keys(g.in))) }) },
-  { id: 'final', t: 'Final: solving only', d: 'Best-first, 8-puzzle and three more, no definitions', ids: () => ({ wr: [...FINAL.filter(x => x.was), ...shuf(FINAL.filter(x => !x.was)).slice(0, 3)].map(x => rnd(x.q)) }) },
+  { id: 'final', t: 'Final: solving only', d: 'Best-first, 8-puzzle and three more, no definitions', ids: () => ({ wr: [...FINAL.filter(x => x.was), ...shuf(FINAL.filter(x => !x.was)).slice(0, 3)].sort((a, b) => FINAL.indexOf(a) - FINAL.indexOf(b)).map(x => rnd(x.q)) }) },
   { id: 'words', t: 'Definitions quiz', d: 'Eight definitions from the lectures', ids: () => ({ wr: shuf(Object.keys(DEFQ)).slice(0, 8) }) },
   ...MAIN.map(g => ({ id: g.id, t: g.t, d: `Questions from ${g.src}`, ids: () => mix(g) })),
 ];
