@@ -40,6 +40,7 @@ Count the squares in the picture: N is at (15, 10) and the goal is at (19, 4).
 ? The numbers are counted from the picture. The real path is longer, because the wall is in the way. h is only an estimate.`),
 r`<h2>Sheet 5, Best First Search</h2>`,
 pr('s5-b1', 'Greedy search on a tree', 'Sheet 5, Best First, Question 1', r`Using Best First Search, find the path from A to the goal G. Fill the Open, Close and X table. The number beside each node is h(n); the numbers on the lines are edge costs.<figure data-draw="sb1"></figure>`, r`
+f(N) = h(N)
 @@ sb1 cur=A
 || Open:5 | Close:5 | X:1
 | A5 |  | A ~ cur=A
@@ -59,6 +60,7 @@ X = G is the goal, stop.
 ! Path: A → B → E → G, cost = 10
 ? Go back from G to its parent each time: G came from E, E from B, B from A.<br>Add the edge costs on the path: 5, 4 and 1.`),
 pr('s5-b2', 'Greedy search on a graph', 'Sheet 5, Best First, Question 2', r`Using Best First Search (greedy, ordered by h), find the path from A to the goal G. Fill the Open, Close and X table. The number beside each node is h(n); the numbers on the lines are edge costs.<br><b>Note.</b> The text says “from A”, but the yellow start circle in the drawing is S. So the solution starts at S.<br>Here the h of each node is written inside its circle, after the letter.<figure data-draw="sb2"></figure>`, r`
+f(N) = h(N)
 @@ sb2 cur=S
 || Open:4 | Close:4 | X:1
 | S5 |  | S ~ cur=S
@@ -70,6 +72,7 @@ X = G is the goal, stop.
 ! Path: S → A → G, cost = 10
 ? If you must start from A, as the text says: A3, then G0. The path is A → G with cost 5.`),
 ex('be-astar', 'The same graph with f = g + h', 'Lecture 5 & 6, slide 67, on the graph of Sheet 5 (not asked in the sheet)', r`Take the graph of Question 2 again. Order Open by $f(N)=g(N)+h(N)$ and compare the answer with greedy. The number after each letter in the drawing is h.<figure data-draw="sb2"></figure>`, r`
+f(N) = g(N) + h(N)
 @@ sb2 cur=S
 || Open:4 | Close:4 | X:1
 | S5 |  | S ~ cur=S
@@ -166,7 +169,7 @@ ex('pz-rev', 'When is the third heuristic not 0?', 'Lecture 5 & 6, slide 75 (thi
 ! The value is 2`),
 r`<h2>The puzzle trees of the lecture</h2><p>Every answer here is <b>one drawing</b>. First you see the finished drawing. Then the same drawing grows step by step, so you can draw it with it.</p><p>The colours are the colours of the slides. The slides have no numbers on the tiles. The numbers here come from the boards of slide 75, which are the same boards.</p>`,
 ex('pz-68', 'Greedy with misplaced tiles', 'Lecture 5 & 6, slide 68', r`Solve the 8-puzzle by greedy best-first search. $f(N)=h(N)$ = number of misplaced tiles.<figure data-board="283/164/7_5;Start | 123/8_4/765;Goal"></figure>`, r`
-h = number of misplaced tiles
+f(N) = h(N) = number of misplaced tiles
 @ pz68 path=a,c,f,f1,k,goal
 ? Draw one tree. The number under every board is h. Mark the path to the goal, here it is green.
 ! The goal is reached in 5 moves: 6 down, 8 down, 2 right, 1 up, 8 left
@@ -213,7 +216,7 @@ f(N) = g(N) + h(N), and h = number of misplaced tiles
 <b>Step 6.</b> Go on from the board with 5 every time: 3+2, then 4+1, then 5+0.
 @ pz69 new=k2 path=a,c,f,f1,k,goal`),
 ex('pz-70', 'Greedy with the sum of distances', 'Lecture 5 & 6, slide 70', r`Solve the same puzzle with $f(N)=h(N)=\sum$ distances of tiles to goal.<figure data-board="283/164/7_5;Start | 123/8_4/765;Goal"></figure>`, r`
-h = sum of the distances of the tiles
+f(N) = h(N) = sum of the distances of the tiles
 @ pz70 path=a,c,f,f1,k,goal
 ? The white boards on the slide are never opened here. You do not have to draw them. Draw one tree. The number under every board is h. Mark the path to the goal, here it is green.
 ! The goal is reached in 5 moves: 6 down, 8 down, 2 right, 1 up, 8 left

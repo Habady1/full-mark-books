@@ -99,7 +99,7 @@ const GENS = (() => {
         closed = [x, ...closed]; const add = kids[x].map(q => q[0]).filter(k => !open.includes(k) && !closed.includes(k)), skip = kids[x].map(q => q[0]).filter(k => !add.includes(k)), old = open; add.forEach(k => { from[k] = x; }); open = [...open, ...add].sort((a, b) => h[a] - h[b]); rows.push({ x, add, skip, old, open, closed });
       }
     });
-    const d = name('best'), { S, G, h } = g, show = l => l.map(i => i + h[i]).join(', '), s = [`@@ ${d} open=${S}`, '|| Open:4 | Close:4 | X:1'], total = R.cost.reduce((a, b) => a + b); let jump = 0;
+    const d = name('best'), { S, G, h } = g, show = l => l.map(i => i + h[i]).join(', '), s = ['f(N) = h(N)', `@@ ${d} open=${S}`, '|| Open:4 | Close:4 | X:1'], total = R.cost.reduce((a, b) => a + b); let jump = 0;
     R.order.forEach((x, i) => {
       const b = R.rows[i - 1], open = b ? b.open : [S], closed = b ? b.closed : [], w = []; s.push(`| ${show(open)} | ${show(closed)} | ${x} ~ ${st({ cur: x, open: open.slice(1), closed, path: x === G ? R.p : '' })}`);
       if (!i) w.push(`${S} is the start, so it is the first in Open.`);
