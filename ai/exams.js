@@ -26,19 +26,19 @@ xq('x25-1', 'ucs', 'Graph, tree and best path', r`The start is A and the goal is
 graph('x25b', { n: { S: [0, 1.35, 'S', ''], A: [1.2, 0], B: [.9, 2.7], C: [2.8, .75], D: [2.45, 2.15], G: [4.6, .35] }, e: ['S>A 2', 'S>B 3', 'S>D 5', 'A>C 4', 'B>D 4', 'C>G 2', 'C>D 1', 'D>G 5'], goal: 'G' });
 xq('x25-2', 'ucs', 'Priority queue, least cost first', r`Trace the path from the start node to the goal node (G). Use a priority queue (least cost first). Pop the element with the least cost. If two elements have the same cost, use alphabetic order. (S is the start node.)`, r`
 @@ x25b
-|| X:.5 | Nodes List:3
-| - | (S0) ~ open=S note=S:0
-| S | (A2, B3, D5) ~ cur=S open=A,B,D note=S:0,A:2,B:3,D:5
+|| Step:.6 | Expanded node:1.1 | Nodes List:2 | Closed list:1.7
+| 0 | start | (S0) | - ~ open=S note=S:0
+| 1 | S | (A2, B3, D5) | S ~ cur=S open=A,B,D note=S:0,A:2,B:3,D:5
 ? 2, 3 and 5 are the costs on the arrows from S. The smallest is first.
-| A | (B3, D5, C6) ~ cur=A open=B,D,C closed=S note=S:0,A:2,B:3,D:5,C:6
+| 2 | A | (B3, D5, C6) | S, A ~ cur=A open=B,D,C closed=S note=S:0,A:2,B:3,D:5,C:6
 ? C: 2 + 4 = 6.
-| B | (D5, C6) ~ cur=B open=D,C closed=S,A note=S:0,A:2,B:3,D:5,C:6
+| 3 | B | (D5, C6) | S, A, B ~ cur=B open=D,C closed=S,A note=S:0,A:2,B:3,D:5,C:6
 ? D from B: 3 + 4 = 7. This is more than 5, so D5 stays.
-| D | (C6, G10) ~ cur=D open=C,G closed=S,A,B note=S:0,A:2,B:3,D:5,C:6,G:10
+| 4 | D | (C6, G10) | S, A, B, D ~ cur=D open=C,G closed=S,A,B note=S:0,A:2,B:3,D:5,C:6,G:10
 ? G: 5 + 5 = 10. Do not stop yet. G is in the list, but it is not first.
-| C | (G8) ~ cur=C open=G closed=S,A,B,D note=S:0,A:2,B:3,D:5,C:6,G:8
+| 5 | C | (G8) | S, A, B, D, C ~ cur=C open=G closed=S,A,B,D note=S:0,A:2,B:3,D:5,C:6,G:8
 ? G from C: 6 + 2 = 8, less than 10, so G8 takes its place.<br>D from C: 6 + 1 = 7, but D is already closed.
-| G | G is the goal ~ cur=G closed=S,A,B,D,C path=S,A,C,G note=S:0,A:2,B:3,D:5,C:6,G:8
+| 6 | G | G is the goal, stop | S, A, B, D, C, G ~ cur=G closed=S,A,B,D,C path=S,A,C,G note=S:0,A:2,B:3,D:5,C:6,G:8
 ! Path: start → A → C → G, cost 8
 ? Go back from G: 8 came from C, 6 came from A, and 2 came from S.`, 'x25b');
 xq('x25-3a', 'peas', 'The letters of PEAS', r`In the context of PEAS, what does each character { P, E, A, S } stand for?`, r`

@@ -69,18 +69,18 @@ const GENS = (() => {
         rows.push({ x, c, news, better, worse, list: list.map(q => [...q]), taken: [...taken] }); taken.push(x);
       }
     });
-    const d = name('ucs'), { S, G } = g, show = l => `(${l.map(q => q.join('')).join(', ')})`, s = [`@@ ${d} open=${S}`, '|| X:.5 | Nodes List:3', `| - | (${S}0) ~ open=${S} note=${S}:0`], cost = { [S]: 0 }, note = () => Object.entries(cost).map(q => q.join(':')); let wait = 0;
+    const d = name('ucs'), { S, G } = g, show = l => `(${l.map(q => q.join('')).join(', ')})`, s = [`@@ ${d} open=${S}`, '|| Step:.6 | Expanded node:1.1 | Nodes List:2 | Closed list:1.7', `| 0 | start | (${S}0) | - ~ open=${S} note=${S}:0`], cost = { [S]: 0 }, note = () => Object.entries(cost).map(q => q.join(':')); let wait = 0;
     R.rows.forEach(({ x, c, news, better, worse, list, taken }, i) => {
-      list.forEach(([y, v]) => { cost[y] = v; }); s.push(`| ${x} | ${show(list)} ~ ${st({ cur: x, open: list.map(q => q[0]), closed: taken, note: note() })}`); const w = [];
+      list.forEach(([y, v]) => { cost[y] = v; }); s.push(`| ${i + 1} | ${x} | ${show(list)} | ${[...taken.filter(q => q !== x), x].join(', ')} ~ ${st({ cur: x, open: list.map(q => q[0]), closed: taken, note: note() })}`); const w = [];
       if (!i) w.push(`${S} is the start, its cost is 0. We add its neighbours and sort the list from the smallest cost to the biggest.`);
-      if (i === 1) w.push(`${x}${c} is first in the list (the smallest cost), so X = ${x}.` + (news.length ? ` ${news.map(([y, w, v]) => `${y} costs ${c} + ${w} = ${v}`).join(', ')}.` : ''));
+      if (i === 1) w.push(`${x}${c} is first in the list (the smallest cost), so expand ${x}.` + (news.length ? ` ${news.map(([y, w, v]) => `${y} costs ${c} + ${w} = ${v}`).join(', ')}.` : ''));
       better.forEach(([y, w2, v, o]) => w.push(`${y} was ${o}. Through ${x} it costs ${c} + ${w2} = ${v}, which is cheaper, so ${y}${o} becomes ${y}${v}.`));
       worse.forEach(([y, w2, v, o]) => w.push(`Through ${x}, ${y} costs ${c} + ${w2} = ${v}. ${y}${o} is cheaper, so ${y}${o} stays.`));
       const at = list.findIndex(q => q[0] === G); if (at > 0 && !wait++) w.push(`The goal ${G} is in the list, but it is not the cheapest yet, so we go on.`);
       if (w.length) s.push('? ' + w.join('<br>'));
     });
-    s.push(`| ${G} | ${G} is the goal ~ ${st({ cur: G, open: R.left.map(q => q[0]), closed: R.taken, path: R.p, note: note() })}`, `? ${G}${R.cost} is now the cheapest in the list, so we take it and stop.`, `Go back from ${G}: ${R.p.slice(1).reverse().map((n, i) => `${n}${cost[n]} came from ${R.p[R.p.length - 2 - i]}`).join(', ')}.`, `! Shortest path: ${arrow(R.p)}, cost ${R.cost}`);
-    return { q: `Find the shortest path from ${S} to ${G} using uniform cost search (UCS). If a node is found again, keep only the cheaper one.`, draw: { [d]: { n: g.n, e: g.e.map(([a, b, c]) => `${a}-${b} ${c}`), goal: G } }, fig: d, f: [{ l: 'Order of X', t: 'order', a: R.order.join('') }, { l: 'Path', t: 'order', a: R.p.join('') }, { l: 'Cost', t: 'num', a: R.cost }], s };
+    s.push(`| ${R.rows.length + 1} | ${G} | ${G} is the goal, stop | ${[...R.taken.filter(q => q !== G), G].join(', ')} ~ ${st({ cur: G, open: R.left.map(q => q[0]), closed: R.taken, path: R.p, note: note() })}`, `? ${G}${R.cost} is now the cheapest in the list, so we take it and stop.`, `Go back from ${G}: ${R.p.slice(1).reverse().map((n, i) => `${n}${cost[n]} came from ${R.p[R.p.length - 2 - i]}`).join(', ')}.`, `! Shortest path: ${arrow(R.p)}, cost ${R.cost}`);
+    return { q: `Find the shortest path from ${S} to ${G} using uniform cost search (UCS). If a node is found again, keep only the cheaper one.`, draw: { [d]: { n: g.n, e: g.e.map(([a, b, c]) => `${a}-${b} ${c}`), goal: G } }, fig: d, f: [{ l: 'Expanded nodes, in order', t: 'order', a: R.order.join('') }, { l: 'Path', t: 'order', a: R.p.join('') }, { l: 'Cost', t: 'num', a: R.cost }], s };
   }
 
   /* ---------- best-first (greedy): the number under a node is h ---------- */
