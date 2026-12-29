@@ -56,14 +56,14 @@ function mark(id, v) {                                                          
   if (v !== 1 || was === 1) return;
   band.wave(0, 0, 1.3); if (b4 < 100 && score(g) === 100) STUDY.toast(`${g.t}: 100%`);
 }
-const TOP = [['real', 'Real exams'], ['quiz', 'Quizzes'], ['revision', 'Revision sheet'], ['slide-mistakes', 'Slide mistakes']];
+const TOP = [['final', 'Final: solving only'], ['real', 'Real exams'], ['quiz', 'Quizzes'], ['revision', 'Revision sheet'], ['slide-mistakes', 'Slide mistakes']];
 const MORE = [['sheets', 'Find by sheet or lecture'], ['my-mistakes', 'My mistakes']];
 const plain = s => s.replace(/\$[^$]*\$/g, '').trim();
 
 /* ---------- side list ---------- */
 const at = (id, cur) => cur === id ? ' aria-current="page"' : '';
 function side(cur) {
-  if (cur.startsWith('real')) cur = 'real';
+  if (cur.startsWith('real')) cur = 'real'; if (cur.startsWith('final')) cur = 'final';
   const G = LES[cur] && GRP(cur), more = TOP.map(([id, t]) => `<a href="#${id}"${at(id, cur)}>${t}</a>`).join('');
   $('#side').innerHTML = MAIN.map(g => `<a href="#${Object.keys(g.in)[0]}"${G === g ? ' aria-current="page"' : ''}><span>${g.t}</span><b>${score(g)}%</b></a>`).join('') + `<div class="more">${more}</div>`;
   $('.links').innerHTML = more;
@@ -100,7 +100,7 @@ const QZ = {}; LESSONS.forEach(l => l.body.forEach(b => { if (b.qz) QZ[b.id] = b
 const home = () => {
   const cur = LES[S.last] && GRP(S.last), g = cur || MAIN.find(x => score(x) < 100) || MAIN[0], to = cur ? S.last : Object.keys(g.in)[0], c = count(LESSONS.flatMap(prs));
   return `<div class="in"><h1>Artificial Intelligence</h1><p class="lead"><b>${STUDY.pct(c)}%</b> ${c.done} of ${c.total} questions</p>
-  <div class="btns"><a class="btn" href="#${to}">${cur ? 'Continue' : 'Start'}</a><a class="btn alt" href="#real">Real exams</a><a class="btn alt" href="#quiz">Quizzes</a><a class="btn alt" href="#random">Random question</a></div>
+  <div class="btns"><a class="btn" href="#${to}">${cur ? 'Continue' : 'Start'}</a><a class="btn" href="#final">Final: solving only</a><a class="btn alt" href="#real">Real exams</a><a class="btn alt" href="#quiz">Quizzes</a><a class="btn alt" href="#random">Random question</a></div>
   <ol class="rows">${MAIN.map(x => `<li><a href="#${Object.keys(x.in)[0]}" data-pin="${x.id}"><span>${x.t}</span><b>${score(x)}%</b></a></li>`).join('')}</ol></div>`;
 };
 const lesson = l => {
@@ -112,6 +112,23 @@ const lesson = l => {
     + (gens.length ? `<details class="xtra gens"><summary>Extra practice with new numbers</summary><p class="src">The same kinds of questions, but the numbers are not from your files. It does not count in your percentage.</p>${gens.map(x => genHTML(x.gen, x.t)).join('')}</details>` : '')
     + `<nav class="pn" aria-label="Next">${next ? `<a class="btn" href="#${next[0]}">Next: ${next[1]}</a>` : `<a class="btn" href="#quiz-${g.id}">Quiz on this lesson</a>${after ? `<a class="btn alt" href="#${Object.keys(after.in)[0]}">Next lesson: ${after.t}</a>` : ''}`}</nav>
     <p><button type="button" class="alt" data-reset="${l.id}">Clear my marks here</button></p>`;
+};
+/* ---------- the final, solving only: see final.js ---------- */
+const FIN = Object.fromEntries(FINAL.map(x => ['final-' + x.id, x])), fcount = x => count(x.q.map(id => ITEMS[id]));
+const final = () => {
+  const c = count(FINAL.flatMap(x => x.q).map(id => ITEMS[id])), row = x => { const n = fcount(x); return `<li><a href="#final-${x.id}"><span>${x.t}${x.was ? '<small>It was in the quiz</small>' : ''}</span><b>${n.done} of ${n.total}</b></a></li>`; };
+  return `<h1>Final: solving only</h1><p class="lead">Only the questions you solve on paper. No definitions. <b>${c.done}</b> of ${c.total} done.</p>
+  <div class="btns"><a class="btn" href="#final-${(FINAL.find(x => fcount(x).done < x.q.length) || FINAL[0]).id}">${c.done ? 'Continue' : 'Start'}</a><a class="btn alt" href="#quiz-final">Quiz on these only</a></div>
+  <ol class="rows">${FINAL.map(row).join('')}</ol>`;
+};
+const finalPage = x => {
+  const d = document.createElement('div'); d.innerHTML = LES[x.les].body.filter(b => typeof b === 'string').join('');
+  const box = $$('.rule, .how', d).filter(e => e.matches('.how') || x.rule?.includes($('h3', e)?.textContent)).map(e => e.outerHTML).join(''), next = FINAL[FINAL.indexOf(x) + 1];
+  return `<h1>${x.t}</h1><p class="src">Final: solving only${x.was ? '. It was in the quiz' : ''}</p>
+  <nav class="tabs" aria-label="Topics of the final">${FINAL.map(y => `<a href="#final-${y.id}"${y === x ? ' aria-current="page"' : ''}>${y.t}</a>`).join('')}</nav><div class="pills"></div>
+  ${M(box)}<div class="warn trap"><h3>What loses marks</h3><ul>${x.trap.map(t => `<li>${M(t)}</li>`).join('')}</ul></div>
+  ${x.q.map(id => prHTML(ITEMS[id])).join('')}${x.gen.map(g => genHTML(g, 'More practice: ' + LES[x.les].body.find(b => b.gen === g).t)).join('')}
+  <nav class="pn" aria-label="Next">${next ? `<a class="btn" href="#final-${next.id}">Next: ${next.t}</a>` : '<a class="btn" href="#quiz-final">Quiz on these only</a>'}<a class="btn alt" href="#${x.les}">Open the full lesson</a></nav>`;
 };
 const srcKeys = () => {
   const g = {};
@@ -149,6 +166,7 @@ const defs = g => Object.keys(DEFQ).filter(k => DEFQ[k].les in g.in);
 const mix = g => { const q = quick(5, g), n = Math.min(5, gitems(g).length); return { qk: q, wr: [...some(g, q.length ? 4 : n), ...shuf(defs(g)).slice(0, n < 5 ? 3 : 0)] }; };
 const QUIZ = [
   { id: 'full', t: 'Full quiz', d: 'Ten quick questions and one question from every lesson', ids: () => ({ qk: quick(10), wr: MAIN.slice(1).map(g => part(...Object.keys(g.in))) }) },
+  { id: 'final', t: 'Final: solving only', d: 'Best-first, 8-puzzle and three more, no definitions', ids: () => ({ wr: [...FINAL.filter(x => x.was), ...shuf(FINAL.filter(x => !x.was)).slice(0, 3)].map(x => rnd(x.q)) }) },
   { id: 'words', t: 'Definitions quiz', d: 'Eight definitions from the lectures', ids: () => ({ wr: shuf(Object.keys(DEFQ)).slice(0, 8) }) },
   ...MAIN.map(g => ({ id: g.id, t: g.t, d: `Questions from ${g.src}`, ids: () => mix(g) })),
 ];
@@ -203,7 +221,7 @@ function fit(root = document) {
     const r = W / k.scrollWidth; if (r < 1) k.style.fontSize = Math.max(.68, r * .985) + 'em'; e.classList.toggle('long', k.scrollWidth > W + 1); });
   $$('.im', root).forEach(e => { e.style.fontSize = ''; e.classList.remove('long'); const w = e.parentElement.closest('p,li,td,h2,h3,button,label,legend,summary,span:not(.im),div')?.clientWidth || 0; const n = e.firstElementChild?.getBoundingClientRect().width || 0; if (w && n > w) { e.style.fontSize = Math.max(.68, w / n * .97) + 'em'; if (e.firstElementChild.getBoundingClientRect().width > w + 1) e.classList.add('long'); } });
 }
-const PAGES = { home, real: EX.list, revision, sheets, 'slide-mistakes': slide, 'my-mistakes': mine, quiz: quizzes, random };
+const PAGES = { home, final, ...Object.fromEntries(Object.entries(FIN).map(([id, x]) => [id, () => finalPage(x)])), real: EX.list, revision, sheets, 'slide-mistakes': slide, 'my-mistakes': mine, quiz: quizzes, random };
 /* the pins at the top of a page. They take the shape of the lesson, or your percentage */
 const deck = document.createElement('div'); deck.className = 'deck'; deck.innerHTML = '<canvas aria-hidden="true"></canvas>';
 $('#main').append(deck); const band = Pins(deck.firstChild, { band: 1, high: 1, pitch: 52, center: () => [0, .02, .96, .84] });
@@ -226,7 +244,7 @@ function show(keep) {
   $$('[data-gen]', m).forEach(b => fillGen(b, b.dataset.gen));
   const P = $('.pills', m);                                        // jump buttons to the parts of this lesson
   if (P && X) { const T = $$('.xq', m); P.innerHTML = T.map((e, i) => `<button type="button" data-to="${i}">${e.textContent.split(',')[0]}</button>`).join(''); P._t = T; }
-  else if (P) { const T = [['.rule', 'Rules'], ['.how', 'How to solve'], ['.item[id]:not([data-pr])', 'Solved examples'], ['[data-pr]', 'Questions'], ['.qz:not(.df)', 'Quick questions'], ['.df', 'Definitions']].filter(([q]) => $(q, m)); P.innerHTML = T.map(([q, t], i) => `<button type="button" data-to="${i}">${t}</button>`).join(''); P._t = T.map(([q]) => $(q, m)); }
+  else if (P) { const T = [['.rule', 'Rules'], ['.how', 'How to solve'], ['.trap', 'What loses marks'], ['.item[id]:not([data-pr])', 'Solved examples'], ['[data-pr]', 'Questions'], ['.in > .gen', 'More practice'], ['.qz:not(.df)', 'Quick questions'], ['.df', 'Definitions']].filter(([q]) => $(q, m)); P.innerHTML = T.map(([q, t], i) => `<button type="button" data-to="${i}">${t}</button>`).join(''); P._t = T.map(([q]) => $(q, m)); }
   bandTo(id, m); side(id); closeMenu(); fit(m);
   if (jump) { const e = $('#i-' + jump); e.classList.add('hit'); e.scrollIntoView(); if (ITEMS[jump].k === 'pr') reveal(e, true); }
   else if (!keep) { scrollTo(0, 0); }
