@@ -282,18 +282,85 @@ ex('l3-dl1', 'Depth-limited, $k=1$', 'Lecture 5 & 6, slide 52', r`Apply the dept
 | 4 | D | [ ] | [DCBA] ~ cur=D closed=C,B,A off=E,F,G,H,I,J,K,L,M,N,O,P,R,S
 open is empty and R was not found. There are more nodes under depth 1.
 ! Outcome: Cutoff (no solution within the cutoff)`, 'l52'),
-ex('l3-id', 'Iterative deepening, $k=0$ to $4$', 'Lecture 5 & 6, slide 52', r`Repeat for $k=0$ to $4$: perform depth-first with depth cutoff $k$. The start is A and the goal is R.`, r`
-@@ l52
-|| k:.4 | Nodes taken, in order:2.6 | Result:1.1
-| 0 | A | Cutoff ~ closed=A off=B,C,D,E,F,G,H,I,J,K,L,M,N,O,P,R,S
-? Only the root is tested. It is not R, so $k$ becomes 1.
-| 1 | A B C D | Cutoff ~ closed=A,B,C,D off=E,F,G,H,I,J,K,L,M,N,O,P,R,S
-| 2 | A B E F C G D H | Cutoff ~ closed=A,B,E,F,C,G,D,H off=I,J,K,L,M,N,O,P,R,S
-? DFS starts again from A. It now goes down to depth 2.
-| 3 | A B E I F J K C G L D H M N | Cutoff ~ closed=A,B,E,I,F,J,K,C,G,L,D,H,M,N off=O,P,R,S
-| 4 | A B E I F J K O P C G L R | Solution ~ cur=R closed=A,B,E,I,F,J,K,O,P,C,G,L path=A,C,G,L,R
-? R is at depth 4, so it is found only when $k=4$. D is not visited.
-Go back from R: its parents are L, G, C and A.
+ex('l3-id', 'Iterative deepening, $k=0$ to $4$', 'Lecture 5 & 6, slide 52', r`Repeat for $k=0$ to $4$: perform depth-first with depth cutoff $k$. The start is A and the goal is R. Show open and closed at every step.`, r`
+The slide gives only the tree and “Repeat for $k=0$ to $4$”. It has no solution. The tables here use the columns of Sheet 3.
+<b>k = 0.</b> Only the root A.
+@@ l52 open=A off=B,C,D,E,F,G,H,I,J,K,L,M,N,O,P,R,S
+|| <small>Iteration #</small>:1.35 | X:.5 | open:1.5 | closed:2.4
+| 0 | - | [A] | [ ] ~ open=A off=B,C,D,E,F,G,H,I,J,K,L,M,N,O,P,R,S
+| 1 | A | [ ] | [A] ~ cur=A off=B,C,D,E,F,G,H,I,J,K,L,M,N,O,P,R,S
+? A is at depth 0, and $k=0$. So A is tested, but its children are not written.
+open is empty and R was not found. <b>Cutoff</b>, so $k$ becomes 1.
+<b>k = 1.</b> Start again from A.
+@@ l52 open=A off=E,F,G,H,I,J,K,L,M,N,O,P,R,S
+|| <small>Iteration #</small>:1.35 | X:.5 | open:1.5 | closed:2.4
+| 0 | - | [A] | [ ] ~ open=A off=E,F,G,H,I,J,K,L,M,N,O,P,R,S
+| 1 | A | [BCD] | [A] ~ cur=A open=B,C,D off=E,F,G,H,I,J,K,L,M,N,O,P,R,S
+? A is at depth 0. This is less than $k=1$, so B, C and D are written.
+| 2 | B | [CD] | [BA] ~ cur=B open=C,D closed=A off=E,F,G,H,I,J,K,L,M,N,O,P,R,S
+? B is at depth 1 $=k$. It is not the goal, and its children E and F are not written.
+| 3 | C | [D] | [CBA] ~ cur=C open=D closed=B,A off=E,F,G,H,I,J,K,L,M,N,O,P,R,S
+| 4 | D | [ ] | [DCBA] ~ cur=D closed=C,B,A off=E,F,G,H,I,J,K,L,M,N,O,P,R,S
+open is empty and R was not found. <b>Cutoff</b>, so $k$ becomes 2.
+<b>k = 2.</b> Start again from A.
+@@ l52 open=A off=I,J,K,L,M,N,O,P,R,S
+|| <small>Iteration #</small>:1.35 | X:.5 | open:1.5 | closed:2.4
+| 0 | - | [A] | [ ] ~ open=A off=I,J,K,L,M,N,O,P,R,S
+| 1 | A | [BCD] | [A] ~ cur=A open=B,C,D off=I,J,K,L,M,N,O,P,R,S
+? Start again from A. Nothing stays from the table before.
+| 2 | B | [EFCD] | [BA] ~ cur=B open=E,F,C,D closed=A off=I,J,K,L,M,N,O,P,R,S
+? Now $k=2$, so B is above the limit. E and F go to the <b>front</b>, the same as in DFS.
+| 3 | E | [FCD] | [EBA] ~ cur=E open=F,C,D closed=B,A off=I,J,K,L,M,N,O,P,R,S
+? E is at depth 2 $=k$. Its child I is not written.
+| 4 | F | [CD] | [FEBA] ~ cur=F open=C,D closed=E,B,A off=I,J,K,L,M,N,O,P,R,S
+| 5 | C | [GD] | [CFEBA] ~ cur=C open=G,D closed=F,E,B,A off=I,J,K,L,M,N,O,P,R,S
+| 6 | G | [D] | [GCFEBA] ~ cur=G open=D closed=C,F,E,B,A off=I,J,K,L,M,N,O,P,R,S
+| 7 | D | [H] | [DGCFEBA] ~ cur=D open=H closed=G,C,F,E,B,A off=I,J,K,L,M,N,O,P,R,S
+| 8 | H | [ ] | [HDGCFEBA] ~ cur=H closed=D,G,C,F,E,B,A off=I,J,K,L,M,N,O,P,R,S
+open is empty and R was not found. <b>Cutoff</b>, so $k$ becomes 3.
+<b>k = 3.</b> Start again from A.
+@@ l52 open=A off=O,P,R,S
+|| <small>Iteration #</small>:1.35 | X:.5 | open:1.5 | closed:2.4
+| 0 | - | [A] | [ ] ~ open=A off=O,P,R,S
+| 1 | A | [BCD] | [A] ~ cur=A open=B,C,D off=O,P,R,S
+| 2 | B | [EFCD] | [BA] ~ cur=B open=E,F,C,D closed=A off=O,P,R,S
+| 3 | E | [IFCD] | [EBA] ~ cur=E open=I,F,C,D closed=B,A off=O,P,R,S
+? E is at depth 2, above the limit now. I goes to the front.
+| 4 | I | [FCD] | [IEBA] ~ cur=I open=F,C,D closed=E,B,A off=O,P,R,S
+| 5 | F | [JKCD] | [FIEBA] ~ cur=F open=J,K,C,D closed=I,E,B,A off=O,P,R,S
+| 6 | J | [KCD] | [JFIEBA] ~ cur=J open=K,C,D closed=F,I,E,B,A off=O,P,R,S
+| 7 | K | [CD] | [KJFIEBA] ~ cur=K open=C,D closed=J,F,I,E,B,A off=O,P,R,S
+? K is at depth 3 $=k$. O and P are not written.
+| 8 | C | [GD] | [CKJFIEBA] ~ cur=C open=G,D closed=K,J,F,I,E,B,A off=O,P,R,S
+| 9 | G | [LD] | [GCKJFIEBA] ~ cur=G open=L,D closed=C,K,J,F,I,E,B,A off=O,P,R,S
+| 10 | L | [D] | [LGCKJFIEBA] ~ cur=L open=D closed=G,C,K,J,F,I,E,B,A off=O,P,R,S
+? L is at depth 3 $=k$. Its child is R, the goal, but R is under the limit. So it is not found yet.
+| 11 | D | [H] | [DLGCKJFIEBA] ~ cur=D open=H closed=L,G,C,K,J,F,I,E,B,A off=O,P,R,S
+| 12 | H | [MN] | [HDLGCKJFIEBA] ~ cur=H open=M,N closed=D,L,G,C,K,J,F,I,E,B,A off=O,P,R,S
+| 13 | M | [N] | [MHDLGCKJFIEBA] ~ cur=M open=N closed=H,D,L,G,C,K,J,F,I,E,B,A off=O,P,R,S
+| 14 | N | [ ] | [NMHDLGCKJFIEBA] ~ cur=N closed=M,H,D,L,G,C,K,J,F,I,E,B,A off=O,P,R,S
+open is empty and R was not found. <b>Cutoff</b>, so $k$ becomes 4.
+<b>k = 4.</b> Start again from A.
+@@ l52 open=A
+|| <small>Iteration #</small>:1.35 | X:.5 | open:1.5 | closed:2.4
+| 0 | - | [A] | [ ] ~ open=A
+| 1 | A | [BCD] | [A] ~ cur=A open=B,C,D
+| 2 | B | [EFCD] | [BA] ~ cur=B open=E,F,C,D closed=A
+| 3 | E | [IFCD] | [EBA] ~ cur=E open=I,F,C,D closed=B,A
+| 4 | I | [FCD] | [IEBA] ~ cur=I open=F,C,D closed=E,B,A
+| 5 | F | [JKCD] | [FIEBA] ~ cur=F open=J,K,C,D closed=I,E,B,A
+| 6 | J | [KCD] | [JFIEBA] ~ cur=J open=K,C,D closed=F,I,E,B,A
+| 7 | K | [OPCD] | [KJFIEBA] ~ cur=K open=O,P,C,D closed=J,F,I,E,B,A
+? K is at depth 3, above the limit now. O and P go to the front.
+| 8 | O | [PCD] | [OKJFIEBA] ~ cur=O open=P,C,D closed=K,J,F,I,E,B,A
+| 9 | P | [CD] | [POKJFIEBA] ~ cur=P open=C,D closed=O,K,J,F,I,E,B,A
+| 10 | C | [GD] | [CPOKJFIEBA] ~ cur=C open=G,D closed=P,O,K,J,F,I,E,B,A
+| 11 | G | [LD] | [GCPOKJFIEBA] ~ cur=G open=L,D closed=C,P,O,K,J,F,I,E,B,A
+| 12 | L | [RD] | [LGCPOKJFIEBA] ~ cur=L open=R,D closed=G,C,P,O,K,J,F,I,E,B,A
+? L is at depth 3, so its child R is written now. R is first in open.
+| 13 | R | R is the goal | ~ cur=R open=D closed=L,G,C,P,O,K,J,F,I,E,B,A path=A,C,G,L,R
+R is X now, and R is the goal. <b>Solution</b>. D stays in open and is never visited.
+Go back from the goal: L put R in open, G put L, C put G, and A put C.
 ! Solution at $k=4$. Path: A → C → G → L → R`, 'l52'),
 r`<h2>Which search is better?</h2>
 <div class="rule"><h3>Comparison</h3><table class="tb"><thead><tr><th>Search</th><th>What the lecture says</th></tr></thead><tbody>
