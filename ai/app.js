@@ -128,7 +128,7 @@ const finalPage = x => {
   const d = document.createElement('div'); d.innerHTML = LES[x.les].body.filter(b => typeof b === 'string').join('');
   const box = $$('.rule, .how', d).filter(e => e.matches('.how') || x.rule?.includes($('h3', e)?.textContent)).map(e => e.outerHTML).join(''), next = FINAL[FINAL.indexOf(x) + 1];
   return `<h1>${x.t}</h1><p class="src">Final: solving only${x.was ? '. It was in the quiz' : ''}</p>
-  <nav class="tabs" aria-label="Topics of the final">${FINAL.map(y => `<a href="#final-${y.id}"${y === x ? ' aria-current="page"' : ''}>${y.t}</a>`).join('')}</nav><div class="pills"></div>
+  <nav class="tabs" aria-label="Topics of the final">${FINAL.map(y => `<a href="#final-${y.id}"${y === x ? ' aria-current="page"' : ''}>${y.t}</a>`).join('')}</nav><p class="lead">${M(x.say)}</p><div class="pills"></div>
   ${M(box)}<div class="warn trap"><h3>What loses marks</h3><ul>${x.trap.map(t => `<li>${M(t)}</li>`).join('')}</ul></div>
   ${x.q.map(id => prHTML(ITEMS[id])).join('')}${x.gen.map(g => genHTML(g, 'More practice: ' + LES[x.les].body.find(b => b.gen === g).t)).join('')}
   <nav class="pn" aria-label="Next">${next ? `<a class="btn" href="#final-${next.id}">Next: ${next.t}</a>` : '<a class="btn" href="#quiz-final">Quiz on these only</a>'}<a class="btn alt" href="#${x.les}">Open the full lesson</a></nav>`;
@@ -247,7 +247,7 @@ function show(keep) {
   $$('[data-gen]', m).forEach(b => fillGen(b, b.dataset.gen));
   const P = $('.pills', m);                                        // jump buttons to the parts of this lesson
   if (P && X) { const T = $$('.xq', m); P.innerHTML = T.map((e, i) => `<button type="button" data-to="${i}">${e.textContent.split(',')[0]}</button>`).join(''); P._t = T; }
-  else if (P) { const T = [['.rule', 'Rules'], ['.how', 'How to solve'], ['.trap', 'What loses marks'], ['.item[id]:not([data-pr])', 'Solved examples'], ['[data-pr]', 'Questions'], ['.in > .gen', 'More practice'], ['.qz:not(.df)', 'Quick questions'], ['.df', 'Definitions']].filter(([q]) => $(q, m)); P.innerHTML = T.map(([q, t], i) => `<button type="button" data-to="${i}">${t}</button>`).join(''); P._t = T.map(([q]) => $(q, m)); }
+  else if (P) { const T = [['.rule:not(.eg)', 'Rules'], ['.how', 'How to solve'], ['.eg', 'Example'], ['.trap', 'What loses marks'], ['.item[id]:not([data-pr])', 'Solved examples'], ['[data-pr]', 'Questions'], ['.in > .gen', 'More practice'], ['.qz:not(.df)', 'Quick questions'], ['.df', 'Definitions']].filter(([q]) => $(q, m)); P.innerHTML = T.map(([q, t], i) => `<button type="button" data-to="${i}">${t}</button>`).join(''); P._t = T.map(([q]) => $(q, m)); }
   bandTo(id, m); side(id); closeMenu(); fit(m);
   if (jump) { const e = $('#i-' + jump); e.classList.add('hit'); e.scrollIntoView(); if (ITEMS[jump].k === 'pr') reveal(e, true); }
   else if (!keep) { scrollTo(0, 0); }
