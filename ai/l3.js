@@ -422,21 +422,21 @@ FORMULAS.push(['limits', 'Depth limits and comparison', r`<ul><li><b>Depth-limit
 LESSONS.push({ id: 'ucs', t: 'Uniform cost search', src: 'Lecture 5 & 6, Sheet 4', body: [
 r`<p class="lead">BFS finds the fewest steps. Uniform cost finds the <b>cheapest</b> path. The list is always sorted by cost.</p>
 <div class="rule"><h3>Uniform-cost strategy</h3><ul><li>Each step has some cost $\ge\varepsilon>0$.</li><li>The cost of the path to a node $N$ is</li></ul>$$g(N)=\sum \text{costs of all steps}$$<ul><li>The queue FRINGE is sorted in <b>increasing cost</b>.</li><li>The goal is to make a solution path of <b>minimal cost</b>.</li></ul><p>The doctor writes the node and its cost together: <b>B5</b> means node B with $g(B)=5$.</p></div>
-<div class="how"><h3>How to solve</h3><ol><li>First list: Nodes List = (S0). The start costs 0.</li><li>Take the <b>first</b> node of the list. It has the smallest cost. This node is X.</li><li>Is X the goal? <b>Stop</b>.</li><li>If not, look at every node joined to X. New cost = cost of X + cost on the line.</li><li>Do not add a node that was X before.</li><li>The node is already in the list? Keep the <b>smaller</b> cost and drop the bigger one.</li><li>Sort the list from the smallest cost to the biggest. Write the new list and X in one row.</li><li>Do steps 2 to 7 again.</li><li>Path: go back from the goal. Ask “which node gave this cost?”</li></ol></div>
+<div class="how"><h3>How to solve</h3><ol><li>First list: Nodes List = (S0). The start costs 0.</li><li>Take the <b>first</b> node of the list. It has the smallest cost. Call it X and write it in the Closed list.</li><li>Is X the goal? <b>Stop</b>.</li><li>If not, look at every node joined to X. New cost = cost of X + cost on the line.</li><li>Do not add a node that was X before.</li><li>The node is already in the list? Keep the <b>smaller</b> cost and drop the bigger one.</li><li>Sort the list from the smallest cost to the biggest. Write the new list and the Closed list in one row.</li><li>Do steps 2 to 7 again.</li><li>Path: go back from the goal. Ask “which node gave this cost?”</li></ol></div>
 <div class="warn"><b>Careful.</b> Do not stop when the goal enters the list. Stop when the goal is <b>first</b> and you take it. A cheaper path may come later, as in slide 60.</div>
 <div class="warn"><b>Two ways to write the list.</b> Slide 60 keeps the two goals G10 and G11 in the list. Slide 61 crosses out the bigger cost of a node. The answer is the same. When a node is repeated, take the smaller cost.</div>
 <h2>Solved examples</h2>`,
 ex('l3-u60', 'Uniform cost on a small graph', 'Lecture 5 & 6, slide 60', r`Find the path of minimal cost from S to G. Write the Nodes List at every step.`, r`
 @@ l3u60t
-|| Step:.6 | Expanded node:1.1 | Nodes List:2 | Closed list:1.7
-| 0 | start | (S0) | - ~ open=S hide=A,B,C,G1,G2
-| 1 | S | (A1, B5, C15) | S ~ cur=S open=A,B,C hide=G1,G2
-? The slide writes only the column Nodes List, beside the tree. The other columns show which node you opened.<br>1, 5 and 15 are the costs on the lines from S. The smallest is first.
-| 2 | A | (B5, G11, C15) | S, A ~ cur=A open=B,G1,C closed=S hide=G2
+|| Nodes List:1.2 | Closed list:1
+| (S0) | - ~ open=S hide=A,B,C,G1,G2
+| (A1, B5, C15) | S ~ cur=S open=A,B,C hide=G1,G2
+? The last name in the Closed list is the node you just opened, here S. (The slide writes only the Nodes List, beside the tree.)<br>1, 5 and 15 are the costs on the lines from S. The smallest is first.
+| (B5, G11, C15) | S, A ~ cur=A open=B,G1,C closed=S hide=G2
 ? Take A, the first in the list. G comes from A: 1 + 10 = 11.
-| 3 | B | (G10, G11, C15) | S, A, B ~ cur=B open=G2,G1,C closed=S,A
+| (G10, G11, C15) | S, A, B ~ cur=B open=G2,G1,C closed=S,A
 ? Take B, the first in the list. G comes from B: 5 + 5 = 10. The slide keeps G10 and G11, because they are two different nodes in the tree. G11 is never taken, so (G10, C15) gives the same answer.
-| 4 | G | G is the goal, stop | S, A, B, G ~ cur=G2 closed=S,A,B path=S,B,G2
+| G is the goal, stop | S, A, B, G ~ cur=G2 closed=S,A,B path=S,B,G2
 ? G10 is first in the list now, and it is the goal. So stop.
 <b>The tree:</b>
 @ l3u60t path=S,B,G2
@@ -444,36 +444,36 @@ ex('l3-u60', 'Uniform cost on a small graph', 'Lecture 5 & 6, slide 60', r`Find 
 ! Path: S → B → G, cost 10`, 'l3u60'),
 ex('l3-u61', 'Uniform cost on a graph with numbers', 'Lecture 5 & 6, slide 61', r`Find the shortest path from node 1 to node 5. (The nodes are numbers here, so the cost is written between brackets: 3(9) means node 3 with cost 9. The slide shows the costs in yellow boxes on the graph, and here we also write the Nodes List as in slide 60.)`, r`
 @@ l3u61 hide=z
-|| Step:.6 | Expanded node:1.1 | Nodes List:2 | Closed list:1.7
-| 0 | start | 1(0) | - ~ open=1 note=1:0 hide=z
-| 1 | 1 | 2(7), 3(9), 6(14) | 1 ~ cur=1 open=2,3,6 note=1:0,2:7,3:9,6:14 hide=z
-| 2 | 2 | 3(9), 6(14), 4(22) | 1, 2 ~ cur=2 open=3,6,4 closed=1 note=1:0,2:7,3:9,6:14,4:22 hide=z
+|| Nodes List:1.2 | Closed list:1
+| 1(0) | - ~ open=1 note=1:0 hide=z
+| 2(7), 3(9), 6(14) | 1 ~ cur=1 open=2,3,6 note=1:0,2:7,3:9,6:14 hide=z
+| 3(9), 6(14), 4(22) | 1, 2 ~ cur=2 open=3,6,4 closed=1 note=1:0,2:7,3:9,6:14,4:22 hide=z
 ? Node 4: 7 + 15 = 22.<br>Node 3: 7 + 10 = 17. This is more than 9, so 17 is crossed out.
-| 3 | 3 | 6(11), 4(20) | 1, 2, 3 ~ cur=3 open=6,4 closed=1,2 note=1:0,2:7,3:9,6:11,4:20 hide=z
+| 6(11), 4(20) | 1, 2, 3 ~ cur=3 open=6,4 closed=1,2 note=1:0,2:7,3:9,6:11,4:20 hide=z
 ? Node 6: 9 + 2 = 11, less than 14.<br>Node 4: 9 + 11 = 20, less than 22.<br>Both get the new cost.
-| 4 | 6 | 4(20), 5(20) | 1, 2, 3, 6 ~ cur=6 open=4,5 closed=1,2,3 note=1:0,2:7,3:9,6:11,4:20,5:20 hide=z
+| 4(20), 5(20) | 1, 2, 3, 6 ~ cur=6 open=4,5 closed=1,2,3 note=1:0,2:7,3:9,6:11,4:20,5:20 hide=z
 ? Node 5: 11 + 9 = 20. Node 4 also has 20 and it entered first, so take 4.
-| 5 | 4 | 5(20) | 1, 2, 3, 6, 4 ~ cur=4 open=5 closed=1,2,3,6 note=1:0,2:7,3:9,6:11,4:20,5:20 hide=z
+| 5(20) | 1, 2, 3, 6, 4 ~ cur=4 open=5 closed=1,2,3,6 note=1:0,2:7,3:9,6:11,4:20,5:20 hide=z
 ? Node 5: 20 + 6 = 26. This is more than 20, so 20 stays.
-| 6 | 5 | 5 is the goal, stop | 1, 2, 3, 6, 4, 5 ~ cur=5 closed=1,2,3,6,4 path=1,3,6,5 note=1:0,2:7,3:9,6:11,4:20,5:20 hide=z
+| 5 is the goal, stop | 1, 2, 3, 6, 4, 5 ~ cur=5 closed=1,2,3,6,4 path=1,3,6,5 note=1:0,2:7,3:9,6:11,4:20,5:20 hide=z
 ! Path: 1 → 3 → 6 → 5, cost 20
 ? Go back from 5: the cost 20 came from 6, 11 came from 3, and 9 came from 1.`, 'l3u61 hide=z'),
 r`<h2>Questions</h2>`,
 pr('l3-s4q4', 'Shortest path using UCS', 'Sheet 4, Q4', r`Start A. Goal F. Find the shortest path using UCS.`, r`
 @@ l3q4 hide=y,z
-|| Step:.6 | Expanded node:1.1 | Nodes List:2 | Closed list:1.7
-| 0 | start | (A0) | - ~ open=A note=A:0 hide=y,z
-| 1 | A | (C3, B4, E7) | A ~ cur=A open=C,B,E note=A:0,B:4,C:3,E:7 hide=y,z
+|| Nodes List:1.2 | Closed list:1
+| (A0) | - ~ open=A note=A:0 hide=y,z
+| (C3, B4, E7) | A ~ cur=A open=C,B,E note=A:0,B:4,C:3,E:7 hide=y,z
 ? C has the smallest cost, so C is first.
-| 2 | C | (B4, E7, D14) | A, C ~ cur=C open=B,E,D closed=A note=A:0,B:4,C:3,E:7,D:14 hide=y,z
+| (B4, E7, D14) | A, C ~ cur=C open=B,E,D closed=A note=A:0,B:4,C:3,E:7,D:14 hide=y,z
 ? D: 3 + 11 = 14.<br>B: 3 + 6 = 9 and E: 3 + 8 = 11 are bigger than before, so B4 and E7 stay.
-| 3 | B | (E7, D9) | A, C, B ~ cur=B open=E,D closed=A,C note=A:0,B:4,C:3,E:7,D:9 hide=y,z
+| (E7, D9) | A, C, B ~ cur=B open=E,D closed=A,C note=A:0,B:4,C:3,E:7,D:9 hide=y,z
 ? D: 4 + 5 = 9. It is less than 14, so D9 takes its place.
-| 4 | E | (D9, G12) | A, C, B, E ~ cur=E open=D,G closed=A,C,B note=A:0,B:4,C:3,E:7,D:9,G:12 hide=y,z
+| (D9, G12) | A, C, B, E ~ cur=E open=D,G closed=A,C,B note=A:0,B:4,C:3,E:7,D:9,G:12 hide=y,z
 ? G: 7 + 5 = 12.<br>D: 7 + 2 = 9, the same as before.
-| 5 | D | (F11, G12) | A, C, B, E, D ~ cur=D open=F,G closed=A,C,B,E note=A:0,B:4,C:3,E:7,D:9,G:12,F:11 hide=y,z
+| (F11, G12) | A, C, B, E, D ~ cur=D open=F,G closed=A,C,B,E note=A:0,B:4,C:3,E:7,D:9,G:12,F:11 hide=y,z
 ? F: 9 + 2 = 11.<br>G: 9 + 10 = 19, bigger than 12, so G12 stays.
-| 6 | F | F is the goal, stop | A, C, B, E, D, F ~ cur=F closed=A,C,B,E,D path=A,B,D,F note=A:0,B:4,C:3,E:7,D:9,G:12,F:11 hide=y,z
+| F is the goal, stop | A, C, B, E, D, F ~ cur=F closed=A,C,B,E,D path=A,B,D,F note=A:0,B:4,C:3,E:7,D:9,G:12,F:11 hide=y,z
 ! Shortest path: A → B → D → F, cost 11
 ? Go back from F: 11 came from D, 9 came from B, and 4 came from A.<br>A → E → D → F also costs 7 + 2 + 2 = 11. We write the first one, because D9 came from B first.`, 'l3q4 hide=y,z'),
 r`<h2>Quick questions</h2>`,

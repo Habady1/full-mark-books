@@ -69,9 +69,9 @@ const GENS = (() => {
         rows.push({ x, c, news, better, worse, list: list.map(q => [...q]), taken: [...taken] }); taken.push(x);
       }
     });
-    const d = name('ucs'), { S, G } = g, show = l => `(${l.map(q => q.join('')).join(', ')})`, s = [`@@ ${d} open=${S}`, '|| Step:.6 | Expanded node:1.1 | Nodes List:2 | Closed list:1.7', `| 0 | start | (${S}0) | - ~ open=${S} note=${S}:0`], cost = { [S]: 0 }, note = () => Object.entries(cost).map(q => q.join(':')); let wait = 0;
+    const d = name('ucs'), { S, G } = g, show = l => `(${l.map(q => q.join('')).join(', ')})`, s = [`@@ ${d} open=${S}`, '|| Nodes List:1.2 | Closed list:1', `| (${S}0) | - ~ open=${S} note=${S}:0`], cost = { [S]: 0 }, note = () => Object.entries(cost).map(q => q.join(':')); let wait = 0;
     R.rows.forEach(({ x, c, news, better, worse, list, taken }, i) => {
-      list.forEach(([y, v]) => { cost[y] = v; }); s.push(`| ${i + 1} | ${x} | ${show(list)} | ${[...taken.filter(q => q !== x), x].join(', ')} ~ ${st({ cur: x, open: list.map(q => q[0]), closed: taken, note: note() })}`); const w = [];
+      list.forEach(([y, v]) => { cost[y] = v; }); s.push(`| ${show(list)} | ${[...taken.filter(q => q !== x), x].join(', ')} ~ ${st({ cur: x, open: list.map(q => q[0]), closed: taken, note: note() })}`); const w = [];
       if (!i) w.push(`${S} is the start, its cost is 0. We add its neighbours and sort the list from the smallest cost to the biggest.`);
       if (i === 1) w.push(`${x}${c} is first in the list (the smallest cost), so expand ${x}.` + (news.length ? ` ${news.map(([y, w, v]) => `${y} costs ${c} + ${w} = ${v}`).join(', ')}.` : ''));
       better.forEach(([y, w2, v, o]) => w.push(`${y} was ${o}. Through ${x} it costs ${c} + ${w2} = ${v}, which is cheaper, so ${y}${o} becomes ${y}${v}.`));
@@ -79,8 +79,8 @@ const GENS = (() => {
       const at = list.findIndex(q => q[0] === G); if (at > 0 && !wait++) w.push(`The goal ${G} is in the list, but it is not the cheapest yet, so we go on.`);
       if (w.length) s.push('? ' + w.join('<br>'));
     });
-    s.push(`| ${R.rows.length + 1} | ${G} | ${G} is the goal, stop | ${[...R.taken.filter(q => q !== G), G].join(', ')} ~ ${st({ cur: G, open: R.left.map(q => q[0]), closed: R.taken, path: R.p, note: note() })}`, `? ${G}${R.cost} is now the cheapest in the list, so we take it and stop.`, `Go back from ${G}: ${R.p.slice(1).reverse().map((n, i) => `${n}${cost[n]} came from ${R.p[R.p.length - 2 - i]}`).join(', ')}.`, `! Shortest path: ${arrow(R.p)}, cost ${R.cost}`);
-    return { q: `Find the shortest path from ${S} to ${G} using uniform cost search (UCS). If a node is found again, keep only the cheaper one.`, draw: { [d]: { n: g.n, e: g.e.map(([a, b, c]) => `${a}-${b} ${c}`), goal: G } }, fig: d, f: [{ l: 'Expanded nodes, in order', t: 'order', a: R.order.join('') }, { l: 'Path', t: 'order', a: R.p.join('') }, { l: 'Cost', t: 'num', a: R.cost }], s };
+    s.push(`| ${G} is the goal, stop | ${[...R.taken.filter(q => q !== G), G].join(', ')} ~ ${st({ cur: G, open: R.left.map(q => q[0]), closed: R.taken, path: R.p, note: note() })}`, `? ${G}${R.cost} is now the cheapest in the list, so we take it and stop.`, `Go back from ${G}: ${R.p.slice(1).reverse().map((n, i) => `${n}${cost[n]} came from ${R.p[R.p.length - 2 - i]}`).join(', ')}.`, `! Shortest path: ${arrow(R.p)}, cost ${R.cost}`);
+    return { q: `Find the shortest path from ${S} to ${G} using uniform cost search (UCS). If a node is found again, keep only the cheaper one.`, draw: { [d]: { n: g.n, e: g.e.map(([a, b, c]) => `${a}-${b} ${c}`), goal: G } }, fig: d, f: [{ l: 'Nodes in the order you open them', t: 'order', a: R.order.join('') }, { l: 'Path', t: 'order', a: R.p.join('') }, { l: 'Cost', t: 'num', a: R.cost }], s };
   }
 
   /* ---------- best-first (greedy): the number under a node is h ---------- */
@@ -99,18 +99,18 @@ const GENS = (() => {
         closed = [x, ...closed]; const add = kids[x].map(q => q[0]).filter(k => !open.includes(k) && !closed.includes(k)), skip = kids[x].map(q => q[0]).filter(k => !add.includes(k)), old = open; add.forEach(k => { from[k] = x; }); open = [...open, ...add].sort((a, b) => h[a] - h[b]); rows.push({ x, add, skip, old, open, closed });
       }
     });
-    const d = name('best'), { S, G, h } = g, show = l => l.map(i => i + h[i]).join(', '), s = ['f(N) = h(N)', `@@ ${d} open=${S}`, '|| Open:4 | Close:4 | X:1'], total = R.cost.reduce((a, b) => a + b); let jump = 0;
+    const d = name('best'), { S, G, h } = g, show = l => l.map(i => i + h[i]).join(', '), s = ['f(N) = h(N)', `@@ ${d} open=${S}`, '|| Open:1 | Close:1'], total = R.cost.reduce((a, b) => a + b); let jump = 0;
     R.order.forEach((x, i) => {
-      const b = R.rows[i - 1], open = b ? b.open : [S], closed = b ? b.closed : [], w = []; s.push(`| ${show(open)} | ${show(closed)} | ${x} ~ ${st({ cur: x, open: open.slice(1), closed, path: x === G ? R.p : '' })}`);
+      const b = R.rows[i - 1], open = b ? b.open : [S], closed = b ? b.closed : [], w = []; s.push(`| ${show(open)} | ${show(closed)} ~ ${st({ cur: x, open: open.slice(1), closed, path: x === G ? R.p : '' })}`);
       if (!i) w.push(`${S} is the start, so it is the first in Open.`);
-      else if (i === 1) w.push(`The children of ${S} (${b.add.map(k => k + h[k]).join(', ')}) go into Open, sorted by h. ${x} has the smallest h, so X = ${x}.`);
-      else if (x === G) w.push(`The goal has h = 0, so it is first in Open. X = ${G} is the goal, so we stop.`);
+      else if (i === 1) w.push(`The children of ${S} (${b.add.map(k => k + h[k]).join(', ')}) go into Open, sorted by h. ${x} has the smallest h, so ${x} is first.`);
+      else if (x === G) w.push(`The goal has h = 0, so it is first in Open. ${G} is the goal, so we stop.`);
       else if (!b.add.includes(x) && !jump++) w.push(`${x} was in Open from before. Now it has the smallest h (h = ${h[x]}), so the search goes back to it.`);
       if (b && b.skip.length) w.push(`${and(b.skip)} ${b.skip.length > 1 ? 'are children' : 'is a child'} of ${b.x}, but ${b.skip.length > 1 ? 'they are' : 'it is'} already in ${b.skip.every(k => b.old.includes(k)) ? 'Open' : b.skip.every(k => b.closed.includes(k)) ? 'Close' : 'Open or Close'}, so we do not add ${b.skip.length > 1 ? 'them' : 'it'} again.`);
       if (w.length) s.push('? ' + w.join('<br>'));
     });
     s.push(`Go back from ${G}: ${R.p.slice(1).reverse().map((n, i) => `${n} was added by ${R.p[R.p.length - 2 - i]}`).join(', ')}.`, `! Path: ${arrow(R.p)}, cost = ${total}`, `? The cost is the sum of the numbers on the lines of the path: ${R.cost.join(' + ')} = ${total}. The search itself looks only at h.`);
-    return { q: `Using Best First Search (greedy, ordered by h), find the path from ${S} to the goal ${G}. Fill the Open, Close and X table. The number under each node is h(n), the numbers on the lines are costs.`, draw: { [d]: { n: g.n, e: g.e.map(([a, b, c]) => `${a}>${b} ${c}`), goal: G } }, fig: d, f: [{ l: 'Order of X', t: 'order', a: R.order.join('') }, { l: 'Path', t: 'order', a: R.p.join('') }, { l: 'Cost of the path', t: 'num', a: total }], s };
+    return { q: `Using Best First Search (greedy, ordered by h), find the path from ${S} to the goal ${G}. Fill the Open and Close table. The number under each node is h(n), the numbers on the lines are costs.`, draw: { [d]: { n: g.n, e: g.e.map(([a, b, c]) => `${a}>${b} ${c}`), goal: G } }, fig: d, f: [{ l: 'Nodes in the order you open them', t: 'order', a: R.order.join('') }, { l: 'Path', t: 'order', a: R.p.join('') }, { l: 'Cost of the path', t: 'num', a: total }], s };
   }
 
   /* ---------- 8-puzzle ---------- */

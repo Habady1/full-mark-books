@@ -15,7 +15,7 @@ const FINAL = [
     trap: ['Add <b>all</b> the costs from the start, not only the last line.', 'The same node twice? Keep the smaller cost.', 'Stop when the goal is <b>taken</b>. A cheaper path may still come before that.'] },
   { id: 'best', t: 'Best-first search', les: 'best', was: 1, q: ['s5-b1', 's5-b2', 'be-astar'], gen: ['best'],
     say: r`The same table as DFS and BFS, but Open is sorted by h. Always take the node with the <b>smallest h</b>.`,
-    trap: ['Choose by <b>h</b> only, the number beside the node. Do not add the numbers on the lines, unless the question says $f=g+h$.', 'Sort Open again in every row, the smallest h first.', 'Stop when the goal is <b>X</b>, not when it enters Open.'] },
+    trap: ['Choose by <b>h</b> only, the number beside the node. Do not add the numbers on the lines, unless the question says $f=g+h$.', 'Sort Open again in every row, the smallest h first.', 'Stop when the goal is <b>first</b> in Open, not when it only enters Open.'] },
   { id: 'puzzle', t: '8-puzzle', les: 'puzzle', was: 1, rule: ['Three heuristics for one board'], q: ['pz-64', 'pz-65', 'pz-68', 'pz-69', 'pz-70', 'x25-6'], gen: ['puzzle'],
     say: r`It is best-first search with boards in place of letters. Move the empty square, write h under every new board, and go on from the smallest one.`,
     trap: ['Never count the empty square.', 'Compare with the <b>goal in the question</b>. It is not always 1 to 8 in order.', 'Do not draw the board you came from again.', 'If the question uses $f=g+h$, g is the number of moves from the start.'] },

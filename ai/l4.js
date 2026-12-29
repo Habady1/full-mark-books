@@ -16,14 +16,14 @@ r`<p class="lead">Blind search does not know which node is near the goal. Heuris
 <tr><td>$f(N)$</td><td>Evaluation function: the number used to order the nodes in open. The smallest comes first.</td></tr></tbody></table>
 <h3>Two choices for f</h3><p>$f(N)=h(N)$ is <b>greedy best-first</b>. It looks only forward, to the goal. The costs on the lines are not used.</p><p>$f(N)=g(N)+h(N)$ looks back at the cost paid and forward to the goal. Many books call it A*. That name is not in your files.</p></div>
 <div class="rule"><h3>Best-first search uses two lists</h3><ul><li><b>Open</b>: the current edge of the search. It is sorted, so it is a priority queue.</li><li><b>Close</b>: the states already visited.</li><li>The best state may come from any level of the tree, not only from the last one.</li></ul></div>
-<div class="how"><h3>How to fill the Open, Close, X table</h3><ol>
+<div class="how"><h3>How to fill the Open and Close table</h3><ol>
 <li>Row 1: write the start with its h in Open. Close is empty.</li>
-<li>X is the first node in Open.</li>
+<li>Take the first node in Open. Call it X.</li>
 <li>If X is the goal, stop.</li>
 <li>New row: move X to the front of Close, and add the children of X to Open.</li>
 <li>Sort Open from the smallest h to the largest. Go back to step 2.</li>
 <li>Write the path: start from the goal and go back to the parent each time.</li></ol></div>
-<div class="warn"><b>Careful.</b> The order in X is not the path. X shows every node that was opened. The path has only the nodes from the start to the goal.</div>`,
+<div class="warn"><b>Careful.</b> The order you open the nodes is not the path. Close shows every node that was opened. The path has only the nodes from the start to the goal.</div>`,
 ex('be-66', 'Robot: straight-line distance', 'Lecture 5 & 6, slide 66', r`A robot is at point N and must go to the green goal. Write a heuristic h(N).
 <svg viewBox="-26 -8 246 150" style="display:block;width:100%;max-width:430px;margin:10px auto 0" role="img" aria-label="Grid with two walls, robot N and the goal"><g fill="none" stroke="currentColor"><path stroke-opacity=".2" d="${Array.from({ length: 19 }, (_, i) => `M${i * 10 + 10},0V120`).join('')}${Array.from({ length: 11 }, (_, i) => `M0,${i * 10 + 10}H200`).join('')}"/><rect width="200" height="120" stroke-width="1.6"/></g>
 <path fill="currentColor" fill-opacity=".28" stroke="currentColor" d="M37.5,20L30,30L50,50L40,60V80H70V30ZM160,30H170V90H120V80H160Z"/>
@@ -39,48 +39,48 @@ Count the squares in the picture: N is at (15, 10) and the goal is at (19, 4).
 ! $h(N)\approx 7.2$ squares
 ? The numbers are counted from the picture. The real path is longer, because the wall is in the way. h is only an estimate.`),
 r`<h2>Sheet 5, Best First Search</h2>`,
-pr('s5-b1', 'Greedy search on a tree', 'Sheet 5, Best First, Question 1', r`Using Best First Search, find the path from A to the goal G. Fill the Open, Close and X table. The number beside each node is h(n); the numbers on the lines are edge costs.<figure data-draw="sb1"></figure>`, r`
+pr('s5-b1', 'Greedy search on a tree', 'Sheet 5, Best First, Question 1', r`Using Best First Search, find the path from A to the goal G. Fill the Open and Close table. (The sheet also asks for a column X: it is only the first node in Open.) The number beside each node is h(n); the numbers on the lines are edge costs.<figure data-draw="sb1"></figure>`, r`
 f(N) = h(N)
 @@ sb1 cur=A
-|| Open:5 | Close:5 | X:1
-| A5 |  | A ~ cur=A
+|| Open:1 | Close:1
+| A5 |  ~ cur=A
 ? The letter C is written on three circles and F on three circles. Each circle is its own node, so the number tells you which one it is: C5, C1 or C2.
-| D3, B4, C5 | A5 | D ~ cur=D open=B,C closed=A
+| D3, B4, C5 | A5 ~ cur=D open=B,C closed=A
 ? Sort the children by h: D3, B4, C5.<br>The edge costs 5, 6 and 4 are not used, because greedy means $f=h$.
-| C2, B4, C5, I5 | D3, A5 | C ~ cur=C2 open=B,C,I closed=A,D
+| C2, B4, C5, I5 | D3, A5 ~ cur=C2 open=B,C,I closed=A,D
 ? This C2 is the child of D. 2 is smaller than 4, so it goes in front of B4.
-| F3, B4, C5, I5 | C2, D3, A5 | F ~ cur=F2 open=B,C,I closed=A,D,C2
-| B4, C5, I5 | F3, C2, D3, A5 | B ~ cur=B open=C,I closed=A,D,C2,F2
+| F3, B4, C5, I5 | C2, D3, A5 ~ cur=F2 open=B,C,I closed=A,D,C2
+| B4, C5, I5 | F3, C2, D3, A5 ~ cur=B open=C,I closed=A,D,C2,F2
 ? F has no children. B4 is now first in Open, so go back up to it.
-| C1, E3, C5, I5 | B4, F3, C2, D3, A5 | C ~ cur=C1 open=E,C,I closed=A,D,C2,F2,B
-| E3, F3, C5, I5 | C1, B4, F3, C2, D3, A5 | E ~ cur=E open=F1,C,I closed=A,D,C2,F2,B,C1
+| C1, E3, C5, I5 | B4, F3, C2, D3, A5 ~ cur=C1 open=E,C,I closed=A,D,C2,F2,B
+| E3, F3, C5, I5 | C1, B4, F3, C2, D3, A5 ~ cur=E open=F1,C,I closed=A,D,C2,F2,B,C1
 ? E and F both have 3. Your files give no rule for a tie, so take the first letter in the alphabet: E.
-| G0, F3, C5, I5 | E3, C1, B4, F3, C2, D3, A5 | G ~ cur=G open=F1,C,I closed=A,D,C2,F2,B,C1,E path=A,B,E,G
-X = G is the goal, stop.
+| G0, F3, C5, I5 | E3, C1, B4, F3, C2, D3, A5 ~ cur=G open=F1,C,I closed=A,D,C2,F2,B,C1,E path=A,B,E,G
+G is the goal, stop.
 ! Path: A → B → E → G, cost = 10
 ? Go back from G to its parent each time: G came from E, E from B, B from A.<br>Add the edge costs on the path: 5, 4 and 1.`),
-pr('s5-b2', 'Greedy search on a graph', 'Sheet 5, Best First, Question 2', r`Using Best First Search (greedy, ordered by h), find the path from A to the goal G. Fill the Open, Close and X table. The number beside each node is h(n); the numbers on the lines are edge costs.<br><b>Note.</b> The text says “from A”, but the yellow start circle in the drawing is S. So the solution starts at S.<br>Here the h of each node is written inside its circle, after the letter.<figure data-draw="sb2"></figure>`, r`
+pr('s5-b2', 'Greedy search on a graph', 'Sheet 5, Best First, Question 2', r`Using Best First Search (greedy, ordered by h), find the path from A to the goal G. Fill the Open and Close table. (The sheet also asks for a column X: it is only the first node in Open.) The number beside each node is h(n); the numbers on the lines are edge costs.<br><b>Note.</b> The text says “from A”, but the yellow start circle in the drawing is S. So the solution starts at S.<br>Here the h of each node is written inside its circle, after the letter.<figure data-draw="sb2"></figure>`, r`
 f(N) = h(N)
 @@ sb2 cur=S
-|| Open:4 | Close:4 | X:1
-| S5 |  | S ~ cur=S
-| A3, B4 | S5 | A ~ cur=A open=B closed=S
+|| Open:1 | Close:1
+| S5 |  ~ cur=S
+| A3, B4 | S5 ~ cur=A open=B closed=S
 ? 3 is smaller than 4, so A is first. Greedy does not look at the edge costs.
-| G0, B4 | A3, S5 | G ~ cur=G open=B closed=S,A path=S,A,G
+| G0, B4 | A3, S5 ~ cur=G open=B closed=S,A path=S,A,G
 ? The goal has h = 0, so it goes to the front of Open.
-X = G is the goal, stop.
+G is the goal, stop.
 ! Path: S → A → G, cost = 10
 ? If you must start from A, as the text says: A3, then G0. The path is A → G with cost 5.`),
 ex('be-astar', 'The same graph with f = g + h', 'Lecture 5 & 6, slide 67, on the graph of Sheet 5 (not asked in the sheet)', r`Take the graph of Question 2 again. Order Open by $f(N)=g(N)+h(N)$ and compare the answer with greedy. The number after each letter in the drawing is h.<figure data-draw="sb2"></figure>`, r`
 f(N) = g(N) + h(N)
 @@ sb2 cur=S
-|| Open:4 | Close:4 | X:1
-| S5 |  | S ~ cur=S
-| B6, A8 | S5 | B ~ cur=B open=A closed=S
+|| Open:1 | Close:1
+| S5 |  ~ cur=S
+| B6, A8 | S5 ~ cur=B open=A closed=S
 ? Now the number is g + h.<br>B: 2 + 4 = 6.<br>A: 5 + 3 = 8.
-| C6, A8, D8 | B6, S5 | C ~ cur=C open=A,D closed=S,B
+| C6, A8, D8 | B6, S5 ~ cur=C open=A,D closed=S,B
 ? g is counted from the start S.<br>C: 4 + 2 = 6.<br>D: 3 + 5 = 8.
-| G6, A8, D8 | C6, B6, S5 | G ~ cur=G open=A,D closed=S,B,C path=S,B,C,G
+| G6, A8, D8 | C6, B6, S5 ~ cur=G open=A,D closed=S,B,C path=S,B,C,G
 ? G: 6 + 0 = 6. At the goal f is the real cost of the path.
 Greedy: S → A → G, cost = 10. With g + h the path is cheaper.
 ? Greedy did not see that S → A → G is expensive, because it looks only at h.
@@ -382,7 +382,7 @@ The board is not the goal. This is a local maximum, so hill climbing fails.
   ['How is hill climbing different from best-first search?', 'Hill climbing keeps no open or closed lists and does not backtrack. Best-first keeps an open list sorted by the heuristic, and a closed list.']] },
   ] });
 
-  FORMULAS.push(['best', 'Best-first search', r`<p>$h(N)$: estimate of the cheapest cost from N to the goal.<br>$g(N)$: cost from the start to N.</p><p>Greedy: $f(N)=h(N)$. &nbsp; Other choice: $f(N)=g(N)+h(N)$.</p><p>Table: <b>Open</b> (sorted, smallest first), <b>Close</b>, <b>X</b> (first in Open). Stop when X is the goal.</p><p>Straight-line distance: $h(N)=\sqrt{(X_g-X_N)^2+(Y_g-Y_N)^2}$</p>`]);
+  FORMULAS.push(['best', 'Best-first search', r`<p>$h(N)$: estimate of the cheapest cost from N to the goal.<br>$g(N)$: cost from the start to N.</p><p>Greedy: $f(N)=h(N)$. &nbsp; Other choice: $f(N)=g(N)+h(N)$.</p><p>Table: <b>Open</b> (sorted, smallest first), <b>Close</b> (nodes already opened). Take the first in Open. Stop when it is the goal.</p><p>Straight-line distance: $h(N)=\sqrt{(X_g-X_N)^2+(Y_g-Y_N)^2}$</p>`]);
   FORMULAS.push(['puzzle', '8-puzzle heuristics', r`<ul><li>Tiles out of place: count the wrong tiles, never the empty place.</li><li>Sum of distances: moves left, right, up, down of every tile to its place.</li><li>2x the number of direct tile reversals.</li></ul><p>g = number of moves from the start. Write g + h under every board.</p>`]);
   FORMULAS.push(['hill', 'Hill climbing', r`<p>Table: <b>Current state</b>, <b>Children</b>, <b>Best child</b>. Lower h is better.</p><ul><li>Simple: take the first child that is better.</li><li>Steepest-ascent: compare all the children, take the best one if it is better.</li><li>No open, no closed, no backtracking.</li><li>No better child and not the goal: local maximum, it fails.</li></ul>`]);
 
