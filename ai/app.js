@@ -19,7 +19,10 @@ const row = t => {                                                              
   const c = t.split(/\s\|(?=\s|$)/).map(x => x.trim()); let n = 0; while (!c.at(-1 - n)) n++;
   const wide = n && /goal/.test(c.at(-1 - n)) ? n : 0; return c.slice(0, c.length - wide).map((x, i, a) => `<span${wide && i === a.length - 1 ? ` style="grid-column:span ${wide + 1}"` : ''}>${cell(x)}</span>`).join('');
 };
+/* A solution is only what you write on paper. "? " is for you, and what comes after "+++ title" is closed help: how to get it. */
 const lines = s => {
+  if (!Array.isArray(s)) s = s.trim().split('\n'); const cut = s.findIndex(l => l.startsWith('+++ '));
+  if (cut >= 0) return lines(s.slice(0, cut)) + `<li class="help"><details class="xtra"><summary>${s[cut].slice(4)}<small>Only for you</small></summary><ol class="paper">${lines(s.slice(cut + 1))}</ol></details></li>`;
   let g = ''; const L = (Array.isArray(s) ? s : s.trim().split('\n')).map(l => l.trim()).filter(Boolean);
   return L.map((l, i) => {
     const rest = l.slice(2).trim(), more = () => { let k = i + 1; while (L[k]?.startsWith('? ')) k++; return /^\|(?!\|)/.test(L[k] || ''); };
@@ -27,7 +30,7 @@ const lines = s => {
     if (l.startsWith('! ')) return `<li class="fin"><div>${M(rest)}</div></li>`;
     if (l.startsWith('= ')) return `<li><div class="eq"><div>${tex(rest, 1)}</div></div></li>`;
     if (l.startsWith('% ')) return `<li class="pic">${bos(rest)}</li>`;
-    if (l.startsWith('@@ ')) { const [n, ...q] = l.slice(3).trim().split(' '); return `<li class="live" data-live="${n}" data-s="${esc(q.join(' '))}">${pic(n, q.join(' '))}<small>Tap a row to see it on the drawing</small></li>`; }
+    if (l.startsWith('@@ ')) { const [n, ...q] = l.slice(3).trim().split(' '); return `<li class="live" data-live="${n}" data-s="${esc(q.join(' '))}">${pic(n, q.join(' '))}<small>Only for you: tap a row to see it on the drawing</small></li>`; }
     if (l.startsWith('@ ')) { const [n, ...q] = rest.split(' '); return `<li class="pic">${pic(n, q.join(' '), 'The drawing at this step')}</li>`; }
     if (l.startsWith('||')) { const c = cols(l); g = c.map(x => `minmax(0,${x[1]}fr)`).join(' '); return `<li class="tr th" style="--g:${g}">${c.map(x => `<span>${M(x[0])}</span>`).join('')}</li>`; }
     if (l.startsWith('|')) { const [t, st] = l.slice(1).split(/\s~\s/); return `<li class="tr${more() ? '' : ' end'}" style="--g:${g}"${st ? ` data-s="${esc(st.trim())}"` : ''}>${row(t)}</li>`; }
@@ -91,6 +94,14 @@ function fillGen(box, id) {
     + `<p class="msg" role="status"></p><div class="btns"><button type="button" data-g="check">Check my answer</button><button type="button" data-g="sol" class="alt">Show the solution</button><button type="button" data-g="new" class="alt">Another question</button></div><div class="sol"></div>`;
   fit(box);
 }
+/* the practice makers write how to get it. Here it becomes what you write, with the rest closed under it */
+function exact(id, s, fig) {
+  s = [...s]; const e = s.findLastIndex(l => l.startsWith('! ')), end = [s[e], ...s.slice(e + 1)];
+  if (id === 'puzzle') { const k = s.indexOf('<b>The finished drawing:</b>'); return [s[k + 1], ...end, '+++ How to draw it, step by step', ...s.slice(0, k)]; }
+  if (id === 'minimax' || id === 'alphabeta') { const st = s.findLast(l => /^\|(?!\|)/.test(l)).split(/\s~\s/)[1].replace(/cur=\S+/, ''); return [`@ ${fig} ${st}`, ...end, '+++ How to fill it, step by step', ...s.slice(0, e)]; }
+  const k = s.findIndex(l => /^(Path: go back|Go back) from/.test(l)); if (k < 0) return s;
+  const w = s.slice(k, e).map(l => l.replace(/^\? /, '')), n = s[e + 1]?.startsWith('? ') ? s[e + 1].slice(2) : ''; return [...s.slice(0, k), s[e], '? ' + [...w, n].filter(Boolean).join('<br>'), ...s.slice(e + (n ? 2 : 1))];
+}
 const clean = v => v.toUpperCase().replace(/[^A-Z0-9]/g, '');                      // A -> B -> C, "a b c" and ABC are the same
 const right = (f, v) => { if (!v.trim()) return null; if (f.t === 'num') { const n = parseFloat(v.replace(/[−–]/g, '-').replace(/[^\d.-]/g, '')); return isFinite(n) ? n === f.a : null; } return clean(v) === clean(String(f.a)); };
 const answers = box => $$('[data-f]', box).map(el => { const f = box._p.f[el.dataset.f]; if (f.t === 'pick') { const b = $('[aria-pressed=true]', el); return { el, v: b ? +b.dataset.pick === f.a : null }; } const v = $('input', el).value; return { el, v: right(f, v), raw: v }; });
@@ -121,6 +132,7 @@ const FIN = Object.fromEntries(FINAL.map(x => ['final-' + x.id, x])), fcount = x
 const final = () => {
   const c = count(FINAL.flatMap(x => x.q).map(id => ITEMS[id])), row = x => { const n = fcount(x); return `<li><a href="#final-${x.id}"><span>${x.t}${x.was ? '<small>It was in the quiz</small>' : ''}</span><b>${n.done} of ${n.total}</b></a></li>`; };
   return `<h1>Final: solving only</h1><p class="lead">Only the questions you solve on paper. No definitions. <b>${c.done}</b> of ${c.total} done.</p>
+  <p>The solution is exactly what you write in the exam. The “?” buttons are only for you.</p>
   <div class="btns"><a class="btn" href="#final-${(FINAL.find(x => fcount(x).done < x.q.length) || FINAL[0]).id}">${c.done ? 'Continue' : 'Start'}</a><a class="btn alt" href="#quiz-final">Quiz on these only</a></div>
   <ol class="rows">${FINAL.map(row).join('')}</ol>`;
 };
@@ -256,10 +268,10 @@ function show(keep) {
 const closeMenu = () => { document.body.classList.remove('open'); $('#menu').setAttribute('aria-expanded', 'false'); };
 function reveal(card, all) {
   const b = ITEMS[card.dataset.pr], sol = $('.sol', card);
-  if (!sol.firstChild) { sol.innerHTML = paper(b.sol); $$('li', sol).forEach(l => { l.hidden = true; }); }
+  if (!sol.firstChild) { sol.innerHTML = paper(b.sol); $$('li:not(.help, .help *)', sol).forEach(l => { l.hidden = true; }); }
   for (const l of $$('li[hidden]', sol)) { l.hidden = false; if (!all && !l.matches('.say,.pic,.live,.th,.why')) { const w = l.nextElementSibling; if (w?.matches('.why')) w.hidden = false; break; } }
-  const now = $$('.tr[data-s]:not([hidden])', sol).at(-1); if (now && !all) lit(now);
-  const L = $$('li:not(.why,.live,.th)', sol), N = L.filter(l => !l.hidden).length; $('.st span', sol).textContent = N < L.length ? `line ${N} of ${L.length}` : '';
+  const now = $$('.tr[data-s]:not([hidden], .help *)', sol).at(-1); if (now && !all) lit(now);
+  const L = $$('li:not(.why,.live,.th,.help,.help *)', sol), N = L.filter(l => !l.hidden).length; $('.st span', sol).textContent = N < L.length ? `line ${N} of ${L.length}` : '';
   const end = !$('li[hidden]', sol);
   if (end) $('.btns', card).innerHTML = `<button type="button" data-a="got">I got it</button><button type="button" data-a="not" class="alt">Not yet</button><button type="button" data-a="hide" class="alt">Hide</button>`;
   fit(card);
@@ -278,7 +290,7 @@ document.addEventListener('click', e => {
   } else if (D.g && box) {
     const p = box._p, id = box.dataset.gen, msg = $('.msg', box);
     if (D.g === 'new') { fillGen(box, id); return; }
-    if (D.g === 'sol') { $('.sol', box).innerHTML = paper(p.s); box._done = true; b.hidden = true; fit(box); return; }
+    if (D.g === 'sol') { $('.sol', box).innerHTML = paper(exact(id, Array.isArray(p.s) ? p.s : p.s.trim().split('\n'), p.fig)); box._done = true; b.hidden = true; fit(box); return; }
     const r = answers(box); r.forEach(x => { x.el.classList.toggle('right', x.v === true); x.el.classList.toggle('wrong', x.v === false); });
     const bad = r.filter(x => x.v === false).length, none = r.filter(x => x.v === null), good = !bad && !none.length;
     msg.className = 'msg ' + (good ? 'ok' : bad ? 'no' : ''); msg.textContent = good ? 'Right.' : bad ? 'Not right yet. Look at the red ones.' : none.some(x => x.raw?.trim()) ? 'I cannot read one of the numbers.' : r.some(x => x.v) ? 'Good so far. Fill in the rest.' : 'Fill in your answer first.';
@@ -312,7 +324,7 @@ function look() { STUDY.look($('#look')); }
 document.fonts?.ready.then(() => { fit(); });
 document.fonts?.addEventListener?.('loadingdone', () => fit());   // a font that comes late makes lines wider
 addEventListener('hashchange', () => show());
-document.addEventListener('toggle', e => { if (e.target.matches?.('.gens') && e.target.open) fit(e.target); }, true);
+document.addEventListener('toggle', e => { if (e.target.matches?.('.gens, .help > details') && e.target.open) fit(e.target); }, true);
 
 { const x = S.exam; if (x?.wr && QUIZ.some(q => q.id === x.q) && x.wr.every(itemOf)) exam = x; }       // a quiz you did not finish
 look(); show(); if (S.last) tell();

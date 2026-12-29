@@ -322,13 +322,14 @@ ex('bk-57', 'Backtrack search on the graph of the lecture', 'Lecture 4, slide 57
 | 8 | G | [GCA] | [GCDA] | [BFJEIH] ~ cur=G open=D closed=B,F,J,E,I,H path=A,C,G
 ? The children of C are F and G. F is in DE, so only G is added.
 | 9 | G | goal, Path = [GCA] | | ~ cur=G open=D closed=B,F,J,E,I,H path=A,C,G
-! G is the goal, Path = [GCA], so the path is A → C → G`)),
+! Traversed path: A → C → G
+? CS = G is the goal, so we stop. SL is the path. Read it from right to left.`)),
 
 r`<div class="rule"><h3>Backtracking and depth-first search</h3><p>Sheet 3 uses the same graph for <a href="#blind">DFS</a>. Both visit the nodes in the same order: A, B, E, H, I, F, J, C, G.</p><table class="tb"><thead><tr><th>Backtracking</th><th>DFS in Sheet 3</th></tr></thead><tbody><tr><td>Columns CS, SL, NSL, DE</td><td>Columns X, open, closed</td></tr><tr><td>SL holds the current path</td><td>No list holds the path</td></tr><tr><td>NSL still holds the nodes of the path</td><td>open holds only the waiting nodes</td></tr></tbody></table></div>`,
 
 pr('s4-3', 'Constraint satisfaction problem', 'Sheet 4, Q3', r`$A=\{1,2,3\}$, $B=\{1,2,3\}$, $C=\{1,2,3\}$.<br>Constraints: $A>B$, $B\ne C$, $A\ne C$.<br>Solve this constraint satisfaction problem using the suitable algorithm.<br><small>There is no lecture about constraint satisfaction in your files. The answer uses backtracking from Lecture 4.</small>`, r`
-<b>Suitable algorithm:</b> backtracking. Give a value to A, then B, then C. If a constraint is broken, go back and try the next value.
-? The order 1, 2, 3 is our choice. Check a constraint when both of its letters have a value.
+<b>Suitable algorithm:</b> backtracking
+? Give a value to A, then B, then C. If a constraint is broken, go back and try the next value.<br>The order 1, 2, 3 is our choice. Check a constraint when both of its letters have a value.
 @@ bk-csp cur=s hide=A1,A2
 || A:1 | B:1 | C:1 | Check:4
 | 1 | 1 | - | A > B is broken ~ path=s,A1 cut=A1-B11 hide=B12,B13,A2
@@ -340,7 +341,8 @@ pr('s4-3', 'Constraint satisfaction problem', 'Sheet 4, Q3', r`$A=\{1,2,3\}$, $B
 | 2 | 1 | 2 | A ≠ C is broken ~ path=s,A2,B21 cut=s-A1,A1-B11,A1-B12,A1-B13,B21-C1,B21-C2 hide=C3
 | 2 | 1 | 3 | all constraints are true ~ path=s,A2,B21,C3 cut=s-A1,A1-B11,A1-B12,A1-B13,B21-C1,B21-C2
 ! A = 2, B = 1, C = 3
-If the question asks for <b>all</b> solutions, continue. With A = 2, the values B = 2 and B = 3 break A > B. Then try A = 3:
++++ If the question asks for all solutions
+Continue the table. With A = 2, the values B = 2 and B = 3 break A > B. Then try A = 3:
 @ bk-csp3 cut=B1-C1,B1-C3,B2-D2,B2-D3,A3-B3
 ? The word under a cut node is the constraint that is broken.
 || A | B | C

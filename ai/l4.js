@@ -41,9 +41,9 @@ Count the squares in the picture: N is at (15, 10) and the goal is at (19, 4).
 r`<h2>Sheet 5, Best First Search</h2>`,
 pr('s5-b1', 'Greedy search on a tree', 'Sheet 5, Best First, Question 1', r`Using Best First Search, find the path from A to the goal G. Fill the Open, Close and X table. The number beside each node is h(n); the numbers on the lines are edge costs.<figure data-draw="sb1"></figure>`, r`
 @@ sb1 cur=A
-The letter C is written on three circles and F on three circles. Each circle is its own node, so the number tells you which one it is: C5, C1 or C2.
 || Open:5 | Close:5 | X:1
 | A5 |  | A ~ cur=A
+? The letter C is written on three circles and F on three circles. Each circle is its own node, so the number tells you which one it is: C5, C1 or C2.
 | D3, B4, C5 | A5 | D ~ cur=D open=B,C closed=A
 ? Sort the children by h: D3, B4, C5.<br>The edge costs 5, 6 and 4 are not used, because greedy means $f=h$.
 | C2, B4, C5, I5 | D3, A5 | C ~ cur=C2 open=B,C,I closed=A,D
@@ -54,22 +54,19 @@ The letter C is written on three circles and F on three circles. Each circle is 
 | C1, E3, C5, I5 | B4, F3, C2, D3, A5 | C ~ cur=C1 open=E,C,I closed=A,D,C2,F2,B
 | E3, F3, C5, I5 | C1, B4, F3, C2, D3, A5 | E ~ cur=E open=F1,C,I closed=A,D,C2,F2,B,C1
 ? E and F both have 3. Your files give no rule for a tie, so take the first letter in the alphabet: E.
-| G0, F3, C5, I5 | E3, C1, B4, F3, C2, D3, A5 | G ~ cur=G open=F1,C,I closed=A,D,C2,F2,B,C1,E
-X = G is the goal, so stop.
-@ sb1 path=A,B,E,G closed=D,C2,F2,C1 
-? Go back from G to its parent each time: G came from E, E from B, B from A.
+| G0, F3, C5, I5 | E3, C1, B4, F3, C2, D3, A5 | G ~ cur=G open=F1,C,I closed=A,D,C2,F2,B,C1,E path=A,B,E,G
+X = G is the goal, stop.
 ! Path: A → B → E → G, cost = 10
-? Add the edge costs on the path: 5, 4 and 1.`),
+? Go back from G to its parent each time: G came from E, E from B, B from A.<br>Add the edge costs on the path: 5, 4 and 1.`),
 pr('s5-b2', 'Greedy search on a graph', 'Sheet 5, Best First, Question 2', r`Using Best First Search (greedy, ordered by h), find the path from A to the goal G. Fill the Open, Close and X table. The number beside each node is h(n); the numbers on the lines are edge costs.<br><b>Note.</b> The text says “from A”, but the yellow start circle in the drawing is S. So the solution starts at S.<br>Here the h of each node is written inside its circle, after the letter.<figure data-draw="sb2"></figure>`, r`
 @@ sb2 cur=S
 || Open:4 | Close:4 | X:1
 | S5 |  | S ~ cur=S
 | A3, B4 | S5 | A ~ cur=A open=B closed=S
 ? 3 is smaller than 4, so A is first. Greedy does not look at the edge costs.
-| G0, B4 | A3, S5 | G ~ cur=G open=B closed=S,A
+| G0, B4 | A3, S5 | G ~ cur=G open=B closed=S,A path=S,A,G
 ? The goal has h = 0, so it goes to the front of Open.
-X = G is the goal, so stop.
-@ sb2 path=S,A,G
+X = G is the goal, stop.
 ! Path: S → A → G, cost = 10
 ? If you must start from A, as the text says: A3, then G0. The path is A → G with cost 5.`),
 ex('be-astar', 'The same graph with f = g + h', 'Lecture 5 & 6, slide 67, on the graph of Sheet 5 (not asked in the sheet)', r`Take the graph of Question 2 again. Order Open by $f(N)=g(N)+h(N)$ and compare the answer with greedy. The number after each letter in the drawing is h.<figure data-draw="sb2"></figure>`, r`
@@ -80,11 +77,11 @@ ex('be-astar', 'The same graph with f = g + h', 'Lecture 5 & 6, slide 67, on the
 ? Now the number is g + h.<br>B: 2 + 4 = 6.<br>A: 5 + 3 = 8.
 | C6, A8, D8 | B6, S5 | C ~ cur=C open=A,D closed=S,B
 ? g is counted from the start S.<br>C: 4 + 2 = 6.<br>D: 3 + 5 = 8.
-| G6, A8, D8 | C6, B6, S5 | G ~ cur=G open=A,D closed=S,B,C
+| G6, A8, D8 | C6, B6, S5 | G ~ cur=G open=A,D closed=S,B,C path=S,B,C,G
 ? G: 6 + 0 = 6. At the goal f is the real cost of the path.
-@ sb2 path=S,B,C,G
-! Path: S → B → C → G, cost = 6
-? Greedy gave 10, because it did not see that S → A → G is expensive.`),
+Greedy: S → A → G, cost = 10. With g + h the path is cheaper.
+? Greedy did not see that S → A → G is expensive, because it looks only at h.
+! Path: S → B → C → G, cost = 6`),
 { qz: 'tf', id: 'be-tf', t: 'True or false', src: 'Lecture 5 & 6, slides 63 to 74 (not questions of the doctor)', list: [
   [r`In best-first search the open list is sorted.`, 1], [r`Greedy best-first uses $f(N)=g(N)+h(N)$.`, 0, r`Greedy uses $f(N)=h(N)$ only.`],
   [r`$g(N)$ is the cost from N to the goal.`, 0, r`$g(N)$ is the cost from the initial node to N. The estimate from N to the goal is $h(N)$.`],
@@ -136,22 +133,19 @@ r`<p class="lead">The board has 8 tiles and one empty place. A move slides one t
 <li>Go on from the board with the smallest number. Stop when h = 0. That board is the goal.</li></ol></div>
 <div class="warn"><b>Careful.</b> Never count the empty place. Only the tiles 1 to 8 are counted.</div>`,
 ex('pz-64', 'Count the misplaced tiles', 'Lecture 5 & 6, slide 64', r`Find h(N) = number of misplaced tiles.<figure data-board="5_8/421/736;N | 123/456/78_;goal"></figure>`, r`
-Compare the two boards place by place.
-% ${B('5_8/421/736', 'N', 'h = 6', '', '123/456/78_')} | 123/456/78_;goal;h = 0;goal
-? 4 and 7 are already in their place. The empty place is not a tile.
-Out of place: 5, 8, 2, 1, 3, 6
-! h(N) = 6`),
+Misplaced tiles: 5, 8, 2, 1, 3, 6
+? Compare the two boards place by place. 4 and 7 are already in their place. The empty place is not a tile.
+! h(N) = 6
++++ See it on the boards
+% ${B('5_8/421/736', 'N', 'h = 6', '', '123/456/78_')} | 123/456/78_;goal;h = 0;goal`),
 ex('pz-65', 'Sum of the distances', 'Lecture 5 & 6, slide 65', r`Find h(N) = sum of the distances of every tile to its goal position.<figure data-board="5_8/421/736;N | 123/456/78_;goal"></figure>`, r`
-Count the moves of each tile to its goal place. Here the small number in the corner is its distance.
-% 5_8/421/736;N;;d52,d83,d40,d21,d13,d70,d33,d61 | 123/456/78_;goal;;goal
-? Example: 5 must go 1 down and 1 right, so 2 moves. A tile never moves on the diagonal.
-5: 1 down, 1 right = 2. &nbsp; 8: 2 down, 1 left = 3. &nbsp; 4: already there = 0.
-2: 1 up = 1. &nbsp; 1: 1 up, 2 left = 3. &nbsp; 7: already there = 0.
-3: 2 up, 1 right = 3. &nbsp; 6: 1 up = 1.
-Write only this line under the boards, like the slide:
 = h(N)=2+3+0+1+3+0+3+1
+? Take the tiles in the order of the board N, row by row. Count the moves of each tile to its goal place.<br>5: 1 down, 1 right = 2. &nbsp; 8: 2 down, 1 left = 3. &nbsp; 4: already there = 0.<br>2: 1 up = 1. &nbsp; 1: 1 up, 2 left = 3. &nbsp; 7: already there = 0.<br>3: 2 up, 1 right = 3. &nbsp; 6: 1 up = 1.<br>A tile never moves on the diagonal.
 ! h(N) = 13
-? It is larger than 6, because it also counts how far each tile is.`),
+? It is larger than 6, because it also counts how far each tile is.
++++ See it on the boards
+The small number in the corner is the distance of the tile.
+% 5_8/421/736;N;;d52,d83,d40,d21,d13,d70,d33,d61 | 123/456/78_;goal;;goal`),
 ex('pz-75', 'The table with the three heuristics', 'Lecture 5 & 6, slide 75', r`Find the three heuristic values for every child of this board.<figure data-board="283/164/7_5;Start | 123/8_4/765;Goal"></figure>`, r`
 This is the drawing of the slide. The three numbers of every board stand below it.
 @ pz75
@@ -172,8 +166,11 @@ ex('pz-rev', 'When is the third heuristic not 0?', 'Lecture 5 & 6, slide 75 (thi
 ! The value is 2`),
 r`<h2>The puzzle trees of the lecture</h2><p>Every answer here is <b>one drawing</b>. First you see the finished drawing. Then the same drawing grows step by step, so you can draw it with it.</p><p>The colours are the colours of the slides. The slides have no numbers on the tiles. The numbers here come from the boards of slide 75, which are the same boards.</p>`,
 ex('pz-68', 'Greedy with misplaced tiles', 'Lecture 5 & 6, slide 68', r`Solve the 8-puzzle by greedy best-first search. $f(N)=h(N)$ = number of misplaced tiles.<figure data-board="283/164/7_5;Start | 123/8_4/765;Goal"></figure>`, r`
-<b>Draw this.</b> The number under every board is h. The green path is the solution.
+h = number of misplaced tiles
 @ pz68 path=a,c,f,f1,k,goal
+? Draw one tree. The number under every board is h. Mark the path to the goal, here it is green.
+! The goal is reached in 5 moves: 6 down, 8 down, 2 right, 1 up, 8 left
++++ How to draw it, step by step
 <b>Step 1.</b> Draw the start board. Write 4 under it.
 @ pz68 show=a
 ? These tiles are not in their goal place: ${bad('a')}. So h = 4.
@@ -191,11 +188,14 @@ ex('pz-68', 'Greedy with misplaced tiles', 'Lecture 5 & 6, slide 68', r`Solve th
 ? 2 is now the smallest number.
 <b>Step 6.</b> Go on from 2, then from 1, until h = 0.
 @ pz68 new=k2 path=a,c,f,f1,k,goal
-? h = 0: every tile is in its place. This is the goal, so stop.
-! The goal is reached in 5 moves: 6 down, 8 down, 2 right, 1 up, 8 left`),
+? h = 0: every tile is in its place. This is the goal, so stop.`),
 ex('pz-69', 'The same puzzle with g + h', 'Lecture 5 & 6, slide 69', r`Solve the same puzzle with $f(N)=g(N)+h(N)$, where h(N) = number of misplaced tiles.<figure data-board="283/164/7_5;Start | 123/8_4/765;Goal"></figure>`, r`
-<b>Draw this.</b> Under every board write g+h, like the slide.
+f(N) = g(N) + h(N), and h = number of misplaced tiles
 @ pz69 path=a,c,f,f1,k,goal
+? Draw one tree. Under every board write g+h. Mark the path to the goal, here it is green.
+! The goal is reached in 5 moves: 6 down, 8 down, 2 right, 1 up, 8 left
+? The last board has 5+0: g = 5 moves and h = 0.
++++ How to draw it, step by step
 <b>Step 1.</b> Draw the start board. Write 0+4 under it.
 @ pz69 show=a
 ? g = 0, because there are no moves yet.<br>h = 4, these tiles are out of place: ${bad('a')}.
@@ -211,12 +211,14 @@ ex('pz-69', 'The same puzzle with g + h', 'Lecture 5 & 6, slide 69', r`Solve the
 <b>Step 5.</b> Open the other board with 5.
 @ pz69 show=a,b,c,d,e,f,g,e1,e2,f1,f2 new=f2 best=f1
 <b>Step 6.</b> Go on from the board with 5 every time: 3+2, then 4+1, then 5+0.
-@ pz69 new=k2 path=a,c,f,f1,k,goal
-! The goal is reached with 5+0, so the path has 5 moves`),
+@ pz69 new=k2 path=a,c,f,f1,k,goal`),
 ex('pz-70', 'Greedy with the sum of distances', 'Lecture 5 & 6, slide 70', r`Solve the same puzzle with $f(N)=h(N)=\sum$ distances of tiles to goal.<figure data-board="283/164/7_5;Start | 123/8_4/765;Goal"></figure>`, r`
-<b>Draw this.</b> The number under every board is the sum of the distances.
+h = sum of the distances of the tiles
 @ pz70 path=a,c,f,f1,k,goal
-? The white boards on the slide are never opened here. You do not have to draw them.
+? The white boards on the slide are never opened here. You do not have to draw them. Draw one tree. The number under every board is h. Mark the path to the goal, here it is green.
+! The goal is reached in 5 moves: 6 down, 8 down, 2 right, 1 up, 8 left
+? With this h no wrong board is opened.
++++ How to draw it, step by step
 <b>Step 1.</b> Draw the start board. Write 5 under it.
 @ pz70 show=a
 ? Count the moves of every tile to its goal place:<br>${far('a')}. The sum is 5.
@@ -229,8 +231,7 @@ ex('pz-70', 'Greedy with the sum of distances', 'Lecture 5 & 6, slide 70', r`Sol
 <b>Step 4.</b> Draw the new boards of 3.
 @ pz70 show=a,b,c,d,e,f,g,f1,f2 new=f2 best=f1
 <b>Step 5.</b> Go on from 2, then from 1, until the number is 0.
-@ pz70 new=k2 path=a,c,f,f1,k,goal
-! The goal is reached in 5 moves, and no wrong board is opened`),
+@ pz70 new=k2 path=a,c,f,f1,k,goal`),
 r`<div class="rule"><h3>Compare the three trees</h3><table class="tb"><thead><tr><th>f(N)</th><th>Boards opened before the goal</th><th>Moves</th></tr></thead><tbody>
 <tr><td>h = misplaced tiles</td><td>8</td><td>5</td></tr><tr><td>g + h, h = misplaced tiles</td><td>6</td><td>5</td></tr><tr><td>h = sum of distances</td><td>5</td><td>5</td></tr></tbody></table><p>The numbers are counted from the trees on slides 68, 69 and 70. A better heuristic opens fewer boards.</p></div>`,
 ex('pz-76', 'The tree with f(a) to f(g)', 'Lecture 5 & 6, slide 76', r`Solve the 8-puzzle with $f(n)=h(n)+g(n)$. h is the number of tiles out of place. Name the boards a, b, c, … and write f under each one.<figure data-board="283/164/7_5;Start | 123/8_4/765;Goal"></figure>`, r`
@@ -326,7 +327,6 @@ pr('s5-h1', 'Simple hill climbing on a tree', 'Sheet 5, Hill Climbing, Question 
 | H4 | K0 | K0 ~ cur=H open=K closed=A,C,G path=A,C,G,H
 ? K is the goal, so its h is 0.
 | K0 | goal, stop |  ~ cur=K path=A,C,G,H,K
-@ sh1 path=A,C,G,H,K
 ! Final path: A → C → G → H → K`),
 pr('s5-h1b', 'The same tree with steepest-ascent', 'Sheet 5, Question 1 with the rule in the Objective', r`The Objective of Sheet 5 says that hill climbing moves to the best neighbor, only if it is better than the current node. Solve Question 1 with this rule.<figure data-draw="sh1"></figure>`, r`
 @@ sh1 cur=A
@@ -335,12 +335,14 @@ pr('s5-h1b', 'The same tree with steepest-ascent', 'Sheet 5, Question 1 with the
 ? Compare all three children. D has the lowest h, 4, and it is lower than 9. Move to D.
 | D4 | K0 | K0 ~ cur=D open=K closed=A path=A,D
 | K0 | goal, stop |  ~ cur=K path=A,D,K
-@ sh1 path=A,D,K
 ! Final path: A → D → K`),
 pr('s5-h2', 'Steepest-ascent on the 8-puzzle', 'Sheet 5, Hill Climbing, Question 2', r`Given the initial state of an 8-puzzle problem and the final state to be reached, find the most cost effective path to reach the final state from the initial state using the Hill Climbing algorithm.<figure data-board="123/86_/754;Initial state | 123/8_4/765;Final state"></figure>`, r`
-<b>Draw this.</b> h = number of tiles out of place. The green path is the answer.
+h = number of tiles out of place
 @ sh2 path=s,r,t,z
-? The sheet does not say which h to use. This one is from slide 64.
+? The sheet does not say which h to use. This one is from slide 64. Draw one tree. The number under every board is h. Mark the path to the goal, here it is green.
+! 4 up, 5 right, 6 down. The path cost is 3 moves
+? Three tiles are out of place and one move fixes only one tile. So 3 moves is the smallest.
++++ How to draw it, step by step
 <b>Step 1.</b> Compare the initial state with the final state. Write h under it.
 % ${B(S5[0], 'Initial state', 'h = 3')} | ${GOAL};Final state;h = 0;goal
 ? 6, 5 and 4 are not in their final place, so h = 3.
@@ -352,9 +354,7 @@ pr('s5-h2', 'Steepest-ascent on the 8-puzzle', 'Sheet 5, Hill Climbing, Question
 ? The other child is the board before. Do not draw it again.
 <b>Step 4.</b> Go on from h = 1. Draw 7 right (h = 2) and 6 down (h = 0).
 @ sh2 new=u path=s,r,t,z
-? h = 0 is the final state, so stop.
-! 4 up, 5 right, 6 down. The path cost is 3 moves
-? Three tiles are out of place and one move fixes only one tile. So 3 moves is the smallest.`),
+? h = 0 is the final state, so stop.`),
 r`<h2>When hill climbing fails</h2>`,
 ex('hi-local', 'A local maximum on the 8-puzzle', 'Lecture 5 & 6, slides 68, 70 and 73 (not a question in your files)', r`Use hill climbing on the puzzle of the lecture. First with h = misplaced tiles, then with h = sum of distances.<figure data-board="283/164/7_5;Start | 123/8_4/765;Goal"></figure>`, r`
 <b>First, h = number of misplaced tiles.</b> Draw the children and go to the smallest one.

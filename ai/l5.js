@@ -11,12 +11,13 @@ tree('g13', 'R(A(A1(x1:4,x2:3),A2(x3:6,x4:2)),B(B1(x5:2,x6:1),B2(x7:9,x8:5),B3(x
 
 /* rows: [cells, values 'A:4,B:5', nodes in focus, cut lines, why]. Values and cuts stay on the drawing in the next rows. */
 const tie = s => s.replace(/ ([=≥≤]) /g, '\u00a0$1\u00a0');   // keep "A = 4" on one line
-const play = (name, head, rows, path) => {
+const play = (name, head, rows, path, end) => {                 // the finished tree and the answer, then how to get it
   const v = {}, cut = [], st = cur => [Object.keys(v).length && 'val=' + Object.entries(v).map(e => e.join(':')).join(','), cut.length && 'cut=' + cut.join(','), cur].filter(Boolean).join(' ');
-  return [`@@ ${name}`, '|| ' + head, ...rows.flatMap(([cells, val, cur, c, why]) => {
+  const how = [`@@ ${name}`, '|| ' + head, ...rows.flatMap(([cells, val, cur, c, why]) => {
     if (val) val.split(',').forEach(x => { const [a, b] = x.split(':'); v[a] = b; }); if (c) cut.push(...c.split(','));
     return [`| ${tie(cells)} ~ ${st(cur && 'cur=' + cur)}`, ...(why ? ['? ' + tie(why)] : [])];
-  }), `@ ${name} ${st('path=' + path)}`].join('\n');
+  })];
+  return [`@ ${name} ${st('path=' + path)}`, end.trim(), '+++ How to fill it, step by step', ...how].join('\n');
 };
 const UP = 'Level:2 | Rule:3 | Values, left to right:4', AB = 'Look at:2 | Write next to the node:4 | Cut:2';
 
@@ -51,17 +52,17 @@ r`<p class="lead">Two players play against each other. <b>MAX</b> wants the bigg
 ex('mm-5', 'The first small tree', 'Lecture 8, slide 5', r`The root is MAX. The leaves are 8, 2, 5, 6. Find the minimax value of the root.`, play('g5', UP, [
   ['MIN | smallest child | 2, 5', 'A:2,B:5', 'A,B', '', r`A has the children 8 and 2. It is MIN's turn there, and MIN picks the smaller one, so A is 2. B has 5 and 6, so B is 5.`],
   ['MAX | biggest child | 5', 'R:5', 'R', '', r`The root is MAX. Its children are now 2 and 5, and MAX picks the bigger one.`],
-], 'R,B,B1') + r`
+], 'R,B,B1', r`
 ! Root value = 5. MAX plays the right move (B), then MIN plays 5.
-? In A it is MIN's turn, and MIN would play 2, not 8.`, ''),
+? In A it is MIN's turn, and MIN would play 2, not 8.`), ''),
 
 ex('mm-6', 'Minimax tree with 5 levels', 'Lecture 8, slide 6', r`The levels are 0 (max), 1 (min), 2 (max), 3 (min), 4 (max). The leaves are 10, +∞, 5, −10, 7, 5, −∞, −7, −5. Fill the tree and find the move of MAX.`, play('g6', UP, [
   ['3 (min) | smallest child | 10, 5, −10, 5, −∞, −7', 'A11:10,A12:5,A21:-10,B11:5,B12:-inf,B21:-7', 'A11,A12,A21,B11,B12,B21', '', r`We start just above the leaves. The first node has 10 and +∞, and the smaller is 10. The last node has −7 and −5, and −7 is smaller. A node with one child just takes the value of that child.`],
   ['2 (max) | biggest child | 10, −10, 5, −7', 'A1:10,A2:-10,B1:5,B2:-7', 'A1,A2,B1,B2', '', r`A1 has the children 10 and 5, so it is 10. B1 has 5 and −∞, so it is 5.`],
   ['1 (min) | smallest child | −10, −7', 'A:-10,B:-7', 'A,B', '', r`A has 10 and −10, and MIN takes −10. B has 5 and −7, and MIN takes −7.`],
   ['0 (max) | biggest child | −7', 'R:-7', 'R', '', r`−7 is bigger than −10, so the −7 comes from the right side.`],
-], 'R,B,B2,B21,x8') + r`
-! Root value = −7. MAX moves to the right (B). The path is −7, −7, −7, −7, leaf −7.`, ''),
+], 'R,B,B2,B21,x8', r`
+! Root value = −7. MAX moves to the right (B). The path is −7, −7, −7, −7, leaf −7.`), ''),
 
 r`<div class="rule"><h3>Nim (splitting stacks)</h3><ul><li>Start with one stack of 7 coins. Slide 7 lets <b>MIN</b> play first.</li><li>One move: split one stack into two stacks that are <b>not equal</b>.</li><li>A player who cannot move loses.</li></ul><p>These rules are not written in your files. They are read from the drawing on slide 7.</p></div>`,
 
@@ -100,15 +101,15 @@ ex('mm-9', 'Minimax to a fixed ply depth', 'Lecture 8, slide 9', r`The levels ar
   ['MAX | biggest child | 3, 9, 0, 7, 2, 6', 'A1:3,A2:9,B1:0,B2:7,C1:2,C2:6', 'A1,A2,B1,B2,C1,C2', '', r`The numbers under the last row come from the evaluation function. The level above them is MAX, so 2 and 3 give 3, and 5 and 9 give 9. The 0 is alone, so its parent is 0.`],
   ['MIN | smallest child | 3, 0, 2', 'A:3,B:0,C:2', 'A,B,C', '', r`A has 3 and 9, B has 0 and 7, C has 2 and 6. MIN takes the smaller one each time.`],
   ['MAX | biggest child | 3', 'R:3', 'R', '', r`3 is the biggest of 3, 0 and 2, so MAX moves to the left (A).`],
-], 'R,A,A1,x2') + r`
-! Root value = 3. Path: root 3, MIN 3, MAX 3, leaf 3.`, ''),
+], 'R,A,A1,x2', r`
+! Root value = 3. Path: root 3, MIN 3, MAX 3, leaf 3.`), ''),
 
 pr('mm-13', 'Minimax on the big tree', 'Lecture 8, tree of slide 13 (this question is not in your files)', r`Fill this tree with minimax only, with no pruning. The leaves are 4, 3, 6, 2, 2, 1, 9, 5, 3, 1, 5, 4, 7, 5. You solve the same tree again in <a href="#alphabeta">Alpha-beta</a>.`, play('g13', UP, [
   ['MAX | biggest child | 4, 6, 2, 9, 3, 5, 7', 'A1:4,A2:6,B1:2,B2:9,B3:3,C1:5,C2:7', 'A1,A2,B1,B2,B3,C1,C2', '', r`Take the leaves two by two: 4 and 3 give 4, 6 and 2 give 6, and so on.`],
   ['MIN | smallest child | 4, 2, 5', 'A:4,B:2,C:5', 'A,B,C', '', r`B has three children: 2, 9 and 3. The smallest is 2.`],
   ['MAX | biggest child | 5', 'R:5', 'R', '', r`5 is the biggest of 4, 2 and 5.`],
-], 'R,C,C1,x11') + r`
-! Root value = 5. Path: root, C, C1, leaf 5.`, 'g13'),
+], 'R,C,C1,x11', r`
+! Root value = 5. Path: root, C, C1, leaf 5.`), 'g13'),
 
 pr('mm-n', 'Nim: a good and a bad move', 'Lecture 8, tree of slide 7 (this question is not in your files)', r`MIN plays 7 to 5-2. Now it is MAX's turn. Which move wins for MAX? What happens after the other move?`, r`
 MAX can move to 4-2-1 (value 1) or to 3-2-2 (value 0).
@@ -163,11 +164,11 @@ ex('ab-13', 'Alpha-beta example, step by step', 'Lecture 8, slides 13 to 25', r`
   ['leaf 4 | C1 = 5, C ≤ 5 | ', 'C1:5,C:≤5', 'C,x12', '', r`No cut here. Compare C ≤ 5 with the root ≥ 4. 5 is bigger than 4, so C can still be better for MAX.`],
   ['leaf 7 | C2 ≥ 7 | ', 'C2:≥7', 'C2,x13', ''],
   ['cut | C = 5, root = 5 | leaf 5 (the last)', 'C:5,R:5', 'C2', 'C2-x14', r`Compare C2 ≥ 7 with C ≤ 5 above it. 7 is bigger than 5, so MIN at C keeps 5 and never chooses C2. The root had 4 and now gets 5. α went up from 4 to 5.`],
-], 'R,C,C1,x11') + r`
+], 'R,C,C1,x11', r`
 ? This is the final figure of slide 25. The big circles are the pruned nodes.
 Pruned: leaf 2 under A2, node B2 with 9 and 5, node B3 with 3 and 1, the last leaf 5 under C2.
 ! Root value = 5. Path: root, C, C1, leaf 5. Never explored: 8 nodes (6 leaves and 2 MAX nodes).
-? Minimax with no pruning also gives 5, so the cuts did not change the answer.`, ''),
+? Minimax with no pruning also gives 5, so the cuts did not change the answer.`), ''),
 
 ex('ab-12', 'Alpha-beta illustration', 'Lecture 8, slide 12', r`The levels are MAX, MIN, MAX, MIN, then the leaves 5, 6, 7, 4, 5, 3, 6, 6, 9, 7, 5, 9, 8, 6. Which subtrees do not need to be explored?`, play('g12', AB, [
   ['leaf 5 | D1 ≤ 5 | ', 'D1:≤5', 'D1,x1', '', r`Here the level above the leaves is MIN. D1 has 5 now and can only go down, so we write ≤ 5.`],
@@ -182,10 +183,10 @@ ex('ab-12', 'Alpha-beta illustration', 'Lecture 8, slide 12', r`The levels are M
   ['leaf 7 | D6 = 7, B2 = 7, B = 6, root ≥ 6 | ', 'D6:7,B2:7,B:6,R:≥6', 'R,x10', '', r`B is MIN and takes the smaller of 6 and 7. The root had 3 and now has 6. α went up.`],
   ['leaf 5 | D7 = 5, C1 = 5, C ≤ 5 | ', 'D7:5,C1:5,C:≤5', 'C,x11', ''],
   ['cut | root = 6 | C2 and all below it', 'R:6', 'C', 'C-C2', r`Compare C ≤ 5 with the root ≥ 6. 5 is smaller than 6, so MAX never chooses C. The node C2 (8 on the slide), its children 8 and 6, and the leaves 9, 8, 6 are not explored.`],
-], 'R,B,B1,D4,x7') + r`
+], 'R,B,B1,D4,x7', r`
 ? The slide writes 4, 6 and 5. We write ≤, because these nodes were stopped early.
 Pruned: leaf 5 under D2, leaf 9 under D5, node C2 with all its subtree.
-! Root value = 6. Path: root, B, B1, D4, leaf 6.`, ''),
+! Root value = 6. Path: root, B, B1, D4, leaf 6.`), ''),
 
 pr('ab-9', 'Alpha-beta on the slide 9 tree', 'Lecture 8, tree of slide 9 (this question is not in your files)', r`Use alpha-beta from left to right. The leaves are 2, 3, 5, 9, 0, 7, 4, 2, 1, 5, 6. Write the pruned nodes.`, play('g9', AB, [
   ['leaf 2 | A1 ≥ 2 | ', 'A1:≥2', 'A1,x1', ''],
@@ -197,17 +198,18 @@ pr('ab-9', 'Alpha-beta on the slide 9 tree', 'Lecture 8, tree of slide 9 (this q
   ['leaf 2 | C1 ≥ 2 | ', 'C1:≥2', 'C1,x8', ''],
   ['leaf 1 | C1 = 2, C ≤ 2 | ', 'C1:2,C:≤2', 'C,x9', ''],
   ['cut | root = 3 | C2 (5, 6)', 'R:3', 'C', 'C-C2', r`Compare C ≤ 2 with the root ≥ 3. 2 is smaller than 3, so MAX never chooses C.`],
-], 'R,A,A1,x2') + r`
+], 'R,A,A1,x2', r`
 Pruned: leaf 9, node B2 with 7 and 4, node C2 with 5 and 6.
-! Root value = 3. Path: root, A, A1, leaf 3. It is the same answer as minimax.`, 'g9'),
+! Root value = 3. Path: root, A, A1, leaf 3.
+? It is the same answer as minimax.`), 'g9'),
 
 pr('ab-5', 'A tree with no cut', 'Lecture 8, tree of slide 5 (this question is not in your files)', r`Use alpha-beta from left to right on the leaves 8, 2, 5, 6. Is any node pruned?`, play('g5', AB, [
   ['leaf 8 | A ≤ 8 | ', 'A:≤8', 'A,A1', ''],
   ['leaf 2 | A = 2, root ≥ 2 | ', 'A:2,R:≥2', 'R,A2', ''],
   ['leaf 5 | B ≤ 5 | no cut', 'B:≤5', 'B,B1', '', r`Compare B ≤ 5 with the root ≥ 2. 5 is bigger than 2, so B can still be better for MAX. We must look at the next leaf.`],
   ['leaf 6 | B = 5, root = 5 | ', 'B:5,R:5', 'R,B2', ''],
-], 'R,B,B1') + r`
-! Root value = 5. Path: root, B, leaf 5. No node is pruned.`, 'g5'),
+], 'R,B,B1', r`
+! Root value = 5. Path: root, B, leaf 5. No node is pruned.`), 'g5'),
 
 r`<div class="rule"><h3>Search: what is the issue?</h3><ul><li>Search is an iterative <b>local</b> procedure: it sees only the next states.</li><li>Good heuristics should give some <b>global look-ahead</b>, at a low computational cost.</li></ul></div>
 <div class="rule"><h3>Other search techniques</h3><ul><li><b>Steepest descent</b>: like greedy best-first with no search. Always go down. It may get stuck in a <b>local minimum</b>.</li><li><b>Simulated annealing</b></li><li><b>Genetic algorithms</b></li></ul>

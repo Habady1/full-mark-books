@@ -55,10 +55,8 @@ ex('l3-s3dfs', 'Depth first search', 'Sheet 3, page 1, and Lecture 5 & 6, slide 
 | 8 | C | [GD] | [CJFIHEBA] ~ cur=C open=G,D closed=J,F,I,H,E,B,A
 ? The children of C are F and G. F is already in closed, so only G enters open.
 | 9 | G | G is the goal | ~ cur=G closed=C,J,F,I,H,E,B,A path=A,C,G
-G is X now, and G is the goal. Stop. D stays in open and is never visited.
-Go back from the goal: C put G in open, and A put C in open.
-? The path has only the nodes from A to G, not all visited nodes. The doctor writes it backwards: [GCA] is A, C, G.
-! Traversed path: A → C → G`, 'l3s3'),
+! Traversed path: A → C → G
+? G is X now, and G is the goal. Stop. D stays in open and is never visited.<br>Go back from the goal: C put G in open, and A put C in open.<br>The path has only the nodes from A to G, not all visited nodes. The doctor writes it backwards: [GCA] is A, C, G.`, 'l3s3'),
 ex('l3-s3bfs', 'Breadth first search', 'Sheet 3, page 3', r`Apply the breadth first search algorithm on the following graph, where the start state is (A) and the desired goal state is (G). Show the successive values of open and closed, and the traversed path.`, r`
 @@ l3s3
 || <small>Iteration #</small>:1.45 | X:.5 | open:1.55 | closed:2.15
@@ -73,10 +71,8 @@ ex('l3-s3bfs', 'Breadth first search', 'Sheet 3, page 3', r`Apply the breadth fi
 | 5 | E | [FGHI] | [EDCBA] ~ cur=E open=F,G,H,I closed=D,C,B,A
 | 6 | F | [GHIJ] | [FEDCBA] ~ cur=F open=G,H,I,J closed=E,D,C,B,A
 | 7 | G | G is the goal | ~ cur=G closed=F,E,D,C,B,A path=A,C,G
-G is the first node of open, so G is X. It is the goal. Stop.
-Go back from the goal: C put G in open, and A put C in open.
-? The path has only the nodes from A to G, not all visited nodes. The doctor writes it backwards: [GCA] is A, C, G.
-! Traversed path: A → C → G`, 'l3s3'),
+! Traversed path: A → C → G
+? G is the first node of open, so G is X. It is the goal. Stop.<br>Go back from the goal: C put G in open, and A put C in open.<br>The path has only the nodes from A to G, not all visited nodes. The doctor writes it backwards: [GCA] is A, C, G.`, 'l3s3'),
 ex('l3-t15dfs', 'FRINGE steps, depth-first', 'Lecture 5 & 6, slides 23 to 34', r`The start is node 1 and the goal is node 13. New nodes are inserted at the front of the FRINGE. Write the FRINGE at every step.`, r`
 @@ l3t15
 || Node taken:1 | FRINGE:3
@@ -145,8 +141,8 @@ pr('l3-dbfs', 'Directed graph, BFS', 'Sheet 3, page 4', r`For this directed grap
 ? G goes to H. H is already in the queue, so nothing is added.
 | D | [H] | A B C E F G D ~ cur=D open=H closed=G,F,E,C,B,A
 | H | [ ] | A B C E F G D H ~ cur=H closed=D,G,F,E,C,B,A
-The queue is empty, so every node is visited.
-! BFS Visiting Order: A, B, C, E, F, G, D, H`, 'l3dir'),
+! BFS Visiting Order: A, B, C, E, F, G, D, H
+? The queue is empty, so every node is visited.`, 'l3dir'),
 pr('l3-ddfs', 'Directed graph, DFS', 'Sheet 3, page 4', r`For the same directed graph write the DFS <b>Visiting Order</b> and the list of waiting nodes at every step. Start at A. (The sheet writes “Queue” for this list too. In DFS new nodes enter at the front.)`, r`
 @@ l3dir
 || X:.5 | Queue:1.4 | Visiting Order:2.2
@@ -163,8 +159,8 @@ pr('l3-ddfs', 'Directed graph, DFS', 'Sheet 3, page 4', r`For the same directed 
 | F | [D] | A B C E G H F ~ cur=F open=D closed=H,G,E,C,B,A
 ? F goes to D and H. H is already visited, so only D enters.
 | D | [ ] | A B C E G H F D ~ cur=D closed=F,H,G,E,C,B,A
-D goes to B, E and G. All are already visited, so nothing enters and the list is empty.
-! DFS Visiting Order: A, B, C, E, G, H, F, D`, 'l3dir'),
+! DFS Visiting Order: A, B, C, E, G, H, F, D
+? D goes to B, E and G. All are already visited, so nothing enters and the list is empty.`, 'l3dir'),
 pr('l3-s4q1', 'BFS on a graph with costs', 'Sheet 4, Q1', r`BFS. Start: S. Goal: G. Find the path using BFS, in “alphabetical order”.`, r`
 @@ l3q1
 || <small>Iteration #</small>:1.45 | X:.5 | open:1.55 | closed:2.15
@@ -176,10 +172,8 @@ pr('l3-s4q1', 'BFS on a graph with costs', 'Sheet 4, Q1', r`BFS. Start: S. Goal:
 | 3 | B | [GCD] | [BAS] ~ cur=B open=G,C,D closed=A,S
 ? B is joined to S, C and D. S is in closed. C and D go at the end, after G.
 | 4 | G | G is the goal | ~ cur=G closed=B,A,S path=S,A,G
-G is the first node of open, so G is X. It is the goal. Stop.
-Go back from the goal: A put G in open, and S put A in open.
-BFS does not look at the numbers on the lines. It finds the path with the fewest steps, here 2 steps. The cheapest path needs <a href="#ucs">uniform cost</a>.
-! Path: S → A → G`, 'l3q1'),
+! Path: S → A → G
+? G is the first node of open, so G is X. It is the goal. Stop.<br>Go back from the goal: A put G in open, and S put A in open.<br>BFS does not look at the numbers on the lines. It finds the path with the fewest steps, here 2 steps. The cheapest path needs <a href="#ucs">uniform cost</a>.`, 'l3q1'),
 pr('l3-s4q2d', 'DFS on a big tree', 'Sheet 4, Q2', r`Start: A. Goal: J. Find the solution path using DFS.`, r`
 @@ l3q2
 || <small>Iteration #</small>:1.45 | X:.5 | open:1.2 | closed:2.5
@@ -210,9 +204,8 @@ pr('l3-s4q2d', 'DFS on a big tree', 'Sheet 4, Q2', r`Start: A. Goal: J. Find the
 ? Q is the child of I. It goes before J, so J must wait.
 | 19 | Q | [J] | [QIDUPOHNGCMFTLSKEBA] ~ cur=Q open=J closed=I,D,U,P,O,H,N,G,C,M,F,T,L,S,K,E,B,A
 | 20 | J | J is the goal | ~ cur=J closed=Q,I,D,U,P,O,H,N,G,C,M,F,T,L,S,K,E,B,A path=A,D,J
-J is X now, and J is the goal. Stop. R is never made.
-Go back from the goal: D put J in open, and A put D in open.
-! Solution path: A → D → J`, 'l3q2'),
+! Solution path: A → D → J
+? J is X now, and J is the goal. Stop. R is never made.<br>Go back from the goal: D put J in open, and A put D in open.`, 'l3q2'),
 pr('l3-s4q2b', 'BFS on the same tree', 'Sheet 4, Q2', r`Start: A. Goal: J. Find the solution path using BFS.`, r`
 @@ l3q2
 || <small>Iteration #</small>:1.45 | X:.5 | open:1.85 | closed:1.85
@@ -230,10 +223,8 @@ pr('l3-s4q2b', 'BFS on the same tree', 'Sheet 4, Q2', r`Start: A. Goal: J. Find 
 | 8 | H | [IJKLMNOP] | [HGFEDCBA] ~ cur=H open=I,J,K,L,M,N,O,P closed=G,F,E,D,C,B,A
 | 9 | I | [JKLMNOPQ] | [IHGFEDCBA] ~ cur=I open=J,K,L,M,N,O,P,Q closed=H,G,F,E,D,C,B,A
 | 10 | J | J is the goal | ~ cur=J closed=I,H,G,F,E,D,C,B,A path=A,D,J
-J is the first node of open, so J is X. It is the goal. Stop.
-Go back from the goal: D put J in open, and A put D in open.
-The path is the same as in DFS. BFS needs 10 iterations here and DFS needs 20.
-! Solution path: A → D → J`, 'l3q2'),
+! Solution path: A → D → J
+? J is the first node of open, so J is X. It is the goal. Stop.<br>Go back from the goal: D put J in open, and A put D in open.<br>The path is the same as in DFS. BFS needs 10 iterations here and DFS needs 20.`, 'l3q2'),
 r`<h2>Quick questions</h2>`,
 { qz: 'tf', id: 'l3-tf1', t: 'True or false', src: 'Lecture 5 & 6', list: [
   [r`Blind strategies use the information contained in a state.`, 0, 'Blind strategies do not use any of it. Heuristic strategies do.'],
@@ -280,18 +271,18 @@ ex('l3-dl1', 'Depth-limited, $k=1$', 'Lecture 5 & 6, slide 52', r`Apply the dept
 ? B is at depth 1 $=k$. B is tested, but its children E and F are not made.
 | 3 | C | [D] | [CBA] ~ cur=C open=D closed=B,A off=E,F,G,H,I,J,K,L,M,N,O,P,R,S
 | 4 | D | [ ] | [DCBA] ~ cur=D closed=C,B,A off=E,F,G,H,I,J,K,L,M,N,O,P,R,S
-open is empty and R was not found. There are more nodes under depth 1.
-! Outcome: Cutoff (no solution within the cutoff)`, 'l52'),
-ex('l3-id', 'Iterative deepening, $k=0$ to $4$', 'Lecture 5 & 6, slide 52', r`Repeat for $k=0$ to $4$: perform depth-first with depth cutoff $k$. The start is A and the goal is R. Show open and closed at every step.`, r`
-The slide gives only the tree and “Repeat for $k=0$ to $4$”. It has no solution. The tables here use the columns of Sheet 3.
-<b>k = 0.</b> Only the root A.
+! Outcome: Cutoff (no solution within the cutoff)
+? open is empty and R was not found. There are more nodes under depth 1.`, 'l52'),
+ex('l3-id', 'Iterative deepening, $k=0$ to $4$', 'Lecture 5 & 6, slide 52', r`Repeat for $k=0$ to $4$: perform depth-first with depth cutoff $k$. The start is A and the goal is R. Show open and closed at every step.<br><small>The slide gives only the tree and “Repeat for k = 0 to 4”. It has no solution, so the tables here use the columns of Sheet 3.</small>`, r`
+<b>k = 0</b>
 @@ l52 open=A off=B,C,D,E,F,G,H,I,J,K,L,M,N,O,P,R,S
 || <small>Iteration #</small>:1.35 | X:.5 | open:1.5 | closed:2.4
 | 0 | - | [A] | [ ] ~ open=A off=B,C,D,E,F,G,H,I,J,K,L,M,N,O,P,R,S
 | 1 | A | [ ] | [A] ~ cur=A off=B,C,D,E,F,G,H,I,J,K,L,M,N,O,P,R,S
 ? A is at depth 0, and $k=0$. So A is tested, but its children are not written.
-open is empty and R was not found. <b>Cutoff</b>, so $k$ becomes 1.
-<b>k = 1.</b> Start again from A.
+<b>Cutoff</b>
+? open is empty and R was not found, but there are nodes under the limit. So $k$ becomes 1, and we start again from A.
+<b>k = 1</b>
 @@ l52 open=A off=E,F,G,H,I,J,K,L,M,N,O,P,R,S
 || <small>Iteration #</small>:1.35 | X:.5 | open:1.5 | closed:2.4
 | 0 | - | [A] | [ ] ~ open=A off=E,F,G,H,I,J,K,L,M,N,O,P,R,S
@@ -301,8 +292,9 @@ open is empty and R was not found. <b>Cutoff</b>, so $k$ becomes 1.
 ? B is at depth 1 $=k$. It is not the goal, and its children E and F are not written.
 | 3 | C | [D] | [CBA] ~ cur=C open=D closed=B,A off=E,F,G,H,I,J,K,L,M,N,O,P,R,S
 | 4 | D | [ ] | [DCBA] ~ cur=D closed=C,B,A off=E,F,G,H,I,J,K,L,M,N,O,P,R,S
-open is empty and R was not found. <b>Cutoff</b>, so $k$ becomes 2.
-<b>k = 2.</b> Start again from A.
+<b>Cutoff</b>
+? open is empty and R was not found, but there are nodes under the limit. So $k$ becomes 2, and we start again from A.
+<b>k = 2</b>
 @@ l52 open=A off=I,J,K,L,M,N,O,P,R,S
 || <small>Iteration #</small>:1.35 | X:.5 | open:1.5 | closed:2.4
 | 0 | - | [A] | [ ] ~ open=A off=I,J,K,L,M,N,O,P,R,S
@@ -317,8 +309,9 @@ open is empty and R was not found. <b>Cutoff</b>, so $k$ becomes 2.
 | 6 | G | [D] | [GCFEBA] ~ cur=G open=D closed=C,F,E,B,A off=I,J,K,L,M,N,O,P,R,S
 | 7 | D | [H] | [DGCFEBA] ~ cur=D open=H closed=G,C,F,E,B,A off=I,J,K,L,M,N,O,P,R,S
 | 8 | H | [ ] | [HDGCFEBA] ~ cur=H closed=D,G,C,F,E,B,A off=I,J,K,L,M,N,O,P,R,S
-open is empty and R was not found. <b>Cutoff</b>, so $k$ becomes 3.
-<b>k = 3.</b> Start again from A.
+<b>Cutoff</b>
+? open is empty and R was not found, but there are nodes under the limit. So $k$ becomes 3, and we start again from A.
+<b>k = 3</b>
 @@ l52 open=A off=O,P,R,S
 || <small>Iteration #</small>:1.35 | X:.5 | open:1.5 | closed:2.4
 | 0 | - | [A] | [ ] ~ open=A off=O,P,R,S
@@ -339,8 +332,9 @@ open is empty and R was not found. <b>Cutoff</b>, so $k$ becomes 3.
 | 12 | H | [MN] | [HDLGCKJFIEBA] ~ cur=H open=M,N closed=D,L,G,C,K,J,F,I,E,B,A off=O,P,R,S
 | 13 | M | [N] | [MHDLGCKJFIEBA] ~ cur=M open=N closed=H,D,L,G,C,K,J,F,I,E,B,A off=O,P,R,S
 | 14 | N | [ ] | [NMHDLGCKJFIEBA] ~ cur=N closed=M,H,D,L,G,C,K,J,F,I,E,B,A off=O,P,R,S
-open is empty and R was not found. <b>Cutoff</b>, so $k$ becomes 4.
-<b>k = 4.</b> Start again from A.
+<b>Cutoff</b>
+? open is empty and R was not found, but there are nodes under the limit. So $k$ becomes 4, and we start again from A.
+<b>k = 4</b>
 @@ l52 open=A
 || <small>Iteration #</small>:1.35 | X:.5 | open:1.5 | closed:2.4
 | 0 | - | [A] | [ ] ~ open=A
@@ -359,9 +353,8 @@ open is empty and R was not found. <b>Cutoff</b>, so $k$ becomes 4.
 | 12 | L | [RD] | [LGCPOKJFIEBA] ~ cur=L open=R,D closed=G,C,P,O,K,J,F,I,E,B,A
 ? L is at depth 3, so its child R is written now. R is first in open.
 | 13 | R | R is the goal | ~ cur=R open=D closed=L,G,C,P,O,K,J,F,I,E,B,A path=A,C,G,L,R
-R is X now, and R is the goal. <b>Solution</b>. D stays in open and is never visited.
-Go back from the goal: L put R in open, G put L, C put G, and A put C.
-! Solution at $k=4$. Path: A → C → G → L → R`, 'l52'),
+! Solution at $k=4$. Path: A → C → G → L → R
+? R is X now, and R is the goal. <b>Solution</b>. D stays in open and is never visited.<br>Go back from the goal: L put R in open, G put L, C put G, and A put C.`, 'l52'),
 r`<h2>Which search is better?</h2>
 <div class="rule"><h3>Comparison</h3><table class="tb"><thead><tr><th>Search</th><th>What the lecture says</th></tr></thead><tbody>
 <tr><td>Breadth-first</td><td>Guarantees the shortest solution.<br>High space complexity.</td></tr>
@@ -459,8 +452,8 @@ ex('l3-u61', 'Uniform cost on a graph with numbers', 'Lecture 5 & 6, slide 61', 
 | 5(20) | 4 ~ cur=4 open=5 closed=1,2,3,6 note=1:0,2:7,3:9,6:11,4:20,5:20 hide=z
 ? Node 5: 20 + 6 = 26. This is more than 20, so 20 stays.
 | 5 is the goal | 5 ~ cur=5 closed=1,2,3,6,4 path=1,3,6,5 note=1:0,2:7,3:9,6:11,4:20,5:20 hide=z
-Go back from 5: the cost 20 came from 6, 11 came from 3, and 9 came from 1.
-! Path: 1 → 3 → 6 → 5, cost 20`, 'l3u61 hide=z'),
+! Path: 1 → 3 → 6 → 5, cost 20
+? Go back from 5: the cost 20 came from 6, 11 came from 3, and 9 came from 1.`, 'l3u61 hide=z'),
 r`<h2>Questions</h2>`,
 pr('l3-s4q4', 'Shortest path using UCS', 'Sheet 4, Q4', r`Start A. Goal F. Find the shortest path using UCS.`, r`
 @@ l3q4 hide=y,z
@@ -477,9 +470,8 @@ pr('l3-s4q4', 'Shortest path using UCS', 'Sheet 4, Q4', r`Start A. Goal F. Find 
 | (F11, G12) | D ~ cur=D open=F,G closed=A,C,B,E note=A:0,B:4,C:3,E:7,D:9,G:12,F:11 hide=y,z
 ? F: 9 + 2 = 11.<br>G: 9 + 10 = 19, bigger than 12, so G12 stays.
 | F is the goal | F ~ cur=F closed=A,C,B,E,D path=A,B,D,F note=A:0,B:4,C:3,E:7,D:9,G:12,F:11 hide=y,z
-Go back from F: 11 came from D, 9 came from B, and 4 came from A.
-A → E → D → F also costs 7 + 2 + 2 = 11. We write the first one, because D9 came from B first.
-! Shortest path: A → B → D → F, cost 11`, 'l3q4 hide=y,z'),
+! Shortest path: A → B → D → F, cost 11
+? Go back from F: 11 came from D, 9 came from B, and 4 came from A.<br>A → E → D → F also costs 7 + 2 + 2 = 11. We write the first one, because D9 came from B first.`, 'l3q4 hide=y,z'),
 r`<h2>Quick questions</h2>`,
 { qz: 'tf', id: 'l3-tf3', t: 'True or false', src: 'Lecture 5 & 6', list: [
   [r`In uniform cost the FRINGE is sorted in increasing cost.`, 1],
