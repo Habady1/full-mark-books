@@ -134,8 +134,9 @@ const final = () => {
   return `<h1>Final: solving only</h1><p class="lead">Only the questions you solve on paper. No definitions. <b>${c.done}</b> of ${c.total} done.</p>
   <p>The solution is exactly what you write in the exam. The “?” buttons are only for you.</p>
   <div class="btns"><a class="btn" href="#final-${(FINAL.find(x => fcount(x).done < x.q.length) || FINAL[0]).id}">${c.done ? 'Continue' : 'Start'}</a><a class="btn alt" href="#final-exam">Practice exam</a></div>
-  <ol class="rows">${FINAL.map(row).join('')}</ol>`;
+  <ol class="rows">${FINAL.map(row).join('')}<li><a href="#final-agents"><span>Agents and environments<small>Quick revision of Lectures 1 and 2</small></span><b></b></a></li></ol>`;
 };
+const agentsPage = () => `<h1>Agents and environments</h1><p class="lead">Lectures 1 and 2 on one page, to read once before the exam.</p>${M(AGENTS.box)}<h2>Test yourself</h2>${AGENTS.quiz.map(id => qzHTML(QZ[id])).join('')}<nav class="pn" aria-label="Next"><a class="btn" href="#final">Back to the topics</a><a class="btn alt" href="#peas">Lesson: Agents and PEAS</a><a class="btn alt" href="#env">Lesson: Environments</a></nav>`;
 const finalPage = x => {
   const d = document.createElement('div'); d.innerHTML = LES[x.les].body.filter(b => typeof b === 'string').join('');
   const box = $$('.rule, .how', d).filter(e => e.matches('.how') || x.rule?.includes($('h3', e)?.textContent)).map(e => e.outerHTML).join(''), next = FINAL[FINAL.indexOf(x) + 1];
@@ -263,7 +264,7 @@ function fit(root = document) {
     const r = W / k.scrollWidth; if (r < 1) k.style.fontSize = Math.max(.68, r * .985) + 'em'; e.classList.toggle('long', k.scrollWidth > W + 1); });
   $$('.im', root).forEach(e => { e.style.fontSize = ''; e.classList.remove('long'); const w = e.parentElement.closest('p,li,td,h2,h3,button,label,legend,summary,span:not(.im),div')?.clientWidth || 0; const n = e.firstElementChild?.getBoundingClientRect().width || 0; if (w && n > w) { e.style.fontSize = Math.max(.68, w / n * .97) + 'em'; if (e.firstElementChild.getBoundingClientRect().width > w + 1) e.classList.add('long'); } });
 }
-const PAGES = { home, final, 'final-exam': fxPage, ...Object.fromEntries(Object.entries(FIN).map(([id, x]) => [id, () => finalPage(x)])), real: EX.list, revision, sheets, 'slide-mistakes': slide, 'my-mistakes': mine, quiz: quizzes, random };
+const PAGES = { home, final, 'final-exam': fxPage, 'final-agents': agentsPage, ...Object.fromEntries(Object.entries(FIN).map(([id, x]) => [id, () => finalPage(x)])), real: EX.list, revision, sheets, 'slide-mistakes': slide, 'my-mistakes': mine, quiz: quizzes, random };
 /* the pins at the top of a page. They take the shape of the lesson, or your percentage */
 const deck = document.createElement('div'); deck.className = 'deck'; deck.innerHTML = '<canvas aria-hidden="true"></canvas>';
 $('#main').append(deck); const band = Pins(deck.firstChild, { band: 1, high: 1, pitch: 52, center: () => [0, .02, .96, .84] });
