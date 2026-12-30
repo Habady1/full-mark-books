@@ -176,3 +176,16 @@ button.alt:hover, .btn.alt:hover { background: var(--blue2); }
 .qz li p { margin: 0; } .score { margin: 18px 0; }
 @media (max-width: 600px) { .flds { grid-template-columns: 1fr; } .ph { padding: 8px; } .tip { padding: 12px 14px; } .rep td:last-child { width: 40%; } }
 .lw .ph img { max-height: 230px; }
+
+/* after a student tried it */
+.eq > .mx { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 2.2em; width: auto; min-width: 0; } .mx > span { width: max-content; }
+:is(li:not(.fin), .rule, .xtra) > .eq.long, .scr { background: linear-gradient(90deg, var(--paper) 30%, transparent) 0 0 / 40px 100% no-repeat local, linear-gradient(270deg, var(--paper) 30%, transparent) 100% 0 / 40px 100% no-repeat local, linear-gradient(90deg, rgba(23, 37, 58, .22), transparent) 0 0 / 14px 100% no-repeat scroll, linear-gradient(270deg, rgba(23, 37, 58, .22), transparent) 100% 0 / 14px 100% no-repeat scroll; } .scr .tb { background: none; }
+.deck:not(.tall) { height: 150px; } .item[id] h3[data-n]::before { content: attr(data-n); }
+.pick.only button[aria-pressed=false] { background: var(--paper); color: var(--blue); border: 1.5px solid var(--blue3); }
+.note { margin: 0 0 12px; padding: 10px 16px; border-radius: 12px; background: var(--hi); border: 1px solid var(--hi2); }
+.xtra > .ph { margin: 0 0 14px; } .xtra > p { margin: 10px 0; } .xtra[open] { padding-bottom: 14px; } .mx.sm { gap: 8px .5em; }
+.lw .ph:not(:has(img:is([src*=ayrton], [src*=maxwell], [src*=hay], [src*=schering]))) { display: none; } .lw .ph img { max-height: 200px; } .lw .rule { margin: 12px 0; } .lw .rule .eq { margin: 7px 0; } .lw h2 { margin: 26px 0 0; } .lw .rule p { margin: 6px 0; }
+.shell .qz ol { list-style: none; padding: 0; } .qz li + li { margin-top: 20px; } .qz .n { display: inline-block; min-width: 30px; margin-right: 9px; text-align: center; border-radius: 99px; background: var(--blue2); color: var(--blue); font-size: 14.5px; }
+.op4 { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; } .op4 button { background: var(--paper); color: var(--ink); border: 1.5px solid var(--blue3); font-weight: 500; opacity: 1; } .op4 button:hover:enabled { border-color: var(--blue); }
+.op4 button.right:disabled { background: color-mix(in srgb, var(--ok) 20%, var(--paper)); font-weight: 700; } .op4 button.wrong:disabled { background: color-mix(in srgb, var(--red) 18%, var(--paper)); }
+@media (max-width: 600px) { .item .btns { gap: 6px; } .item .btns button { padding-inline: 13px; font-size: 14.5px; } }

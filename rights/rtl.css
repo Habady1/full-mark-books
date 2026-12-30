@@ -28,5 +28,14 @@ ol.big { font-weight: 600; } ol.two { columns: 2; column-gap: 30px; } @media (ma
 .qz .op4 button { font-size: 16px; min-width: 86px; } .qz li p { margin: 0; } .score { font-size: 22px; }
 .stick { position: sticky; top: 76px; z-index: 2; }
 @media (max-width: 600px) { .rule > .hd { margin-inline: -20px; } .shell { font-size: 17px; } .q input { width: 100%; } .q input.yr { width: 104px; } }
-.in > h2 { counter-reset: q; }
+.in > h2 { counter-set: q 0; }
 .rep td:last-child { white-space: nowrap; width: 90px; } .in > :is(.btns, .rows) + h2 { margin-top: 32px; }
+
+/* after a student tried it: shorter picture, parts of a long lesson, definitions to type, clear quiz answers */
+.deck:not(.tall) { height: 150px; } .chips { display: flex; flex-wrap: wrap; gap: 8px; margin: 18px 0 6px; } .chips button { min-height: 40px; padding: 5px 15px; font-size: 14.5px; }
+.shell :is(.rule, h2, .item) { scroll-margin-top: 84px; } .pre { margin: 6px 0 4px; font-weight: 500; }
+.q textarea { display: block; width: 100%; margin: 8px 0; padding: 10px 14px; border: 1.5px solid var(--soft); border-radius: 12px; background: var(--paper); color: var(--ink); font: 400 16.5px/1.8 var(--font); resize: vertical; }
+.ls .cv { justify-content: flex-start; text-align: start; min-height: 38px; } .ls li { margin: 2px 0; }
+.shell .qz ol { list-style: none; padding: 0; } .qz li + li { margin-top: 20px; } .qz .n { display: inline-block; min-width: 30px; margin-inline-end: 9px; text-align: center; border-radius: 99px; background: var(--blue2); color: var(--blue); font-size: 14.5px; }
+.op4 { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; } .op4 button { background: var(--paper); color: var(--ink); border: 1.5px solid var(--blue3); font-weight: 500; opacity: 1; } .op4 button:hover:enabled { border-color: var(--blue); }
+.op4 button.right:disabled { background: color-mix(in srgb, var(--ok) 20%, var(--paper)); font-weight: 700; } .op4 button.wrong:disabled { background: color-mix(in srgb, var(--red) 18%, var(--paper)); }
