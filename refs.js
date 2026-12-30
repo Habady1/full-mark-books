@@ -14,6 +14,11 @@ const REFS = {
     lec: 'Lectures 1, 2, 4, 5, 6 and 8',
     sheets: [['Sheet 1', 'Agents and PEAS'], ['Sheet 2', 'Environment types'], ['Sheet 3', 'Backtracking, DFS and BFS'], ['Sheet 4', 'BFS, DFS, constraints and uniform cost'], ['Sheet 5', 'Hill climbing and best-first']],
     exams: [['January 2025', 'Dr Ahmed Shehata and Dr Ehab Elrafaai', 'jan25'], ['January 2024', 'Dr Mohamed Azzam', 'jan24']]
+  },
+  rights: {
+    lec: 'The 11 lecture files and the full course file (نهائي المقرر)',
+    voice: 'Declarations, League of Nations and the United Nations, categories of rights',
+    exams: [['2024 / 2025', 'Dr Hamed Elshimy', '2025'], ['2023 / 2024', 'Dr Hamed Elshimy', '2024'], ['2022 / 2023', 'Dr Hamed Elshimy', '2023'], ['2021 / 2022', 'Dr Hamed Elshimy', '2022'], ['2020 / 2021', 'Dr Hamed Elshimy', '2021']]
   }
 };
 const REF = {
@@ -33,7 +38,8 @@ const REF = {
     <div class="pick">${SUBJECTS.filter(x => REFS[x.id]).map(x => `<button type="button" data-ref="${x.id}" aria-pressed="${x.id === id}">${x.t}</button>`).join('')}</div>
     ${h('Lectures', 'المحاضرات')}<p>${r.lec}${r.note ? ', ' + r.note : ''}</p>
     ${r.sec ? h('Sections', 'السكاشن') + `<p>${r.sec}</p>` : ''}
-    ${h('Sheets', 'الشيتات')}<ul class="sh">${r.sheets.map(([a, b]) => `<li><b>${a}</b>${b}</li>`).join('')}</ul>
+    ${r.voice ? h('The doctor’s voice notes', 'الفويسات') + `<p>${r.voice}</p>` : ''}
+    ${r.sheets ? h('Sheets', 'الشيتات') + `<ul class="sh">${r.sheets.map(([a, b]) => `<li><b>${a}</b>${b}</li>`).join('')}</ul>` : ''}
     ${r.exams ? h('Old exams', 'امتحانات قديمة') + `<ul class="ex">${r.exams.map(([a, b, x]) => `<li><a href="${s.folder}/#real-${x}"><span><b>${a}</b>${b}</span><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></li>`).join('')}</ul>` : ''}
     <button type="button" class="wide go" data-close>Close</button>`;
   }

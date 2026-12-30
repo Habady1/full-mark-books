@@ -36,6 +36,10 @@ A puzzle answer is one tree of boards from top to bottom, never a table: `tree('
 
 Drawings are made with `tree('name', 'A(4=B,C(D,E))', { goal: 'E' })` and `graph('name', { n: { A: [0, 0] }, e: ['A-B 4'] })`.
 
+## Write a Human Rights lesson
+
+`rights/` is written from right to left. `rights/lessons.js` has the lessons in the doctor's words (`[[word]]` is red on his slide, `at` is what he asks to memorise, `easy` is a simple explanation) and `FACTS`, every date, number and name for the memorise page and the quiz. `rights/exams.js` has every question once in `BANK`, and the papers in `EXAMS` point to it. `PRED` is the predicted exam. The photos of the papers are `exams/rights-YEAR-1.webp`.
+
 ## What Math 3 shows
 
 The questions the doctor solved by hand (“The doctor’s explanation” in their source) and the ones of Sections 1 to 8. Differential equations keep every question, because there is no explanation file for them yet. `math3/scope.js` switches the rest off, and its lists bring things back.

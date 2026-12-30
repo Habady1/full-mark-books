@@ -29,7 +29,8 @@ const PADKITS = (() => {
   }
   const memo = new Map();
   function fm(src, size = 20) {
-    const id = size + '|' + src; if (memo.has(id)) return memo.get(id); const K = lex(String(src)); let i = 0; const is = t => K[i] && !K[i].q && K[i].t === t, skip = () => { while (K[i]?.ws) i++; };
+    const id = size + '|' + src; if (/[\u0600-\u06ff]/.test(src)) { const t = String(src).trim(), b = word(t, size); return { ...b, s: (x, y) => `<text x="${n1(x)}" y="${n1(y)}" style="font-size:${n1(size)}px;direction:rtl;text-anchor:end">${esc(t)}</text>` }; }   // Arabic letters join, so the words are drawn in one piece
+    if (memo.has(id)) return memo.get(id); const K = lex(String(src)); let i = 0; const is = t => K[i] && !K[i].q && K[i].t === t, skip = () => { while (K[i]?.ws) i++; };
     const inner = (s, close) => { const b = line(s, close); if (K[i] && close.includes(K[i].t)) i++; return b; }, small = s => Math.max(11, s * .7);
     function script(s) {                                                         // what follows ^ or _ : a bracket, a number, or the whole word
       skip(); const z = small(s); if (is('(') || is('{')) { const c = K[i++].t === '(' ? ')' : '}'; return inner(z, c); } let L = []; if (is('-') || is('−')) { L.push(word('−', z)); i++; } const k = K[i]; if (!k) return row(L); if (k.run) { let t = ''; while (K[i]?.run === k.run) t += SIGN[K[i].t] || K[i].t, i++; L.push(word(t, z)); } else { L.push(word(SIGN[k.t] || k.t, z)); i++; } return row(L);
@@ -162,7 +163,11 @@ const PADKITS = (() => {
       signs: [['a over b', '()/()', 1, 'frac'], ['xⁿ', '^()', 2], ['xₙ', '_()', 2], ['√', 'sqrt()', 5], ['α', 'α'], ['β', 'β'], ['∞', '∞'], ['Σ', 'Σ'], ['≤', '≤'], ['≥', '≥'], ['≠', '≠'], ['→', '→'], ['⇒', '⇒']],
       ready: [
         ['Open, Close, X table', [{ tab: [['Open', 'Close', 'X'], ['', '', ''], ['', '', ''], ['', '', '']] }]], ['Iteration, X, open, closed', [{ tab: [['Iteration #', 'X', 'open', 'closed'], ['', '', '', ''], ['', '', '', ''], ['', '', '', '']] }]], ['Backtrack: CS, SL, NSL, DE', [{ tab: [['Iteration #', 'CS', 'SL', 'NSL', 'DE'], ['0', '', '[ ]', '[ ]', '[ ]'], ['1', '', '', '', ''], ['2', '', '', '', '']] }]], ['Uniform cost: Nodes List, X', [{ tab: [['Nodes List', 'X'], ['', ''], ['', ''], ['', '']] }]],
-        ['Tree with 3 levels', [TREE('A', [['B', 'D', 'E'], ['C', 'F', 'G']])]], ['Game tree: MAX and MIN', [{ game: 1 }]], ['Greedy', ['f(N) = h(N)']], ['With the cost', ['f(N) = g(N) + h(N)', '"g(N): cost from the start. h(N): guess to the goal"']], ['Nodes at level d', ['"number of nodes at level d" = b^d']]] }
+        ['Tree with 3 levels', [TREE('A', [['B', 'D', 'E'], ['C', 'F', 'G']])]], ['Game tree: MAX and MIN', [{ game: 1 }]], ['Greedy', ['f(N) = h(N)']], ['With the cost', ['f(N) = g(N) + h(N)', '"g(N): cost from the start. h(N): guess to the goal"']], ['Nodes at level d', ['"number of nodes at level d" = b^d']]] },
+    rights: { name: 'Rights', key: 'padrights', sub: 'Human Rights tools',
+      kit: { tab: ['Table: السنة, الإعلان', '1215, المجنا كارتا'], arrow: ['Arrow', '', '', 96], edge: ['Line', '', '', 96] }, extra: {}, keys: { tab: 'G', arrow: 'W', edge: 'D' },
+      say: [['G', 'Table. Enter or Tab: next cell'], ['W', 'Arrow'], ['D', 'Line']], signs: [['«»', '«»', 1], ['→', '→'], ['=', '=']],
+      ready: [['الإعلانات بالتواريخ', [{ tab: [['السنة', 'الإعلان'], ['1215', 'المجنا كارتا'], ['1628', 'عريضة الحقوق'], ['1679', 'الهيبياس كوربس'], ['1776', 'إعلان فرجينيا'], ['1791', 'شرعة الحقوق، أمريكا'], ['1798', 'حقوق الإنسان، فرنسا']] }]], ['الأجيال', [{ tab: [['الحقوق', 'الجيل'], ['المدنية والسياسية', 'الأول'], ['الاقتصادية والاجتماعية', 'الثاني'], ['البيئية والتنمية', 'الثالث']] }]]] }
   };
   const ICON = {
     fx: '<path d="M4 12h16M9 3l6 6M15 3 9 9M9 15l3 3.500 3 -3.500M12 18.500V22"/>', kit2: '<path d="M4 4h6v6H4ZM14 14h6v6h-6ZM17 4l3.500 6h-7ZM7 14a3 3 0 1 0 .01 0"/>', graph: '<path d="M4 3v17h17"/><path d="M6 6c3 14 9 14 13 -1"/>', axes: '<path d="M2 14h19M8 21V3M18.500 11.500 21 14l-2.500 2.500M5.500 5.500 8 3l2.500 2.500"/>', axes3: '<path d="M10 14V3M10 14h11M10 14l-7 7M8 5l2-2 2 2M19 12l2 2-2 2"/>', circ: '<circle cx="12" cy="12" r="8.500"/><path d="M12 12h.01"/>', edge: '<path d="M4 20 20 4" stroke-dasharray="4 4"/>', arrow: '<path d="M4 20 19 5M10 4.500h9.500V14"/>', pt: '<circle cx="12" cy="12" r="3.200" fill="currentColor"/>', shade: '<path d="M4 9c2-6 13-7 16-1s-1 12-8 12S2 15 4 9ZM7 17 17 6M5 12l6-7M12 19l8-9"/>',
