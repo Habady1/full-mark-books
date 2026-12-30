@@ -19,6 +19,11 @@ const REFS = {
     lec: 'The 11 lecture files and the full course file (نهائي المقرر)',
     voice: 'Declarations, League of Nations and the United Nations, categories of rights',
     exams: [['2024 / 2025', 'Dr Hamed Elshimy', '2025'], ['2023 / 2024', 'Dr Hamed Elshimy', '2024'], ['2022 / 2023', 'Dr Hamed Elshimy', '2023'], ['2021 / 2022', 'Dr Hamed Elshimy', '2022'], ['2020 / 2021', 'Dr Hamed Elshimy', '2021']]
+  },
+  measure: {
+    lec: 'Lectures 1 to 10',
+    sheets: [['Sheet 1', 'Errors and statistics'], ['Sheet 2', 'PMMC'], ['Sheet 3', 'DC ammeter'], ['Sheet 4', 'DC voltmeter'], ['Sheet 5', 'AC bridges']],
+    exams: [['Final, December 2025', 'Dr Mohamed Mounir', 'dec25'], ['Final, August 2025', 'Dr Mohamed Mounir', 'aug25'], ['Final, January 2025', 'Dr Mohamed Mounir', 'jan25'], ['Midterm, November 2025', 'Dr Mohamed Mounir', 'nov25'], ['Midterm, July 2025', 'Dr Mohamed Mounir', 'jul25'], ['Midterm, November 2024', 'Dr Mohamed Mounir', 'nov24']]
   }
 };
 const REF = {

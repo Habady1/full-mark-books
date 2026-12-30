@@ -169,10 +169,20 @@ const PADKITS = (() => {
       say: [['G', 'Table. Enter or Tab: next cell'], ['W', 'Arrow'], ['D', 'Line']], signs: [['«»', '«»', 1], ['→', '→'], ['=', '=']],
       ready: [['الإعلانات بالتواريخ', [{ tab: [['السنة', 'الإعلان'], ['1215', 'المجنا كارتا'], ['1628', 'عريضة الحقوق'], ['1679', 'الهيبياس كوربس'], ['1776', 'إعلان فرجينيا'], ['1791', 'شرعة الحقوق، أمريكا'], ['1798', 'حقوق الإنسان، فرنسا']] }]], ['الأجيال', [{ tab: [['الحقوق', 'الجيل'], ['المدنية والسياسية', 'الأول'], ['الاقتصادية والاجتماعية', 'الثاني'], ['البيئية والتنمية', 'الثالث']] }]]] }
   };
+  /* Measurements uses the circuit parts of pad.js and adds a formula, a table and the laws of the course */
+  const MEASURE = { name: 'Measure', key: 'padmeasure', sub: 'Circuit parts and laws',
+    kit: { fx: ['Formula', 'R_sh = R_m/(n - 1)'], tab: ['Table: t (ms), V, cm', '0, 0, 0'] }, keys: { fx: 'K', tab: 'Y' },
+    signs: [['a over b', '()/()', 1, 'frac'], ['xⁿ', '^()', 2], ['xₙ', '_()', 2], ['√', 'sqrt()', 5], ['Ω', 'Ω'], ['μ', 'μ'], ['ω', 'ω'], ['θ', 'θ'], ['°', '°'], ['π', 'π'], ['×', '×'], ['±', '±'], ['∞', '∞'], ['⇒', '⇒']],
+    ready: [
+      ['Limiting error', ['Δ = "accuracy" × "full scale"', '"error" = Δ/"reading" × 100']], ['Standard deviation', ['d_n = x_n - x_avg', 'D = (|d_1| + |d_2| + … + |d_n|)/n', 'S = sqrt((d_1^2 + d_2^2 + … + d_n^2)/(n - 1))']], ['PMMC', ['B I L N D = K θ']],
+      ['Ammeter shunt', ['n = I/I_m', 'R_sh = R_m/(n - 1)']], ['Ayrton shunt', ['n = I_1/I_m , R_sh = R_m/(n - 1)', 'R_c = I_m (R_sh + R_m) 1/I_3', 'R_b = I_m (R_sh + R_m)(1/I_2 - 1/I_3)', 'R_a = R_sh - (R_b + R_c)']], ['Voltmeter', ['v_m = I_m R_m , m = V/v_m', 'R_s = (m - 1) R_m', 'S = 1/I_m']],
+      ['Series ohmmeter', ['R_sh = (I_m R_m R_h)/(E - I_m R_h)', 'R_se = R_h - (I_m R_m R_h)/E']], ['AC voltmeter', ['I_p = I_FSD/0.636 , V_p = V_rms/0.707', 'R_s = (V_p - 2 V_F)/I_p - R_m']],
+      ['Maxwell bridge', ['R_x = (R_2 R_3)/R_1 , L_x = R_2 R_3 C_1', 'Q = ω R_1 C_1']], ['Hay bridge', ['R_x = (ω^2 R_1 R_2 R_3 C_1^2)/(1 + ω^2 R_1^2 C_1^2)', 'L_x = (R_2 R_3 C_1)/(1 + ω^2 R_1^2 C_1^2)', 'Q = 1/(ω R_1 C_1)']],
+      ['CRT table', [{ tab: [['Point', '1', '2', '3', '4', '5', '6', '7', '8', '9'], ['t (ms)', '', '', '', '', '', '', '', '', ''], ['Vertical (cm)', '', '', '', '', '', '', '', '', ''], ['Horizontal (cm)', '', '', '', '', '', '', '', '', '']] }]], ['Lissajous', ['f_v/f_h = "peaks on the top"/"peaks on the right side"', 'sin θ = Y_1/Y_2']]] };
   const ICON = {
     fx: '<path d="M4 12h16M9 3l6 6M15 3 9 9M9 15l3 3.500 3 -3.500M12 18.500V22"/>', kit2: '<path d="M4 4h6v6H4ZM14 14h6v6h-6ZM17 4l3.500 6h-7ZM7 14a3 3 0 1 0 .01 0"/>', graph: '<path d="M4 3v17h17"/><path d="M6 6c3 14 9 14 13 -1"/>', axes: '<path d="M2 14h19M8 21V3M18.500 11.500 21 14l-2.500 2.500M5.500 5.500 8 3l2.500 2.500"/>', axes3: '<path d="M10 14V3M10 14h11M10 14l-7 7M8 5l2-2 2 2M19 12l2 2-2 2"/>', circ: '<circle cx="12" cy="12" r="8.500"/><path d="M12 12h.01"/>', edge: '<path d="M4 20 20 4" stroke-dasharray="4 4"/>', arrow: '<path d="M4 20 19 5M10 4.500h9.500V14"/>', pt: '<circle cx="12" cy="12" r="3.200" fill="currentColor"/>', shade: '<path d="M4 9c2-6 13-7 16-1s-1 12-8 12S2 15 4 9ZM7 17 17 6M5 12l6-7M12 19l8-9"/>',
     node: '<circle cx="12" cy="12" r="8.500"/><path d="m9 16 3-8 3 8M10 13.500h4"/>', tab: '<path d="M3 5h18v14H3ZM3 10h18M9 5v14M15 5v14"/>', board: '<path d="M4 4h16v16H4ZM4 9.300h16M4 14.700h16M9.300 4v16M14.700 4v16"/>'
   };
   const AI_EDGE = '<path d="M7.500 16.500 16.500 7.500"/><circle cx="5" cy="19" r="3"/><circle cx="19" cy="5" r="3"/>';
-  return { SUBJECTS, ICON, AI_EDGE, DRAW, BOX, hit, place, cell, cellBox, fm, rules, R: R0, forget: () => { memo.clear(); }, has: k => !!DRAW[k] };
+  return { SUBJECTS, MEASURE, ICON, AI_EDGE, DRAW, BOX, hit, place, cell, cellBox, fm, rules, R: R0, forget: () => { memo.clear(); }, has: k => !!DRAW[k] };
 })();

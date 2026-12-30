@@ -36,6 +36,10 @@ A puzzle answer is one tree of boards from top to bottom, never a table: `tree('
 
 Drawings are made with `tree('name', 'A(4=B,C(D,E))', { goal: 'E' })` and `graph('name', { n: { A: [0, 0] }, e: ['A-B 4'] })`.
 
+## Write a Measurements lesson
+
+`measure/content1.js` and `measure/content2.js` have one lesson for each lecture and every question once, `q(id, lesson, name, where it is from, question, { fig, f, s })`. `f` is the answers he types, `[label, number, tolerance]`. In `s`, a line starts with `# ` for words, `- ` for a written point, `! ` for the answer, `? ` for the closed explanation and `<` for html, and every other line is a formula. `measure/exams.js` has the exams as lists of question ids. The label “From exam” on every question is made from these lists. Figures are in `measure/fig/`, photos of the papers in `exams/measure-*.webp`.
+
 ## Write a Human Rights lesson
 
 `rights/` is written from right to left. `rights/lessons.js` has the lessons in the doctor's words (`[[word]]` is red on his slide, `at` is what he asks to memorise, `easy` is a simple explanation) and `FACTS`, every date, number and name for the memorise page and the quiz. `rights/exams.js` has every question once in `BANK`, and the papers in `EXAMS` point to it. `PRED` is the predicted exam. The photos of the papers are `exams/rights-YEAR-1.webp`.
