@@ -106,6 +106,7 @@ q('s1q6', 'stats', 'Voltmeter at 175 V', 'Sheet 1, Q6', r`A voltmeter is accurat
 q('power', 'stats', 'Limiting error of power', 'Lecture 2, Example 3. Sheet 1, Q15', r`A voltmeter and an ammeter are used to determine the power dissipated in a resistor. Both are guaranteed to be accurate within $\pm1\%$ at full scale. If the voltmeter reads $80\V$ on its $150\V$ range and the ammeter reads $70\mA$ on its $100\mA$ range, determine the limiting error for the power calculation.`, { f: [['Limiting error of V (%)', 1.875], ['Limiting error of I (%)', 1.4286], ['Limiting error of P (%)', 3.304]], s: r`
 \Delta V=0.01\times150=\pm1.5\V\qquad\%V=\frac{1.5}{80}\times100=1.875\%
 \Delta I=0.01\times100=\pm1\mA\qquad\%I=\frac{1}{70}\times100=1.43\%
+? $1\%$ of the full scale $150$, then over the reading $80$. The ammeter is the same: $100$, then $70$.
 \%P=\%V+\%I=1.875+1.43=3.305\%
 ? $P=VI$. When two readings are multiplied, their percentage errors are added.
 P=VI=80\times0.07=5.6\W
@@ -131,6 +132,7 @@ q('l3e1', 'pmmc', 'Number of turns for 150°', 'Lecture 3, Example 1', r`The coi
 \theta=150\times\frac{\pi}{180}=\frac{5\pi}{6}=2.618\,\text{rad}
 ? $K$ is per radian, so the angle must be in radians.
 NBLDI=K\theta
+? At balance the torque of the coil equals the torque of the spring.
 N=\frac{K\theta}{BLDI}=\frac{30\times10^{-6}\times2.618}{0.12\times0.02\times0.02\times10\times10^{-3}}
 ! N=164\text{ turns}` });
 q('j25q2', 'pmmc', 'Number of turns from the area', '', r`The coil of a PMMC instrument is wound on a non-magnetic former whose area is $4\,\text{cm}^2$. It moves in a constant field of $0.12\,\text{Wb/m}^2$. The control spring constant is $30\times10^{-6}\,\text{Nm/rad}$. Calculate the number of turns that must be wound on the coil to produce a deflection of $2.618\,\text{rad}$ with a current of $10\mA$.`, { f: [[r`$N$ (turns)`, 163.6, .012]], s: r`
@@ -282,6 +284,7 @@ q('l4e4', 'ammeter', 'Insertion error', 'Lecture 4, Example 4', r`Determine the 
 I_e=\frac{E}{R_1}=\frac{100}{100}=1\A
 ? The expected current, without the ammeter.
 I_m=\frac{E}{R_m+R_1}=\frac{100}{100+100}=0.5\A
+? The ammeter is in series, so its $100\Om$ is added to $R_1$.
 ! \text{Insertion error}=\frac{I_e-I_m}{I_e}\times100=\frac{1-0.5}{1}\times100=50\%` });
 q('s3q9', 'ammeter', 'Insertion error in a circuit', 'Sheet 3, Q9', r`A current meter having an internal resistance of $88\Om$ is used to measure the current through $R_c$ in the figure. Determine the percentage of error due to the ammeter insertion. Given that $R_a=R_b=R_c=1\kO$.`, { fig: 's3q9', f: [['Percentage of error (%)', 5.542]], s: r`
 # The circuit seen by Rc (Thevenin):
@@ -331,6 +334,7 @@ v_m=100\times10^{-6}\times1000=0.1\V\qquad m=\frac{50}{0.1}=500
 ! 0.8\times50=40\V,\qquad0.5\times50=25\V,\qquad0.2\times50=10\V` });
 q('s4q2', 'voltmeter', '50 V range, 200 µA meter', 'Sheet 4, Q2', r`Calculate the value of multiplier resistance on the $50\V$ range of a DC voltmeter that uses a $200\uA$ meter movement with an internal resistance of $100\Om$.`, { f: [[r`$R_s$ (kΩ)`, 249.9, .003]], s: r`
 v_m=200\times10^{-6}\times100=0.02\V\qquad m=\frac{50}{0.02}=2500
+? $v_m=I_mR_m$ is the voltage the meter takes alone at full scale. The $50\V$ range is $2500$ times bigger.
 ! R_s=(m-1)R_m=2499\times100=249.9\kO` });
 q('s4q3', 'voltmeter', '10 V range, 50 µA meter', 'Sheet 4, Q3', r`A basic D’Arsonval movement with a full deflection of $50\uA$ and internal resistance of $500\Om$ is used as a voltmeter. Determine the value of the multiplier resistance needed to measure a voltage range of $0-10\V$.`, { f: [[r`$R_s$ (kΩ)`, 199.5, .003]], s: r`
 v_m=50\times10^{-6}\times500=0.025\V\qquad m=\frac{10}{0.025}=400

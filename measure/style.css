@@ -189,3 +189,9 @@ button.alt:hover, .btn.alt:hover { background: var(--blue2); }
 .op4 { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; } .op4 button { background: var(--paper); color: var(--ink); border: 1.5px solid var(--blue3); font-weight: 500; opacity: 1; } .op4 button:hover:enabled { border-color: var(--blue); }
 .op4 button.right:disabled { background: color-mix(in srgb, var(--ok) 20%, var(--paper)); font-weight: 700; } .op4 button.wrong:disabled { background: color-mix(in srgb, var(--red) 18%, var(--paper)); }
 @media (max-width: 600px) { .item .btns { gap: 6px; } .item .btns button { padding-inline: 13px; font-size: 14.5px; } }
+
+/* solved examples behind each rule */
+.item.exm { counter-increment: none; border: 1.5px solid var(--blue3); } .item[id] h3[data-n^=Ex]::before { background: var(--blue); color: var(--paper); }
+.think { margin: 16px 0; padding: 12px 18px; border-radius: 14px; border: 1.5px dashed var(--blue3); background: var(--pale); } .think h4 { margin: 0 0 6px; color: var(--blue); font-size: 16px; } .think ol { margin: 0; padding-left: 22px; } .think li { padding: 3px 0; line-height: 1.7; }
+.paper .wy { margin: -2px 0 8px; padding: 7px 14px; border-radius: 10px; background: var(--pale); color: var(--soft); font-size: 15px; line-height: 1.7; }
+.like { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 12px; margin: 14px 0; color: var(--soft); font-size: 15px; } .like button { background: none; color: var(--blue); border: 1.5px solid var(--blue3); padding: 5px 14px; font-size: 14.5px; }

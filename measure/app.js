@@ -13,13 +13,14 @@ const M = s => String(s).replace(/\$\$([\s\S]+?)\$\$|\$([^$]+)\$/g, (m, a, b) =>
 const cut = (t, w, keep) => { const P = []; let d = 0, k = 0; for (let i = 0; i < t.length; i++) { if (t[i] === '{') d++; else if (t[i] === '}') d--; else if (!d && i > k && t.startsWith(w, i)) { P.push(t.slice(k, i)); k = keep ? i : i + w.length; i += w.length - 1; } } P.push(t.slice(k)); return P.every(p => (p.match(/\\left\b/g) || []).length === (p.match(/\\right\b/g) || []).length) ? P.filter(p => p.trim()) : [t]; };
 const eq = t => { let P = cut(t, '\\qquad'), c = 'mx'; if (innerWidth < 600 && t.length > 60) { const E = P.flatMap(p => { const [x, y, ...z] = cut(p, '=', 1); return y ? [x + y, ...z] : [x]; }); if (E.length > P.length) { P = E; c = 'mx sm'; } }
   return P.length > 1 ? `<div class="eq"><div class="${c}">${P.map(p => `<span>${tex(p, 1)}</span>`).join('')}</div></div>` : `<div class="eq"><div>${tex(t, 1)}</div></div>`; };
-const lines = s => s.trim().split('\n').map(l => l.trim()).filter(Boolean).map(l => { const k = l.slice(0, 2), t = l.slice(2);
-  return k === '? ' ? STUDY.why(M(t)) : k === '# ' ? `<li class="say">${esc(t)}</li>` : k === '- ' ? `<li class="pt">${M(t)}</li>` : k === '< ' ? `<li class="pic">${M(t)}</li>` : k === '! ' ? `<li class="fin">${eq(t)}</li>` : `<li>${eq(l)}</li>`; }).join('');
+const lines = (s, open) => s.trim().split('\n').map(l => l.trim()).filter(Boolean).map(l => { const k = l.slice(0, 2), t = l.slice(2);
+  return k === '? ' ? open ? `<li class="wy">${M(t)}</li>` : STUDY.why(M(t)) : k === '# ' ? `<li class="say">${esc(t)}</li>` : k === '- ' ? `<li class="pt">${M(t)}</li>` : k === '< ' ? `<li class="pic">${M(t)}</li>` : k === '! ' ? `<li class="fin">${eq(t)}</li>` : `<li>${eq(l)}</li>`; }).join('');
 
-const inLes = id => Q.filter(b => b.les === id), knows = L => L.filter(b => S.pr[b.id] === 1).length, pct = L => STUDY.pct({ done: knows(L), total: L.length });
+const EXN = {}; for (const [les, , id] of EXS) EXN[id] = EXS.filter(x => x[0] === les).findIndex(x => x[2] === id) + 1;   // the number of each solved example
+const PRAC = Q.filter(b => !EXN[b.id]), inLes = id => PRAC.filter(b => b.les === id), knows = L => L.filter(b => S.pr[b.id] === 1).length, pct = L => STUDY.pct({ done: knows(L), total: L.length });
 const ids = x => x.q.flatMap(g => g[2]), CAME = {}; for (const x of EXAMS) for (const [n, m, L] of x.q) for (const id of L) (CAME[id] ||= []).push({ x, n, m });
 const times = id => CAME[id]?.length || 0, TOPS = Q.filter(b => times(b.id)).sort((a, b) => times(b.id) - times(a.id) || LES[a.les].n - LES[b.les].n);
-const tell = () => STUDY.report('measure', { done: knows(Q), total: Q.length, last: S.last, lastT: LES[S.last]?.t || '' });
+const tell = () => STUDY.report('measure', { done: knows(PRAC), total: PRAC.length, last: S.last, lastT: LES[S.last]?.t || '' });
 const TOP = [['real', 'Real exams'], ['predicted', 'Predicted exam'], ['laws', 'Laws'], ['sheets', 'Sheets'], ['quiz', 'Quick quiz'], ['again', 'Not yet']];
 const K = id => now === 'predicted' || now.startsWith('real-') ? `${now}:${id}` : id;
 
@@ -29,7 +30,7 @@ const state = id => S.pr[K(id)] === 1 ? '<b class="ok">I can solve it</b>' : S.p
 const btns = b => `${b.f ? '<button type="button" data-k="check"><span>Check</span></button>' : ''}<button type="button" data-k="next"${b.f ? ' class="alt"' : ''}>Next line</button><button type="button" data-k="all" class="alt">Solution</button>`;
 const fields = b => !b.f ? '' : `<div class="flds">${b.f.map((f, i) => `<div class="fld"><label for="${b.id}-${i}">${M(f[0])}</label><input type="text" id="${b.id}-${i}" data-b="${i}" value="${esc(S.a[K(b.id)]?.[i])}" autocomplete="off" spellcheck="false" inputmode="text" enterkeyhint="done"></div>`).join('')}</div>`;
 const pic = n => `<figure class="ph"><img src="fig/${n}.webp" alt="The figure of this question" loading="lazy"></figure>`;
-const card = (id, top, n, note) => { const b = BANK[id]; return `<article class="item${times(id) ? ' ex' : ''}" id="i-${id}" data-q="${id}"><div class="t"><h3${n ? ` data-n="${n}"` : ''}>${M(b.t)}</h3><p class="src">${top || b.src} <span class="xst">${state(id)}</span></p></div>${from(b)}${note ? `<p class="note">${M(note)}</p>` : ''}<div class="b"><p class="q">${M(b.q)}</p>${b.fig ? pic(b.fig) : ''}${fields(b)}<p class="msg" role="status"></p><div class="sol"></div><div class="btns">${btns(b)}</div></div></article>`; };
+const card = (id, top, n, note) => { const b = BANK[id]; return `<article class="item${times(id) ? ' ex' : ''}" id="i-${id}" data-q="${id}"><div class="t"><h3${n ? ` data-n="${n}"` : ''}>${M(b.t)}</h3><p class="src">${top || b.src} <span class="xst">${state(id)}</span></p></div>${from(b)}${note ? `<p class="note">${M(note)}</p>` : ''}<div class="b"><p class="q">${M(b.q)}</p>${b.fig ? pic(b.fig) : ''}${like(id)}${fields(b)}<p class="msg" role="status"></p><div class="sol"></div><div class="btns">${btns(b)}</div></div></article>`; };
 function reveal(c, all) {
   const b = BANK[c.dataset.q], s = $('.sol', c);
   if (!s.firstChild) { s.innerHTML = `<div class="sbox"><div class="st">What you write in the exam<span></span></div><ol class="paper">${lines(b.s)}</ol></div>`; $$('.paper > li', s).forEach(l => { l.hidden = true; }); }
@@ -39,6 +40,9 @@ function reveal(c, all) {
   fit(c);
 }
 const mark = (id, v) => { S.pr[id] = S.pr[K(id)] = v; save(); $$(`[data-q="${id}"] .xst`).forEach(e => { e.innerHTML = state(id); }); side(now); const p = $('.score b'), x = PAPERS.find(x => now === (x === PRED ? 'predicted' : 'real-' + x.id)); if (p && x) p.textContent = got(x); };
+/* a solved example: how to think, then the solution open with its reasons. "Try it yourself" makes it a normal question */
+const example = ([, , id, ...T], rule) => { const b = BANK[id]; return `<article class="item exm" id="i-${id}" data-q="${id}"><div class="t"><h3 data-n="Example ${EXN[id]}">${M(b.t)}</h3><p class="src">${b.src}</p></div>${from(b)}<div class="b"><p class="q">${M(b.q)}</p>${b.fig && !rule.includes(`fig/${b.fig}.webp`) ? pic(b.fig) : ''}<div class="think"><h4>How to think</h4><ol>${T.map(x => `<li>${M(x)}</li>`).join('')}</ol></div><div class="sbox"><div class="st">Solution<span>the grey notes say why, you don’t write them</span></div><ol class="paper">${lines(b.s, true)}</ol></div><div class="btns"><button type="button" class="alt" data-try>Hide it and try it yourself</button></div></div></article>`; };
+const like = id => { const [e, t] = LIKE[id] || []; return !LES[now] || !(e || t) ? '' : `<p class="like">${e ? `<button type="button" data-to="${e}">Solve it like Example ${EXN[e]}</button>` : ''}${t ? `<span>${M(t)}</span>` : ''}</p>`; };
 /* a typed number: 1.5, 0,5, 1,983.33, 3/4, 2.2x10^-3, 1.44×10⁻³, 4.7e-3, R = 5. A unit after it counts: 891000 Ω is right where the answer is 891 kΩ */
 const UNIT = /^([pnµuμmckKM]?)(V|A|W|Ω|ohms?|Hz|F|H|m|s)$/i, POW = { p: -12, n: -9, 'µ': -6, 'μ': -6, u: -6, m: -3, c: -2, k: 3, K: 3, M: 6 };
 const units = t => { t = String(t).trim().replace(/\u2126/g, 'Ω'); const m = /^m$/i.test(t) ? ['', '', 'm'] : t.match(UNIT); return m && { p: POW[m[1]] || 0, u: m[2].toLowerCase().replace(/ohms?/, 'ω') }; };
@@ -68,13 +72,13 @@ function check(c) {
 /* ---------- pages ---------- */
 const row = (href, t, small, r) => `<li><a href="#${href}"><span>${t}${small ? `<small>${small}</small>` : ''}</span><b>${r ?? ''}</b></a></li>`, plural = (n, w) => `${n} ${w}${n === 1 ? '' : 's'}`;
 const home = () => { const to = LES[S.last] ? S.last : LESSONS[0].id;
-  return `<h1>Electrical Measurements</h1><p class="lead">Dr Mohamed Mounir. <b>${knows(Q)}</b> of ${Q.length} questions solved.</p><div class="btns"><a class="btn" href="#${to}">${LES[S.last] ? 'Continue' : 'Start'}</a>${TOP.map(([id, t]) => `<a class="btn alt" href="#${id}">${t}</a>`).join('')}</div>
+  return `<h1>Electrical Measurements</h1><p class="lead">Dr Mohamed Mounir. <b>${knows(PRAC)}</b> of ${PRAC.length} questions solved. Every lecture is the rules, a solved example after each rule, then the questions.</p><div class="btns"><a class="btn" href="#${to}">${LES[S.last] ? 'Continue' : 'Start'}</a>${TOP.map(([id, t]) => `<a class="btn alt" href="#${id}">${t}</a>`).join('')}</div>
   <p class="soon">Short on time? <a href="#came">Solve only the ${TOPS.length} questions that came in his exams</a>.</p>
-  <ol class="rows">${LESSONS.map(l => row(l.id, l.t, `${inLes(l.id).length} questions, ${inLes(l.id).filter(b => times(b.id)).length} from exams`, pct(inLes(l.id)) + '%')).join('')}</ol>`; };
+  <ol class="rows">${LESSONS.map(l => row(l.id, l.t, `${EXS.filter(x => x[0] === l.id).length} solved examples, then ${inLes(l.id).length} questions`, pct(inLes(l.id)) + '%')).join('')}</ol>`; };
 const lesson = l => { const L = inLes(l.id), E = L.filter(b => times(b.id)), nx = LESSONS[l.n], only = S.only === 'ex' && E.length;
-  return `<h1>${l.t}</h1><p class="src">Lecture ${l.n}. <a href="#q">Go to the questions</a></p>${l.body.map(M).join('')}
-  <h2 id="q">Questions</h2><div class="pick only" role="group" aria-label="Which questions"><button type="button" data-only="all" aria-pressed="${!only}">All ${L.length}</button><button type="button" data-only="ex" aria-pressed="${!!only}">From exams: ${E.length}</button></div>
-  <div class="list">${(only ? E : L).map(b => card(b.id)).join('')}</div><nav class="pn" aria-label="Next">${nx ? `<a class="btn" href="#${nx.id}">Next: ${nx.t}</a>` : '<a class="btn" href="#real">Real exams</a>'}<a class="btn alt" href="#laws">Laws</a></nav>`; };
+  return `<h1>${l.t}</h1><p class="src">Lecture ${l.n}. <a href="#q">Go to the questions</a></p>${l.body.map(h => M(h) + EXS.filter(x => x[0] === l.id && h.includes(`<h3>${x[1]}</h3>`)).map(x => example(x, h)).join('')).join('')}
+  <h2 id="q">Now the questions</h2><div class="pick only"${E.length ? '' : ' hidden'} role="group" aria-label="Which questions"><button type="button" data-only="all" aria-pressed="${!only}">All ${L.length}</button><button type="button" data-only="ex" aria-pressed="${!!only}">From exams: ${E.length}</button></div>
+  <div class="list">${(only ? E : L).map((b, i) => card(b.id, '', i + 1)).join('')}</div><nav class="pn" aria-label="Next">${nx ? `<a class="btn" href="#${nx.id}">Next: ${nx.t}</a>` : '<a class="btn" href="#real">Real exams</a>'}<a class="btn alt" href="#laws">Laws</a></nav>`; };
 const got = x => ids(x).filter(id => S.pr[`${x === PRED ? 'predicted' : 'real-' + x.id}:${id}`] === 1).length;
 const real = () => `<h1>Real exams</h1><p class="lead">All six exams of Dr Mohamed Mounir, solved with the method of his lectures.</p>${['Final', 'Midterm'].map(k => `<h2>${k}s</h2><ol class="rows">${EXAMS.filter(x => x.kind === k).map(x => row('real-' + x.id, x.t, x.d, `${got(x)} of ${ids(x).length}`)).join('')}</ol>`).join('')}
   <h2>What comes again and again</h2><p>Study from the top.</p><table class="tb rep"><tbody>${TOPS.map(b => `<tr><td><a href="#go-${b.id}">${M(b.t)}</a><small>${LES[b.les].t}</small></td><td><b>${times(b.id)} of 6</b><small>${CAME[b.id].map(c => c.x.s).join(', ')}</small></td></tr>`).join('')}</tbody></table>`;
@@ -103,7 +107,7 @@ function view(x) {
   d.innerHTML = `<header><h2>${x.t}<small>Dr Mohamed Mounir</small></h2><button type="button" class="alt" data-close>Close</button></header>${Array.from({ length: x.pages }, (_, i) => `<canvas role="img" aria-label="Page ${i + 1}" width="1062" height="1500"></canvas><p class="src">Page ${i + 1} of ${x.pages}</p>`).join('')}`;
   d.addEventListener('contextmenu', no); d.addEventListener('dragstart', no); d.addEventListener('click', e => { if (e.target === d || e.target.closest('[data-close]')) d.close(); }); d.addEventListener('close', () => d.remove());
   document.body.append(d); d.showModal(); d.scrollTop = 0;
-  $$('canvas', d).forEach((cv, i) => { const m = new Image(); m.onload = () => { cv.width = m.naturalWidth; cv.height = m.naturalHeight; cv.getContext('2d').drawImage(m, 0, 0); }; m.onerror = () => { cv.nextElementSibling.textContent = 'The photo did not load. Check the internet and open it again.'; }; m.src = `../exams/measure-${x.id}-${i + 1}.webp?v=83`; });
+  $$('canvas', d).forEach((cv, i) => { const m = new Image(); m.onload = () => { cv.width = m.naturalWidth; cv.height = m.naturalHeight; cv.getContext('2d').drawImage(m, 0, 0); }; m.onerror = () => { cv.nextElementSibling.textContent = 'The photo did not load. Check the internet and open it again.'; }; m.src = `../exams/measure-${x.id}-${i + 1}.webp?v=84`; });
 }
 
 /* ---------- show a page ---------- */
@@ -124,7 +128,7 @@ function side(id) {
 function show(keep) {
   let id = location.hash.slice(1) || 'home', jump = '';
   if (id === 'q') { history.replaceState(null, '', '#' + now); $('#q')?.scrollIntoView(); return; }
-  if (id.startsWith('go-') && BANK[id.slice(3)]) { jump = id.slice(3); id = BANK[jump].les; if (S.only === 'ex' && !times(jump)) S.only = 'all'; }
+  if (id.startsWith('go-') && BANK[id.slice(3)]) { jump = id.slice(3); id = BANK[jump].les; if (S.only === 'ex' && !times(jump) && !EXN[jump]) S.only = 'all'; }
   const x = EXAMS.find(e => 'real-' + e.id === id); if (!x && !LES[id] && !PAGES[id]) id = id.startsWith('real') ? 'real' : 'home'; now = id;
   if (LES[id]) { S.last = id; save(); }
   const m = $('#main'); m.innerHTML = `<div class="in">${x ? paper(x) : LES[id] ? lesson(LES[id]) : PAGES[id]()}</div>`;
@@ -139,6 +143,8 @@ document.addEventListener('click', e => {
   else if (c && D.k === 'check') check(c);
   else if (c && D.k === 'next') reveal(c); else if (c && D.k === 'all') reveal(c, true);
   else if (c && D.k) { const id = c.dataset.q; if (D.k !== 'hide') { mark(id, D.k === 'yes' ? 1 : 0); if (D.k === 'yes') band.wave?.(0, 0, 1.2); } $('.sol', c).replaceChildren(); $('.btns', c).innerHTML = btns(BANK[id]); $('.msg', c).textContent = ''; if (c.getBoundingClientRect().top < 60) c.scrollIntoView(); }
+  else if ('try' in D) { const id = c.dataset.q; c.outerHTML = card(id, '', `Example ${EXN[id]}`); fit($('#main')); $('#i-' + id).scrollIntoView(); }
+  else if (D.to) { const e = $('#i-' + D.to); $$('.item.hit').forEach(x => x.classList.remove('hit')); e.classList.add('hit'); e.scrollIntoView(); }
   else if (D.only) { S.only = D.only; save(); show(true); $('#q').scrollIntoView(); }
   else if ('redo' in D) { for (const o of [S.a, S.pr]) for (const k of Object.keys(o)) if (k.startsWith(now + ':')) delete o[k]; save(); show(); }
   else if (D.view) view(EXAMS.find(x => x.id === D.view));

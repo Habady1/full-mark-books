@@ -5,7 +5,7 @@ const FILES = ['./', 'home.css', 'shared.css', 'home.js', 'study.js', 'pins.js',
   ...['', 'style.css', 'engine.js', 'circuits.js', 'content1.js', 'content2.js', 'symbols.js', 'gens.js', 'gens2.js', 'app.js'].map(f => 'circuits1/' + f),
   ...['', 'style.css', 'core.js', 'l1.js', 'l2.js', 'l3.js', 'l4.js', 'l5.js', 'exams.js', 'gens.js', 'draw.js', 'final.js', 'app.js'].map(f => 'ai/' + f),
   ...['', 'style.css', 'rtl.css', 'lessons.js', 'exams.js', 'app.js'].map(f => 'rights/' + f),
-  ...['', 'style.css', 'content1.js', 'content2.js', 'exams.js', 'app.js'].map(f => 'measure/' + f)];
+  ...['', 'style.css', 'content1.js', 'content2.js', 'examples.js', 'exams.js', 'app.js'].map(f => 'measure/' + f)];
 const K = 'https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/';
 const WEB = [K + 'katex.min.js', K + 'katex.min.css', ...['Main-Regular', 'Main-Bold', 'Main-Italic', 'Math-Italic', 'AMS-Regular', 'Size1-Regular', 'Size2-Regular', 'Size3-Regular', 'Size4-Regular'].map(f => `${K}fonts/KaTeX_${f}.woff2`), 'https://fonts.googleapis.com/css2?family=Lexend:wght@400;500;600;700&display=swap', 'https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap'];
 self.addEventListener('install', e => { self.skipWaiting(); e.waitUntil(caches.open(NAME).then(c => Promise.allSettled([...FILES, ...WEB].map(u => c.add(u))))); });
