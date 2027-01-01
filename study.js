@@ -5,7 +5,7 @@ const STUDY = {
   json(k, d) { try { return JSON.parse(this.get(k)) || d; } catch { return d; } },
 
   /* brightness of the site, from bright to dark: [name, paper, behind it]. New visitors, and anyone who had a colour that is gone, get dim. Dusk and night count as dark too */
-  looks: { light: ['Light', '#ffffff', '#e6edf7'], dusk: ['Dim', '#4c587a', '#3f4963'], dark: ['Dark', '#141d3d', '#0a1128'], night: ['Black', '#1d1e20', '#121212'] },
+  looks: { light: ['Light', '#ffffff', '#e6edf7'], dusk: ['Dim', '#2d45a3', '#22378a'], dark: ['Dark', '#141d3d', '#0a1128'], night: ['Black', '#0c0e15', '#000000'] },
   get mode() { const m = this.get('mode'); return this.looks[m] ? m : 'dusk'; },
   set mode(m) { this.set('mode', m); },
   look(b) {
