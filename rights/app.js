@@ -12,7 +12,7 @@ const papers = id => EXAMS.filter(x => x.q.some(g => g[2].some(q => idOf(q) === 
 const K = id => now === 'predicted' || now.startsWith('real-') ? `${now}:${id}` : id;
 const about = id => Math.max(0, ...TOPICS.filter(t => t[1].includes(id)).map(t => new Set(t[1].flatMap(papers)).size));   // in how many exams its topic came
 const tell = () => STUDY.report('rights', { done: Q.filter(b => S.pr[b.id] === 1).length, total: Q.length, last: S.last, lastT: LES[S.last]?.t || '' });
-const TOP = [['learn', 'الحفظ'], ['real', 'امتحانات الدكتور'], ['predicted', 'امتحان متوقع'], ['said', 'الدكتور قال إيه'], ['quiz', 'اختبار سريع'], ['again', 'اللي لسه']];
+const TOP = [['plan', 'ابدأ هنا'], ['learn', 'الحفظ'], ['real', 'امتحانات الدكتور'], ['predicted', 'امتحان متوقع'], ['said', 'الدكتور قال إيه'], ['quiz', 'اختبار سريع'], ['again', 'اللي لسه']];
 
 /* ---------- pieces ---------- */
 const box = (s, i) => `<section class="rule" id="b-${i}"><div class="hd"><h3>${R(s.t)}</h3>${s.at ? `<span class="at">احفظ: ${s.at}</span>` : ''}</div>${R(s.h)}${s.easy ? `<div class="easy"><button type="button" data-easy aria-expanded="false">يعني إيه؟</button><p hidden>${s.easy}</p></div>` : ''}</section>`;
@@ -33,9 +33,16 @@ function reveal(c, all) {
 const mark = (id, v) => { S.pr[id] = S.pr[K(id)] = v; save(); $$(`[data-q="${id}"] .xst`).forEach(e => { e.innerHTML = state(id); }); side(now); const p = $('.score b'); if (p && PAPER()) p.textContent = got(PAPER()); if (v === 1) band.wave?.(0, 0, 1.2); };
 
 /* ---------- pages ---------- */
+/* everything in the order to study it. Only the next one is open, with its answer. "I know it" closes it and opens the one after */
+const STEPS = PLAN.flatMap(g => g[2].map(x => x[0])), left = () => STEPS.filter(id => S.pr[id] !== 1), knew = () => STEPS.length - left().length;
+const plan = () => { const nx = left()[0]; let n = 0;
+  return `<h1>ابدأ هنا</h1><p class="lead">امشي بالترتيب من فوق لتحت. السؤال وإجابته مع بعض، ولما تحفظه دوس «حفظته» وهيفتح لك اللي بعده.</p><p class="score"><b>${knew()}</b> من ${STEPS.length} حفظتهم</p>
+  ${PLAN.map(([t, d, L], i) => `<h2>${i + 1}. ${t}</h2><p class="src">${d}</p>${L.map(([id, name]) => { const b = BANK[id]; n++; return `<details class="step${S.pr[id] === 1 ? ' done' : ''}" data-s="${id}"${id === nx ? ' open' : ''}><summary><i>${S.pr[id] === 1 ? '✓' : n}</i><span>${name}</span></summary><p class="q">${b.q.replace(/___/g, '……')}</p>${solHTML(b)}<div class="btns"><button type="button" data-knew="${id}">${S.pr[id] === 1 ? 'مش فاكره، رجّعه' : 'حفظته، اللي بعده'}</button><a class="btn alt" href="#${b.les}">شرحه في الدرس</a></div></details>`; }).join('')}`).join('')}
+  ${nx ? '' : '<p class="lead"><b>خلصتهم كلهم.</b> جرّب نفسك دلوقتي.</p>'}<nav class="pn"><a class="btn${nx ? ' alt' : ''}" href="#predicted">امتحان متوقع</a><a class="btn alt" href="#real">امتحانات الدكتور</a></nav>`; };
+const toStep = () => { const e = $('.step[open]'); if (e && knew()) e.scrollIntoView(); };
 const row = (href, t, small, right) => `<li><a href="#${href}"><span>${t}${small ? `<small>${small}</small>` : ''}</span><b>${right ?? ''}</b></a></li>`;
 const home = () => { const to = LES[S.last] ? S.last : 'concept', d = Q.filter(b => S.pr[b.id] === 1).length;
-  return `<h1>حقوق الإنسان</h1><p class="lead">أ.د. حامد الشيمي. <b>${of(d, Q.length)}</b> سؤال حافظهم.</p><div class="btns"><a class="btn" href="#${to}">${LES[S.last] ? 'كمّل' : 'ابدأ'}</a>${TOP.map(([id, t]) => `<a class="btn alt" href="#${id}">${t}</a>`).join('')}</div>
+  return `<h1>حقوق الإنسان</h1><p class="lead">أ.د. حامد الشيمي. <b>${of(d, Q.length)}</b> سؤال حافظهم.</p><div class="btns"><a class="btn" href="#plan">${knew() ? `كمّل بالترتيب: ${of(knew(), STEPS.length)}` : 'ابدأ هنا بالترتيب'}</a>${LES[S.last] ? `<a class="btn alt" href="#${to}">آخر درس فتحته</a>` : ''}${TOP.slice(1).map(([id, t]) => `<a class="btn alt" href="#${id}">${t}</a>`).join('')}</div>
   <ol class="rows">${MAIN.map(g => row(g[0], name(g), g.length > 1 ? 'المدنية، السياسية، الاقتصادية، البيئية' : '', pct(inLes(g)) + '%')).join('')}</ol>`; };
 const lesson = l => { const g = grp(l.id), i = g.indexOf(l.id), nx = g[i + 1] || MAIN[MAIN.indexOf(g) + 1]?.[0], L = inLes([l.id]);
   return `<h1>${l.t}</h1><p class="src">${l.src}. الكلام الأحمر أحمر في سلايدات الدكتور.</p>${g.length > 1 ? `<nav class="tabs" aria-label="أجزاء الدرس">${g.map(id => `<a href="#${id}"${id === l.id ? ' aria-current="page"' : ''}>${LES[id].part}</a>`).join('')}</nav>` : ''}${l.body.length > 5 ? `<nav class="chips" aria-label="في الدرس ده">${l.body.map((s, i) => `<button type="button" class="alt" data-to="b-${i}">${s.t.replace(/\[\[|\]\]/g, '').replace(/:.*/, '').replace(/ \d{4}$/, '')}</button>`).join('')}<button type="button" class="alt" data-to="qs">الأسئلة</button></nav>` : ''}${l.body.map(box).join('')}
@@ -50,13 +57,14 @@ const real = () => { const T = TOPICS.map(([t, ids]) => [t, ids[0], new Set(ids.
   <h2>اللي بيتكرر</h2><p>ابدأ مذاكرة من فوق.</p><table class="tb rep"><tbody>${T.map(([t, id, n]) => `<tr><td><a href="#go-${id}">${t}</a></td><td><b>${of(n, EXAMS.length)}</b></td></tr>`).join('')}</tbody></table>`; };
 const REDO = '<button type="button" class="alt" data-redo>ابدأ من جديد</button>';
 const paper = x => `<h1>امتحان <bdi dir="ltr">${x.t}</bdi></h1><p class="src">${x.d}</p><div class="btns"><button type="button" class="alt" data-view="${x.id}">صورة الورقة الأصلية</button>${REDO}</div><p class="score"><b>${got(x)}</b> من ${all(x)} حافظهم</p>${x.q.map(([t, m, L, pre]) => `<h2>${t} <small class="src">[${m} درجة]</small></h2>${pre ? `<p class="pre">${pre}</p>` : ''}${L.map(q => card(q)).join('')}`).join('')}<nav class="pn"><a class="btn alt" href="#real">كل الامتحانات</a></nav>`;
-const predicted = () => `<h1>امتحان متوقع</h1><p class="lead">ده توقعي أنا من الست امتحانات. آخر امتحانين (2025 و2026) تقريبًا نفس الورقة، فمشيت عليهم. مش ورقة رسمية، والامتحان ممكن يجي مختلف.</p><p class="src">40 درجة، سؤالين، ساعتين.</p><div class="btns">${REDO}</div><p class="score"><b>${got(PRED)}</b> من ${all(PRED)} حافظهم</p>${PRED.q.map(([t, m, L]) => `<h2>${t} <small class="src">[${m} درجة]</small></h2>${L.map(q => card(q)).join('')}`).join('')}<h2>لو غيّر سؤال، دول الأقرب</h2>${PRED.swap.map(q => card(q)).join('')}`;
+const predicted = () => `<h1>امتحان متوقع</h1><p class="lead">ده توقعي أنا من الست امتحانات. آخر امتحانين (2025 و2026) تقريبًا نفس الورقة، والأسئلة اللي الدكتور بعتها قريبة منهم جدًا، فمشيت عليهم. مش ورقة رسمية، والامتحان ممكن يجي مختلف.</p><p class="src">40 درجة، سؤالين، ساعتين.</p><div class="btns">${REDO}</div><p class="score"><b>${got(PRED)}</b> من ${all(PRED)} حافظهم</p>${PRED.q.map(([t, m, L]) => `<h2>${t} <small class="src">[${m} درجة]</small></h2>${L.map(q => card(q)).join('')}`).join('')}<h2>لو غيّر سؤال، دول الأقرب</h2>${PRED.swap.map(q => card(q)).join('')}`;
 const SAID = [
+  ['رسالته قبل الامتحان', 'plan', ['«الامتحان سؤال أكمل وسؤال مقالي». «نفس نمط الامتحانات السابقة».', 'ملف المقرر هو المرفوع باسم «نهائي المقرر». واللي قبله هو نفسه، بس على أجزاء بحسب المحاضرات.', 'بعت 17 سؤال من امتحانات سابقة، وقال: «ممكن تلاقي فيها أسئلة مكررة». كلهم محلولين هنا، وأول حاجة في «ابدأ هنا».', 'وقال كمان: «ما قلتش إنها هي الامتحان بتاع السنة دي، لكن نفس النمط». يعني ماتعتمدش عليهم لوحدهم.']],
   ['فويس الإعلانات الحقوقية', 'decl', ['المطلوب من كل إعلان: اسمه، تاريخه، بلده، وبنوده الحقوقية.', 'التاريخ السياسي وقصة كل إعلان مش مطلوبين.', 'شكل السؤال: «من الإعلانات الحقوقية التي كانت في العصر الوسيط ... و...»، أو «اذكر البنود الحقوقية لكذا».', 'احفظ نقطتين أو تلاتة من بنود كل إعلان على الأقل.', 'المادة «مادة درجات» بس شغالة على الحفظ، فاحفظ أول بأول.']],
   ['فويس عصبة الأمم والأمم المتحدة', 'league', ['المطلوب: التعريف، نشأت إمتى وفين، مين دعا ليها، وأقصى عدد أعضاء.', 'كانط، وكتابه «السلام الدائم»، وسنة 1795. وبعده ويلسون وباريس 1919.', 'ماتخلطش بين العصبة (58) والأمم المتحدة (193).', 'أهداف الأمم المتحدة هي نفس أهداف العصبة.', '<b>أهم القرارات:</b> لو السؤال عن العصبة أو عن الأمم المتحدة، الإجابة هي هي.', 'لازم تعرف تقيّم دور المنظمة.']],
   ['فويس فئات حقوق الإنسان', 'groups', ['السؤال هنا غالبًا «أكمل» أو «اختار».', 'اعرف كل جيل اسمه إيه، ونماذجه، وخصائصه.', 'ماتكتبش النماذج مكان الخصائص، ولا الخصائص مكان النماذج.', 'ركز على الكلام اللي بالأحمر.', 'فصل الدستور المصري ماشرحوش، وقال إنه اتغطى من التكليفات، وإنه هيرفع حاجة عنه على المنصة. بص على المنصة قبل الامتحان.']]
 ];
-const said = () => `<h1>الدكتور قال إيه</h1><p class="lead">ملخص التلات فويسات: إيه المطلوب، وشكل السؤال.</p>${SAID.map(([t, id, L]) => `<section class="rule"><div class="hd"><h3>${t}</h3><a href="#${id}">افتح الدرس</a></div><ul>${L.map(x => `<li>${x}</li>`).join('')}</ul></section>`).join('')}
+const said = () => `<h1>الدكتور قال إيه</h1><p class="lead">رسالته على الواتساب، وملخص التلات فويسات: إيه المطلوب، وشكل السؤال.</p>${SAID.map(([t, id, L]) => `<section class="rule"><div class="hd"><h3>${t}</h3><a href="#${id}">${id === 'plan' ? 'ابدأ بيها' : 'افتح الدرس'}</a></div><ul>${L.map(x => `<li>${x}</li>`).join('')}</ul></section>`).join('')}
   <section class="rule"><div class="hd"><h3>وفي السلايدات</h3></div><ul><li>علامة @ معناها احفظ. هنا مكتوبة «احفظ» جنب عنوان كل جزء.</li><li>في الإسلام: 17 حقًا، تختار منها ثلاثة فقط.</li><li>المقرر بيخلص عند «أهم نماذج» الحقوق البيئية والتنمية، والباقي للقراءة.</li></ul></section>`;
 
 /* ---------- quick quiz: 10 facts, choose ---------- */
@@ -80,12 +88,12 @@ function view(x) {
 }
 
 /* ---------- show a page ---------- */
-const PAGES = { home, learn, real, predicted, said, quiz, again }; let now = 'home';
+const PAGES = { home, plan, learn, real, predicted, said, quiz, again }; let now = 'home';
 const deck = document.createElement('div'); deck.className = 'deck'; deck.innerHTML = '<canvas aria-hidden="true"></canvas>'; $('#main').append(deck);
 const band = Pins(deck.firstChild, { band: 1, high: 1, pitch: 52, center: () => [0, .02, .96, .84] });
 function side(id) {
   const cur = id.startsWith('real') ? 'real' : id, at = x => x ? ' aria-current="page"' : '', more = TOP.map(([k, t]) => `<a href="#${k}"${at(k === cur)}>${t}</a>`).join('');
-  $('#side').innerHTML = MAIN.map(g => `<a href="#${g[0]}"${at(g.includes(cur))}><span>${name(g)}</span><b>${pct(inLes(g))}%</b></a>`).join('') + `<div class="more">${more}</div>`; $('.links').innerHTML = more;
+  $('#side').innerHTML = `<a class="first" href="#plan"${at(cur === 'plan')}><span>ابدأ هنا بالترتيب</span><b>${knew()}/${STEPS.length}</b></a>` + MAIN.map(g => `<a href="#${g[0]}"${at(g.includes(cur))}><span>${name(g)}</span><b>${pct(inLes(g))}%</b></a>`).join('') + `<div class="more">${more}</div>`; $('.links').innerHTML = more;
 }
 function show(keep) {
   let id = location.hash.slice(1) || 'home', jump = ''; if (id.startsWith('go-') && BANK[id.slice(3)]) { jump = id.slice(3); id = BANK[jump].les; }
@@ -93,7 +101,7 @@ function show(keep) {
   if (LES[id]) { S.last = id; save(); }
   const m = $('#main'); m.innerHTML = `<div class="in">${x ? paper(x) : LES[id] ? lesson(LES[id]) : PAGES[id]()}</div>`;
   const pin = LES[id]?.pin || (id === 'home' || id === 'real' ? 'rights' : x ? x.id : ''); if (pin && band.ok) { deck.classList.toggle('tall', id === 'home'); $('.in', m).prepend(deck); band.show(pin); }
-  side(id); shut(); if (jump) { const e = $('#i-' + jump); e.classList.add('hit'); e.scrollIntoView({ block: 'center' }); } else if (keep !== true) scrollTo(0, 0);
+  side(id); shut(); if (jump) { const e = $('#i-' + jump); e.classList.add('hit'); e.scrollIntoView({ block: 'center' }); } else if (keep !== true) { scrollTo(0, 0); if (id === 'plan') toStep(); }
 }
 const shut = () => { document.body.classList.remove('open'); $('#menu').setAttribute('aria-expanded', 'false'); };
 const typed = c => { const V = []; $$('[data-b]', c).forEach(i => { V[i.dataset.b] = i.value; }); return V; };
@@ -114,6 +122,7 @@ document.addEventListener('click', e => {
   else if (c && D.k === 'check') check(c);
   else if (c && D.k === 'next') reveal(c); else if (c && D.k === 'all') reveal(c, true);
   else if (c && D.k) { const id = c.dataset.q; if (D.k !== 'hide') mark(id, D.k === 'yes' ? 1 : 0); $('.sol', c).replaceChildren(); $('.btns', c).innerHTML = btns(BANK[id]); $('.msg', c).textContent = ''; if (c.getBoundingClientRect().top < 60) c.scrollIntoView({ block: 'center' }); }
+  else if (D.knew) { const v = S.pr[D.knew] === 1 ? 0 : 1; S.pr[D.knew] = v; save(); show(true); if (v) { const e = $('.step[open]'); if (e) e.scrollIntoView(); else scrollTo(0, 0); } else { $(`[data-s="${D.knew}"]`).open = true; } }
   else if (D.to) $('#' + D.to).scrollIntoView();
   else if ('redo' in D) { for (const o of [S.a, S.pr]) for (const k of Object.keys(o)) if (k.startsWith(now + ':')) delete o[k]; save(); show(); }
   else if ('cover' in D) { const on = b.classList.toggle('alt'); b.textContent = on ? 'اظهر كل الإجابات' : 'خبّي الإجابات واختبر نفسي'; $$('.cv').forEach(x => { x.textContent = on ? '؟' : x.dataset.a; x.setAttribute('aria-expanded', !on); }); }
