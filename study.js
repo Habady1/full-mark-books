@@ -4,15 +4,25 @@ const STUDY = {
   set(k, v) { try { localStorage.setItem('study.' + k, v); } catch { /* storage may be off */ } },
   json(k, d) { try { return JSON.parse(this.get(k)) || d; } catch { return d; } },
 
-  /* colour of the site. New visitors, and anyone who had a colour that is gone, get sky */
-  looks: { light: 'Light', sky: 'Sky', grey: 'Grey', dark: 'Dark' },
-  get mode() { const m = this.get('mode'); return this.looks[m] ? m : 'sky'; },
+  /* brightness of the site, from bright to dark: [name, paper, behind it]. New visitors, and anyone who had a colour that is gone, get dim. Dusk and night count as dark too */
+  looks: { light: ['Light', '#ffffff', '#e6edf7'], dusk: ['Dim', '#4c587a', '#3f4963'], dark: ['Dark', '#141d3d', '#0a1128'], night: ['Black', '#1d1e20', '#121212'] },
+  get mode() { const m = this.get('mode'); return this.looks[m] ? m : 'dusk'; },
   set mode(m) { this.set('mode', m); },
   look(b) {
-    const m = this.mode; for (const k of ['sky', 'grey', 'dark']) document.documentElement.toggleAttribute('data-' + k, k === m);
-    if (b) { b.textContent = this.looks[m]; b.title = 'Change the colour'; b.setAttribute('aria-label', `Colour: ${b.textContent}. Press to change`); }
+    const m = this.mode, r = document.documentElement; for (const k of ['dusk', 'night']) r.toggleAttribute('data-' + k, k === m);
+    r.toggleAttribute('data-dark', ['dusk', 'dark', 'night'].includes(m));
+    if (b) { b.textContent = 'Brightness'; b.title = 'Change the brightness'; b.setAttribute('aria-haspopup', 'true'); b.setAttribute('aria-label', `Brightness: ${this.looks[m][0]}. Press to change`); }
   },
-  next() { const k = Object.keys(this.looks); this.mode = k[(k.indexOf(this.mode) + 1) % k.length]; },
+  /* the button opens the list. Picking one presses the button again, so that every page redraws */
+  next() {
+    if (this.pick) { this.mode = this.pick; this.pick = ''; return; }
+    const b = document.querySelector('#look'), old = document.querySelector('.looks'); if (old) { old.remove(); return; }
+    const d = document.createElement('div'), r = b.getBoundingClientRect(); d.className = 'looks'; d.setAttribute('role', 'menu'); d.setAttribute('aria-label', 'Brightness');
+    d.innerHTML = Object.entries(this.looks).map(([k, [n, p, c]]) => `<button type="button" role="menuitemradio" aria-checked="${k === this.mode}" data-mode="${k}"><i style="background: linear-gradient(135deg, ${p} 50%, ${c} 50%)"></i>${n}</button>`).join('');
+    d.style.top = r.bottom + 8 + 'px'; d.style.left = Math.max(8, Math.min(innerWidth - 198, r.right - 190)) + 'px'; document.body.append(d);
+    const shut = e => { if (e.type === 'keydown' ? e.key !== 'Escape' : e.target === b) return; const x = e.target.closest?.('[data-mode]'); document.removeEventListener('click', shut, true); document.removeEventListener('keydown', shut, true); d.remove(); if (x) { e.stopPropagation(); this.pick = x.dataset.mode; b.click(); } };
+    document.addEventListener('click', shut, true); document.addEventListener('keydown', shut, true);
+  },
 
   /* progress for the home page: { done, total, last, lastT } */
   report(id, o) { this.set('done.' + id, JSON.stringify(o)); },
