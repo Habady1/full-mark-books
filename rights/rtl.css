@@ -46,3 +46,4 @@ ol.big { font-weight: 600; } ol.two { columns: 2; column-gap: 30px; } @media (ma
 .step > summary > i { flex: none; min-width: 32px; padding: 2px 8px; text-align: center; font-style: normal; font-size: 14.5px; border-radius: 99px; background: var(--blue2); color: var(--blue); } .step.done > summary { color: var(--soft); font-weight: 400; } .step.done > summary > i { background: none; color: var(--ok); font-weight: 700; }
 .step > :not(summary) { margin-inline: 16px; } .step > .q { margin-block: 4px 0; line-height: 1.9; } .step > .btns { margin-top: 16px; }
 #side .first { border: 1.5px solid var(--blue3); margin-bottom: 8px; }
+.shell .xam { margin: 14px 0 0; padding: 10px 16px; border-radius: 14px; background: var(--hi); border: 1px solid var(--hi2); } /* what he needs for the exam is always shown, "what does it mean" only explains */
