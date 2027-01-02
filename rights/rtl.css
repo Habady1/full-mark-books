@@ -51,3 +51,5 @@ ol.big { font-weight: 600; } ol.two { columns: 2; column-gap: 30px; } @media (ma
 /* a hard word: a dotted line under it, and its meaning in a bubble */
 .hw { cursor: help; text-decoration: underline dotted 1.5px; text-decoration-color: var(--blue3); text-underline-offset: 7px; } .hw:hover, .hw[aria-describedby] { text-decoration-color: var(--blue); color: var(--blue); } .hw:focus-visible { outline: 2px solid var(--blue); outline-offset: 3px; border-radius: 4px; }
 .hm { position: fixed; z-index: 80; max-width: min(300px, calc(100vw - 16px)); padding: 8px 15px; border-radius: 13px; background: var(--btn); color: #fff; font: 500 16px/1.6 var(--font); text-align: center; pointer-events: none; box-shadow: 0 8px 24px rgba(0, 0, 0, .28); }
+/* the story to listen to */
+.say { display: flex; align-items: center; flex-wrap: wrap; gap: 8px 16px; margin-top: 14px; padding: 10px 18px; border-radius: 14px; background: var(--blue2); border: 1px solid var(--blue3); } .say b { color: var(--blue); } .say audio { flex: 1 1 240px; min-width: 0; height: 42px; } :root[data-dark] .say audio { color-scheme: dark; }

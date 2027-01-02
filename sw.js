@@ -11,7 +11,7 @@ const WEB = [K + 'katex.min.js', K + 'katex.min.css', ...['Main-Regular', 'Main-
 self.addEventListener('install', e => { self.skipWaiting(); e.waitUntil(caches.open(NAME).then(c => Promise.allSettled([...FILES, ...WEB].map(u => c.add(u))))); });
 self.addEventListener('activate', e => e.waitUntil(self.clients.claim()));
 self.addEventListener('fetch', e => {
-  const u = new URL(e.request.url); if (e.request.method !== 'GET') return;
+  const u = new URL(e.request.url); if (e.request.method !== 'GET' || u.pathname.endsWith('.mp3')) return;   // sound goes straight to the browser, so that skipping forward works
   const own = u.origin === location.origin; if (!own && !/jsdelivr\.net$|googleapis\.com$|gstatic\.com$/.test(u.hostname)) return;
   const key = own ? u.origin + u.pathname : e.request.url;
   e.respondWith((async () => {

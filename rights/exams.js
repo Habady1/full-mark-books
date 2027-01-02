@@ -139,6 +139,8 @@ const IDEA = {
   social: 'حقوق معيشتك: شغل وتعليم وصحة.',
   babchina: 'بابل: حمورابي كتب قانون. الصين: كونفوشيوس نادى بالعدل والسلام.'
 };
+/* the points that have a story to listen to: voice/<id>.mp3, the story first and then the exam answer */
+const TALES = ['gen23', 'constitution', 'petvir', 'jewchina', 'political', 'concept'];
 /* hard words, "word, other form=meaning". The first time one is in an answer it gets a dotted line, and its meaning in a bubble */
 const WORDS = `أجهزة=أقسام|المنتمية=الأعضاء فيها|محكمة العدل الدولية=محكمة بتحكم بين الدول|الأمانة العامة=الإدارة والموظفين|مجلس الوصاية=كان بيشرف على بلاد لسه ماستقلتش
 السابقة=كانت موجودة وانتهت|تأسست=اتعملت|عقب=بعد|طرح=عرض فكرة جديدة|مفهوم=معنى الحاجة أو فكرتها|الجيل=مجموعة حقوق
